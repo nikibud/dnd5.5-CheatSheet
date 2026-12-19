@@ -1,0 +1,91 @@
+# Character record
+
+Characters live only on the player's phone, in IndexedDB. Types: [`src/character/schema.ts`](../src/character/schema.ts); storage: [`src/character/store.ts`](../src/character/store.ts); how the record is built from the wizard: `buildRecord()` in [`src/character/rules.ts`](../src/character/rules.ts).
+
+## Storage
+
+| | |
+|---|---|
+| Database | `dnd55`, version `1` |
+| Object store | `characters`, keyPath `id` |
+| Index | `nameKey`, **unique**: the database refuses a second character with the same name, even from two tabs at once |
+| Library | [`idb`](https://github.com/jakearchibald/idb) (≈1 kB promise wrapper over IndexedDB) |
+
+Why IndexedDB through `idb`, not raw IndexedDB or localStorage: localStorage is synchronous, string-only and capped at about 5 MB; raw IndexedDB needs event/callback boilerplate where upgrade and transaction-lifetime bugs are easy to make. `idb` is tiny and Workbox already depends on it.
+
+Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per version, so an old database upgrades step by step. If another tab opens a newer version, this tab closes its connection (`blocking`) so the upgrade isn't stuck.
+
+### Keeping the data
+
+- After every save the app calls `navigator.storage.persist()` (`requestPersistentStorage()`). Chrome and Safari decide silently (an installed Home Screen app is favoured); Firefox may ask. A persistent origin is not evicted under storage pressure, and WebKit also skips it when it clears data of sites not used for a while.
+- Browsers can still lose the data (the player clears site data, private browsing ends, the phone is reset). The saved screen tells the player to export a backup. Export/import is #13.
+- If IndexedDB can't be opened (some private modes, very old browsers) the app shows a plain message (`StorageUnavailableError`) instead of failing silently.
+
+## Record, `schemaVersion: 1`
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "id": "6f1c…",                     // crypto.randomUUID(); also in the URL #/character/<id>
+  "name": "Mira Thornbloom",          // trimmed, single spaces
+  "nameKey": "mira thornbloom",       // normalizeName(): NFKC, trimmed, single spaces, lower case. Unique.
+  "createdAt": "2026-12-19T10:00:00.000Z",
+  "updatedAt": "2026-12-19T10:00:00.000Z",
+  "rulesVersion": 1,                  // rules.json schemaVersion the cards were assembled from
+
+  "classId": "druid",                 // single class only
+  "subclassId": "circle-of-the-land", // null below the class's subclass level
+  "speciesId": "elf",
+  "backgroundId": "sage",
+  "level": 3,                         // character level = class level
+
+  "choices": {
+    "species": { "species-elf-elven-lineage": "Wood Elf" },          // species choice card → option
+    "abilityBoosts": { "mode": "two-one", "bonuses": { "wis": 2, "con": 1 } }, // or "one-one-one"
+    "classOrders": { "feature-druid-primal-order": "Magician" },     // choices written only in a feature's text
+    "classOptions": {                                                // option cards (optionOf) per feature
+      "feature-warlock-eldritch-invocations": ["feature-warlock-invocation-pact-of-the-blade"]
+    },
+    "speciesFeats": { "species-human-versatile": "feat-skilled" }    // Origin feat from a species trait
+  },
+
+  "spells": {
+    "cantrips": ["spell-druidcraft", "spell-produce-flame", "spell-guidance"],
+    "prepared": ["spell-cure-wounds", "…"],
+    "extra": [                                                       // spells from feats, not the class
+      { "source": "feat-magic-initiate", "list": "wizard", "cantrips": ["…", "…"], "spells": ["spell-shield"] }
+    ]
+  },
+
+  "features": ["feature-druid-druidic", "…", "species-elf-darkvision", "background-sage", "feat-magic-initiate"],
+
+  "pin": null,             // #7: { algorithm, salt, iterations, hash }
+  "resources": {},         // #9: spent uses, e.g. { "feature-druid-wild-shape": { "spent": 1 }, "slots:1": { "spent": 2 } }
+  "levelHistory": [        // #10: one entry per level reached
+    { "level": 3, "at": "2026-12-19T10:00:00.000Z", "gained": ["…"] }
+  ],
+  "inventory": [],         // #11: { id, name, quantity, notes, equipped }
+  "customCards": []        // #12: full Card objects with source "Custom"
+}
+```
+
+All ids are card ids from `public/data/*.json` or ids from `rules.json` (see [card-schema.md](card-schema.md)).
+
+- `features` is a **snapshot** of every non-spell card the character has: class and subclass features up to the level (`featuresUpTo`), species traits, background, origin feat(s) and chosen options, in the order gained. A rules-data update never changes a saved character silently; Level Up (#10) rebuilds the list and appends to `levelHistory`.
+- Numbers that come from the class table (Focus Points, Wild Shape uses, spell slots) are **not stored**: they are read from `rules.json` for the character's level, so they can't go out of step. Only *spent* amounts go in `resources` (#9).
+- Export (#13) writes this record as JSON, with `schemaVersion`. A new format bumps `schemaVersion` and adds a step to `migrate()` in `schema.ts`; a record from a newer app is refused instead of being damaged.
+
+## Rules the wizard enforces
+
+- **Name**: 1–40 characters; unique per phone ignoring case and extra spaces. Checked when leaving the name step, and again by the unique index when saving.
+- **Subclass**: asked only when the level is at least the class's `subclassLevel` (3 for every 2024 class).
+- **Background**: +2/+1 to two different abilities, or +1 to all three, only from the background's three abilities.
+- **Spells** (2024 rules: every caster prepares spells; there are no "spells known" classes any more):
+  - Cantrips = the class table's *Cantrips* column, +1 for Druid *Magician* or Cleric *Thaumaturge*. Paladins and Rangers have none.
+  - Prepared spells = the *Prepared Spells* column.
+  - Only spells whose `classes` include the class, of level 1 up to the highest slot level (Warlock: the Pact Magic slot level).
+  - 2014 spells that a 2024 spell replaced (`replacedBy`, e.g. Feeblemind) are hidden unless "Show 2014 options" is on; other 2014 spells (Branding Smite) show with their tag.
+  - Magic Initiate: 2 cantrips + 1 level 1 spell from its list (from the background's note, or the player's pick when it comes from Human Versatile).
+- **Options**: Fighting Style 1, Eldritch Invocations = the table's *Invocations* column (level and "X Invocation" prerequisites checked), Metamagic 2 / 4 / 6 at levels 2 / 10 / 17, Epic Boon 1.
+
+Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Weapon Mastery / Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.

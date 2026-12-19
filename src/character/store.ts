@@ -1,0 +1,128 @@
+// Characters are saved on this phone only, in IndexedDB (database "dnd55", store
+// "characters"). `idb` is a ~1 kB promise wrapper over IndexedDB (no event/callback
+// boilerplate, safe upgrade handling). The unique index on `nameKey` makes the database
+// itself refuse a second character with the same name, even if two tabs save at once.
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import { migrate, normalizeName, type CharacterRecord } from './schema.ts';
+
+export const DB_NAME = 'dnd55';
+export const DB_VERSION = 1;
+const STORE = 'characters';
+
+interface Db extends DBSchema {
+  characters: {
+    key: string;
+    value: CharacterRecord;
+    indexes: { nameKey: string };
+  };
+}
+
+/** Thrown by addCharacter when the name is taken. `message` is shown to the player. */
+export class DuplicateNameError extends Error {
+  constructor(name: string) {
+    super(`There is already a character called “${name}” on this phone. Pick another name.`);
+    this.name = 'DuplicateNameError';
+  }
+}
+
+/** Thrown when this browser can't store data (very old browser, some private modes). */
+export class StorageUnavailableError extends Error {
+  constructor(cause?: unknown) {
+    super(
+      'This browser can’t save characters. If you are in a private window, open the app in a normal window or from your Home Screen.',
+    );
+    this.name = 'StorageUnavailableError';
+    this.cause = cause;
+  }
+}
+
+let dbPromise: Promise<IDBPDatabase<Db>> | undefined;
+
+export function openCharacterDb(): Promise<IDBPDatabase<Db>> {
+  if (!dbPromise) {
+    if (typeof indexedDB === 'undefined') return Promise.reject(new StorageUnavailableError());
+    const pending = openDB<Db>(DB_NAME, DB_VERSION, {
+      upgrade(db, oldVersion) {
+        // One `if` per version, so an old database is upgraded step by step.
+        if (oldVersion < 1) {
+          const store = db.createObjectStore(STORE, { keyPath: 'id' });
+          store.createIndex('nameKey', 'nameKey', { unique: true });
+        }
+      },
+      blocking() {
+        // A newer version of the app (another tab) wants to upgrade: let it.
+        void pending.then((db) => db.close());
+        dbPromise = undefined;
+      },
+      terminated() {
+        // The browser closed the connection (e.g. storage cleared); reopen next time.
+        dbPromise = undefined;
+      },
+    }).catch((err: unknown) => {
+      dbPromise = undefined;
+      throw new StorageUnavailableError(err);
+    });
+    dbPromise = pending;
+  }
+  return dbPromise;
+}
+
+/** Close the connection (tests use this to simulate an app restart). */
+export async function closeCharacterDb(): Promise<void> {
+  const pending = dbPromise;
+  dbPromise = undefined;
+  if (pending) (await pending.catch(() => undefined))?.close();
+}
+
+export async function listCharacters(): Promise<CharacterRecord[]> {
+  const db = await openCharacterDb();
+  const all = await db.getAll(STORE);
+  return all.map(migrate).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+}
+
+export async function getCharacter(id: string): Promise<CharacterRecord | undefined> {
+  const db = await openCharacterDb();
+  const r = await db.get(STORE, id);
+  return r && migrate(r);
+}
+
+export async function isNameTaken(name: string): Promise<boolean> {
+  return (await existingName(name)) !== undefined;
+}
+
+/** The saved spelling of a character whose name matches (ignoring case and spaces), if any. */
+export async function existingName(name: string): Promise<string | undefined> {
+  const db = await openCharacterDb();
+  return (await db.getFromIndex(STORE, 'nameKey', normalizeName(name)))?.name;
+}
+
+/** Save a new character. Throws DuplicateNameError when the name is already used. */
+export async function addCharacter(record: CharacterRecord): Promise<void> {
+  const db = await openCharacterDb();
+  const toSave = { ...record, nameKey: normalizeName(record.name) };
+  try {
+    await db.add(STORE, toSave);
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'ConstraintError') throw new DuplicateNameError(record.name);
+    throw err;
+  }
+}
+
+export type PersistResult = 'persisted' | 'denied' | 'unsupported';
+
+/**
+ * Ask the browser to keep our storage even when the phone runs low on space (and, in Safari,
+ * not to wipe it after 7 days without a visit). Chrome and Safari decide silently (an
+ * installed Home Screen app is favoured); Firefox may ask the player. Never throws.
+ */
+export async function requestPersistentStorage(
+  storage: Pick<StorageManager, 'persist' | 'persisted'> | undefined = globalThis.navigator?.storage,
+): Promise<PersistResult> {
+  if (!storage?.persist) return 'unsupported';
+  try {
+    if (storage.persisted && (await storage.persisted())) return 'persisted';
+    return (await storage.persist()) ? 'persisted' : 'denied';
+  } catch {
+    return 'unsupported';
+  }
+}

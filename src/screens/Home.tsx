@@ -1,5 +1,6 @@
 import { href } from '../router';
 import { useOfflineReady, useOnline } from '../offline';
+import { CharacterList } from '../character/CharacterList';
 
 export function Home() {
   const offline = useOfflineReady();
@@ -31,7 +32,7 @@ export function Home() {
 
       <section class="panel" aria-labelledby="chars-heading">
         <h2 id="chars-heading">Your characters</h2>
-        <p class="empty">No characters on this phone yet.</p>
+        <CharacterList />
       </section>
 
       <footer class="home-footer">

@@ -1,0 +1,440 @@
+// Character-creation rules, driven by public/data/rules.json and the card files. Pure functions
+// (no I/O), so they are easy to test and reuse in Level Up (#10).
+//
+// Spell counts follow the 2024 rules (SRD 5.2.1): every caster uses the class table's
+// Cantrips and Prepared Spells columns; a prepared spell must be of a level you have slots
+// for (Warlock: the Pact Magic slot level). Paladins and Rangers know no cantrips.
+
+import type { Card, ClassId } from '../data/cardSchema.ts';
+import type { BackgroundInfo, ClassInfo, RulesFile, SpeciesInfo, SubclassInfo } from '../data/rulesSchema.ts';
+import { classLevel, featuresUpTo, findClass, usesMax } from '../data/rules.ts';
+import { isVisible } from '../data/visibility.ts';
+import { CHARACTER_SCHEMA_VERSION, cleanName, normalizeName } from './schema.ts';
+import type { CharacterChoices, CharacterRecord, CharacterSpells, ExtraSpells } from './schema.ts';
+
+export interface RulesData {
+  rules: RulesFile;
+  /** Every card (spells, features, species traits, backgrounds, feats) by id. */
+  cards: Map<string, Card>;
+  spells: Card[];
+}
+
+export function makeRulesData(rules: RulesFile, cardLists: Card[][]): RulesData {
+  const cards = new Map<string, Card>();
+  for (const list of cardLists) for (const c of list) cards.set(c.id, c);
+  return { rules, cards, spells: [...cards.values()].filter((c) => c.category === 'spell') };
+}
+
+/** Everything the wizard collects. Optional fields are unset until the player picks them. */
+export interface Draft {
+  name: string;
+  speciesId?: string;
+  classId?: ClassId;
+  level: number;
+  subclassId?: string;
+  backgroundId?: string;
+  choices: CharacterChoices;
+  spells: CharacterSpells;
+}
+
+export function emptyDraft(): Draft {
+  return {
+    name: '',
+    level: 1,
+    choices: { species: {}, classOrders: {}, classOptions: {}, speciesFeats: {} },
+    spells: { cantrips: [], prepared: [], extra: [] },
+  };
+}
+
+export const findSpecies = (rules: RulesFile, id?: string): SpeciesInfo | undefined =>
+  rules.species.find((s) => s.id === id);
+export const findBackground = (rules: RulesFile, id?: string): BackgroundInfo | undefined =>
+  rules.backgrounds.find((b) => b.id === id);
+export const findSubclass = (rules: RulesFile, id?: string): SubclassInfo | undefined =>
+  rules.subclasses.find((s) => s.id === id);
+
+export const needsSubclass = (cls: ClassInfo, level: number): boolean => level >= cls.subclassLevel;
+
+// ---------- Named choices written only in a feature's text ----------
+
+export interface OrderOption {
+  name: string;
+  hint: string;
+  /** Extra cantrips from the class list (Magician, Thaumaturge). */
+  extraCantrips?: number;
+}
+export interface OrderChoice {
+  card: string;
+  name: string;
+  options: OrderOption[];
+}
+
+/** Level 1 "role" choices of the 2024 Druid and Cleric (their text, not separate cards). */
+export const ORDER_CHOICES: OrderChoice[] = [
+  {
+    card: 'feature-druid-primal-order',
+    name: 'Primal Order',
+    options: [
+      { name: 'Magician', hint: 'One extra Druid cantrip and a bonus to Arcana and Nature checks.', extraCantrips: 1 },
+      { name: 'Warden', hint: 'Martial weapons and Medium armor.' },
+    ],
+  },
+  {
+    card: 'feature-cleric-divine-order',
+    name: 'Divine Order',
+    options: [
+      { name: 'Protector', hint: 'Martial weapons and Heavy armor.' },
+      { name: 'Thaumaturge', hint: 'One extra Cleric cantrip and a bonus to Arcana and Religion checks.', extraCantrips: 1 },
+    ],
+  },
+];
+
+// ---------- Spellcasting ----------
+
+export interface Casting {
+  ability: string;
+  kind: 'full' | 'half' | 'pact';
+  cantrips: number;
+  prepared: number;
+  /** Highest spell level the character can prepare (0 = cantrips only). */
+  maxSpellLevel: number;
+  /** "2 level 1 slots, …" style data for the review screen. */
+  slots: { level: number; count: number }[];
+}
+
+/** Spell counts for a class level, or undefined for non-casters. */
+export function casting(rules: RulesFile, classId: ClassId, level: number, choices?: CharacterChoices): Casting | undefined {
+  const cls = findClass(rules, classId);
+  if (!cls.spellcasting) return undefined;
+  const row = classLevel(rules, classId, level);
+  let slots: { level: number; count: number }[] = [];
+  if (row.pactSlots) slots = [{ level: row.pactSlots.level, count: row.pactSlots.count }];
+  else if (row.spellSlots) slots = row.spellSlots.map((count, i) => ({ level: i + 1, count })).filter((s) => s.count > 0);
+  const gained = featuresUpTo(rules, classId, level);
+  const extra = ORDER_CHOICES.filter((o) => gained.includes(o.card)).reduce(
+    (n, o) => n + (o.options.find((opt) => opt.name === choices?.classOrders[o.card])?.extraCantrips ?? 0),
+    0,
+  );
+  return {
+    ability: cls.spellcasting.ability,
+    kind: cls.spellcasting.kind,
+    cantrips: (row.cantripsKnown ?? 0) + extra,
+    prepared: row.preparedSpells ?? 0,
+    maxSpellLevel: Math.max(0, ...slots.map((s) => s.level)),
+    slots,
+  };
+}
+
+export interface SpellOptions {
+  cantrips: Card[];
+  /** Level 1+ spells, sorted by level then name. */
+  spells: Card[];
+}
+
+const byLevelThenName = (a: Card, b: Card) => a.level - b.level || a.name.localeCompare(b.name);
+
+/** Spells on a class's list that a character can pick: level ≤ maxLevel, 2014 visibility rule. */
+export function spellOptions(spells: Card[], list: ClassId, maxLevel: number, show2014: boolean): SpellOptions {
+  const ok = spells.filter((s) => s.classes.includes(list) && s.level <= maxLevel && isVisible(s, show2014));
+  return {
+    cantrips: ok.filter((s) => s.level === 0).sort(byLevelThenName),
+    spells: ok.filter((s) => s.level > 0).sort(byLevelThenName),
+  };
+}
+
+// ---------- Options picked from cards (Fighting Style, Invocations, Metamagic, Epic Boon) ----------
+
+export interface OptionGroup {
+  /** The feature that grants the choice, e.g. "feature-warlock-eldritch-invocations". */
+  feature: string;
+  name: string;
+  count: number;
+  options: Card[];
+}
+
+const METAMAGIC_COUNT = { 2: 2, 10: 4, 17: 6 };
+
+function optionCount(feature: string, rowResources: Record<string, number | string> | undefined, level: number): number {
+  if (feature.endsWith('-eldritch-invocations')) return Number(rowResources?.invocations ?? 0);
+  if (feature === 'feature-sorcerer-metamagic') return usesMax({ max: { byLevel: METAMAGIC_COUNT }, recharge: 'long-rest' }, { level }) ?? 0;
+  return 1; // Fighting Style, Additional Fighting Style, Epic Boon
+}
+
+/** "Level 5+ Warlock, Pact of the Blade Invocation" → why it can't be picked yet, or undefined. */
+export function unmetPrerequisite(option: Card, level: number, chosen: Card[]): string | undefined {
+  if (!option.prerequisite) return undefined;
+  for (const part of option.prerequisite.split(/,\s*/)) {
+    const lvl = /^Level (\d+)\+/.exec(part);
+    if (lvl && level < Number(lvl[1])) return `Needs level ${lvl[1]}`;
+    const inv = /^(.+) Invocation$/.exec(part);
+    if (inv && !chosen.some((c) => c.name.toLowerCase() === inv[1].toLowerCase())) return `Needs ${inv[1]}`;
+  }
+  return undefined;
+}
+
+/** Card-based choices the class (and subclass) features up to this level ask for. */
+export function optionGroups(data: RulesData, draft: Draft, show2014: boolean): OptionGroup[] {
+  if (!draft.classId) return [];
+  const features = featuresUpTo(data.rules, draft.classId, draft.level, subclassFor(data, draft));
+  const row = classLevel(data.rules, draft.classId, draft.level);
+  const groups: OptionGroup[] = [];
+  for (const feature of features) {
+    if (feature.endsWith('-ability-score-improvement')) continue; // only one option card: nothing to pick yet
+    const options = [...data.cards.values()]
+      .filter((c) => c.optionOf?.includes(feature) && isVisible(c, show2014))
+      .sort((a, b) => (a.source === b.source ? a.name.localeCompare(b.name) : a.source === 'SRD 5.2' ? -1 : 1));
+    if (!options.length) continue;
+    const count = optionCount(feature, row.resources, draft.level);
+    if (count > 0) groups.push({ feature, name: data.cards.get(feature)?.name ?? feature, count, options });
+  }
+  return groups;
+}
+
+export function orderChoices(data: RulesData, draft: Draft): OrderChoice[] {
+  if (!draft.classId) return [];
+  const features = featuresUpTo(data.rules, draft.classId, draft.level);
+  return ORDER_CHOICES.filter((o) => features.includes(o.card));
+}
+
+// ---------- Origin feats and extra spells ----------
+
+export const MAGIC_INITIATE = 'feat-magic-initiate';
+export const MAGIC_INITIATE_LISTS: ClassId[] = ['cleric', 'druid', 'wizard'];
+const VERSATILE = 'species-human-versatile';
+
+/** Species traits that let you pick an Origin feat (Human → Versatile). */
+export function speciesFeatChoices(data: RulesData, speciesId?: string): { trait: string; options: Card[] }[] {
+  const species = findSpecies(data.rules, speciesId);
+  if (!species?.traits.includes(VERSATILE)) return [];
+  const options = [...data.cards.values()].filter((c) => c.category === 'feat' && c.tags.includes('origin'));
+  return [{ trait: VERSATILE, options: options.sort((a, b) => a.name.localeCompare(b.name)) }];
+}
+
+export interface ExtraSpellSource {
+  /** Key in draft.spells.extra[].source: the feat card, plus "@<trait>" when a species gave it. */
+  source: string;
+  label: string;
+  /** Fixed list (background note), or undefined when the player picks Cleric/Druid/Wizard. */
+  list?: ClassId;
+  cantrips: number;
+  spells: number;
+  spellLevel: number;
+}
+
+/** Magic Initiate from the background (list fixed by the background) or from Human Versatile. */
+export function extraSpellSources(data: RulesData, draft: Draft): ExtraSpellSource[] {
+  const out: ExtraSpellSource[] = [];
+  const bg = findBackground(data.rules, draft.backgroundId);
+  if (bg?.feat.card === MAGIC_INITIATE) {
+    const list = bg.feat.note?.toLowerCase() as ClassId | undefined;
+    out.push({ source: MAGIC_INITIATE, label: `Magic Initiate (${bg.feat.note ?? 'from your background'})`, list, cantrips: 2, spells: 1, spellLevel: 1 });
+  }
+  for (const [trait, feat] of Object.entries(draft.choices.speciesFeats)) {
+    if (feat === MAGIC_INITIATE && speciesFeatChoices(data, draft.speciesId).some((c) => c.trait === trait))
+      out.push({ source: `${MAGIC_INITIATE}@${trait}`, label: 'Magic Initiate (from Versatile)', cantrips: 2, spells: 1, spellLevel: 1 });
+  }
+  return out;
+}
+
+export function extraFor(draft: Draft, source: string): ExtraSpells | undefined {
+  return draft.spells.extra.find((e) => e.source === source);
+}
+
+// ---------- Assembling the cards ----------
+
+function subclassFor(data: RulesData, draft: Draft): string | undefined {
+  if (!draft.classId || !draft.subclassId) return undefined;
+  const cls = findClass(data.rules, draft.classId);
+  return needsSubclass(cls, draft.level) && findSubclass(data.rules, draft.subclassId)?.classId === draft.classId
+    ? draft.subclassId
+    : undefined;
+}
+
+/**
+ * Every non-spell card id the character has, in the order gained: class and subclass features
+ * up to the level, species traits, background, origin feat(s), then chosen options.
+ */
+export function assembleFeatures(data: RulesData, draft: Draft): string[] {
+  const ids = new Set<string>();
+  if (draft.classId) for (const id of featuresUpTo(data.rules, draft.classId, draft.level, subclassFor(data, draft))) ids.add(id);
+  const species = findSpecies(data.rules, draft.speciesId);
+  if (species) for (const t of species.traits) ids.add(t);
+  for (const [trait, feat] of Object.entries(draft.choices.speciesFeats)) if (species?.traits.includes(trait)) ids.add(feat);
+  const bg = findBackground(data.rules, draft.backgroundId);
+  if (bg) {
+    ids.add(bg.card);
+    ids.add(bg.feat.card);
+  }
+  const live = new Set(optionGroups(data, draft, true).map((g) => g.feature));
+  for (const [feature, picked] of Object.entries(draft.choices.classOptions)) if (live.has(feature)) for (const p of picked) ids.add(p);
+  return [...ids].filter((id) => data.cards.has(id));
+}
+
+/** All spell card ids (class + extra), no repeats. */
+export function allSpellIds(draft: Draft): string[] {
+  return [...new Set([...draft.spells.cantrips, ...draft.spells.prepared, ...draft.spells.extra.flatMap((e) => [...e.cantrips, ...e.spells])])];
+}
+
+/** Class table numbers worth showing: "Focus Points 2", "Wild Shape 2", "Martial Arts 1d6". */
+export function tableNumbers(rules: RulesFile, classId: ClassId, level: number): { label: string; value: string }[] {
+  const cls = findClass(rules, classId);
+  const row = classLevel(rules, classId, level);
+  return cls.resources
+    .filter((r) => row.resources?.[r.id] !== undefined)
+    .map((r) => ({ label: r.label, value: String(row.resources![r.id]) }));
+}
+
+// ---------- Checks per step ----------
+
+export type StepId = 'name' | 'species' | 'class' | 'subclass' | 'background' | 'choices' | 'spells' | 'review';
+
+/** What still needs doing on a step (plain English), empty when the step is complete. */
+export function stepProblems(step: StepId, data: RulesData, draft: Draft, show2014: boolean): string[] {
+  const p: string[] = [];
+  const cls = draft.classId ? findClass(data.rules, draft.classId) : undefined;
+  switch (step) {
+    case 'species': {
+      const s = findSpecies(data.rules, draft.speciesId);
+      if (!s) return ['Pick a species.'];
+      for (const c of s.choices) if (!c.options.includes(draft.choices.species[c.card])) p.push(`Pick your ${c.name}.`);
+      for (const c of speciesFeatChoices(data, s.id))
+        if (!c.options.some((o) => o.id === draft.choices.speciesFeats[c.trait])) p.push('Pick an Origin feat for Versatile.');
+      break;
+    }
+    case 'class':
+      if (!cls) p.push('Pick a class.');
+      if (!Number.isInteger(draft.level) || draft.level < 1 || draft.level > 20) p.push('Level must be 1 to 20.');
+      break;
+    case 'subclass':
+      if (cls && needsSubclass(cls, draft.level) && !subclassFor(data, draft)) p.push(`Pick a ${cls.name} subclass.`);
+      break;
+    case 'background': {
+      const bg = findBackground(data.rules, draft.backgroundId);
+      if (!bg) return ['Pick a background.'];
+      const boosts = draft.choices.abilityBoosts;
+      const vals = Object.entries(boosts?.bonuses ?? {}).filter(([, v]) => v);
+      const okAbilities = vals.every(([a]) => bg.abilityScores.includes(a as never));
+      const sorted = vals.map(([, v]) => v).sort();
+      const ok =
+        boosts &&
+        okAbilities &&
+        (boosts.mode === 'one-one-one' ? sorted.join() === '1,1,1' : sorted.join() === '1,2');
+      if (!ok) p.push(boosts?.mode === 'one-one-one' ? 'Give +1 to all three abilities.' : 'Pick one ability for +2 and a different one for +1.');
+      break;
+    }
+    case 'choices': {
+      for (const o of orderChoices(data, draft))
+        if (!o.options.some((x) => x.name === draft.choices.classOrders[o.card])) p.push(`Pick your ${o.name}.`);
+      for (const g of optionGroups(data, draft, show2014)) {
+        const picked = (draft.choices.classOptions[g.feature] ?? []).map((id) => data.cards.get(id)).filter((c) => !!c);
+        if (picked.length !== g.count) p.push(`${g.name}: pick ${g.count} (${picked.length} picked).`);
+        for (const c of picked) {
+          const why = unmetPrerequisite(c, draft.level, picked);
+          if (why) p.push(`${c.name}: ${why}.`);
+        }
+      }
+      break;
+    }
+    case 'spells': {
+      if (cls?.spellcasting) {
+        const cast = casting(data.rules, cls.id, draft.level, draft.choices)!;
+        const opts = spellOptions(data.spells, cls.id, cast.maxSpellLevel, show2014);
+        const okC = draft.spells.cantrips.filter((id) => opts.cantrips.some((s) => s.id === id)).length;
+        const okS = draft.spells.prepared.filter((id) => opts.spells.some((s) => s.id === id)).length;
+        if (okC !== draft.spells.cantrips.length || okS !== draft.spells.prepared.length)
+          p.push('Some picked spells are not on your list any more. Remove them.');
+        if (draft.spells.cantrips.length !== cast.cantrips) p.push(countText(cast.cantrips - draft.spells.cantrips.length, 'cantrip'));
+        if (draft.spells.prepared.length !== cast.prepared) p.push(countText(cast.prepared - draft.spells.prepared.length, 'spell'));
+      }
+      for (const src of extraSpellSources(data, draft)) {
+        const e = extraFor(draft, src.source);
+        const list = src.list ?? e?.list;
+        if (!list) {
+          p.push(`${src.label}: pick a spell list.`);
+          continue;
+        }
+        const opts = spellOptions(data.spells, list, src.spellLevel, show2014);
+        const c = (e?.cantrips ?? []).filter((id) => opts.cantrips.some((s) => s.id === id)).length;
+        const s = (e?.spells ?? []).filter((id) => opts.spells.some((x) => x.id === id && x.level === src.spellLevel)).length;
+        if (c !== src.cantrips) p.push(`${src.label}: ${countText(src.cantrips - c, 'cantrip')}`);
+        if (s !== src.spells) p.push(`${src.label}: ${countText(src.spells - s, 'level 1 spell')}`);
+      }
+      break;
+    }
+    case 'name':
+    case 'review':
+      break;
+  }
+  return p;
+}
+
+function countText(diff: number, what: string): string {
+  const n = Math.abs(diff);
+  const word = n === 1 ? what : `${what}s`;
+  return diff > 0 ? `Pick ${n} more ${word}.` : `Remove ${n} ${word}.`;
+}
+
+/** The steps that apply to this draft, in order. */
+export function stepsFor(data: RulesData | undefined, draft: Draft, show2014: boolean): StepId[] {
+  const steps: StepId[] = ['name'];
+  // #7: the "Lock with a PIN" step goes here, right after the name.
+  steps.push('species', 'class');
+  const cls = data && draft.classId ? findClass(data.rules, draft.classId) : undefined;
+  if (cls && needsSubclass(cls, draft.level)) steps.push('subclass');
+  steps.push('background');
+  if (data && (orderChoices(data, draft).length || optionGroups(data, draft, show2014).length)) steps.push('choices');
+  if (data && (cls?.spellcasting || extraSpellSources(data, draft).length)) steps.push('spells');
+  steps.push('review');
+  return steps;
+}
+
+// ---------- The saved record ----------
+
+/** Turn a finished draft into a record to save. Drops leftovers from earlier picks. */
+export function buildRecord(
+  data: RulesData,
+  draft: Draft,
+  opts: { id: string; now: Date },
+): CharacterRecord {
+  const cls = findClass(data.rules, draft.classId!);
+  const live = new Set(optionGroups(data, draft, true).map((g) => g.feature));
+  const orders = new Set(orderChoices(data, draft).map((o) => o.card));
+  const species = findSpecies(data.rules, draft.speciesId)!;
+  const extraSources = new Map(extraSpellSources(data, draft).map((s) => [s.source, s]));
+  const features = assembleFeatures(data, draft);
+  const at = opts.now.toISOString();
+  return {
+    schemaVersion: CHARACTER_SCHEMA_VERSION,
+    id: opts.id,
+    name: cleanName(draft.name),
+    nameKey: normalizeName(draft.name),
+    createdAt: at,
+    updatedAt: at,
+    rulesVersion: data.rules.schemaVersion,
+    classId: cls.id,
+    subclassId: subclassFor(data, draft) ?? null,
+    speciesId: species.id,
+    backgroundId: draft.backgroundId!,
+    level: draft.level,
+    choices: {
+      species: Object.fromEntries(species.choices.map((c) => [c.card, draft.choices.species[c.card]]).filter(([, v]) => v)),
+      abilityBoosts: draft.choices.abilityBoosts,
+      classOrders: Object.fromEntries(Object.entries(draft.choices.classOrders).filter(([k]) => orders.has(k))),
+      classOptions: Object.fromEntries(Object.entries(draft.choices.classOptions).filter(([k]) => live.has(k))),
+      speciesFeats: Object.fromEntries(Object.entries(draft.choices.speciesFeats).filter(([k]) => species.traits.includes(k))),
+    },
+    spells: {
+      cantrips: cls.spellcasting ? [...draft.spells.cantrips] : [],
+      prepared: cls.spellcasting ? [...draft.spells.prepared] : [],
+      extra: draft.spells.extra
+        .filter((e) => extraSources.has(e.source))
+        .map((e) => ({ ...e, list: extraSources.get(e.source)!.list ?? e.list })),
+    },
+    features,
+    pin: null,
+    resources: {},
+    levelHistory: [{ level: draft.level, at, gained: features }],
+    inventory: [],
+    customCards: [],
+  };
+}
