@@ -11,6 +11,7 @@ import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import type { Card as CardData } from '../data/cardSchema.ts';
 import { CLASS_LABELS } from './classLabels.ts';
 import { TypeIcon } from './cardIcons.tsx';
+import { CardArt } from './cardArt.tsx';
 import { RulesText } from './RulesText.tsx';
 import { TYPE_LABELS, costText, sourceBadge, spellLine, usesText } from './cardFormat.ts';
 import './Card.css';
@@ -95,6 +96,14 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3 }: CardPro
         </button>
       </Heading>
       {sub && <p class="card-sub">{sub}</p>}
+
+      {/* Front only: a small medallion with art for the school or type, set into the divider
+          line. The back keeps the plain line so the rules text starts higher. */}
+      {!flipped && (
+        <div class="card-crest">
+          <CardArt card={card} />
+        </div>
+      )}
 
       <div class="card-body" id={bodyId}>
         {flipped ? <Back card={card} /> : <Front card={card} />}

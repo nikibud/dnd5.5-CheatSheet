@@ -298,3 +298,86 @@
     background: CanvasText;
   }
 }
+
+/* ---------- Front medallion (art by school / type) ---------- */
+/* Sits in the gold divider between the title and the stats: gold line, medallion, gold line.
+ * Adds ~40px to the front; the back keeps the plain divider. */
+.card-crest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 -2px;
+}
+
+.card-crest::before,
+.card-crest::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.card-crest + .card-body {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.card-art {
+  flex: none;
+  display: block;
+  color: var(--type);
+  filter: drop-shadow(0 1px 1.5px rgb(60 30 10 / 0.25));
+}
+
+.card-art .art-medal {
+  fill: var(--parchment-light);
+  stroke: var(--type);
+  stroke-width: 3;
+}
+
+.card-art .art-ring-gold {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+}
+
+.card-art .art-line,
+.card-art .art-gold-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-art .art-gold-line {
+  stroke: var(--gold);
+}
+
+.card-art .art-gold {
+  fill: var(--gold-light);
+  stroke: var(--gold);
+  stroke-width: 0.8;
+}
+
+.card-art .art-fill {
+  fill: currentColor;
+}
+
+@media (forced-colors: active) {
+  .card-art .art-medal {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .card-art,
+  .card-art .art-gold-line,
+  .card-art .art-ring-gold {
+    color: CanvasText;
+    stroke: CanvasText;
+  }
+  .card-art .art-gold {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}

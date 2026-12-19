@@ -270,3 +270,29 @@ h2 {
   outline: 3px solid var(--oxblood);
   outline-offset: -5px;
 }
+
+/* Temporary card preview (#4): school cards and the medallion gallery. */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 16px;
+}
+
+.preview-art {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-art li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.2;
+}
