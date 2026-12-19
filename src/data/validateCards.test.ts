@@ -111,6 +111,18 @@ describe('validateCard', () => {
     expect(ok({ max: 2, recharge: 'dawn' }).join()).toContain('recharge');
     expect(ok({ max: { byLevel: { '25': 1 } }, recharge: 'long-rest' }).join()).toContain('byLevel');
     expect(ok({ recharge: 'long-rest' }).join()).toContain('uses.max');
+    expect(ok({ max: 1, recharge: 'long-rest', shortRestFromLevel: 5, label: 'Bardic Inspiration' })).toEqual([]);
+    expect(ok({ max: 1, recharge: 'long-rest', shortRestFromLevel: 0 }).join()).toContain('shortRestFromLevel');
+    expect(ok({ max: 1, recharge: 'long-rest', label: '' }).join()).toContain('uses.label');
+  });
+
+  it('validates spends, optionOf and prerequisite', () => {
+    const f = (extra: Record<string, unknown>) => validateCard({ ...feature(), ...extra });
+    expect(f({ spends: [{ card: 'feature-monk-monks-focus', amount: 1 }], optionOf: ['x'], prerequisite: 'Level 5+ Warlock' })).toEqual([]);
+    expect(f({ spends: [] }).join()).toContain('"spends"');
+    expect(f({ spends: [{ card: 'x', amount: 0 }] }).join()).toContain('positive integer');
+    expect(f({ optionOf: 'x' }).join()).toContain('"optionOf"');
+    expect(f({ prerequisite: '' }).join()).toContain('"prerequisite"');
   });
 });
 
@@ -127,5 +139,13 @@ describe('validateCardFile', () => {
     expect(validateCardFile({ cards: [] }).join()).toContain('schemaVersion');
     expect(validateCardFile({ ...file([]), attribution: [] }).join()).toContain('attribution');
     expect(validateCardFile(null)).toEqual(['data file must be a JSON object']);
+  });
+
+  it('checks spends/optionOf links, also against ids from other files', () => {
+    const linked = { ...feature(), spends: [{ card: 'feature-pool', amount: 1 }], optionOf: ['feature-parent'] };
+    const errors = validateCardFile(file([linked])).join('\n');
+    expect(errors).toContain('"spends" points to unknown id "feature-pool"');
+    expect(errors).toContain('"optionOf" points to unknown id "feature-parent"');
+    expect(validateCardFile(file([linked]), new Set(['feature-pool', 'feature-parent']))).toEqual([]);
   });
 });

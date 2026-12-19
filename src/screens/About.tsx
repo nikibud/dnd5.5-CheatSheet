@@ -43,15 +43,15 @@ export function About() {
           plain-English summary is new text written for this app (it is not official rules text).
         </p>
         <p class="muted">
-          Spell data was prepared with the help of{' '}
+          Spell, class, species, background and feat data was prepared with the help of{' '}
           <a href="https://github.com/5e-bits/5e-srd-api" rel="noopener">
             5e-bits/5e-srd-api
           </a>{' '}
-          (MIT License, © 2018–2020 Adrian Padua, Christopher Ward) and checked against{' '}
+          (MIT License, © 2018–2020 Adrian Padua, Christopher Ward) and{' '}
           <a href="https://github.com/open5e/open5e-api" rel="noopener">
             open5e/open5e-api
           </a>{' '}
-          (MIT License, © 2018 Ean Moody).
+          (MIT License, © 2018 Ean Moody), each checked against the other.
         </p>
         <p class="muted">
           Compatible with fifth edition. Not affiliated with or endorsed by Wizards of the Coast.

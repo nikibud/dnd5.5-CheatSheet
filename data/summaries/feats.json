@@ -1,0 +1,21 @@
+{
+  "feat-alert": "Add your Proficiency Bonus to Initiative, and you can swap Initiative with a willing ally right after rolling.",
+  "feat-magic-initiate": "Learn two cantrips and one level 1 spell from the Cleric, Druid or Wizard list. Cast the level 1 spell once per Long Rest for free.",
+  "feat-savage-attacker": "Once per turn when you hit with a weapon, roll its damage dice twice and use the better roll.",
+  "feat-skilled": "Gain proficiency in any three skills or tools. You can take this feat more than once.",
+  "feat-ability-score-improvement": "Raise one ability score by 2, or two scores by 1 each (maximum 20). You can take this feat more than once.",
+  "feat-grappler": "+1 Strength or Dexterity. When you hit with an Unarmed Strike you can damage and grapple at once, and you get Advantage on attacks against creatures you grapple.",
+  "feat-archery": "Fighting Style: +2 to attack rolls with Ranged weapons.",
+  "feat-defense": "Fighting Style: +1 Armor Class while you wear Light, Medium or Heavy armor.",
+  "feat-great-weapon-fighting": "Fighting Style: when you roll damage with a two-handed melee weapon, treat any 1 or 2 on a die as a 3.",
+  "feat-two-weapon-fighting": "Fighting Style: add your ability modifier to the damage of the extra attack you make with a Light weapon in your other hand.",
+  "feat-boon-of-combat-prowess": "+1 to any ability score (maximum 30). When you miss with an attack, you can hit instead, once per turn.",
+  "feat-boon-of-dimensional-travel": "+1 to any ability score (maximum 30). Right after an Attack or Magic action, teleport up to 30 feet.",
+  "feat-boon-of-fate": "+1 to any ability score (maximum 30). Add or subtract 2d4 from a d20 Test near you. Once per Initiative roll or Short or Long Rest.",
+  "feat-boon-of-irresistible-offense": "+1 Strength or Dexterity (maximum 30). Your weapon damage ignores Resistance, and a natural 20 deals extra damage.",
+  "feat-boon-of-spell-recall": "+1 Intelligence, Wisdom or Charisma (maximum 30). When you cast with a level 1–4 slot, roll 1d4: on the slot's level, you keep the slot.",
+  "feat-boon-of-the-night-spirit": "+1 to any ability score (maximum 30). In Dim Light or Darkness, turn Invisible as a Bonus Action and resist most damage.",
+  "feat-boon-of-truesight": "+1 to any ability score (maximum 30). You have Truesight out to 60 feet.",
+  "feat-dueling-2014": "2014 Fighting Style: +2 damage with a melee weapon held in one hand when you hold no other weapon.",
+  "feat-protection-2014": "2014 Fighting Style: Reaction with a shield: give Disadvantage to an attack against a creature within 5 feet of you."
+}

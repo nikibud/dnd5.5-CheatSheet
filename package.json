@@ -14,7 +14,9 @@
     "icons": "node scripts/generate-icons.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "data:spells": "node scripts/build-spells.ts",
-    "data:validate": "node scripts/validate-data.ts"
+    "data:rules": "node scripts/build-rules.ts",
+    "data:validate": "node scripts/validate-data.ts",
+    "data:show": "node scripts/show-class.ts"
   },
   "engines": {
     "node": ">=22.18"

@@ -1,0 +1,530 @@
+{
+ "schemaVersion": 1,
+ "attribution": [
+  "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "Changes: text reformatted into cards; \"summary\" fields are new plain-English text written for this app. Cards tagged \"2014\" come from SRD 5.1.",
+  "Rules data prepared from open5e/open5e-api (MIT License, Copyright (c) 2018 Ean Moody) and 5e-bits/5e-srd-api (MIT License, Copyright (c) 2018-2020 Adrian Padua, Christopher Ward), cross-checked against each other."
+ ],
+ "cards": [
+  {
+   "id": "feat-alert",
+   "category": "feat",
+   "name": "Alert",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Add your Proficiency Bonus to Initiative, and you can swap Initiative with a willing ally right after rolling.",
+   "fullText": "You gain the following benefits.\n\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition.",
+   "source": "SRD 5.2",
+   "tags": [
+    "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "criminal"
+    }
+   ]
+  },
+  {
+   "id": "feat-magic-initiate",
+   "category": "feat",
+   "name": "Magic Initiate",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Learn two cantrips and one level 1 spell from the Cleric, Druid or Wizard list. Cast the level 1 spell once per Long Rest for free.",
+   "fullText": "You gain the following benefits.\n\n**Two Cantrips.** You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat's spells (choose when you select this feat).\n\n**Level 1 Spell.** Choose a level 1 spell from the same list you selected for this feat's cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n\n**Spell Change.** Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n\n**Repeatable.** You can take this feat more than once, but you must choose a different spell list each time.",
+   "source": "SRD 5.2",
+   "tags": [
+    "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "acolyte"
+    },
+    {
+     "kind": "background",
+     "id": "sage"
+    }
+   ]
+  },
+  {
+   "id": "feat-savage-attacker",
+   "category": "feat",
+   "name": "Savage Attacker",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Once per turn when you hit with a weapon, roll its damage dice twice and use the better roll.",
+   "fullText": "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll against the target.",
+   "source": "SRD 5.2",
+   "tags": [
+    "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "soldier"
+    }
+   ]
+  },
+  {
+   "id": "feat-skilled",
+   "category": "feat",
+   "name": "Skilled",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Gain proficiency in any three skills or tools. You can take this feat more than once.",
+   "fullText": "You gain proficiency in any combination of three skills or tools of your choice.\n\n**Repeatable.** You can take this feat more than once.",
+   "source": "SRD 5.2",
+   "tags": [
+    "origin"
+   ]
+  },
+  {
+   "id": "feat-ability-score-improvement",
+   "category": "feat",
+   "name": "Ability Score Improvement",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "Raise one ability score by 2, or two scores by 1 each (maximum 20). You can take this feat more than once.",
+   "fullText": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.\n\n**Repeatable.** You can take this feat more than once.",
+   "source": "SRD 5.2",
+   "tags": [
+    "general"
+   ],
+   "optionOf": [
+    "feature-barbarian-ability-score-improvement",
+    "feature-bard-ability-score-improvement",
+    "feature-cleric-ability-score-improvement",
+    "feature-druid-ability-score-improvement",
+    "feature-fighter-ability-score-improvement",
+    "feature-monk-ability-score-improvement",
+    "feature-paladin-ability-score-improvement",
+    "feature-ranger-ability-score-improvement",
+    "feature-rogue-ability-score-improvement",
+    "feature-sorcerer-ability-score-improvement",
+    "feature-warlock-ability-score-improvement",
+    "feature-wizard-ability-score-improvement"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-grappler",
+   "category": "feat",
+   "name": "Grappler",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. When you hit with an Unarmed Strike you can damage and grapple at once, and you get Advantage on attacks against creatures you grapple.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n**Punch and Grab.** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n\n**Attack Advantage.** You have Advantage on attack rolls against a creature Grappled by you.\n\n**Fast Wrestler.** You don't have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller.",
+   "source": "SRD 5.2",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength or Dexterity 13+"
+  },
+  {
+   "id": "feat-archery",
+   "category": "feat",
+   "name": "Archery",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "Fighting Style: +2 to attack rolls with Ranged weapons.",
+   "fullText": "You gain a +2 bonus to attack rolls you make with Ranged weapons.",
+   "source": "SRD 5.2",
+   "tags": [
+    "fighting-style"
+   ],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  },
+  {
+   "id": "feat-defense",
+   "category": "feat",
+   "name": "Defense",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "Fighting Style: +1 Armor Class while you wear Light, Medium or Heavy armor.",
+   "fullText": "While you're wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
+   "source": "SRD 5.2",
+   "tags": [
+    "fighting-style"
+   ],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  },
+  {
+   "id": "feat-great-weapon-fighting",
+   "category": "feat",
+   "name": "Great Weapon Fighting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "Fighting Style: when you roll damage with a two-handed melee weapon, treat any 1 or 2 on a die as a 3.",
+   "fullText": "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit.",
+   "source": "SRD 5.2",
+   "tags": [
+    "fighting-style"
+   ],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  },
+  {
+   "id": "feat-two-weapon-fighting",
+   "category": "feat",
+   "name": "Two-Weapon Fighting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "Fighting Style: add your ability modifier to the damage of the extra attack you make with a Light weapon in your other hand.",
+   "fullText": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren't already adding it to the damage.",
+   "source": "SRD 5.2",
+   "tags": [
+    "fighting-style"
+   ],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  },
+  {
+   "id": "feat-boon-of-combat-prowess",
+   "category": "feat",
+   "name": "Boon of Combat Prowess",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability score (maximum 30). When you miss with an attack, you can hit instead, once per turn.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Peerless Aim.** When you miss with an attack roll, you can hit instead. Once you use this benefit, you can't use it again until the start of your next turn.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+"
+  },
+  {
+   "id": "feat-boon-of-dimensional-travel",
+   "category": "feat",
+   "name": "Boon of Dimensional Travel",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability score (maximum 30). Right after an Attack or Magic action, teleport up to 30 feet.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Blink Steps.** Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+"
+  },
+  {
+   "id": "feat-boon-of-fate",
+   "category": "feat",
+   "name": "Boon of Fate",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability score (maximum 30). Add or subtract 2d4 from a d20 Test near you. Once per Initiative roll or Short or Long Rest.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Improve Fate.** When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can't use it again until you roll Initiative or finish a Short or Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   }
+  },
+  {
+   "id": "feat-boon-of-irresistible-offense",
+   "category": "feat",
+   "name": "Boon of Irresistible Offense",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 Strength or Dexterity (maximum 30). Your weapon damage ignores Resistance, and a natural 20 deals extra damage.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 30.\n\n**Overcome Defenses.** The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\n**Overwhelming Strike.** When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage's type is the same as the attack's type.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+"
+  },
+  {
+   "id": "feat-boon-of-spell-recall",
+   "category": "feat",
+   "name": "Boon of Spell Recall",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 Intelligence, Wisdom or Charisma (maximum 30). When you cast with a level 1–4 slot, roll 1d4: on the slot's level, you keep the slot.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30.\n\n**Free Casting.** Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot's level, the slot isn't expended.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+, Spellcasting Feature"
+  },
+  {
+   "id": "feat-boon-of-the-night-spirit",
+   "category": "feat",
+   "name": "Boon of the Night Spirit",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability score (maximum 30). In Dim Light or Darkness, turn Invisible as a Bonus Action and resist most damage.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Merge with Shadows.** While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n\n**Shadowy Form.** While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+"
+  },
+  {
+   "id": "feat-boon-of-truesight",
+   "category": "feat",
+   "name": "Boon of Truesight",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability score (maximum 30). You have Truesight out to 60 feet.",
+   "fullText": "You gain the following benefits.\n\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n\n**Truesight.** You have Truesight with a range of 60 feet.",
+   "source": "SRD 5.2",
+   "tags": [
+    "epic-boon"
+   ],
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "prerequisite": "Level 19+"
+  },
+  {
+   "id": "feat-dueling-2014",
+   "category": "feat",
+   "name": "Dueling",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "2014 Fighting Style: +2 damage with a melee weapon held in one hand when you hold no other weapon.",
+   "fullText": "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "fighting-style"
+   ],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  },
+  {
+   "id": "feat-protection-2014",
+   "category": "feat",
+   "name": "Protection",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "fighter",
+    "paladin",
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "2014 Fighting Style: Reaction with a shield: give Disadvantage to an attack against a creature within 5 feet of you.",
+   "fullText": "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "fighting-style"
+   ],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  }
+ ]
+}

@@ -5,6 +5,7 @@ Every rules card in the app uses one JSON shape. That includes SRD spells (#2), 
 - TypeScript types: [`src/data/cardSchema.ts`](../src/data/cardSchema.ts)
 - Validator: [`src/data/validateCards.ts`](../src/data/validateCards.ts). Run it with `npm run data:validate`.
 - Spell data: [`public/data/spells.json`](../public/data/spells.json). This file is generated; don't edit it by hand (see [Building the spell data](#building-the-spell-data)).
+- Class, subclass, species, background and feat cards: `public/data/class-features.json`, `species.json`, `backgrounds.json`, `feats.json`. The rules catalogue with the level tables is `public/data/rules.json` ([Rules catalogue](#rules-catalogue-rulesjson)). All of these are generated too (see [Building the rules data](#building-the-rules-data)).
 
 ## Data file
 
@@ -38,7 +39,14 @@ Every rules card in the app uses one JSON shape. That includes SRD spells (#2), 
 | `tags` | ✔ | string[] | Free-form labels. **Every `SRD 5.1 (2014)` card must have `"2014"`, and no other card may have it.** |
 | `spell` | spells | `{ school, ritual, components, material? }` | `components` is a list of `V`, `S`, `M`. `material` is present exactly when `M` is. |
 | `replacedBy` | – | card id | Set on an older card that a renamed 2024 card replaces (e.g. Feeblemind → `spell-befuddlement`). The UI can hide or label these cards. |
-| `grantedBy` | – | `{ kind, id, level? }[]` | For #3: which class, subclass, species, background or feat gives the card (`kind` is `class` \| `subclass` \| `species` \| `background` \| `feat`). |
+| `grantedBy` | – | `{ kind, id, level? }[]` | Which class, subclass, species, background or feat gives the card (`kind` is `class` \| `subclass` \| `species` \| `background` \| `feat`). Ids are the ones in `rules.json`, e.g. `druid`, `circle-of-the-land`, `elf`, `acolyte`; 2014 species end in `-2014`. |
+| `spends` | – | `{ card, amount }[]` | Using this card spends from another card's `uses` pool, e.g. Flurry of Blows → `{ "card": "feature-monk-monks-focus", "amount": 1 }`, Quickened Spell → 2 from `feature-sorcerer-font-of-magic`. |
+| `optionOf` | – | card id[] | On option cards: the feature(s) that let you pick this option. Eldritch Invocations → `feature-warlock-eldritch-invocations`, Metamagic → `feature-sorcerer-metamagic`, Fighting Style feats → the Fighting Style features, Epic Boons → the `*-epic-boon` features. |
+| `prerequisite` | – | string | Prerequisite text for options and feats, e.g. `"Level 5+ Warlock, Pact of the Blade Invocation"`. |
+
+Card ids for #3: class features `feature-<class>-<name>` (e.g. `feature-druid-wild-shape`), subclass features `feature-<subclass>-<name>` (e.g. `feature-circle-of-the-land-lands-aid`), invocations `feature-warlock-invocation-<name>`, metamagic `feature-sorcerer-metamagic-<name>`, species traits `species-<species>-<trait>`, backgrounds `background-<name>`, feats `feat-<name>`. For class and subclass cards `level` is the class level; for species, background and feat cards it is the character level (feats: the minimum level, e.g. 4 for Grappler, 19 for Epic Boons).
+
+Run-in parts that you use on their own get their own card as well as staying in the parent's text: Flurry of Blows, Patient Defense and Step of the Wind (from Monk's Focus), Divine Spark and Turn Undead (Cleric Channel Divinity), Divine Sense (Paladin Channel Divinity). They carry the tag `part-of-feature`.
 
 ### `uses`
 
@@ -47,10 +55,13 @@ Every rules card in the app uses one JSON shape. That includes SRD spells (#2), 
 { "max": "proficiency-bonus", "recharge": "long-rest" }                    // = Proficiency Bonus
 { "max": { "byLevel": { "2": 2, "6": 3 } }, "recharge": "long-rest" }      // class table: 2 from level 2, 3 from level 6
 { "max": { "abilityModifier": "wis", "min": 1 }, "recharge": "long-rest" } // = Wisdom modifier, at least 1
-{ "max": { "byLevel": { "2": 2 } }, "recharge": "long-rest", "regainOnShortRest": 1 } // e.g. 2024 Wild Shape
+{ "max": { "byLevel": { "2": 2, "6": 3, "17": 4 } }, "recharge": "long-rest", "regainOnShortRest": 1, "label": "Wild Shape" } // 2024 Wild Shape
+{ "max": { "abilityModifier": "cha", "min": 1 }, "recharge": "long-rest", "shortRestFromLevel": 5 } // Bardic Inspiration
 ```
 
-A Long Rest always restores every use. `recharge: "short-rest"` means a Short Rest restores them too. `regainOnShortRest` covers long-rest features that get back only some uses on a Short Rest.
+A Long Rest always restores every use. `recharge: "short-rest"` means a Short Rest restores them too. `regainOnShortRest` covers long-rest features that get back only some uses on a Short Rest (Rage, Channel Divinity, Second Wind, Wild Shape: 1). `shortRestFromLevel` means a Short Rest restores everything from that class level on. `label` is what one use is called on a counter ("Focus Points", "Hit Points" for Lay On Hands).
+
+`byLevel` keys are class levels for class and subclass cards and character levels for species and feat cards. A pool whose size is a class table column (Rages, Focus Points, Wild Shape, Channel Divinity, Second Wind, Sorcery Points, Favored Enemy) is built from that column, and the validator checks the two agree at every level. Helpers in [`src/data/rules.ts`](../src/data/rules.ts): `usesMax(uses, { level, abilityModifiers })` and `shortRestRegain(uses, …)`.
 
 ### `fullText` Markdown subset
 
@@ -86,3 +97,77 @@ npm run data:validate         # schema check of every public/data/*.json
 | 5e-bits `src/2014/en/5e-SRD-Spells.json` | SRD 5.1 fallback | MIT (data), SRD text CC-BY-4.0 |
 
 If the two 2024 sources disagree, the build fails. Summaries live in [`data/summaries/spells.json`](../data/summaries/spells.json), keyed by card id. The build also fails if any card has no summary or if a summary has no card.
+
+## Rules catalogue (`rules.json`)
+
+Not cards: the choices a character makes and the numbers that change by level. Types: [`src/data/rulesSchema.ts`](../src/data/rulesSchema.ts); validator: [`src/data/validateRules.ts`](../src/data/validateRules.ts); helpers: [`src/data/rules.ts`](../src/data/rules.ts) (`classLevel`, `featuresAt`, `featuresUpTo`, `usesMax`, `shortRestRegain`); loader: `loadRules()` in [`src/data/loadCards.ts`](../src/data/loadCards.ts).
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "attribution": ["…"],
+  "classes": [{
+    "id": "monk", "name": "Monk", "source": "SRD 5.2", "hitDie": 8,
+    "primaryAbility": "Dexterity and Wisdom", "savingThrows": ["str", "dex"],
+    "skillChoices": { "choose": 2, "from": ["Acrobatics", "Athletics", …] },
+    "armorTraining": "None", "weaponProficiencies": "…", "toolProficiencies": "…", "startingEquipment": "…",
+    "spellcasting": { "ability": "wis", "kind": "full" },   // full | half | pact; absent for non-casters
+    "subclassLevel": 3, "subclasses": ["warrior-of-the-open-hand"],
+    "resources": [{ "id": "focusPoints", "label": "Focus Points", "card": "feature-monk-monks-focus" }, …],
+    "levels": [                                              // always 20 rows
+      { "level": 2, "proficiencyBonus": 2,
+        "features": ["feature-monk-monks-focus", "feature-monk-flurry-of-blows", …],
+        "subclassFeature": true,                             // only on levels where the subclass adds features
+        "cantripsKnown": 2, "preparedSpells": 5,             // casters
+        "spellSlots": [3, 0, 0, 0, 0, 0, 0, 0, 0],           // full/half casters: index 0 = level 1 slots
+        "pactSlots": { "count": 2, "level": 1 },             // Warlock
+        "resources": { "martialArts": "1d6", "focusPoints": 2, "unarmoredMovement": 10 } }
+    ]
+  }],
+  "subclasses": [{ "id": "circle-of-the-land", "classId": "druid", "name": "…", "tagline": "…", "description": "…",
+                   "source": "SRD 5.2", "features": { "3": ["feature-circle-of-the-land-spells", …], "6": […] } }],
+  "species": [{ "id": "elf", "name": "Elf", "source": "SRD 5.2", "tags": [], "creatureType": "Humanoid",
+                "size": "Medium (about 5–6 feet tall)", "speed": 30, "traits": ["species-elf-darkvision", …],
+                "choices": [{ "card": "species-elf-elven-lineage", "name": "Elven Lineage", "options": ["Drow", "High Elf", "Wood Elf"] }],
+                "notes": "…" }],                             // notes: e.g. how to use a 2014 species with 2024 rules
+                                                             // hiddenByDefault: true on 2014-only species (Half-Elf, Half-Orc);
+                                                             // they and their trait cards (tag "hidden-by-default") show only with "show 2014"
+  "backgrounds": [{ "id": "acolyte", "name": "Acolyte", "source": "SRD 5.2", "card": "background-acolyte",
+                    "abilityScores": ["int", "wis", "cha"], "feat": { "card": "feat-magic-initiate", "note": "Cleric" },
+                    "skills": ["Insight", "Religion"], "tool": "…", "equipment": "…" }]
+}
+```
+
+`features` lists a feature again at every level that grants it again (Ability Score Improvement at 4/8/12/16, Fighter also 6/14, Rogue also 10). Resource ids: Barbarian `rages`, `rageDamage`, `weaponMastery`; Bard `bardicDie`; Cleric and Paladin `channelDivinity`; Druid `wildShape`; Fighter `secondWind`, `weaponMastery`; Monk `martialArts`, `focusPoints`, `unarmoredMovement`; Ranger `favoredEnemy`; Rogue `sneakAttack`; Sorcerer `sorceryPoints`; Warlock `invocations`. Zero values are left out.
+
+## Building the rules data
+
+```sh
+npm run data:rules            # download pinned sources (cached in .cache/), rebuild the five files
+npm run data:rules -- --check # CI: fail if a committed file is out of date
+npm run data:rules -- --todo  # list cards that still need a summary, with their text
+npm run data:show -- monk 1-5 # print a class's level table and cards (add a subclass id as 3rd argument)
+```
+
+[`scripts/build-rules.ts`](../scripts/build-rules.ts) (logic in [`scripts/lib/rules.ts`](../scripts/lib/rules.ts)) uses the same pinned commits as the spell build:
+
+| Source | Use | Licence |
+|---|---|---|
+| open5e/open5e-api `srd-2024/` ClassFeature, ClassFeatureItem, CharacterClass, SpeciesTrait, Background(Benefit), Feat(Benefit) | Card **text** (already Markdown: bold run-ins, tables, lists), the Metamagic and Eldritch Invocation option lists, class core-traits tables | MIT (code), SRD text CC-BY-4.0 |
+| 5e-bits/5e-srd-api `src/2024/en/` Levels, Features, Subclasses, Classes, Species, Backgrounds, Feats | **Structure**: which feature at which level, the class tables, hit dice, saving throws, skill lists, subspecies | MIT (data), SRD text CC-BY-4.0 |
+| 5e-bits `src/2014/en/` Races, Traits, Features + Open5e `srd-2014/` SpeciesTrait | SRD 5.1 fallback | same |
+
+The build cross-checks the two 2024 sources and fails on any disagreement: feature names, the levels each feature appears at, every table column (slots, cantrips, prepared spells, resources), hit dice, species speeds and sizes, background skills and ability scores, and the whole text of every feature and feat (similar wording and exactly the same numbers). Known source errors are listed, with the reason, in [`scripts/lib/rules-config.ts`](../scripts/lib/rules-config.ts) (`O5E_LEVEL_ERRORS`, `TEXT_SOURCE`, `O5E_TEXT_FIXES`); an entry that stops applying also fails the build.
+
+Hand-written inputs:
+- `data/summaries/class-features.json`, `species.json`, `backgrounds.json`, `feats.json`: summaries keyed by card id. The build fails if a card has no summary or a summary has no card.
+- `data/card-meta.json`: per card `type`, `actionCost`, `uses` (`max`, or `table` to take it from a class column, or `{ "perLevel": 5 }` for 5 × level), `spends`, `range`, `duration`, `level`. Cards default to `passive`. The build fails if a card's text mentions a Bonus Action, Reaction or Magic action but it has no explicit `type`.
+
+### 2014 fallback for classes, species and backgrounds
+
+Only things SRD 5.2.1 has no entry for at all are added from SRD 5.1:
+- Species **Half-Elf** and **Half-Orc** (`rules.json` ids `half-elf-2014`, `half-orc-2014`). Their `notes` say to skip the 2014 ability score increase and languages, which the 2024 rules give through the background.
+- Fighting Styles **Dueling** and **Protection** (as feats, like the 2024 Fighting Styles).
+- The 14 Eldritch Invocations that SRD 5.2.1 dropped. Book of Ancient Secrets and Voice of the Chain Master have `replacedBy` pointing to Pact of the Tome and Investment of the Chain Master.
+
+Not added: 2014 versions of things that still exist in 2024 (the 12 SRD subclasses are the same in both SRDs, renamed or updated), 2014 class features removed in 2024 (they would mix editions inside one class), and the Hill Dwarf / High Elf / Lightfoot Halfling / Rock Gnome subraces (the 2024 species replace them).

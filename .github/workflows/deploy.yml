@@ -35,10 +35,11 @@ jobs:
         run: npm run lint
       - name: Validate rules data
         # Schema check, then rebuild from the pinned SRD sources and fail if the committed
-        # public/data/spells.json is out of date.
+        # public/data/*.json files are out of date.
         run: |
           npm run data:validate
           npm run data:spells -- --check
+          npm run data:rules -- --check
       - name: Test
         run: npm test
       - name: Build
