@@ -1,0 +1,75 @@
+$ npm test -- --reporter=verbose
+
+ RUN  v5.1.2 /home/user/dnd5.5-cheatsheet
+
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > passes schema validation 3ms
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > contains all 339 SRD 5.2.1 spells 1ms
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > gives every card a summary and full text, and the summary is not copied text 8ms
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > adds SRD 5.1 spells missing from SRD 5.2, tagged 2014 1ms
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > maps casting times to action costs 0ms
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > keeps concentration, rituals, components and formatting 0ms
+ ✓ scripts/spells-data.test.ts > public/data/spells.json > ships the CC-BY attribution with the data 0ms
+ ✓ scripts/lib/spells.test.ts > field helpers > maps casting times to action costs 1ms
+ ✓ scripts/lib/spells.test.ts > field helpers > normalises 2014 casting times and restores "Concentration," in durations 1ms
+ ✓ scripts/lib/spells.test.ts > text formatting > splits paragraphs and builds Markdown tables 1ms
+ ✓ scripts/lib/spells.test.ts > text formatting > turns flattened bullets into a list 0ms
+ ✓ scripts/lib/spells.test.ts > text formatting > bolds sub-headings taken from Open5e markup 1ms
+ ✓ scripts/lib/spells.test.ts > text formatting > bolds a leading Title Case heading only 0ms
+ ✓ scripts/lib/spells.test.ts > text formatting > adds the higher-level heading and formats stat blocks 1ms
+ ✓ scripts/lib/spells.test.ts > buildSpellCards > builds 2024 cards and adds 2014 cards only for spells missing from 2024 1ms
+ ✓ scripts/lib/spells.test.ts > buildSpellCards > reports disagreements between the two 2024 sources and missing summaries 0ms
+ ✓ scripts/validate-data.test.ts > npm run data:validate > passes on the committed data 82ms
+ ✓ scripts/validate-data.test.ts > npm run data:validate > fails with a clear message when a required field is missing 81ms
+ ✓ scripts/validate-data.test.ts > npm run data:validate > fails on unreadable JSON 62ms
+ ✓ src/App.test.tsx > App shell > shows Home with Library, New character and About links 56ms
+ ✓ src/App.test.tsx > App shell > navigates to placeholder screens and back 7ms
+ ✓ src/App.test.tsx > App shell > About screen carries the CC-BY 4.0 attribution for SRD 5.2.1 and 5.1 5ms
+ ✓ src/App.test.tsx > offline status > says when the browser cannot cache the app 3ms
+ ✓ src/App.test.tsx > offline status > shows an Offline badge when the network is gone 3ms
+ ✓ src/data/loadCards.test.ts > loadCards > builds the URL from the base path 1ms
+ ✓ src/data/loadCards.test.ts > loadCards > fetches once and caches the cards 3ms
+ ✓ src/data/loadCards.test.ts > loadCards > rejects unknown formats and lets a failed load be retried 2ms
+ ✓ src/data/validateCards.test.ts > validateCard > accepts a complete spell card and a feature card with uses 2ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "id" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "name" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "summary" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "fullText" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "category" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "type" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "actionCost" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "source" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "concentration" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "level" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "classes" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails when required field "tags" is missing 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > fails on empty strings and bad enum values 1ms
+ ✓ src/data/validateCards.test.ts > validateCard > requires spell details for spells 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > enforces the 2014 tag on SRD 5.1 cards, and only there 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > limits summary length 0ms
+ ✓ src/data/validateCards.test.ts > validateCard > validates uses 0ms
+ ✓ src/data/validateCards.test.ts > validateCardFile > accepts a valid file 0ms
+ ✓ src/data/validateCards.test.ts > validateCardFile > fails on duplicate ids, unknown replacedBy, and bad file shape 0ms
+ ✓ src/router.test.ts > parseHash >  -> home 1ms
+ ✓ src/router.test.ts > parseHash > # -> home 0ms
+ ✓ src/router.test.ts > parseHash > #/ -> home 0ms
+ ✓ src/router.test.ts > parseHash > #/library -> library 0ms
+ ✓ src/router.test.ts > parseHash > #/new -> new 0ms
+ ✓ src/router.test.ts > parseHash > #/about -> about 0ms
+ ✓ src/router.test.ts > parseHash > #about -> about 0ms
+ ✓ src/router.test.ts > parseHash > #/library/fireball -> library 0ms
+ ✓ src/router.test.ts > parseHash > #/nope -> home 0ms
+ ✓ src/router.test.ts > parseHash > round-trips href() 0ms
+
+ Test Files  7 passed (7)
+      Tests  57 passed (57)
+
+
+
+$ npm run lint
+(no problems)
+
+$ npm run build
+dist/assets/index-B5e6bM2v.css                    3.37 kB │ gzip: 1.32 kB
+dist/assets/index-BdniIlWK.js                    22.31 kB │ gzip: 8.92 kB
+✓ built in 51ms
+precache  17 entries (564.47 KiB)

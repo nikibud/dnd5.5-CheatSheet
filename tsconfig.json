@@ -12,7 +12,9 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["vite/client", "vite-plugin-pwa/client"]
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    // Lets src/data/*.ts be imported by the Node scripts (Node type stripping needs .ts paths).
+    "allowImportingTsExtensions": true
   },
   "include": ["src"]
 }

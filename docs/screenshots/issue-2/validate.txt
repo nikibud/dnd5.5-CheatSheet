@@ -1,0 +1,12 @@
+$ npm run data:validate
+✓ spells.json: 341 cards valid (339 SRD 5.2, 2 SRD 5.1 (2014))
+
+$ npm run data:spells -- --check
+Spells: 339 from SRD 5.2, 2 from SRD 5.1 (2014), 341 cards.
+public/data/spells.json is up to date.
+
+$ node scripts/validate-data.ts broken.json   # summary and type removed from two cards
+✗ broken.json: 2 problem(s)
+    spell-acid-arrow: missing required field "summary"
+    spell-acid-splash: missing or invalid "type" (one of spell, action, bonus-action, reaction, passive)
+exit code 1

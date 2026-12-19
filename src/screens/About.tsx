@@ -38,6 +38,21 @@ export function About() {
           </a>
           . Cards taken from SRD 5.1 are tagged “2014”.
         </p>
+        <p>
+          Changes: the rules text has been reformatted into cards, and each card’s short
+          plain-English summary is new text written for this app (it is not official rules text).
+        </p>
+        <p class="muted">
+          Spell data was prepared with the help of{' '}
+          <a href="https://github.com/5e-bits/5e-srd-api" rel="noopener">
+            5e-bits/5e-srd-api
+          </a>{' '}
+          (MIT License, © 2018–2020 Adrian Padua, Christopher Ward) and checked against{' '}
+          <a href="https://github.com/open5e/open5e-api" rel="noopener">
+            open5e/open5e-api
+          </a>{' '}
+          (MIT License, © 2018 Ean Moody).
+        </p>
         <p class="muted">
           Compatible with fifth edition. Not affiliated with or endorsed by Wizards of the Coast.
         </p>
