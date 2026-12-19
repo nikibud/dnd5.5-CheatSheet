@@ -1,0 +1,243 @@
+/* Parchment theme. No web fonts: everything must work offline and load instantly. */
+:root {
+  --parchment: #f3e4c3;
+  --parchment-light: #faf1dc;
+  --parchment-dark: #e2cd9f;
+  --ink: #2b1d12;
+  --ink-soft: #5c4631;
+  --oxblood: #5b2a1a;
+  --gold: #b8892f;
+  --gold-light: #d9b866;
+  --radius: 14px;
+  --font-display: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  --font-body: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+
+  color-scheme: light;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--parchment);
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  /* Paper texture made from gradients only (no image download). */
+  background:
+    radial-gradient(ellipse at top left, rgb(255 255 255 / 0.55), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgb(150 100 40 / 0.22), transparent 60%),
+    repeating-radial-gradient(circle at 30% 40%, rgb(120 80 30 / 0.025) 0 2px, transparent 2px 7px),
+    var(--parchment);
+}
+
+a {
+  color: var(--oxblood);
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  /* Respect the iPhone notch / home indicator in standalone mode. */
+  padding: calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  color: var(--oxblood);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* ---------- Ornate framed panel (same look the ability cards will reuse) ---------- */
+.panel,
+.menu-button {
+  position: relative;
+  background: linear-gradient(180deg, var(--parchment-light), var(--parchment));
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 4px var(--parchment-light),
+    inset 0 0 0 5px var(--gold-light),
+    0 2px 6px rgb(60 30 10 / 0.18);
+  padding: 18px 20px;
+  margin: 0 0 16px;
+}
+
+/* Corner flourishes: small gold diamonds on each corner. */
+.panel::before,
+.panel::after,
+.menu-button::before,
+.menu-button::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border: 2px solid var(--parchment-light);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.panel::before,
+.menu-button::before {
+  top: -7px;
+  left: -7px;
+}
+
+.panel::after,
+.menu-button::after {
+  bottom: -7px;
+  right: -7px;
+}
+
+.panel p {
+  margin: 0 0 0.6rem;
+}
+
+.panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Home ---------- */
+.home-header {
+  text-align: center;
+  padding: 8px 0 20px;
+}
+
+.home-logo {
+  display: block;
+  margin: 0 auto 12px;
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 3px 10px rgb(60 30 10 / 0.3);
+}
+
+.tagline {
+  margin: 0;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.menu {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px; /* big touch target */
+  text-decoration: none;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 80ms ease;
+}
+
+.menu-button:active {
+  transform: scale(0.98);
+}
+
+.menu-button:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.menu-button strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--oxblood);
+}
+
+.menu-button small {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.menu-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.empty {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.home-footer {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.home-footer a {
+  display: inline-block;
+  padding: 12px;
+}
+
+/* ---------- Inner screens ---------- */
+.screen-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.back {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.panel a {
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: var(--parchment-light);
+  font-size: 0.9rem;
+  font-weight: bold;
+}

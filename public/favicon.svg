@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#5b2a1a"/>
+  <rect x="56" y="56" width="400" height="400" rx="40" fill="#f3e4c3" stroke="#c9a24a" stroke-width="14"/>
+  <g fill="#c9a24a">
+    <path d="M56 140 Q56 56 140 56 L120 76 Q76 76 76 120 Z"/>
+    <path d="M456 140 Q456 56 372 56 L392 76 Q436 76 436 120 Z"/>
+    <path d="M56 372 Q56 456 140 456 L120 436 Q76 436 76 392 Z"/>
+    <path d="M456 372 Q456 456 372 456 L392 436 Q436 436 436 392 Z"/>
+  </g>
+  <g fill="none" stroke="#5b2a1a" stroke-width="14" stroke-linejoin="round">
+    <polygon points="256,104 388,180 388,332 256,408 124,332 124,180"/>
+    <polygon points="256,176 330,304 182,304"/>
+    <path d="M256 104 L256 176 M388 180 L330 304 M124 180 L182 304 M256 408 L182 304 M256 408 L330 304 M124 332 L182 304 M388 332 L330 304 M124 180 L256 176 M388 180 L256 176"/>
+  </g>
+  <text x="256" y="282" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="48" fill="#5b2a1a">20</text>
+</svg>
