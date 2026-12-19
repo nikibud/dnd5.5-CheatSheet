@@ -1,0 +1,26 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
+import spellsRaw from '../../public/data/spells.json?raw';
+import { clearCardCache } from '../data/loadCards';
+import { CardsPreview, PREVIEW_SPELLS } from './CardsPreview';
+
+afterEach(() => {
+  cleanup();
+  clearCardCache();
+  vi.unstubAllGlobals();
+});
+
+describe('CardsPreview (temporary dev screen)', () => {
+  it('shows sample cards of every type and the preview spells, and can start on the backs', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(spellsRaw)));
+    const { container } = render(<CardsPreview />);
+    for (const label of ['Action', 'Bonus Action', 'Reaction', 'Passive'])
+      expect([...container.querySelectorAll('.card-type')].some((t) => t.textContent === label)).toBe(true);
+    expect(await screen.findByRole('button', { name: 'Wish' })).toBeTruthy();
+    expect(container.querySelectorAll('article.card--spell')).toHaveLength(PREVIEW_SPELLS.length);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Backs' }));
+    const flips = container.querySelectorAll('.card-flip');
+    expect([...flips].every((b) => b.getAttribute('aria-expanded') === 'true')).toBe(true);
+  });
+});

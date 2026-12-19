@@ -241,3 +241,32 @@ h2 {
   font-size: 0.9rem;
   font-weight: bold;
 }
+
+/* ---------- Card preview (temporary, #4) ---------- */
+.preview-switch {
+  display: inline-flex;
+  margin: 0 0 16px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preview-switch button {
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--oxblood);
+  background: var(--parchment-light);
+  border: 0;
+}
+
+.preview-switch button[aria-pressed='true'] {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+}
+
+.preview-switch button:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: -5px;
+}
