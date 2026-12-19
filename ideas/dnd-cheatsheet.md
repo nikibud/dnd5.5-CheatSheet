@@ -259,3 +259,8 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 (#5) Library: the 12 "Ability Score Improvement" cards come first alphabetically; consider grouping identical names into one card with a "Barbarian 4, Bard 4…" line, or default-sorting spells first.
 - [2026-12-19] 💡 (#5) Library: remember the last search/filters in the URL (#/library?class=druid&level=1) so Back and sharing a link keep them.
 - [2026-12-19] 💡 (#5) The #/cards-preview developer route is kept (unlinked) only for scripts/screenshots-cards.mjs; remove it with that script once the Library screenshots cover the card checks.
+- [2026-12-19] 💡 (#6) Add always-prepared subclass and species spells as their own spell cards.
+- [2026-12-19] 💡 (#6) Track the Wizard spellbook (6 + 2 per level), not only prepared spells.
+- [2026-12-19] 💡 (#6) Add Weapon Mastery, Expertise, skills and ASI-level feat picks to creation / Level Up.
+- [2026-12-19] 💡 (#6) Keep a draft of an unfinished creation wizard (sessionStorage) so leaving doesn't lose it.
+- [2026-12-19] 💡 (#4/#5/#6) Run the Playwright screenshot checks in CI.

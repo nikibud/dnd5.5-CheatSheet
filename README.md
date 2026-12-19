@@ -5,8 +5,9 @@ Every ability your character has will show as an easy-to-read card. Nothing leav
 
 **Live app:** https://nikibud.github.io/dnd5.5-CheatSheet/
 
-Status: app shell (Home, About, New character placeholder), the Library (search and filter
-every card, with a "Show 2014 rules" switch) and the rules data
+Status: app shell (Home, About), the Library (search and filter every card, with a
+"Show 2014 rules" switch), the new character wizard (saved on the phone,
+[character record](docs/character-schema.md)) and the rules data
 for all SRD 5.2 spells, class and subclass features (levels 1–20, with level tables), species,
 backgrounds and feats ([card schema](docs/card-schema.md)). See
 [`ideas/dnd-cheatsheet.md`](ideas/dnd-cheatsheet.md) for the full plan and the
@@ -53,6 +54,8 @@ empty state, 360px, speed with the CPU slowed 4×) and saves screenshots to `doc
 Card design preview (developer only, not linked anywhere): open `#/cards-preview`, e.g.
 http://localhost:5173/dnd5.5-CheatSheet/#/cards-preview. `npm run build && node scripts/screenshots-cards.mjs`
 checks the cards in headless Chrome and saves screenshots to `docs/screenshots/issue-4/`.
+`node scripts/screenshots-character.mjs` (after a build) walks through the new character wizard and
+saves screenshots to `docs/screenshots/issue-6/`.
 
 The service worker only runs in the production build, so test offline behaviour with
 `npm run build && npm run preview`, then in Chrome DevTools → Application → Service workers

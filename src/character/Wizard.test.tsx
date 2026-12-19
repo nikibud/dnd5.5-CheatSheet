@@ -1,0 +1,177 @@
+import 'fake-indexeddb/auto';
+import { IDBFactory } from 'fake-indexeddb';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
+import { CharacterWizard } from './Wizard.tsx';
+import { CharacterList } from './CharacterList.tsx';
+import { addCharacter, closeCharacterDb, getCharacter, listCharacters } from './store.ts';
+import { clearCardCache } from '../data/loadCards.ts';
+import { clearRulesDataCache } from './useRulesData.ts';
+import { buildRecord, emptyDraft } from './rules.ts';
+import { data, dataFetch } from './testData.ts';
+
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', dataFetch());
+  localStorage.clear();
+});
+
+afterEach(async () => {
+  cleanup();
+  clearCardCache();
+  clearRulesDataCache();
+  vi.unstubAllGlobals();
+  await closeCharacterDb();
+  globalThis.indexedDB = new IDBFactory();
+});
+
+const heading = (name: string | RegExp) => screen.findByRole('heading', { level: 2, name });
+const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+const pick = (name: RegExp) => fireEvent.click(screen.getByRole('radio', { name }));
+const tick = (name: RegExp) => fireEvent.click(screen.getByRole('checkbox', { name }));
+
+async function nameStep(name: string) {
+  await heading('Name');
+  fireEvent.input(screen.getByLabelText('Character name'), { target: { value: name } });
+  next();
+}
+
+async function speciesStep() {
+  await heading('Species');
+  pick(/^Elf\b/);
+  pick(/^Wood Elf$/);
+  next();
+}
+
+async function classStep(cls: RegExp, level: number) {
+  await heading('Class and level');
+  for (let i = 1; i < level; i++) fireEvent.click(screen.getByRole('button', { name: 'Raise level' }));
+  pick(cls);
+  next();
+}
+
+async function backgroundStep() {
+  await heading('Background');
+  pick(/^Soldier/);
+  pick(/^\+1 to all three/);
+  next();
+}
+
+describe('New character wizard', () => {
+  it('creates a level 3 Druid with Wild Shape, Wild Companion and subclass cards, saved across restarts', async () => {
+    render(<CharacterWizard newId={() => 'druid-1'} />);
+    await nameStep('Mira Thornbloom');
+    await speciesStep();
+    await classStep(/^Druid/, 3);
+    await heading('Subclass');
+    pick(/^Circle of the Land/);
+    next();
+    await backgroundStep();
+    await heading('Class choices');
+    pick(/^Warden/);
+    next();
+
+    await heading('Spells');
+    // Only Druid spells of level 0–2 are offered.
+    expect(screen.queryByRole('checkbox', { name: /^Fireball/ })).toBeNull(); // not Druid
+    expect(screen.queryByRole('checkbox', { name: /^Call Lightning/ })).toBeNull(); // Druid, level 3
+    expect(screen.getByRole('checkbox', { name: /^Moonbeam/ })).toBeTruthy(); // Druid, level 2
+    tick(/^Druidcraft/);
+    tick(/^Produce Flame/);
+    for (const s of [/^Cure Wounds/, /^Faerie Fire/, /^Thunderwave/, /^Goodberry/, /^Moonbeam/, /^Barkskin/]) tick(s);
+    next();
+
+    await heading('Check and save');
+    for (const name of ['Wild Shape', 'Wild Companion', 'Druid Subclass', 'Circle of the Land Spells', "Land's Aid"])
+      expect(screen.getByRole('button', { name }), name).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Moonbeam' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save character' }));
+    await heading('Mira Thornbloom is saved');
+    expect(screen.getByText(/Keep a backup/)).toBeTruthy();
+
+    // "Restart": close the database connection and read again from scratch.
+    await closeCharacterDb();
+    const saved = await getCharacter('druid-1');
+    expect(saved).toMatchObject({ name: 'Mira Thornbloom', classId: 'druid', level: 3, subclassId: 'circle-of-the-land', schemaVersion: 1 });
+    expect(saved!.features).toEqual(expect.arrayContaining(['feature-druid-wild-shape', 'feature-druid-wild-companion', 'feature-circle-of-the-land-lands-aid']));
+    expect(saved!.spells.prepared).toHaveLength(6);
+    cleanup();
+    render(<CharacterList />);
+    expect(await screen.findByRole('link', { name: /Mira Thornbloom.*Level 3 Druid/ })).toBeTruthy();
+  });
+
+  it('level 2 Monk: no subclass or spell steps, Focus Points 2 and the Focus features', async () => {
+    render(<CharacterWizard newId={() => 'monk-1'} />);
+    await nameStep('Kai');
+    await speciesStep();
+    await classStep(/^Monk/, 2);
+    await backgroundStep();
+    await heading('Check and save');
+    expect(screen.getByText(/Step 5\s*of 5/)).toBeTruthy();
+    const numbers = screen.getByRole('region', { name: 'At level 2' });
+    expect(within(numbers).getByText('Focus Points').nextElementSibling?.textContent).toBe('2');
+    for (const name of ["Monk's Focus", 'Flurry of Blows', 'Patient Defense', 'Step of the Wind'])
+      expect(screen.getByRole('button', { name }), name).toBeTruthy();
+  });
+
+  it('spell picker enforces counts: limit reached disables the rest and Next explains what is missing', async () => {
+    render(<CharacterWizard />);
+    await nameStep('Zed');
+    await speciesStep();
+    await classStep(/^Wizard/, 1);
+    await backgroundStep();
+    await heading('Spells');
+    // Level 1 Wizard: no level 2 spells.
+    expect(screen.queryByRole('checkbox', { name: /^Misty Step/ })).toBeNull();
+    next();
+    expect((await screen.findByRole('alert')).textContent).toContain('Pick 3 more cantrips.');
+    for (const s of [/^Fire Bolt/, /^Light/, /^Mage Hand/]) tick(s);
+    expect(screen.getByText(/3 of 3 cantrips picked/).textContent).toContain('Limit reached');
+    const other = screen.getByRole('checkbox', { name: /^Prestidigitation/ }) as HTMLInputElement;
+    expect(other.disabled).toBe(true);
+    // Unticking one frees a slot.
+    tick(/^Light/);
+    expect(other.disabled).toBe(false);
+    tick(/^Light/);
+    for (const s of [/^Magic Missile/, /^Shield/, /^Sleep/, /^Mage Armor/]) tick(s);
+    expect((screen.getByRole('checkbox', { name: /^Detect Magic/ }) as HTMLInputElement).disabled).toBe(true);
+    next();
+    await heading('Check and save');
+  });
+
+  it('refuses a duplicate name on this phone with a message', async () => {
+    await addCharacter(buildRecord(data, { ...emptyDraft(), name: 'Bree', classId: 'monk', level: 1, speciesId: 'human', backgroundId: 'soldier' }, { id: 'x', now: new Date() }));
+    render(<CharacterWizard />);
+    await nameStep('  bree ');
+    expect((await screen.findByRole('alert')).textContent).toContain('There is already a character called “Bree” on this phone');
+    expect(screen.getByRole('heading', { level: 2, name: 'Name' })).toBeTruthy();
+    expect(await listCharacters()).toHaveLength(1);
+  });
+
+  it('refuses a duplicate created meanwhile (e.g. in another tab) when saving', async () => {
+    render(<CharacterWizard newId={() => 'late'} />);
+    await nameStep('Ash');
+    await speciesStep();
+    await classStep(/^Fighter/, 1);
+    await backgroundStep();
+    await heading('Class choices');
+    tick(/^Defense/);
+    next();
+    await heading('Check and save');
+    await addCharacter(buildRecord(data, { ...emptyDraft(), name: 'ASH', classId: 'monk', level: 1, speciesId: 'human', backgroundId: 'soldier' }, { id: 'x', now: new Date() }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save character' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('There is already a character called'));
+    expect(await listCharacters()).toHaveLength(1);
+  });
+
+  it('hides Half-Elf and Half-Orc until "Show 2014 options" is on', async () => {
+    render(<CharacterWizard />);
+    await nameStep('Tess');
+    await heading('Species');
+    expect(screen.queryByRole('radio', { name: /^Half-Elf/ })).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: /Show 2014 options/ }));
+    expect(screen.getByRole('radio', { name: /^Half-Elf/ })).toBeTruthy();
+    expect(localStorage.getItem('dnd55.show2014')).toBe('true');
+  });
+});
