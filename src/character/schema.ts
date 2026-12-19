@@ -100,8 +100,11 @@ export interface CharacterRecord {
 
   /** #7: null only for characters saved before PINs existed (asked to set one on open). */
   pin: PinHash | null;
-  /** #9: spent uses, keyed by card id (or "slots:<level>", "pact-slots"). */
-  resources: Record<string, { spent: number }>;
+  /**
+   * #9: spent uses, keyed by card id (or "slots:<level>", "pact-slots"). `max` only on pools
+   * sized by an ability modifier (the record has no ability scores; the player sets it).
+   */
+  resources: Record<string, { spent: number; max?: number }>;
   levelHistory: LevelHistoryEntry[];
   inventory: InventoryItem[];
   /** #12: player-made cards (source "Custom"). */

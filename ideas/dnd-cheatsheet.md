@@ -136,9 +136,9 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** medium
 - **Description:** Tap to spend spell slots, Focus Points, Wild Shape uses, Channel Divinity, Rage, etc. Short/Long Rest buttons refill by each resource's recharge rule.
 - **Acceptance criteria:**
-  - [ ] Spending at 0 remaining is blocked with a hint.
-  - [ ] Short Rest refills short-rest resources only (e.g. Focus Points, Wild Shape one use per 2024 rules); Long Rest refills all.
-  - [ ] Counters survive closing and reopening the app.
+  - [x] Spending at 0 remaining is blocked with a hint.
+  - [x] Short Rest refills short-rest resources only (e.g. Focus Points, Wild Shape one use per 2024 rules); Long Rest refills all.
+  - [x] Counters survive closing and reopening the app.
 - **Depends on:** F7
 
 ### F9. Level Up — #10
@@ -272,3 +272,10 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 (#8) Real-phone check of the bottom tab bar on iPhone Safari (browser, not installed) — the floating toolbar can sit near fixed bottom bars.
 - [2026-12-19] 💡 (#8) A compact header option (collapse name/numbers on scroll) so more of each card fits on small phones.
 - [2026-12-19] 💡 (#8) Fixed a CSS merge slip on main (a missing `}` after `.pin-panel .wizard-nav`) that switched off every style after it, including the page background and fonts; a CSS lint (stylelint) in CI would catch this.
+- [2026-12-19] 💡 (#9) Mystic Arcanum, Signature Spells and species/lineage spells (one free cast per Long Rest each) are not tracked yet: their cards have no `uses` data. Adding named sub-uses (e.g. `uses.named: ["level 6", "level 7"]`) to the card schema would let one card show several once-per-rest pips.
+- [2026-12-19] 💡 (#9) Magic Initiate / feat spells "once per Long Rest without a slot" could get a free-cast pip on the spell card.
+- [2026-12-19] 💡 (#9) Hit Points and Hit Dice are not tracked (no HP on the record), so the Short Rest only refills features; adding HP + Hit Dice would make Short Rest "spend Hit Dice to heal" possible.
+- [2026-12-19] 💡 (#9) Arcane Recovery, Natural Recovery, Magical Cunning and Font of Magic (Sorcery Points ↔ slots) are manual today (Use on the feature, + on the slot row); a guided "recover slots" dialog that checks the level limit would help new Wizards and Druids.
+- [2026-12-19] 💡 (#9) The "Uses & rests" panel sits above the tabs on every tab; for characters with many pools a collapse toggle (remembered per character) would keep cards closer to the top.
+- [2026-12-19] 💡 (#9) Ability-modifier pools (Bardic Inspiration, Wholeness of Body, Tireless…) ask the player for the modifier once; storing ability scores on the character (see #8 suggestion) would fill these in automatically.
+- [2026-12-19] 💡 (#9) Lay On Hands is a 5×level Hit Point pool: today it is a number with Use (–1) / +; a "heal N" amount field would be quicker.
