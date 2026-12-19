@@ -130,7 +130,7 @@ try {
   check(slotRows.length === 3, `Druid 5 shows 3 slot levels (${slotRows.join(' | ')})`);
   await showTab(page, 'features', 'druid5-features');
   await showTab(page, 'inventory', 'inventory-placeholder');
-  check(await page.getByText('Inventory is coming soon').isVisible(), 'Inventory placeholder text');
+  check(await page.getByText('No items yet').isVisible(), 'Inventory empty state (#11)');
 
   // A long tab, scrolled to the end: the bar stays on screen and the last card clears it.
   await tab(page, 'spells').click();

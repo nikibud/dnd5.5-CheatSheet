@@ -1,6 +1,6 @@
 // The character page (#8), behind its PIN (#7): a short header with the key numbers, Lock and
 // Export, then the cards in tabs — Actions, Bonus Actions, Reactions, Spells (by level, slot
-// counters on top), Features and Inventory (placeholder until #11).
+// counters on top), Features and Inventory (#11).
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Screen } from '../components/Screen.tsx';
 import { Card } from '../components/Card.tsx';
@@ -15,6 +15,7 @@ import { PinGate } from './PinGate.tsx';
 import { ExportButton } from './Backup.tsx';
 import { SlotPips } from './SlotPips.tsx';
 import { CharacterTabBar, CharacterTabPanel } from './CharacterTabs.tsx';
+import { Inventory } from './Inventory.tsx';
 import {
   TAB_IDS,
   cardsByTab,
@@ -104,6 +105,8 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
+  // #11: the inventory as last saved, for the tab count, Export and the Inventory tab.
+  const [inventory, setInventory] = useState(record.inventory);
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
   // Layout effect: listening from the first paint, so no link is missed.
@@ -133,6 +136,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
     reactions: tabs.reactions.length,
     spells: tabs.spells.length,
     features: tabs.features.length,
+    inventory: inventory.length,
   };
 
   const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
@@ -176,7 +180,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         <button type="button" class="btn btn-secondary" onClick={props.onLock}>
           <span aria-hidden="true">🔒 </span>Lock
         </button>
-        <ExportButton record={record} label="Export" />
+        <ExportButton record={{ ...record, inventory }} label="Export" />
       </div>
 
       <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
@@ -212,7 +216,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
           {tabs.features.length ? cardList(tabs.features) : <p class="panel empty-tab">{EMPTY.features}</p>}
         </CharacterTabPanel>
         <CharacterTabPanel tab="inventory" active={active}>
-          <p class="panel empty-tab">Inventory is coming soon.</p>
+          <Inventory characterId={record.id} items={inventory} onChange={setInventory} />
         </CharacterTabPanel>
       </div>
     </div>

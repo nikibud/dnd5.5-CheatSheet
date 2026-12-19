@@ -118,3 +118,12 @@ One character per file, named `<Name>.dnd55.json`:
 - **Options**: Fighting Style 1, Eldritch Invocations = the table's *Invocations* column (level and "X Invocation" prerequisites checked), Metamagic 2 / 4 / 6 at levels 2 / 10 / 17, Epic Boon 1.
 
 Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Weapon Mastery / Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.
+
+## Inventory (#11)
+
+Code: [`src/character/inventory.ts`](../src/character/inventory.ts) (rules, pure), [`Inventory.tsx`](../src/character/Inventory.tsx) (the tab), `updateInventory()` in `store.ts`.
+
+- Item: `{ id, name, quantity, notes, equipped }`. `id` is a random UUID; `name` is trimmed with single spaces, 1–80 characters; `quantity` a whole number 0–9999; `notes` optional free text (line breaks kept, up to 2000 characters); `equipped` true/false.
+- Items keep the order they were added in. Equipped items get a badge instead of moving, so nothing jumps under the player's finger.
+- Quantity 0 keeps the item on the list (greyed, name struck through): a used-up potion or empty quiver you may refill. Delete removes it, after a confirm step.
+- Every change (add, edit, −/+, Equipped, delete) saves the whole list at once with `updateInventory(id, items)`, which also sets `updatedAt`. No `schemaVersion` change: the field was reserved in version 1. Export/import carry it unchanged (tested in `inventory.test.ts`).

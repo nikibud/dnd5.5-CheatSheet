@@ -176,3 +176,19 @@ export async function saveImportedCharacter(
     throw err;
   }
 }
+
+/**
+ * #11: save the character's inventory list (replaces the whole list). Returns the saved record.
+ * Each call is its own transaction; IndexedDB runs them in order, so quick +/− taps end on the
+ * last list.
+ */
+export async function updateInventory(id: string, inventory: CharacterRecord['inventory']): Promise<CharacterRecord> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  const saved = { ...record, inventory, updatedAt: new Date().toISOString() };
+  await tx.store.put(saved);
+  await tx.done;
+  return migrate(saved);
+}

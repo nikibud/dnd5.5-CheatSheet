@@ -171,7 +171,7 @@ describe('Character page', () => {
     expect(document.querySelector('.char-origin')?.textContent).toBe('Wood Elf · Sage');
     expect(screen.getByText('Proficiency Bonus').nextElementSibling?.textContent).toBe('+3');
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((t) => t.textContent)).toEqual(['2Actions', '1Bonus Actions', '0Reactions', '16Spells', expect.stringMatching(/^\d+Features$/), 'Inventory']);
+    expect(tabs.map((t) => t.textContent)).toEqual(['2Actions', '1Bonus Actions', '0Reactions', '16Spells', expect.stringMatching(/^\d+Features$/), '0Inventory']);
     expect(document.getElementById('char-tab-actions')?.getAttribute('aria-selected')).toBe('true');
     const panel = activePanel();
     expect(panel.getAttribute('aria-labelledby')).toBe('char-tab-actions');
@@ -218,13 +218,13 @@ describe('Character page', () => {
     expect(focus.textContent).toContain('5 times per Short or Long Rest');
   });
 
-  it('empty tabs and the Inventory placeholder', async () => {
+  it('empty tabs and the empty Inventory', async () => {
     await openUnlocked(druid5(data));
     fireEvent.click(tab(/Reactions/));
     expect(activePanel().textContent).toContain('No reactions yet.');
     expect(activePanel().textContent).toContain('1 of your spells takes a Reaction.');
     fireEvent.click(tab(/Inventory/));
-    expect(activePanel().textContent).toContain('Inventory is coming soon');
+    expect(activePanel().textContent).toContain('No items yet');
   });
 
   it('keyboard: arrows move and wrap, Home/End jump, one tab in the Tab order', async () => {
