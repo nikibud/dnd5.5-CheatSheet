@@ -1,6 +1,6 @@
 # D&D 5.5 Cheat Sheet phone app
 
-> Status: issues-created
+> Status: in-progress
 > Repo: nikibud/dnd5.5-CheatSheet
 > Last updated: 2026-12-19
 
@@ -65,9 +65,9 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** medium
 - **Description:** Static web app hosted on GitHub Pages, installable to home screen, cached for offline use.
 - **Acceptance criteria:**
-  - [ ] "Add to Home Screen" works on iPhone Safari and Android Chrome, opens full-screen with an app icon.
-  - [ ] With airplane mode on, the installed app opens and all Library and character data loads.
-  - [ ] Deploys automatically to GitHub Pages from `main`.
+  - [ ] "Add to Home Screen" works on iPhone Safari and Android Chrome, opens full-screen with an app icon. (verify on a real phone)
+  - [ ] With airplane mode on, the installed app opens and all Library and character data loads. (verify on a real phone)
+  - [x] Deploys automatically to GitHub Pages from `main`. (#14, with README install steps)
 - **Depends on:** –
 
 ### F2. Rules data (SRD 5.2 with 2014 fallback) — #2, #3
@@ -75,10 +75,10 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** high
 - **Description:** Bundle the 2024 SRD 5.2 (CC-BY-4.0) spells, class/subclass features, species, backgrounds. Where 2024 lacks something, fill in from SRD 5.1 (2014) and mark it "2014". Include a short plain-English summary per card.
 - **Acceptance criteria:**
-  - [ ] Every SRD 5.2 spell and class feature levels 1–20 is present.
+  - [ ] Every SRD 5.2 spell and class feature levels 1–20 is present. (spells: done in #2; class features: #3)
   - [ ] Cards that come from 2014 show a visible "2014" tag.
-  - [ ] Each card has: name, type, action cost, range/duration (if any), uses/recharge, summary, full text, source.
-  - [ ] CC-BY attribution shown in an About screen.
+  - [ ] Each card has: name, type, action cost, range/duration (if any), uses/recharge, summary, full text, source. (schema + spells done in #2, see docs/card-schema.md)
+  - [x] CC-BY attribution shown in an About screen.
 - **Depends on:** –
 
 ### F3. Card design — #4
@@ -240,3 +240,11 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 Rules data (#2, #3) is the biggest risk and blocks almost everything; consider starting the card design (#4) with a handful of hand-written sample cards so UI work isn't waiting on the full dataset.
 - [2026-12-19] 💡 Spell slots in #9/#10 assume single-class characters; multiclassing is still an open question and would need its own issue.
 - [2026-12-19] 💡 Character creation (#6) should prompt for an export backup right after saving, since #13 is the only safety net against iOS clearing storage.
+- [2026-12-19] 💡 (#1) Switch app updates from silent to a "new version — reload?" prompt once character data exists (#6), and request persistent storage so iOS is less likely to wipe it.
+- [2026-12-19] 💡 (#1) Add the Playwright offline check to CI (`npx playwright install chromium`).
+- [2026-12-19] 💡 (#1) Optional iPhone splash-screen images.
+- [2026-12-19] 💡 (#2) Many spells point to stat blocks in the SRD "Monsters" chapter (Skeleton, Zombie, Ghoul, Riding Horse, familiar beasts). A small set of creature cards would cover summons and also the Wild Shape helper idea.
+- [2026-12-19] 💡 (#2) The data marks Feeblemind (2014) as `replacedBy` Befuddlement. The Library and spell picker could hide replaced 2014 cards by default, with a "show 2014" switch.
+- [2026-12-19] 💡 (#2) Summaries are written by hand. A "Report a problem with this card" link (it opens a prefilled GitHub issue) would help catch mistakes.
+- [2026-12-19] 💡 (#2) Spell text uses glossary terms (Prone, Restrained, Emanation, Cone…). Bundling the SRD 5.2 Rules Glossary as cards would power the keyword-tooltip idea.
+- [2026-12-19] 💡 (#2) The source data merges a few paragraphs (e.g. the end of Wish). A later pass against the official SRD 5.2.1 PDF could split them.

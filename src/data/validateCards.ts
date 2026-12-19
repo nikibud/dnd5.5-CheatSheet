@@ -1,0 +1,160 @@
+// Validates card data against the schema in cardSchema.ts. Pure and dependency-free so it can
+// run in the browser (e.g. importing custom cards later), in Vitest and in scripts/validate-data.ts.
+
+import {
+  ABILITIES,
+  ACTION_COSTS,
+  CARD_TYPES,
+  CATEGORIES,
+  CLASS_IDS,
+  RECHARGES,
+  SCHEMA_VERSION,
+  SOURCES,
+  SPELL_SCHOOLS,
+} from './cardSchema.ts';
+
+export const MAX_SUMMARY_LENGTH = 220;
+const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+type Obj = Record<string, unknown>;
+
+const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isNonEmptyString = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
+const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
+const oneOf = (list: readonly string[], v: unknown): boolean =>
+  typeof v === 'string' && list.includes(v);
+
+const REQUIRED_STRINGS = ['id', 'name', 'summary', 'fullText'] as const;
+const OPTIONAL_STRINGS = ['castingTime', 'range', 'duration', 'replacedBy'] as const;
+
+function validateUses(uses: unknown, err: (m: string) => void) {
+  if (!isObj(uses)) return err('"uses" must be an object');
+  const { max, recharge, regainOnShortRest } = uses;
+  if (!oneOf(RECHARGES, recharge)) err(`"uses.recharge" must be one of ${RECHARGES.join(', ')}`);
+  if (regainOnShortRest !== undefined && !(isInt(regainOnShortRest) && regainOnShortRest > 0))
+    err('"uses.regainOnShortRest" must be a positive integer');
+  if (isInt(max)) {
+    if (max < 1) err('"uses.max" must be at least 1');
+  } else if (max === 'proficiency-bonus') {
+    // ok
+  } else if (isObj(max) && 'byLevel' in max) {
+    const table = max.byLevel;
+    if (!isObj(table) || Object.keys(table).length === 0)
+      err('"uses.max.byLevel" must be a non-empty object');
+    else
+      for (const [lvl, n] of Object.entries(table))
+        if (!/^\d+$/.test(lvl) || +lvl < 1 || +lvl > 20 || !isInt(n) || n < 0)
+          err(`"uses.max.byLevel" entry ${lvl}: ${String(n)} is invalid`);
+  } else if (isObj(max) && 'abilityModifier' in max) {
+    if (!oneOf(ABILITIES, max.abilityModifier))
+      err(`"uses.max.abilityModifier" must be one of ${ABILITIES.join(', ')}`);
+    if (max.min !== undefined && !isInt(max.min)) err('"uses.max.min" must be an integer');
+  } else {
+    err('"uses.max" must be a number, "proficiency-bonus", {byLevel} or {abilityModifier}');
+  }
+}
+
+/** Returns a list of problems with one card (empty when valid). */
+export function validateCard(card: unknown): string[] {
+  const errors: string[] = [];
+  if (!isObj(card)) return ['card must be an object'];
+  const label = isNonEmptyString(card.id) ? card.id : isNonEmptyString(card.name) ? card.name : '?';
+  const err = (m: string) => errors.push(`${label}: ${m}`);
+
+  for (const key of REQUIRED_STRINGS)
+    if (!isNonEmptyString(card[key])) err(`missing required field "${key}"`);
+  for (const key of OPTIONAL_STRINGS)
+    if (card[key] !== undefined && !isNonEmptyString(card[key]))
+      err(`"${key}" must be a non-empty string when present`);
+
+  if (isNonEmptyString(card.id) && !ID_PATTERN.test(card.id))
+    err('"id" must be lowercase kebab-case (a-z, 0-9, -)');
+  if (!oneOf(CATEGORIES, card.category))
+    err(`missing or invalid "category" (one of ${CATEGORIES.join(', ')})`);
+  if (!oneOf(CARD_TYPES, card.type))
+    err(`missing or invalid "type" (one of ${CARD_TYPES.join(', ')})`);
+  if (!oneOf(ACTION_COSTS, card.actionCost))
+    err(`missing or invalid "actionCost" (one of ${ACTION_COSTS.join(', ')})`);
+  if (!oneOf(SOURCES, card.source))
+    err(`missing or invalid "source" (one of ${SOURCES.join(', ')})`);
+  if (typeof card.concentration !== 'boolean')
+    err('missing required field "concentration" (true/false)');
+  if (!isInt(card.level) || card.level < 0 || card.level > 20)
+    err('missing or invalid "level" (integer 0–20)');
+
+  if (!Array.isArray(card.classes)) err('missing required field "classes" (array, may be empty)');
+  else
+    for (const c of card.classes)
+      if (!oneOf(CLASS_IDS, c)) err(`unknown class "${String(c)}" in "classes"`);
+
+  if (!Array.isArray(card.tags) || card.tags.some((t) => !isNonEmptyString(t)))
+    err('missing required field "tags" (array of strings, may be empty)');
+  else if (card.source === 'SRD 5.1 (2014)' && !card.tags.includes('2014'))
+    err('SRD 5.1 (2014) cards must carry the "2014" tag');
+  else if (card.source !== 'SRD 5.1 (2014)' && card.tags.includes('2014'))
+    err('only SRD 5.1 (2014) cards may carry the "2014" tag');
+
+  if (isNonEmptyString(card.summary) && card.summary.length > MAX_SUMMARY_LENGTH)
+    err(`"summary" is ${card.summary.length} characters (max ${MAX_SUMMARY_LENGTH})`);
+
+  if (card.uses !== undefined) validateUses(card.uses, err);
+
+  if (card.category === 'spell' || card.type === 'spell') {
+    const enumsValid = oneOf(CATEGORIES, card.category) && oneOf(CARD_TYPES, card.type);
+    if (enumsValid && (card.category !== 'spell' || card.type !== 'spell'))
+      err('spells need both category "spell" and type "spell"');
+    if (isInt(card.level) && card.level > 9) err('spell "level" must be 0–9');
+    if (!isNonEmptyString(card.castingTime)) err('spells need "castingTime"');
+    if (!isNonEmptyString(card.range)) err('spells need "range"');
+    if (!isNonEmptyString(card.duration)) err('spells need "duration"');
+    const spell = card.spell;
+    if (!isObj(spell)) err('spells need a "spell" block');
+    else {
+      if (!oneOf(SPELL_SCHOOLS, spell.school)) err('"spell.school" is missing or invalid');
+      if (typeof spell.ritual !== 'boolean') err('"spell.ritual" must be true/false');
+      const comps = spell.components;
+      if (!Array.isArray(comps) || comps.length === 0 || comps.some((c) => !oneOf(['V', 'S', 'M'], c)))
+        err('"spell.components" must be a non-empty list of V, S, M');
+      else if (comps.includes('M') !== isNonEmptyString(spell.material))
+        err('"spell.material" must be set exactly when components include M');
+    }
+  } else if (card.spell !== undefined) {
+    err('only spells may have a "spell" block');
+  }
+
+  if (card.grantedBy !== undefined) {
+    const kinds = ['class', 'subclass', 'species', 'background', 'feat'];
+    if (!Array.isArray(card.grantedBy)) err('"grantedBy" must be an array');
+    else
+      for (const g of card.grantedBy)
+        if (!isObj(g) || !oneOf(kinds, g.kind) || !isNonEmptyString(g.id) ||
+          (g.level !== undefined && (!isInt(g.level) || g.level < 1 || g.level > 20)))
+          err('"grantedBy" entries need kind, id and an optional level 1–20');
+  }
+  return errors;
+}
+
+/** Validates a whole data file: shape, every card, unique ids and cross-references. */
+export function validateCardFile(data: unknown): string[] {
+  if (!isObj(data)) return ['data file must be a JSON object'];
+  const errors: string[] = [];
+  if (data.schemaVersion !== SCHEMA_VERSION)
+    errors.push(`"schemaVersion" must be ${SCHEMA_VERSION}`);
+  if (!Array.isArray(data.attribution) || data.attribution.length === 0 ||
+    data.attribution.some((a) => !isNonEmptyString(a)))
+    errors.push('"attribution" must be a non-empty list of strings');
+  if (!Array.isArray(data.cards)) return [...errors, '"cards" must be an array'];
+
+  const ids = new Set<string>();
+  for (const card of data.cards) {
+    errors.push(...validateCard(card));
+    if (isObj(card) && isNonEmptyString(card.id)) {
+      if (ids.has(card.id)) errors.push(`${card.id}: duplicate id`);
+      ids.add(card.id);
+    }
+  }
+  for (const card of data.cards)
+    if (isObj(card) && isNonEmptyString(card.replacedBy) && !ids.has(card.replacedBy))
+      errors.push(`${String(card.id)}: "replacedBy" points to unknown id "${card.replacedBy}"`);
+  return errors;
+}

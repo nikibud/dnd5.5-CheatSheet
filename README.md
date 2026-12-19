@@ -5,7 +5,8 @@ Every ability your character has will show as an easy-to-read card. Nothing leav
 
 **Live app:** https://nikibud.github.io/dnd5.5-CheatSheet/
 
-Status: app shell only (Home, Library and New character placeholders, About). See
+Status: app shell (Home, Library and New character placeholders, About) plus the rules data
+for all SRD 5.2 spells ([card schema](docs/card-schema.md)). See
 [`ideas/dnd-cheatsheet.md`](ideas/dnd-cheatsheet.md) for the full plan and the
 [issues](https://github.com/nikibud/dnd5.5-CheatSheet/issues) for progress.
 
@@ -33,7 +34,7 @@ the next time you open the app.
 
 ## Run locally
 
-Needs Node.js 20.19+ (22 LTS recommended).
+Needs Node.js 22.18+ (the data scripts are TypeScript run by Node directly).
 
 ```sh
 npm install
@@ -51,6 +52,19 @@ tick **Offline** and reload.
 To try it on a phone on the same Wi-Fi: `npm run build && npm run preview -- --host`, then open
 the printed network URL. (Service workers need HTTPS except on `localhost`, so offline mode only
 works from the GitHub Pages URL or localhost.)
+
+### Rules data
+
+Cards are stored as JSON in `public/data/`. The service worker precaches these files, so they
+work offline. The card format is described in [`docs/card-schema.md`](docs/card-schema.md).
+
+```sh
+npm run data:validate   # check every public/data/*.json against the card schema
+npm run data:spells     # rebuild public/data/spells.json from the pinned SRD sources
+```
+
+Plain-English summaries are edited by hand in `data/summaries/spells.json`. Run
+`npm run data:spells` after changing them.
 
 ### End-to-end check and screenshots
 

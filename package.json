@@ -12,10 +12,12 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "icons": "node scripts/generate-icons.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "data:spells": "node scripts/build-spells.ts",
+    "data:validate": "node scripts/validate-data.ts"
   },
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.18"
   },
   "dependencies": {
     "preact": "^11.3.0"

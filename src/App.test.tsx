@@ -46,6 +46,9 @@ describe('App shell', () => {
     expect(
       screen.getAllByRole('link', { name: /creativecommons\.org\/licenses\/by\/4\.0\/legalcode/ }),
     ).toHaveLength(2);
+    expect(text).toContain('Cards taken from SRD 5.1 are tagged “2014”');
+    expect(text).toContain('plain-English summary is new text written for this app');
+    expect(text).toContain('5e-bits/5e-srd-api');
   });
 });
 
