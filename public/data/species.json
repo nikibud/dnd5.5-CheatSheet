@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "attribution": [
+  "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "Changes: text reformatted into cards; \"summary\" fields are new plain-English text written for this app. Cards tagged \"2014\" come from SRD 5.1.",
+  "Rules data prepared from open5e/open5e-api (MIT License, Copyright (c) 2018 Ean Moody) and 5e-bits/5e-srd-api (MIT License, Copyright (c) 2018-2020 Adrian Padua, Christopher Ward), cross-checked against each other."
+ ],
+ "cards": [
+  {
+   "id": "species-dragonborn-draconic-ancestry",
+   "category": "species-trait",
+   "name": "Draconic Ancestry",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Pick a dragon color (Black, Blue, Gold, Red…). It sets the damage type of your Breath Weapon and of your Damage Resistance.",
+   "fullText": "Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and Damage Resistance traits as well as your appearance.\n\n**Draconic Ancestors**\n\n| Dragon | Damage Type |\n| --- | --- |\n| Black | Acid |\n| Blue | Lightning |\n| Brass | Fire |\n| Bronze | Lightning |\n| Copper | Acid |\n| Gold | Fire |\n| Green | Poison |\n| Red | Fire |\n| Silver | Cold |\n| White | Cold |",
+   "source": "SRD 5.2",
+   "tags": [
+    "dragonborn"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dragonborn"
+    }
+   ]
+  },
+  {
+   "id": "species-dragonborn-breath-weapon",
+   "category": "species-trait",
+   "name": "Breath Weapon",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Swap one attack of your Attack action for a 15-foot cone or 30-foot line of energy: 1d10 damage (Dexterity save for half), growing at levels 5, 11 and 17.",
+   "fullText": "When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10).\n\nYou can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dragonborn"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dragonborn"
+    }
+   ],
+   "uses": {
+    "max": "proficiency-bonus",
+    "recharge": "long-rest",
+    "label": "Breath Weapon"
+   }
+  },
+  {
+   "id": "species-dragonborn-damage-resistance",
+   "category": "species-trait",
+   "name": "Damage Resistance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You resist the damage type of your Draconic Ancestry.",
+   "fullText": "You have Resistance to the damage type determined by your Draconic Ancestry trait.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dragonborn"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dragonborn"
+    }
+   ]
+  },
+  {
+   "id": "species-dragonborn-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 60 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You have Darkvision with a range of 60 feet",
+   "source": "SRD 5.2",
+   "tags": [
+    "dragonborn"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dragonborn"
+    }
+   ]
+  },
+  {
+   "id": "species-dragonborn-draconic-flight",
+   "category": "species-trait",
+   "name": "Draconic Flight",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "duration": "10 minutes",
+   "concentration": false,
+   "classes": [],
+   "level": 5,
+   "summary": "From character level 5, Bonus Action: grow spectral wings and fly at your Speed for 10 minutes. Once per Long Rest.",
+   "fullText": "When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can't use it again until you finish a Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dragonborn"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dragonborn"
+    }
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   }
+  },
+  {
+   "id": "species-dwarf-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 120 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You have Darkvision with a range of 120 feet.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dwarf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dwarf"
+    }
+   ]
+  },
+  {
+   "id": "species-dwarf-dwarven-resilience",
+   "category": "species-trait",
+   "name": "Dwarven Resilience",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You resist Poison damage and have Advantage on saves against being Poisoned.",
+   "fullText": "You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dwarf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dwarf"
+    }
+   ]
+  },
+  {
+   "id": "species-dwarf-dwarven-toughness",
+   "category": "species-trait",
+   "name": "Dwarven Toughness",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Your Hit Point maximum goes up by 1 for every level you have.",
+   "fullText": "Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dwarf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dwarf"
+    }
+   ]
+  },
+  {
+   "id": "species-dwarf-stonecunning",
+   "category": "species-trait",
+   "name": "Stonecunning",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "duration": "10 minutes",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Bonus Action: sense vibrations (Tremorsense 60 feet) through stone for 10 minutes. Uses equal your Proficiency Bonus per Long Rest.",
+   "fullText": "As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "dwarf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "dwarf"
+    }
+   ],
+   "uses": {
+    "max": "proficiency-bonus",
+    "recharge": "long-rest"
+   }
+  },
+  {
+   "id": "species-elf-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 60 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You have Darkvision with a range of 60 feet.",
+   "source": "SRD 5.2",
+   "tags": [
+    "elf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "elf"
+    }
+   ]
+  },
+  {
+   "id": "species-elf-elven-lineage",
+   "category": "species-trait",
+   "name": "Elven Lineage",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Choose Drow, High Elf or Wood Elf for a cantrip and a bonus (longer Darkvision, swappable cantrip or faster Speed), plus a free spell at levels 3 and 5.",
+   "fullText": "You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\n**Elven Lineages**\n\n| Lineage | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Drow | The range of your Darkvision increases to 120 feet. You also know the Dancing Lights cantrip. | Faerie Fire | Darkness |\n| High Elf | You know the Prestidigitation cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Wizard spell list. | Detect Magic | Misty Step |\n| Wood Elf | Your Speed increases to 35 feet. You also know the Druidcraft cantrip. | Longstrider | Pass without Trace |\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).",
+   "source": "SRD 5.2",
+   "tags": [
+    "elf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "elf"
+    }
+   ]
+  },
+  {
+   "id": "species-elf-fey-ancestry",
+   "category": "species-trait",
+   "name": "Fey Ancestry",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You have Advantage on saves to avoid or end the Charmed condition.",
+   "fullText": "You have Advantage on saving throws you make to avoid or end the Charmed condition.",
+   "source": "SRD 5.2",
+   "tags": [
+    "elf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "elf"
+    }
+   ]
+  },
+  {
+   "id": "species-elf-keen-senses",
+   "category": "species-trait",
+   "name": "Keen Senses",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Gain proficiency in Insight, Perception or Survival.",
+   "fullText": "You have proficiency in the Insight, Perception, or Survival skill.",
+   "source": "SRD 5.2",
+   "tags": [
+    "elf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "elf"
+    }
+   ]
+  },
+  {
+   "id": "species-elf-trance",
+   "category": "species-trait",
+   "name": "Trance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You don't sleep and magic can't put you to sleep. You finish a Long Rest in 4 hours of meditation.",
+   "fullText": "You don't need to sleep, and magic can't put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness.",
+   "source": "SRD 5.2",
+   "tags": [
+    "elf"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "elf"
+    }
+   ]
+  },
+  {
+   "id": "species-gnome-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 60 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You have Darkvision with a range of 60 feet.",
+   "source": "SRD 5.2",
+   "tags": [
+    "gnome"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "gnome"
+    }
+   ]
+  },
+  {
+   "id": "species-gnome-gnomish-cunning",
+   "category": "species-trait",
+   "name": "Gnomish Cunning",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You have Advantage on Intelligence, Wisdom and Charisma saving throws.",
+   "fullText": "You have Advantage on Intelligence, Wisdom, and Charisma saving throws.",
+   "source": "SRD 5.2",
+   "tags": [
+    "gnome"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "gnome"
+    }
+   ]
+  },
+  {
+   "id": "species-gnome-gnomish-lineage",
+   "category": "species-trait",
+   "name": "Gnomish Lineage",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Choose Forest Gnome (Minor Illusion and free Speak with Animals) or Rock Gnome (Mending, Prestidigitation and tiny clockwork devices).",
+   "fullText": "You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):\n\n**Forest Gnome.** You know the _Minor Illusion_ cantrip. You also always have the _Speak with Animals_ spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.\n\n**Rock Gnome.** You know the _Mending_ and _Prestidigitation_ cantrips. In addition, you can spend 10 minutes casting _Prestidigitation_ to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from _Prestidigitation_; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell's ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn't do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action.",
+   "source": "SRD 5.2",
+   "tags": [
+    "gnome"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "gnome"
+    }
+   ]
+  },
+  {
+   "id": "species-goliath-giant-ancestry",
+   "category": "species-trait",
+   "name": "Giant Ancestry",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Pick a giant boon such as Cloud's Jaunt (teleport), Fire's Burn (extra fire damage) or Stone's Endurance (reduce damage). Uses equal your Proficiency Bonus per Long Rest.",
+   "fullText": "You are descended from Giants. Choose one of the following benefits—a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest:\n\n- **Cloud's Jaunt (Cloud Giant)**. As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.\n- **Fire's Burn (Fire Giant)**. When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.\n- **Frost's Chill (Frost Giant)**. When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.\n- **Hill's Tumble (Hill Giant)**. When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.\n- **Stone's Endurance (Stone Giant)**. When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total.\n- **Storm's Thunder (Storm Giant)**. When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.",
+   "source": "SRD 5.2",
+   "tags": [
+    "goliath"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "goliath"
+    }
+   ],
+   "uses": {
+    "max": "proficiency-bonus",
+    "recharge": "long-rest"
+   }
+  },
+  {
+   "id": "species-goliath-large-form",
+   "category": "species-trait",
+   "name": "Large Form",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "duration": "10 minutes",
+   "concentration": false,
+   "classes": [],
+   "level": 5,
+   "summary": "From character level 5, Bonus Action: become Large for 10 minutes, with Advantage on Strength checks and +10 feet Speed. Once per Long Rest.",
+   "fullText": "Starting at character level 5, you can change your size to Large as a Bonus Action if you're in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can't use it again until you finish a Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "goliath"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "goliath"
+    }
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   }
+  },
+  {
+   "id": "species-goliath-powerful-build",
+   "category": "species-trait",
+   "name": "Powerful Build",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Advantage on checks to escape a grapple, and you carry as much as a creature one size larger.",
+   "fullText": "You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity.",
+   "source": "SRD 5.2",
+   "tags": [
+    "goliath"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "goliath"
+    }
+   ]
+  },
+  {
+   "id": "species-halfling-brave",
+   "category": "species-trait",
+   "name": "Brave",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You have Advantage on saves to avoid or end the Frightened condition.",
+   "fullText": "You have Advantage on saving throws you make to avoid or end the Frightened condition.",
+   "source": "SRD 5.2",
+   "tags": [
+    "halfling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "halfling"
+    }
+   ]
+  },
+  {
+   "id": "species-halfling-halfling-nimbleness",
+   "category": "species-trait",
+   "name": "Halfling Nimbleness",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can move through the space of any creature larger than you (but not stop there).",
+   "fullText": "You can move through the space of any creature that is a size larger than you, but you can't stop in the same space.",
+   "source": "SRD 5.2",
+   "tags": [
+    "halfling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "halfling"
+    }
+   ]
+  },
+  {
+   "id": "species-halfling-luck",
+   "category": "species-trait",
+   "name": "Luck",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "When you roll a 1 on a d20 Test (attack, check or save), reroll it and use the new roll.",
+   "fullText": "When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.",
+   "source": "SRD 5.2",
+   "tags": [
+    "halfling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "halfling"
+    }
+   ]
+  },
+  {
+   "id": "species-halfling-naturally-stealthy",
+   "category": "species-trait",
+   "name": "Naturally Stealthy",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can try to Hide even when only a bigger creature is covering you.",
+   "fullText": "You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you.",
+   "source": "SRD 5.2",
+   "tags": [
+    "halfling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "halfling"
+    }
+   ]
+  },
+  {
+   "id": "species-human-resourceful",
+   "category": "species-trait",
+   "name": "Resourceful",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You gain Heroic Inspiration every time you finish a Long Rest.",
+   "fullText": "You gain Heroic Inspiration whenever you finish a Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "human"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "human"
+    }
+   ]
+  },
+  {
+   "id": "species-human-skillful",
+   "category": "species-trait",
+   "name": "Skillful",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Gain proficiency in one skill of your choice.",
+   "fullText": "You gain proficiency in one skill of your choice.",
+   "source": "SRD 5.2",
+   "tags": [
+    "human"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "human"
+    }
+   ]
+  },
+  {
+   "id": "species-human-versatile",
+   "category": "species-trait",
+   "name": "Versatile",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Gain an Origin feat of your choice (Skilled is suggested).",
+   "fullText": "You gain an Origin feat of your choice (see \"Feats\"). Skilled is recommended.",
+   "source": "SRD 5.2",
+   "tags": [
+    "human"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "human"
+    }
+   ]
+  },
+  {
+   "id": "species-orc-adrenaline-rush",
+   "category": "species-trait",
+   "name": "Adrenaline Rush",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Dash as a Bonus Action and gain Temporary Hit Points equal to your Proficiency Bonus. Uses equal your Proficiency Bonus per Short or Long Rest.",
+   "fullText": "You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "orc"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "orc"
+    }
+   ],
+   "uses": {
+    "max": "proficiency-bonus",
+    "recharge": "short-rest"
+   }
+  },
+  {
+   "id": "species-orc-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 120 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You have Darkvision with a range of 120 feet.",
+   "source": "SRD 5.2",
+   "tags": [
+    "orc"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "orc"
+    }
+   ]
+  },
+  {
+   "id": "species-orc-relentless-endurance",
+   "category": "species-trait",
+   "name": "Relentless Endurance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Once per Long Rest, when you drop to 0 Hit Points without dying, you drop to 1 instead.",
+   "fullText": "When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can't do so again until you finish a Long Rest.",
+   "source": "SRD 5.2",
+   "tags": [
+    "orc"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "orc"
+    }
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   }
+  },
+  {
+   "id": "species-tiefling-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 60 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You have Darkvision with a range of 60 feet.",
+   "source": "SRD 5.2",
+   "tags": [
+    "tiefling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "tiefling"
+    }
+   ]
+  },
+  {
+   "id": "species-tiefling-fiendish-legacy",
+   "category": "species-trait",
+   "name": "Fiendish Legacy",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Choose Abyssal, Chthonic or Infernal for a resistance and a cantrip, plus a free spell at levels 3 and 5.",
+   "fullText": "You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).\n\n**Table: Fiendish Legacies**\n\n| Legacy | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Abyssal | You have Resistance to Poison damage. You also know the Poison Spray cantrip. | Ray of Sickness | Hold Person |\n| Chthonic | You have Resistance to Necrotic damage. You also know the Chill Touch cantrip. | False Life | Ray of Enfeeblement |\n| Infernal | You have Resistance to Fire damage. You also know the Fire Bolt cantrip. | Hellish Rebuke | Darkness |",
+   "source": "SRD 5.2",
+   "tags": [
+    "tiefling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "tiefling"
+    }
+   ]
+  },
+  {
+   "id": "species-tiefling-otherworldly-presence",
+   "category": "species-trait",
+   "name": "Otherworldly Presence",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You know the Thaumaturgy cantrip, cast with your Fiendish Legacy spellcasting ability.",
+   "fullText": "You know the _Thaumaturgy_ cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait.",
+   "source": "SRD 5.2",
+   "tags": [
+    "tiefling"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "tiefling"
+    }
+   ]
+  },
+  {
+   "id": "species-half-elf-darkvision-2014",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Elf: you can see in darkness out to 60 feet as if it were dim light (in shades of gray).",
+   "fullText": "Thanks to your elf blood, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-elf-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-elf-2014"
+    }
+   ]
+  },
+  {
+   "id": "species-half-elf-fey-ancestry-2014",
+   "category": "species-trait",
+   "name": "Fey Ancestry",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Elf: Advantage on saves against being Charmed, and magic can't put you to sleep.",
+   "fullText": "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-elf-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-elf-2014"
+    }
+   ]
+  },
+  {
+   "id": "species-half-elf-skill-versatility-2014",
+   "category": "species-trait",
+   "name": "Skill Versatility",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Elf: gain proficiency in two skills of your choice.",
+   "fullText": "You gain proficiency in two skills of your choice.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-elf-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-elf-2014"
+    }
+   ]
+  },
+  {
+   "id": "species-half-orc-darkvision-2014",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Orc: you can see in darkness out to 60 feet as if it were dim light (in shades of gray).",
+   "fullText": "Thanks to your orc blood, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-orc-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-orc-2014"
+    }
+   ]
+  },
+  {
+   "id": "species-half-orc-savage-attacks-2014",
+   "category": "species-trait",
+   "name": "Savage Attacks",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Orc: on a melee weapon Critical Hit, roll one of the weapon's damage dice one more time and add it.",
+   "fullText": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-orc-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-orc-2014"
+    }
+   ]
+  },
+  {
+   "id": "species-half-orc-relentless-endurance-2014",
+   "category": "species-trait",
+   "name": "Relentless Endurance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Orc: once per Long Rest, when you drop to 0 Hit Points without dying, you drop to 1 instead.",
+   "fullText": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-orc-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-orc-2014"
+    }
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   }
+  },
+  {
+   "id": "species-half-orc-menacing-2014",
+   "category": "species-trait",
+   "name": "Menacing",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "2014 Half-Orc: gain proficiency in the Intimidation skill.",
+   "fullText": "You gain proficiency in the Intimidation skill.",
+   "source": "SRD 5.1 (2014)",
+   "tags": [
+    "2014",
+    "half-orc-2014",
+    "hidden-by-default"
+   ],
+   "grantedBy": [
+    {
+     "kind": "species",
+     "id": "half-orc-2014"
+    }
+   ]
+  }
+ ]
+}

@@ -4,9 +4,18 @@
 
 import type { Card, CardFile } from './cardSchema.ts';
 import { SCHEMA_VERSION } from './cardSchema.ts';
+import type { RulesFile } from './rulesSchema.ts';
 
-export const DATA_FILES = { spells: 'data/spells.json' } as const;
+/** Card files (public/data/). rules.json is not a card file; load it with loadRules(). */
+export const DATA_FILES = {
+  spells: 'data/spells.json',
+  classFeatures: 'data/class-features.json',
+  species: 'data/species.json',
+  backgrounds: 'data/backgrounds.json',
+  feats: 'data/feats.json',
+} as const;
 export type DataSet = keyof typeof DATA_FILES;
+export const RULES_FILE = 'data/rules.json';
 
 const cache = new Map<DataSet, Promise<Card[]>>();
 
@@ -36,7 +45,27 @@ export function loadCards(set: DataSet, fetchFn: typeof fetch = fetch): Promise<
   return pending;
 }
 
+let rulesCache: Promise<RulesFile> | undefined;
+
+/** The rules catalogue (classes with level tables, subclasses, species, backgrounds); cached. */
+export function loadRules(fetchFn: typeof fetch = fetch, base: string = import.meta.env.BASE_URL): Promise<RulesFile> {
+  if (!rulesCache) {
+    const url = `${base.endsWith('/') ? base : `${base}/`}${RULES_FILE}`;
+    const pending = fetchFn(url).then(async (res) => {
+      if (!res.ok) throw new Error(`Could not load ${RULES_FILE} (HTTP ${res.status})`);
+      const file = (await res.json()) as RulesFile;
+      if (file.schemaVersion !== SCHEMA_VERSION || !Array.isArray(file.classes))
+        throw new Error(`${RULES_FILE} has an unsupported format`);
+      return file;
+    });
+    pending.catch(() => (rulesCache = undefined));
+    rulesCache = pending;
+  }
+  return rulesCache;
+}
+
 /** For tests. */
 export function clearCardCache() {
   cache.clear();
+  rulesCache = undefined;
 }

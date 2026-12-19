@@ -1,0 +1,19 @@
+$ npm run data:validate
+✓ backgrounds.json: 4 cards valid (4 SRD 5.2)
+✓ class-features.json: 290 cards valid (276 SRD 5.2, 14 SRD 5.1 (2014))
+✓ feats.json: 19 cards valid (17 SRD 5.2, 2 SRD 5.1 (2014))
+✓ rules.json: 12 classes, 12 subclasses, 11 species, 4 backgrounds valid
+✓ species.json: 40 cards valid (33 SRD 5.2, 7 SRD 5.1 (2014))
+✓ spells.json: 341 cards valid (339 SRD 5.2, 2 SRD 5.1 (2014))
+
+$ npm run data:rules -- --check
+class-features: 290 cards (276 SRD 5.2, 14 SRD 5.1 (2014))
+species: 40 cards (33 SRD 5.2, 7 SRD 5.1 (2014))
+backgrounds: 4 cards (4 SRD 5.2, 0 SRD 5.1 (2014))
+feats: 19 cards (17 SRD 5.2, 2 SRD 5.1 (2014))
+rules: 12 classes, 12 subclasses, 11 species, 4 backgrounds
+Rules data files are up to date.
+
+$ npm run data:spells -- --check
+Spells: 339 from SRD 5.2, 2 from SRD 5.1 (2014), 341 cards.
+public/data/spells.json is up to date.

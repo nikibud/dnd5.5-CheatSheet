@@ -25,6 +25,21 @@ describe('npm run data:validate', () => {
     const { code, out } = run();
     expect(code).toBe(0);
     expect(out).toContain('✓ spells.json: 341 cards valid (339 SRD 5.2, 2 SRD 5.1 (2014))');
+    expect(out).toContain('✓ class-features.json: 290 cards valid (276 SRD 5.2, 14 SRD 5.1 (2014))');
+    expect(out).toContain('✓ rules.json: 12 classes, 12 subclasses, 11 species, 4 backgrounds valid');
+  });
+
+  it('fails when a rules file points to a card that does not exist', () => {
+    const rulesPath = fileURLToPath(new URL('../public/data/rules.json', import.meta.url));
+    const data = JSON.parse(readFileSync(rulesPath, 'utf8'));
+    data.classes[3].levels[1].features.push('feature-druid-nope');
+    const dir = mkdtempSync(join(tmpdir(), 'cards-'));
+    const broken = join(dir, 'rules.json');
+    writeFileSync(broken, JSON.stringify(data));
+    const { code, out } = run(broken);
+    expect(code).toBe(1);
+    expect(out).toContain('✗ rules.json: 1 problem(s)');
+    expect(out).toContain('class druid level 2: unknown card "feature-druid-nope"');
   });
 
   it('fails with a clear message when a required field is missing', () => {

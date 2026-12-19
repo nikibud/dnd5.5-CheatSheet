@@ -90,6 +90,21 @@ export interface Uses {
   recharge: Recharge;
   /** Some long-rest features regain only some uses on a Short Rest (e.g. 2024 Wild Shape: 1). */
   regainOnShortRest?: number;
+  /**
+   * From this class level on, a Short Rest restores every use, as if recharge were "short-rest"
+   * (e.g. Bardic Inspiration once the Bard has Font of Inspiration at level 5).
+   */
+  shortRestFromLevel?: number;
+  /** What one use is called on the counter, e.g. "Focus Points", "Rages", "Hit Points". */
+  label?: string;
+}
+
+/** A use of this card spends points from another card's pool (e.g. Flurry of Blows → Focus). */
+export interface Spend {
+  /** Id of the card whose `uses` pay for this one, e.g. "feature-monk-monks-focus". */
+  card: string;
+  /** How many uses/points one activation costs. */
+  amount: number;
 }
 
 export interface SpellInfo {
@@ -100,7 +115,7 @@ export interface SpellInfo {
   material?: string;
 }
 
-/** Reserved for #3: which choice gives a character this card. */
+/** Which choice gives a character this card. */
 export interface GrantedBy {
   kind: 'class' | 'subclass' | 'species' | 'background' | 'feat';
   /** e.g. "druid", "druid-circle-of-the-land". */
@@ -138,6 +153,16 @@ export interface Card {
   /** Id of the 2024 card that replaces this older one (lets the UI hide or label it). */
   replacedBy?: string;
   grantedBy?: GrantedBy[];
+  /** Resource pools this card spends from when used (see Spend). */
+  spends?: Spend[];
+  /**
+   * Set on option cards: the id of the feature that lets you pick this option, e.g. an Eldritch
+   * Invocation → "feature-warlock-eldritch-invocations", a Fighting Style feat → the Fighting
+   * Style features.
+   */
+  optionOf?: string[];
+  /** Prerequisite text for options and feats, e.g. "Level 5+ Warlock". */
+  prerequisite?: string;
 }
 
 /** One JSON data file (e.g. public/data/spells.json). */

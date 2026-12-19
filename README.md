@@ -6,7 +6,8 @@ Every ability your character has will show as an easy-to-read card. Nothing leav
 **Live app:** https://nikibud.github.io/dnd5.5-CheatSheet/
 
 Status: app shell (Home, Library and New character placeholders, About) plus the rules data
-for all SRD 5.2 spells ([card schema](docs/card-schema.md)). See
+for all SRD 5.2 spells, class and subclass features (levels 1–20, with level tables), species,
+backgrounds and feats ([card schema](docs/card-schema.md)). See
 [`ideas/dnd-cheatsheet.md`](ideas/dnd-cheatsheet.md) for the full plan and the
 [issues](https://github.com/nikibud/dnd5.5-CheatSheet/issues) for progress.
 
@@ -65,10 +66,13 @@ work offline. The card format is described in [`docs/card-schema.md`](docs/card-
 ```sh
 npm run data:validate   # check every public/data/*.json against the card schema
 npm run data:spells     # rebuild public/data/spells.json from the pinned SRD sources
+npm run data:rules      # rebuild class-features/species/backgrounds/feats/rules.json
+npm run data:show -- druid 1-5   # print a class's level table and the cards it gains
 ```
 
-Plain-English summaries are edited by hand in `data/summaries/spells.json`. Run
-`npm run data:spells` after changing them.
+Plain-English summaries are edited by hand in `data/summaries/*.json`; action types, uses and
+costs of class features in `data/card-meta.json`. Run `npm run data:spells` or
+`npm run data:rules` after changing them.
 
 ### End-to-end check and screenshots
 

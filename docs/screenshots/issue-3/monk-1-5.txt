@@ -1,0 +1,27 @@
+$ npm run data:show -- monk 1-5 warrior-of-the-open-hand
+Monk (d8, saves STR/DEX)
+
+Level 1: PB +2 · Martial Arts 1d6
+  • Martial Arts (bonus-action)
+  • Unarmored Defense (passive)
+
+Level 2: PB +2 · Martial Arts 1d6 · Focus Points 2 · Unarmored Movement (feet) 10
+  • Monk's Focus (passive) [2 Focus Points, Short/Long Rest]
+  • Flurry of Blows (bonus-action) [spends 1 from Monk's Focus]
+  • Patient Defense (bonus-action) [spends 1 from Monk's Focus]
+  • Step of the Wind (bonus-action) [spends 1 from Monk's Focus]
+  • Unarmored Movement (passive)
+  • Uncanny Metabolism (passive) [1 use, Long Rest]
+
+Level 3: PB +2 · Martial Arts 1d6 · Focus Points 3 · Unarmored Movement (feet) 10
+  • Monk Subclass (passive)
+  • Deflect Attacks (reaction)
+  • Open Hand Technique (passive, subclass)
+
+Level 4: PB +2 · Martial Arts 1d6 · Focus Points 4 · Unarmored Movement (feet) 10
+  • Ability Score Improvement (passive)
+  • Slow Fall (reaction)
+
+Level 5: PB +3 · Martial Arts 1d8 · Focus Points 5 · Unarmored Movement (feet) 10
+  • Extra Attack (passive)
+  • Stunning Strike (passive) [spends 1 from Monk's Focus]
