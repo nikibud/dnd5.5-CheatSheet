@@ -32,7 +32,7 @@ After that the app opens in airplane mode. New versions download in the backgrou
 the next time you open the app.
 
 > iOS can delete a web app’s saved data if the app is not used for a long time. Once characters
-> exist, use Export to keep a backup.
+> exist, use **Export character** (character page) to keep a backup file and **Import character** (Home) to restore it.
 
 ## Run locally
 

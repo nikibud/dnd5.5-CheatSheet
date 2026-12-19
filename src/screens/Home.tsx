@@ -1,10 +1,14 @@
 import { href } from '../router';
 import { useOfflineReady, useOnline } from '../offline';
+import { useState } from 'preact/hooks';
 import { CharacterList } from '../character/CharacterList';
+import { ImportCharacter } from '../character/Backup';
 
 export function Home() {
   const offline = useOfflineReady();
   const online = useOnline();
+  // Bumped after an import so the list reloads.
+  const [listVersion, setListVersion] = useState(0);
   return (
     <section class="screen home">
       <header class="home-header">
@@ -29,10 +33,11 @@ export function Home() {
           </span>
         </a>
       </nav>
+      <ImportCharacter onImported={() => setListVersion((v) => v + 1)} />
 
       <section class="panel" aria-labelledby="chars-heading">
         <h2 id="chars-heading">Your characters</h2>
-        <CharacterList />
+        <CharacterList key={listVersion} />
       </section>
 
       <footer class="home-footer">

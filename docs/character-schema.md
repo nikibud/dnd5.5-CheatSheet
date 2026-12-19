@@ -18,7 +18,7 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
 ### Keeping the data
 
 - After every save the app calls `navigator.storage.persist()` (`requestPersistentStorage()`). Chrome and Safari decide silently (an installed Home Screen app is favoured); Firefox may ask. A persistent origin is not evicted under storage pressure, and WebKit also skips it when it clears data of sites not used for a while.
-- Browsers can still lose the data (the player clears site data, private browsing ends, the phone is reset). The saved screen tells the player to export a backup. Export/import is #13.
+- Browsers can still lose the data (the player clears site data, private browsing ends, the phone is reset). The saved screen tells the player to export a backup and has the Export button (see [Export file](#export-file-13)).
 - If IndexedDB can't be opened (some private modes, very old browsers) the app shows a plain message (`StorageUnavailableError`) instead of failing silently.
 
 ## Record, `schemaVersion: 1`
@@ -74,6 +74,35 @@ All ids are card ids from `public/data/*.json` or ids from `rules.json` (see [ca
 - `features` is a **snapshot** of every non-spell card the character has: class and subclass features up to the level (`featuresUpTo`), species traits, background, origin feat(s) and chosen options, in the order gained. A rules-data update never changes a saved character silently; Level Up (#10) rebuilds the list and appends to `levelHistory`.
 - Numbers that come from the class table (Focus Points, Wild Shape uses, spell slots) are **not stored**: they are read from `rules.json` for the character's level, so they can't go out of step. Only *spent* amounts go in `resources` (#9).
 - Export (#13) writes this record as JSON, with `schemaVersion`. A new format bumps `schemaVersion` and adds a step to `migrate()` in `schema.ts`; a record from a newer app is refused instead of being damaged.
+
+## Export file (#13)
+
+Code: [`src/character/exportImport.ts`](../src/character/exportImport.ts) (format, checks, saving the file), [`Backup.tsx`](../src/character/Backup.tsx) (buttons and dialogs), `saveImportedCharacter()` in `store.ts`.
+
+One character per file, named `<Name>.dnd55.json`:
+
+```jsonc
+{
+  "format": "dnd55-character",   // anything else is refused
+  "formatVersion": 1,            // of this wrapper; a newer one is refused with "update the app"
+  "exportedAt": "2026-12-19T10:00:00.000Z",
+  "appVersion": "0.1.0",         // informational
+  "character": { /* the record above, unchanged, including schemaVersion and pin */ }
+}
+```
+
+**Export** (character page, and the screen after creating a character): the Web Share API with a `File` when `navigator.canShare({ files })` says yes. On iPhone this opens the share sheet (Save to Files, AirDrop, Mail…). Chrome on Android only shares some file types (images, PDF, text…, not JSON), so it, and desktop browsers, get a normal download through a Blob link (`<a download>`, supported on iOS since 13). Closing the share sheet does nothing; a refused share falls back to the download.
+
+**Import** (Home → Import character, `<input type="file" accept="application/json,.json">`). The file is untrusted:
+
+- Read only with `JSON.parse`, never evaluated. Files over 1 MB are refused before reading.
+- Every field is checked (types, class id, level 1–20, name rules, ids are text, inventory items, resources `spent ≥ 0`, custom cards pass `validateCard()`), then copied into a fresh object: unknown keys (and `__proto__`) are dropped, `nameKey` is recomputed.
+- `pin` is copied as-is when it is `null` or an object, so a locked character stays locked with the same PIN on the new phone. The importer doesn't look inside it.
+- A `schemaVersion` newer than this app's is refused ("update the app"); older ones go through `migrate()`.
+- Card ids the bundled data doesn't know are **kept** and listed as a warning after the import (a phone with a newer app may have them; the character page just skips cards it can't find).
+- Any problem: an error panel, and the database isn't touched.
+- Same name as a character on this phone (ignoring case and spaces): Import as new name (prefilled "Name (2)"), Replace (asks to confirm; deletes the old one in the same transaction), or Cancel.
+- The imported `id` is kept, unless another character on this phone already uses it (a renamed copy), then it gets a new one.
 
 ## Rules the wizard enforces
 
