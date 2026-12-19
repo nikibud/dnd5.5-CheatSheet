@@ -18,6 +18,8 @@ export function druid5Draft(name = 'Mira Thornbloom'): Draft {
       species: { 'species-elf-elven-lineage': 'Wood Elf' },
       abilityBoosts: { mode: 'two-one', bonuses: { wis: 2, con: 1 } },
       classOrders: { 'feature-druid-primal-order': 'Magician' },
+      // #10: the level 4 Ability Score Improvement pick.
+      classOptions: { 'feature-druid-ability-score-improvement@4': ['feat-ability-score-improvement'] },
     },
     spells: {
       // 3 + 1 (Magician) cantrips, 9 prepared spells of level 1–3.
@@ -53,6 +55,7 @@ export function monk5Draft(name = 'Kestrel'): Draft {
       ...base.choices,
       abilityBoosts: { mode: 'two-one', bonuses: { dex: 2, con: 1 } },
       speciesFeats: { 'species-human-versatile': 'feat-alert' },
+      classOptions: { 'feature-monk-ability-score-improvement@4': ['feat-ability-score-improvement'] },
     },
   };
 }

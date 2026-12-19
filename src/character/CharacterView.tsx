@@ -35,6 +35,7 @@ import {
 } from './characterTabs.ts';
 import { useCustomCards } from './CustomCards.tsx';
 import { useLiveRecord } from './useLiveRecord.ts';
+import { useLevelUp } from './LevelUp.tsx';
 import './character.css';
 
 export function CharacterView() {
@@ -116,6 +117,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const tracker = useTracker(record, data, update);
   const custom = useCustomCards({ record, onChange: update, onSaved: (c) => select(tabFor(c)) });
   // #11: the Inventory tab saves the list itself, then puts it in the live record (tab count, Export).
+  const levelUp = useLevelUp({ record, data, onChange: update });
   const setInventory = useCallback((inventory: CharacterRecord['inventory']) => update((r) => ({ ...r, inventory })), [update]);
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
@@ -184,9 +186,11 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   };
 
   if (custom.editor) return custom.editor;
+  if (levelUp.flow) return levelUp.flow;
   return (
     <div class="char-page">
       <CharacterHeader record={record} data={data} />
+      {levelUp.bar}
       <div class="char-tools">
         <button type="button" class="btn btn-secondary" onClick={props.onLock}>
           <span aria-hidden="true">🔒 </span>Lock

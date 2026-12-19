@@ -4,6 +4,7 @@
 // itself refuse a second character with the same name, even if two tabs save at once.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { migrate, normalizeName, type CharacterRecord } from './schema.ts';
+import type { LevelFields } from './levelUp.ts';
 
 export const DB_NAME = 'dnd55';
 export const DB_VERSION = 1;
@@ -221,5 +222,19 @@ export async function updateResources(id: string, resources: CharacterRecord['re
   const record = await tx.store.get(id);
   if (!record) throw new Error('This character is not on this phone.');
   await tx.store.put({ ...record, resources, updatedAt: new Date().toISOString() });
+  await tx.done;
+}
+
+/**
+ * #10: save a Level Up (or its undo): only the leveled fields (level, subclass, choices, spells,
+ * features, levelHistory, rulesVersion) are written, read-modify-write in one transaction, so
+ * spent uses, inventory or custom cards saved meanwhile are kept.
+ */
+export async function updateLevel(id: string, fields: LevelFields): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  await tx.store.put({ ...record, ...fields });
   await tx.done;
 }
