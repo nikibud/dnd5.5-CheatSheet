@@ -62,7 +62,8 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
   "pin": { "algorithm": "PBKDF2-SHA-256", "salt": "<base64, 16 random bytes>", "iterations": 100000, "hash": "<base64, 32 bytes>" }, // #7; null = saved before PINs
   "resources": {},         // #9: spent uses, e.g. { "feature-druid-wild-shape": { "spent": 1 }, "slots:1": { "spent": 2 } }
   "levelHistory": [        // #10: one entry per level reached
-    { "level": 3, "at": "2026-12-19T10:00:00.000Z", "gained": ["…"] }
+    { "level": 3, "at": "2026-12-19T10:00:00.000Z", "gained": ["…"] },
+    { "level": 4, "from": 3, "at": "…", "gained": ["…"], "undo": { "level": 3, "subclassId": "…", "rulesVersion": 1, "choices": {}, "spells": {}, "features": [] } }
   ],
   "inventory": [],         // #11: { id, name, quantity, notes, equipped }
   "customCards": []        // #12: full Card objects with source "Custom"
@@ -71,7 +72,7 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
 
 All ids are card ids from `public/data/*.json` or ids from `rules.json` (see [card-schema.md](card-schema.md)).
 
-- `features` is a **snapshot** of every non-spell card the character has: class and subclass features up to the level (`featuresUpTo`), species traits, background, origin feat(s) and chosen options, in the order gained. A rules-data update never changes a saved character silently; Level Up (#10) rebuilds the list and appends to `levelHistory`.
+- `features` is a **snapshot** of every non-spell card the character has: class and subclass features up to the level (`featuresUpTo`), species traits, background, origin feat(s) and chosen options, in the order gained. A rules-data update never changes a saved character silently; Level Up (#10) rebuilds the list and appends to `levelHistory`: `level` is the level reached, `from` the level before, `gained` the new card ids (features, picked feats/options and spells), and `undo` the leveled fields (level, subclass, choices, spells, features, rulesVersion) as they were, so "Undo last level up" restores them exactly. The entry written at creation has no `from`/`undo`. At an Ability Score Improvement level the pick is stored in `choices.classOptions["<asi card>@<level>"]` (the ASI feat or another feat); ability scores themselves aren't stored. Logic: [`src/character/levelUp.ts`](../src/character/levelUp.ts); saving: `updateLevel()` in `store.ts`.
 - Numbers that come from the class table (Focus Points, Wild Shape uses, spell slots) are **not stored**: they are read from `rules.json` for the character's level, so they can't go out of step. Only *spent* amounts go in `resources` (#9).
 - `resources` (#9): keys are card ids (the card whose `uses` make the pool, e.g. `feature-monk-monks-focus`), `slots:<level>` for spell slots and `pact-slots` for Warlock Pact Magic. A missing key means nothing spent. A spent count above the current maximum (after a level change) is read as "all spent". The only stored maximum is `max` on pools sized by an ability modifier (Bardic Inspiration = Charisma modifier): the record has no ability scores, so the player sets it, e.g. `{ "feature-bard-bardic-inspiration": { "spent": 1, "max": 3 } }`. Logic and 2024 recharge rules: [`src/character/resources.ts`](../src/character/resources.ts); saving: `updateResources()` in `store.ts`.
 - Export (#13) writes this record as JSON, with `schemaVersion`. A new format bumps `schemaVersion` and adds a step to `migrate()` in `schema.ts`; a record from a newer app is refused instead of being damaged.

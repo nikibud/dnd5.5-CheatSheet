@@ -146,8 +146,9 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** high
 - **Description:** Button raises level, adds new features, prompts for new choices (spells, subclass, etc.).
 - **Acceptance criteria:**
-  - [ ] Level 2 → 3 for any class prompts subclass choice if none chosen.
-  - [ ] New spell slots and resource maxima update automatically.
+  - [x] Level 2 → 3 for any class prompts subclass choice if none chosen. (#10)
+  - [x] New spell slots and resource maxima update automatically. (#10: numbers come from the class table; spent counts kept)
+  - [x] New spell picks respect the new level limits. (#10)
 - **Depends on:** F5, F8
 
 ### F10. Inventory list — #11
@@ -155,8 +156,8 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** low
 - **Description:** Simple list per character: item name, quantity, notes, equipped toggle.
 - **Acceptance criteria:**
-  - [ ] Add, edit, delete items; quantity +/- buttons.
-  - [ ] Empty state "No items yet".
+  - [x] Add, edit, delete items; quantity +/- buttons. (#11)
+  - [x] Empty state "No items yet". (#11)
 - **Depends on:** F7
 
 ### F11. Custom cards — #12
@@ -164,8 +165,8 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** low
 - **Description:** Create a card for anything not in the SRD (e.g. a non-SRD subclass from the books), with the same fields and look.
 - **Acceptance criteria:**
-  - [ ] Custom card can be added to a character and appears in the right tab.
-  - [ ] Custom cards are marked "Custom".
+  - [x] Custom card can be added to a character and appears in the right tab. (#12)
+  - [x] Custom cards are marked "Custom". (#12)
 - **Depends on:** F3, F7
 
 ### F12. Export / import — #13
@@ -279,3 +280,12 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 (#9) The "Uses & rests" panel sits above the tabs on every tab; for characters with many pools a collapse toggle (remembered per character) would keep cards closer to the top.
 - [2026-12-19] 💡 (#9) Ability-modifier pools (Bardic Inspiration, Wholeness of Body, Tireless…) ask the player for the modifier once; storing ability scores on the character (see #8 suggestion) would fill these in automatically.
 - [2026-12-19] 💡 (#9) Lay On Hands is a 5×level Hit Point pool: today it is a number with Use (–1) / +; a "heal N" amount field would be quicker.
+- [2026-12-19] 💡 (#11) One-tap "Add starting equipment"; a coins row (CP/SP/EP/GP/PP); Equipped/All filter.
+- [2026-12-19] 💡 (#12) Copy a custom card to another character / phone-wide custom card library; custom uses scaling with Proficiency Bonus.
+- [2026-12-19] 💡 (#9) Named sub-uses for Mystic Arcanum / Signature Spells / lineage spells; Hit Points and Hit Dice so Short Rest can heal; guided slot-recovery for Arcane/Natural Recovery.
+- [2026-12-19] 💡 Turn on "Automatically delete head branches" in repo settings so stacked PRs retarget to main on merge.
+- [2026-12-19] 💡 (#10) Ability scores on the record would let the ASI step apply +2/+1 directly (today the feat card is added and the player writes the change on paper).
+- [2026-12-19] 💡 (#10) Track the Wizard spellbook (2 free spells per level) so Level Up offers "add 2 spells to your book" instead of the whole Wizard list.
+- [2026-12-19] 💡 (#10) Hit Points per level (roll or take the average) once HP is on the record.
+- [2026-12-19] 💡 (#10) Level history view (what was gained at each level), and undo of more than the last level up.
+- [2026-12-19] 💡 (#10) Multiclassing would need per-class levels in the record and the multiclass spell-slot table; out of scope for now.

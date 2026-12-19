@@ -1,0 +1,94 @@
+/* Level Up (#10): the bar under the character header and the Level Up steps. */
+.level-up-bar {
+  margin-bottom: 12px;
+}
+
+.level-up-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.level-up-btn {
+  flex: 1 1 100%;
+}
+
+.level-up-undo.link-button {
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+.level-up-max {
+  flex: 1 1 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.level-up-done,
+.level-up-confirm {
+  margin-bottom: 8px;
+}
+
+.level-up-confirm {
+  margin-top: 12px;
+}
+
+.level-up-done p,
+.level-up-confirm p {
+  margin: 0;
+}
+
+.level-up-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 4px solid #2f5d2a;
+}
+
+.level-up-done p {
+  flex: 1;
+}
+
+.level-up-done .link-button {
+  flex: none;
+  margin: 0;
+}
+
+.level-up-icon {
+  margin-right: 0.4em;
+}
+
+.level-up-confirm .wizard-nav {
+  position: static;
+  margin: 8px 0 0;
+  padding: 0;
+  background: none;
+}
+
+.level-up-kicker {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.level-up-kicker strong {
+  color: var(--oxblood);
+}
+
+.level-up-news p {
+  margin: 0 0 4px;
+}
+
+.level-up-news p:last-child {
+  margin-bottom: 0;
+}
+
+.level-up-numbers dd .muted {
+  font-weight: normal;
+}
+
+.level-up-cancel {
+  margin: 0;
+  text-align: center;
+}

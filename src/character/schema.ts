@@ -68,6 +68,20 @@ export interface LevelHistoryEntry {
   at: string;
   /** Card ids gained at this level. */
   gained: string[];
+  /** #10: level before a Level Up (absent on the entry written when the character was created). */
+  from?: number;
+  /** #10: the leveled fields as they were before this Level Up, so "Undo last level up" can put them back. */
+  undo?: LevelSnapshot;
+}
+
+/** #10: the fields a Level Up changes. */
+export interface LevelSnapshot {
+  level: number;
+  subclassId: string | null;
+  rulesVersion: number;
+  choices: CharacterChoices;
+  spells: CharacterSpells;
+  features: string[];
 }
 
 export interface CharacterRecord {

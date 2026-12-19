@@ -19,6 +19,7 @@ import {
   type CharacterRecord,
   type CharacterChoices,
   type CharacterSpells,
+  type LevelSnapshot,
 } from './schema.ts';
 
 export const EXPORT_FORMAT = 'dnd55-character';
@@ -207,6 +208,19 @@ function checkSpells(c: Checker, v: unknown): CharacterSpells | undefined {
   return { cantrips, prepared, extra };
 }
 
+/** #10: the fields saved before a Level Up (levelHistory[].undo). */
+function checkSnapshot(c: Checker, v: unknown, path: string): LevelSnapshot | undefined {
+  if (!isObj(v)) return c.bad(path, 'must be an object');
+  if (!isInt(v.level) || v.level < 1 || v.level > 20) return c.bad(`${path}.level`, 'must be 1–20');
+  if (v.subclassId !== null && !isStr(v.subclassId)) return c.bad(`${path}.subclassId`, 'must be an id or null');
+  if (!isInt(v.rulesVersion) || v.rulesVersion < 1) return c.bad(`${path}.rulesVersion`, 'must be a number');
+  const choices = checkChoices(c, v.choices);
+  const spells = checkSpells(c, v.spells);
+  const features = c.strings(v.features, `${path}.features`);
+  if (!choices || !spells || !features) return undefined;
+  return { level: v.level, subclassId: v.subclassId, rulesVersion: v.rulesVersion, choices, spells, features };
+}
+
 function checkRecord(c: Checker, r: Obj): CharacterRecord | undefined {
   const name = typeof r.name === 'string' ? r.name : '';
   const nameErr = nameProblem(name);
@@ -242,7 +256,21 @@ function checkRecord(c: Checker, r: Obj): CharacterRecord | undefined {
       }
       const gained = c.strings(e.gained, `${p}.gained`);
       if (!gained) break;
-      levelHistory.push({ level: e.level, at: e.at, gained });
+      const entry: CharacterRecord['levelHistory'][number] = { level: e.level, at: e.at, gained };
+      // #10: Level Up entries also carry the level before and the fields to put back on undo.
+      if (e.from !== undefined) {
+        if (!isInt(e.from) || e.from < 1 || e.from > 20) {
+          c.bad(`${p}.from`, 'must be 1–20');
+          break;
+        }
+        entry.from = e.from;
+      }
+      if (e.undo !== undefined) {
+        const undo = checkSnapshot(c, e.undo, `${p}.undo`);
+        if (!undo) break;
+        entry.undo = undo;
+      }
+      levelHistory.push(entry);
     }
 
   const inventory: CharacterRecord['inventory'] = [];

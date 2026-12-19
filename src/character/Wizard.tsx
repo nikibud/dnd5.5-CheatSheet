@@ -65,7 +65,7 @@ const STEP_TITLES: Record<StepId, string> = {
   review: 'Check and save',
 };
 
-type Update = (fn: (d: Draft) => Draft) => void;
+export type Update = (fn: (d: Draft) => Draft) => void;
 
 export interface WizardProps {
   /** For tests: make ids and dates predictable. */
@@ -370,7 +370,7 @@ function ClassStep({ data, draft, update }: { data: RulesData; draft: Draft; upd
   );
 }
 
-function SubclassStep({ data, draft, update }: { data: RulesData; draft: Draft; update: Update }) {
+export function SubclassStep({ data, draft, update }: { data: RulesData; draft: Draft; update: Update }) {
   const cls = findClass(data.rules, draft.classId!);
   const subs = data.rules.subclasses.filter((s) => s.classId === cls.id);
   return (
@@ -488,12 +488,20 @@ function BackgroundStep({ data, draft, update }: { data: RulesData; draft: Draft
   );
 }
 
-function ChoicesStep({ data, draft, update, show2014 }: { data: RulesData; draft: Draft; update: Update; show2014: boolean }) {
-  const groups = optionGroups(data, draft, show2014);
+export function ChoicesStep(props: {
+  data: RulesData;
+  draft: Draft;
+  update: Update;
+  show2014: boolean;
+  /** #10 Level Up: show only these groups (feature card ids / ASI keys). */
+  only?: (feature: string) => boolean;
+}) {
+  const { data, draft, update, show2014, only = () => true } = props;
+  const groups = optionGroups(data, draft, show2014).filter((g) => only(g.feature));
   return (
     <>
       <p class="muted">Some {CLASS_LABELS[draft.classId!]} features let you choose. Tap a choice; the last screen shows the full cards.</p>
-      {orderChoices(data, draft).map((o) => (
+      {orderChoices(data, draft).filter((o) => only(o.card)).map((o) => (
         <RadioList
           key={o.card}
           legend={o.name}
@@ -532,7 +540,7 @@ function ChoicesStep({ data, draft, update, show2014 }: { data: RulesData; draft
   );
 }
 
-function SpellsStep({ data, draft, update, show2014 }: { data: RulesData; draft: Draft; update: Update; show2014: boolean }) {
+export function SpellsStep({ data, draft, update, show2014 }: { data: RulesData; draft: Draft; update: Update; show2014: boolean }) {
   const [search, setSearch] = useState('');
   const cls = findClass(data.rules, draft.classId!);
   const cast = casting(data.rules, cls.id, draft.level, draft.choices);

@@ -179,7 +179,7 @@ export function optionGroups(data: RulesData, draft: Draft, show2014: boolean): 
   const row = classLevel(data.rules, draft.classId, draft.level);
   const groups: OptionGroup[] = [];
   for (const feature of features) {
-    if (feature.endsWith('-ability-score-improvement')) continue; // only one option card: nothing to pick yet
+    if (feature.endsWith('-ability-score-improvement')) continue; // one pick per ASI level: see below
     const options = [...data.cards.values()]
       .filter((c) => c.optionOf?.includes(feature) && isVisible(c, show2014))
       .sort((a, b) => (a.source === b.source ? a.name.localeCompare(b.name) : a.source === 'SRD 5.2' ? -1 : 1));
@@ -187,8 +187,39 @@ export function optionGroups(data: RulesData, draft: Draft, show2014: boolean): 
     const count = optionCount(feature, row.resources, draft.level);
     if (count > 0) groups.push({ feature, name: data.cards.get(feature)?.name ?? feature, count, options });
   }
+  groups.push(...asiGroups(data, draft.classId, draft.level, show2014));
   return groups;
 }
+
+// ---------- Ability Score Improvement (#10) ----------
+
+/** Key of the pick at one ASI level in choices.classOptions: "<asi card>@<class level>". */
+export const asiKey = (feature: string, level: number) => `${feature}@${level}`;
+
+/**
+ * 2024 rules: at each Ability Score Improvement level (4/8/12/16, Fighter also 6 and 14, Rogue 10)
+ * you take "the Ability Score Improvement feat or another feat of your choice for which you
+ * qualify": the General feats (Ability Score Improvement, Grappler: "Level 4+") plus the
+ * Origin feats (no prerequisite). One group per level, so the repeatable ASI feat can be
+ * picked again. Ability scores themselves aren't tracked: the feat card is added.
+ */
+export function asiGroups(data: RulesData, classId: ClassId, level: number, show2014: boolean): OptionGroup[] {
+  const out: OptionGroup[] = [];
+  const cls = findClass(data.rules, classId);
+  for (const row of cls.levels.slice(0, level)) {
+    const feature = row.features.find((f) => f.endsWith('-ability-score-improvement'));
+    if (!feature) continue;
+    const feats = [...data.cards.values()].filter(
+      (c) => c.category === 'feat' && isVisible(c, show2014) && (c.optionOf?.includes(feature) || c.tags.includes('general') || c.tags.includes('origin')),
+    );
+    const first = (c: Card) => (c.id === ASI_FEAT ? 0 : c.tags.includes('origin') ? 2 : 1);
+    feats.sort((a, b) => first(a) - first(b) || a.name.localeCompare(b.name));
+    out.push({ feature: asiKey(feature, row.level), name: `Ability Score Improvement (level ${row.level})`, count: 1, options: feats });
+  }
+  return out;
+}
+
+export const ASI_FEAT = 'feat-ability-score-improvement';
 
 export function orderChoices(data: RulesData, draft: Draft): OrderChoice[] {
   if (!draft.classId) return [];
@@ -233,6 +264,11 @@ export function extraSpellSources(data: RulesData, draft: Draft): ExtraSpellSour
     if (feat === MAGIC_INITIATE && speciesFeatChoices(data, draft.speciesId).some((c) => c.trait === trait))
       out.push({ source: `${MAGIC_INITIATE}@${trait}`, label: 'Magic Initiate (from Versatile)', cantrips: 2, spells: 1, spellLevel: 1 });
   }
+  // #10: Magic Initiate taken at an Ability Score Improvement level.
+  if (draft.classId)
+    for (const g of asiGroups(data, draft.classId, draft.level, true))
+      if (draft.choices.classOptions[g.feature]?.includes(MAGIC_INITIATE))
+        out.push({ source: `${MAGIC_INITIATE}@${g.feature}`, label: `Magic Initiate (from ${g.name})`, cantrips: 2, spells: 1, spellLevel: 1 });
   return out;
 }
 
@@ -289,7 +325,14 @@ export function tableNumbers(rules: RulesFile, classId: ClassId, level: number):
 export type StepId = 'name' | 'pin' | 'species' | 'class' | 'subclass' | 'background' | 'choices' | 'spells' | 'review';
 
 /** What still needs doing on a step (plain English), empty when the step is complete. */
-export function stepProblems(step: StepId, data: RulesData, draft: Draft, show2014: boolean): string[] {
+export function stepProblems(
+  step: StepId,
+  data: RulesData,
+  draft: Draft,
+  show2014: boolean,
+  /** #10 Level Up: check only these choice groups (feature card ids / ASI keys). */
+  only: (feature: string) => boolean = () => true,
+): string[] {
   const p: string[] = [];
   const cls = draft.classId ? findClass(data.rules, draft.classId) : undefined;
   switch (step) {
@@ -323,9 +366,9 @@ export function stepProblems(step: StepId, data: RulesData, draft: Draft, show20
       break;
     }
     case 'choices': {
-      for (const o of orderChoices(data, draft))
+      for (const o of orderChoices(data, draft).filter((x) => only(x.card)))
         if (!o.options.some((x) => x.name === draft.choices.classOrders[o.card])) p.push(`Pick your ${o.name}.`);
-      for (const g of optionGroups(data, draft, show2014)) {
+      for (const g of optionGroups(data, draft, show2014).filter((x) => only(x.feature))) {
         const picked = (draft.choices.classOptions[g.feature] ?? []).map((id) => data.cards.get(id)).filter((c) => !!c);
         if (picked.length !== g.count) p.push(`${g.name}: pick ${g.count} (${picked.length} picked).`);
         for (const c of picked) {
