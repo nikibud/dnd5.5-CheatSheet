@@ -37,6 +37,7 @@ import { cleanName, nameProblem, MAX_NAME_LENGTH, type CharacterRecord } from '.
 import { addCharacter, DuplicateNameError, existingName, requestPersistentStorage } from './store.ts';
 import { characterHref } from './links.ts';
 import { useRulesData } from './useRulesData.ts';
+import { ExportButton } from './Backup.tsx';
 import './character.css';
 
 export const ABILITY_NAMES: Record<Ability, string> = {
@@ -688,12 +689,7 @@ function SavedScreen({ record, headingRef }: { record: CharacterRecord; headingR
           Phones can clear a web app’s data, for example when storage runs low or the app isn’t opened for a long time. Export a
           backup file after creating a character and every few sessions.
         </p>
-        <button type="button" class="btn btn-secondary" disabled aria-describedby="export-soon">
-          Export backup
-        </button>
-        <p id="export-soon" class="muted">
-          Export is coming in a later update.
-        </p>
+        <ExportButton record={record} />
       </section>
       <div class="wizard-nav">
         <a class="btn btn-secondary" href="#/">
