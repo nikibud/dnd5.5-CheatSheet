@@ -10,6 +10,7 @@ import { useRulesData } from './useRulesData.ts';
 import { CharacterSummary, NumbersPanel } from './Wizard.tsx';
 import { casting } from './rules.ts';
 import { PinGate } from './PinGate.tsx';
+import { ExportButton } from './Backup.tsx';
 import './character.css';
 
 export function CharacterView() {
@@ -82,6 +83,9 @@ function Details({ record, data }: { record: CharacterRecord; data: import('./ru
       <p class="muted note">Read-only for now. Tabs and use tracking are coming in later updates.</p>
       <CharacterSummary data={data} draft={{ ...record, subclassId: record.subclassId ?? undefined }} />
       <NumbersPanel data={data} classId={record.classId} level={record.level} slots={cast?.slots} pact={cast?.kind === 'pact'} />
+      <div class="character-export">
+        <ExportButton record={record} label="Export character" />
+      </div>
       <h2>Features ({cards.length})</h2>
       <div class="card-list">
         {cards.map((c) => (

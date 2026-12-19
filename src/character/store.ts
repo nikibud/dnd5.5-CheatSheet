@@ -143,3 +143,36 @@ export async function deleteCharacter(id: string): Promise<void> {
   const db = await openCharacterDb();
   await db.delete(STORE, id);
 }
+
+/**
+ * Save an imported character (#13) in one transaction. `replace: true` first deletes the
+ * character with the same name; otherwise a clash throws DuplicateNameError. The imported id is
+ * kept unless another character on this phone already uses it, then it gets a new one.
+ */
+export async function saveImportedCharacter(
+  record: CharacterRecord,
+  opts: { replace?: boolean; newId?: () => string } = {},
+): Promise<CharacterRecord> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const store = tx.objectStore(STORE);
+  const toSave = { ...record, nameKey: normalizeName(record.name) };
+  try {
+    const existing = await store.index('nameKey').get(toSave.nameKey);
+    if (existing && !opts.replace) throw new DuplicateNameError(record.name);
+    if (existing) await store.delete(existing.id);
+    if (await store.get(toSave.id)) toSave.id = (opts.newId ?? (() => crypto.randomUUID()))();
+    await store.add(toSave);
+    await tx.done;
+    return toSave;
+  } catch (err) {
+    try {
+      tx.abort();
+    } catch {
+      // already finished
+    }
+    await tx.done.catch(() => undefined);
+    if (err instanceof DOMException && err.name === 'ConstraintError') throw new DuplicateNameError(record.name);
+    throw err;
+  }
+}

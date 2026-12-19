@@ -527,4 +527,57 @@
   margin: 16px 0 0;
   padding: 0;
   background: none;
+
+/* ---------- Export / import (#13) ---------- */
+.export-result:empty {
+  display: none;
+}
+
+.character-export {
+  margin: 16px 0;
+}
+
+.character-export .btn {
+  width: 100%;
+}
+
+button.menu-button {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.import {
+  display: grid;
+  gap: 4px;
+}
+
+.import-error {
+  border-color: #9b1c1c;
+}
+
+.import-details {
+  font-size: 0.95rem;
+  padding-left: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+.import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.import-actions .btn {
+  text-align: center;
+  flex: 1 1 140px;
+}
+
+.import .step-sub {
+  margin-top: 0;
+}
+
+.import .step-sub:focus {
+  outline: none;
 }

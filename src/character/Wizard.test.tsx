@@ -97,6 +97,7 @@ describe('New character wizard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save character' }));
     await heading('Mira Thornbloom is saved');
     expect(screen.getByText(/Keep a backup/)).toBeTruthy();
+    expect((screen.getByRole('button', { name: /Export backup/ }) as HTMLButtonElement).disabled).toBe(false);
 
     // "Restart": close the database connection and read again from scratch.
     await closeCharacterDb();

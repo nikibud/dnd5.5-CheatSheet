@@ -5,8 +5,9 @@ Every ability your character has will show as an easy-to-read card. Nothing leav
 
 **Live app:** https://nikibud.github.io/dnd5.5-CheatSheet/
 
-Status: app shell (Home, Library placeholder, About), the new character wizard (saved on the phone,
-[character record](docs/character-schema.md)) plus the rules data
+Status: app shell (Home, About), the Library (search and filter every card, with a
+"Show 2014 rules" switch), the new character wizard (saved on the phone,
+[character record](docs/character-schema.md)) and the rules data
 for all SRD 5.2 spells, class and subclass features (levels 1–20, with level tables), species,
 backgrounds and feats ([card schema](docs/card-schema.md)). See
 [`ideas/dnd-cheatsheet.md`](ideas/dnd-cheatsheet.md) for the full plan and the
@@ -32,7 +33,7 @@ After that the app opens in airplane mode. New versions download in the backgrou
 the next time you open the app.
 
 > iOS can delete a web app’s saved data if the app is not used for a long time. Once characters
-> exist, use Export to keep a backup.
+> exist, use **Export character** (character page) to keep a backup file and **Import character** (Home) to restore it.
 
 ## Run locally
 
@@ -47,7 +48,10 @@ npm run build      # type-check + production build into dist/ (with service work
 npm run preview    # serve dist/ at http://localhost:4173/dnd5.5-CheatSheet/
 ```
 
-Card design preview (temporary, not in the menu): open `#/cards-preview`, e.g.
+`npm run build && node scripts/screenshots-library.mjs` checks the Library (search, filters,
+empty state, 360px, speed with the CPU slowed 4×) and saves screenshots to `docs/screenshots/issue-5/`.
+
+Card design preview (developer only, not linked anywhere): open `#/cards-preview`, e.g.
 http://localhost:5173/dnd5.5-CheatSheet/#/cards-preview. `npm run build && node scripts/screenshots-cards.mjs`
 checks the cards in headless Chrome and saves screenshots to `docs/screenshots/issue-4/`.
 `node scripts/screenshots-character.mjs` (after a build) walks through the new character wizard and
