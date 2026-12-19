@@ -1,6 +1,6 @@
-// TEMPORARY developer preview for #4: one card of each type, front and back.
-// Not linked from the menu; open #/cards-preview. Remove or replace once the Library (#5)
-// shows real cards.
+// Developer-only preview for #4: one card of each type, front and back, including the sample
+// (non-SRD) cards the real data lacks. Not linked from anywhere in the app; players use the
+// Library (#5). Kept because scripts/screenshots-cards.mjs checks the card design here.
 import { useEffect, useState } from 'preact/hooks';
 import { Screen } from '../components/Screen';
 import { Card } from '../components/Card';

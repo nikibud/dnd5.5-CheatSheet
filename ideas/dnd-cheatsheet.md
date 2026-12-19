@@ -75,9 +75,9 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** high
 - **Description:** Bundle the 2024 SRD 5.2 (CC-BY-4.0) spells, class/subclass features, species, backgrounds. Where 2024 lacks something, fill in from SRD 5.1 (2014) and mark it "2014". Include a short plain-English summary per card.
 - **Acceptance criteria:**
-  - [ ] Every SRD 5.2 spell and class feature levels 1–20 is present. (spells: done in #2; class features: #3)
-  - [ ] Cards that come from 2014 show a visible "2014" tag.
-  - [ ] Each card has: name, type, action cost, range/duration (if any), uses/recharge, summary, full text, source. (schema + spells done in #2, see docs/card-schema.md)
+  - [x] Every SRD 5.2 spell and class feature levels 1–20 is present. (spells: #2; class/subclass features L1–20: #3)
+  - [x] Cards that come from 2014 show a visible "2014" tag. (data #2/#3, "2014 rules" badge on the card #4)
+  - [x] Each card has: name, type, action cost, range/duration (if any), uses/recharge, summary, full text, source. (#2/#3, see docs/card-schema.md)
   - [x] CC-BY attribution shown in an About screen.
 - **Depends on:** –
 
@@ -86,9 +86,9 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** medium
 - **Description:** Fantasy parchment cards with ornate corner edges; border color by type (spell, action, bonus action, reaction, passive). Tap to flip: front = short summary, back = full rules text.
 - **Acceptance criteria:**
-  - [ ] Five types each have a distinct border color and an icon/label (not color only).
-  - [ ] Text readable at phone width (min 16px body) without zooming.
-  - [ ] Flip animation works by tap; works with screen reader as a button.
+  - [x] Five types each have a distinct border color and an icon/label (not color only). (#4)
+  - [x] Text readable at phone width (min 16px body) without zooming. (#4, checked at 360px)
+  - [x] Flip animation works by tap; works with screen reader as a button. (#4; real-phone VoiceOver/TalkBack check still to do)
 - **Depends on:** F2
 
 ### F4. Library — #5
@@ -96,9 +96,9 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** low
 - **Description:** Browse all cards without a character; search and filter.
 - **Acceptance criteria:**
-  - [ ] Search by name returns results as you type.
-  - [ ] Filter by class, spell level, and card type.
-  - [ ] Empty search shows a "No cards found" state.
+  - [x] Search by name returns results as you type. (#5)
+  - [x] Filter by class, spell level, and card type. (#5; filters combine; "Show 2014 rules" switch too)
+  - [x] Empty search shows a "No cards found" state. (#5)
 - **Depends on:** F2, F3
 
 ### F5. Character creation — #6
@@ -248,3 +248,14 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 (#2) Summaries are written by hand. A "Report a problem with this card" link (it opens a prefilled GitHub issue) would help catch mistakes.
 - [2026-12-19] 💡 (#2) Spell text uses glossary terms (Prone, Restrained, Emanation, Cone…). Bundling the SRD 5.2 Rules Glossary as cards would power the keyword-tooltip idea.
 - [2026-12-19] 💡 (#2) The source data merges a few paragraphs (e.g. the end of Wish). A later pass against the official SRD 5.2.1 PDF could split them.
+- [2026-12-19] 💡 (#2) Creature/stat-block cards for summons and Monsters-chapter references; would also power the Wild Shape helper.
+- [2026-12-19] 💡 (#2) "Report a problem with this card" link that opens a prefilled GitHub issue.
+- [2026-12-19] 💡 (#2/#3) Rules Glossary cards (Bloodied, Heroic Inspiration, Expertise…) to drive keyword tooltips.
+- [2026-12-19] 💡 (#2/#3) A later pass against the official SRD 5.2.1 PDF to fix merged paragraphs and confirm the 9 corrected source errors.
+- [2026-12-19] 💡 (#3) Mystic Arcanum, Signature Spells and lineage spells need several named once-per-rest uses, not one counter (for #9).
+- [2026-12-19] 💡 (#4) Concentration chip on the card front; show "Replaced by <2024 name>" on replaced 2014 cards; real-phone VoiceOver/TalkBack check before release; Rage axe art could be redrawn.
+- [2026-12-19] ✅ (#4) User asked for small art on card fronts → added original SVG medallions per spell school / card type.
+- [2026-12-19] 💡 (#5) Library: a "Kind" filter (Spells / Class features / Species / Backgrounds / Feats) and a subclass/species filter; today search is by card name only, so "Half-Elf" finds nothing (the traits are named Darkvision, Fey Ancestry…).
+- [2026-12-19] 💡 (#5) Library: the 12 "Ability Score Improvement" cards come first alphabetically; consider grouping identical names into one card with a "Barbarian 4, Bard 4…" line, or default-sorting spells first.
+- [2026-12-19] 💡 (#5) Library: remember the last search/filters in the URL (#/library?class=druid&level=1) so Back and sharing a link keep them.
+- [2026-12-19] 💡 (#5) The #/cards-preview developer route is kept (unlinked) only for scripts/screenshots-cards.mjs; remove it with that script once the Library screenshots cover the card checks.

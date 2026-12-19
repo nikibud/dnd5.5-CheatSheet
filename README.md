@@ -5,7 +5,8 @@ Every ability your character has will show as an easy-to-read card. Nothing leav
 
 **Live app:** https://nikibud.github.io/dnd5.5-CheatSheet/
 
-Status: app shell (Home, Library and New character placeholders, About) plus the rules data
+Status: app shell (Home, About, New character placeholder), the Library (search and filter
+every card, with a "Show 2014 rules" switch) and the rules data
 for all SRD 5.2 spells, class and subclass features (levels 1–20, with level tables), species,
 backgrounds and feats ([card schema](docs/card-schema.md)). See
 [`ideas/dnd-cheatsheet.md`](ideas/dnd-cheatsheet.md) for the full plan and the
@@ -46,7 +47,10 @@ npm run build      # type-check + production build into dist/ (with service work
 npm run preview    # serve dist/ at http://localhost:4173/dnd5.5-CheatSheet/
 ```
 
-Card design preview (temporary, not in the menu): open `#/cards-preview`, e.g.
+`npm run build && node scripts/screenshots-library.mjs` checks the Library (search, filters,
+empty state, 360px, speed with the CPU slowed 4×) and saves screenshots to `docs/screenshots/issue-5/`.
+
+Card design preview (developer only, not linked anywhere): open `#/cards-preview`, e.g.
 http://localhost:5173/dnd5.5-CheatSheet/#/cards-preview. `npm run build && node scripts/screenshots-cards.mjs`
 checks the cards in headless Chrome and saves screenshots to `docs/screenshots/issue-4/`.
 
