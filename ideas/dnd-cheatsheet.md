@@ -1,6 +1,6 @@
 # D&D 5.5 Cheat Sheet phone app
 
-> Status: drilled
+> Status: issues-created
 > Repo: nikibud/dnd5.5-CheatSheet
 > Last updated: 2026-12-19
 
@@ -60,7 +60,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 2. Other phone → Import → pick file → character appears in Home list.
 
 ## Features
-### F1. App shell, PWA install and offline
+### F1. App shell, PWA install and offline — #1
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Static web app hosted on GitHub Pages, installable to home screen, cached for offline use.
@@ -70,7 +70,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Deploys automatically to GitHub Pages from `main`.
 - **Depends on:** –
 
-### F2. Rules data (SRD 5.2 with 2014 fallback)
+### F2. Rules data (SRD 5.2 with 2014 fallback) — #2, #3
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Bundle the 2024 SRD 5.2 (CC-BY-4.0) spells, class/subclass features, species, backgrounds. Where 2024 lacks something, fill in from SRD 5.1 (2014) and mark it "2014". Include a short plain-English summary per card.
@@ -81,7 +81,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] CC-BY attribution shown in an About screen.
 - **Depends on:** –
 
-### F3. Card design
+### F3. Card design — #4
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Fantasy parchment cards with ornate corner edges; border color by type (spell, action, bonus action, reaction, passive). Tap to flip: front = short summary, back = full rules text.
@@ -91,7 +91,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Flip animation works by tap; works with screen reader as a button.
 - **Depends on:** F2
 
-### F4. Library
+### F4. Library — #5
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Browse all cards without a character; search and filter.
@@ -101,7 +101,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Empty search shows a "No cards found" state.
 - **Depends on:** F2, F3
 
-### F5. Character creation
+### F5. Character creation — #6
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Name, PIN, species, class, subclass, background, level; auto-add feature cards; choose spells from class list within level limits.
@@ -112,7 +112,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Two characters with the same name on one phone are refused with a message.
 - **Depends on:** F2
 
-### F6. Name + PIN lock and DM master PIN
+### F6. Name + PIN lock and DM master PIN — #7
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Home lists names; opening one needs its 4-digit PIN or a device master PIN (set once, for the DM). PIN is stored hashed. It stops casual edits, not a real security measure.
@@ -122,7 +122,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] "Forgot PIN" offers delete-character after a clear warning.
 - **Depends on:** F5
 
-### F7. Character page with tabs
+### F7. Character page with tabs — #8
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Cards grouped in tabs: Actions, Bonus Actions, Reactions, Spells by level, Features, Inventory.
@@ -131,7 +131,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Spells tab groups by level with slot counters at the top.
 - **Depends on:** F3, F5
 
-### F8. Use tracking and rests
+### F8. Use tracking and rests — #9
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Tap to spend spell slots, Focus Points, Wild Shape uses, Channel Divinity, Rage, etc. Short/Long Rest buttons refill by each resource's recharge rule.
@@ -141,7 +141,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Counters survive closing and reopening the app.
 - **Depends on:** F7
 
-### F9. Level Up
+### F9. Level Up — #10
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Button raises level, adds new features, prompts for new choices (spells, subclass, etc.).
@@ -150,7 +150,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] New spell slots and resource maxima update automatically.
 - **Depends on:** F5, F8
 
-### F10. Inventory list
+### F10. Inventory list — #11
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Simple list per character: item name, quantity, notes, equipped toggle.
@@ -159,7 +159,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Empty state "No items yet".
 - **Depends on:** F7
 
-### F11. Custom cards
+### F11. Custom cards — #12
 - **Priority:** should
 - **Complexity:** low
 - **Description:** Create a card for anything not in the SRD (e.g. a non-SRD subclass from the books), with the same fields and look.
@@ -168,7 +168,7 @@ lock it with a name + PIN, track uses during play and keep an inventory.
   - [ ] Custom cards are marked "Custom".
 - **Depends on:** F3, F7
 
-### F12. Export / import
+### F12. Export / import — #13
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Export a character (with custom cards, counters, inventory) to a JSON file; import on another phone.
@@ -237,3 +237,6 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 Wild Shape helper: show SRD beast stat cards allowed at the druid's level (CR and fly/swim limits).
 - [2026-12-19] 💡 Later: optional basic sheet (HP, AC, ability scores) since many cards reference save DC and attack bonus.
 - [2026-12-19] 💡 Later: share a character by QR code instead of a file.
+- [2026-12-19] 💡 Rules data (#2, #3) is the biggest risk and blocks almost everything; consider starting the card design (#4) with a handful of hand-written sample cards so UI work isn't waiting on the full dataset.
+- [2026-12-19] 💡 Spell slots in #9/#10 assume single-class characters; multiclassing is still an open question and would need its own issue.
+- [2026-12-19] 💡 Character creation (#6) should prompt for an export backup right after saving, since #13 is the only safety net against iOS clearing storage.
