@@ -1,0 +1,48 @@
+import { href } from '../router';
+import { useOfflineReady, useOnline } from '../offline';
+
+export function Home() {
+  const offline = useOfflineReady();
+  const online = useOnline();
+  return (
+    <section class="screen home">
+      <header class="home-header">
+        <img class="home-logo" src={`${import.meta.env.BASE_URL}pwa-192x192.png`} alt="" width="96" height="96" />
+        <h1>D&amp;D 5.5 Cheat Sheet</h1>
+        <p class="tagline">Every ability as an easy-to-read card.</p>
+      </header>
+
+      <nav class="menu" aria-label="Main">
+        <a class="menu-button" href={href('library')}>
+          <span class="menu-icon" aria-hidden="true">📖</span>
+          <span>
+            <strong>Library</strong>
+            <small>Browse spells and abilities</small>
+          </span>
+        </a>
+        <a class="menu-button" href={href('new')}>
+          <span class="menu-icon" aria-hidden="true">⚔️</span>
+          <span>
+            <strong>New character</strong>
+            <small>Create and lock with a PIN</small>
+          </span>
+        </a>
+      </nav>
+
+      <section class="panel" aria-labelledby="chars-heading">
+        <h2 id="chars-heading">Your characters</h2>
+        <p class="empty">No characters on this phone yet.</p>
+      </section>
+
+      <footer class="home-footer">
+        <p class="status" role="status">
+          {!online && <span class="badge">Offline</span>}
+          {offline === 'ready' && 'Ready to use without internet'}
+          {offline === 'checking' && 'Saving app for offline use…'}
+          {offline === 'unsupported' && 'This browser cannot save the app for offline use'}
+        </p>
+        <a href={href('about')}>About &amp; credits</a>
+      </footer>
+    </section>
+  );
+}
