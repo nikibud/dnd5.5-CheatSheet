@@ -192,7 +192,7 @@ describe('Character page', () => {
     expect(slots.compareDocumentPosition(cantrips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // Druid 5: 4 / 3 / 2 slots.
     const rows = within(panel).getAllByRole('listitem');
-    expect(rows.map((r) => r.textContent)).toEqual([
+    expect(rows.map((r) => `${r.querySelector('.slot-level')?.textContent}${r.querySelector('.slot-left')?.textContent}`)).toEqual([
       'Level 14 of 4 level 1 slots left',
       'Level 23 of 3 level 2 slots left',
       'Level 32 of 2 level 3 slots left',

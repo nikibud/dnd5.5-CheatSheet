@@ -180,7 +180,7 @@ export async function saveImportedCharacter(
 /**
  * #11: save the character's inventory list (replaces the whole list). Returns the saved record.
  * Each call is its own transaction; IndexedDB runs them in order, so quick +/− taps end on the
- * last list.
+ * last list. Only this field is written (read-modify-write), so it never undoes another change.
  */
 export async function updateInventory(id: string, inventory: CharacterRecord['inventory']): Promise<CharacterRecord> {
   const db = await openCharacterDb();
@@ -191,4 +191,35 @@ export async function updateInventory(id: string, inventory: CharacterRecord['in
   await tx.store.put(saved);
   await tx.done;
   return migrate(saved);
+}
+
+/**
+ * #12: change a character's custom cards. `change` gets the record as saved now (read in the
+ * same transaction, so nothing saved meanwhile, e.g. spent uses, is lost) and returns the new one.
+ */
+export async function updateCustomCards(
+  id: string,
+  change: (record: CharacterRecord) => CharacterRecord,
+): Promise<CharacterRecord> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const saved = await tx.store.get(id);
+  if (!saved) throw new Error('This character is not on this phone.');
+  const next = { ...change(migrate(saved)), id: saved.id, nameKey: saved.nameKey, updatedAt: new Date().toISOString() };
+  await tx.store.put(next);
+  await tx.done;
+  return next;
+}
+
+/**
+ * #9: save the use counters (spent spell slots, Focus Points, Wild Shape…). Only this field is
+ * written, read-modify-write in one transaction, so it never undoes another change to the record.
+ */
+export async function updateResources(id: string, resources: CharacterRecord['resources']): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  await tx.store.put({ ...record, resources, updatedAt: new Date().toISOString() });
+  await tx.done;
 }

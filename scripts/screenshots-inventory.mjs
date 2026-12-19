@@ -39,6 +39,13 @@ const check = (ok, msg) => {
   if (!ok) failures.push(msg);
 };
 
+// The Uses & rests panel (#9) sits above the tabs: start the shot at the Inventory tab itself.
+const toPanels = (page) =>
+  page.evaluate(() => {
+    const el = document.querySelector('.char-panels');
+    window.scrollTo(0, el ? el.getBoundingClientRect().top + window.scrollY - 16 : 0);
+  });
+
 async function save(page, file) {
   const buf = await page.screenshot({ animations: 'disabled' });
   await sharp(buf).png({ palette: true, quality: 85, compressionLevel: 9 }).toFile(`${outDir}${file}.png`);
@@ -114,6 +121,7 @@ try {
   // Empty.
   check(await panel(page).getByText('No items yet').isVisible(), 'empty state says "No items yet"');
   check((await tabText(page)) === '0Inventory', `tab shows 0 items (${await tabText(page)})`);
+  await toPanels(page);
   await noSideScroll(page, 'empty');
   await save(page, 'inventory-empty');
 
@@ -144,7 +152,7 @@ try {
     .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [Math.round(r.width), Math.round(r.height)]));
   check(sizes.every(([w, h]) => w >= 44 && h >= 44), `every inventory button is at least 44×44px (${sizes.length} buttons)`);
 
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await toPanels(page);
   await noSideScroll(page, 'filled');
   await save(page, 'inventory-filled');
 
