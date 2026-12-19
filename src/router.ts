@@ -4,7 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
  * Hash-based routes (#/library, #/about …). GitHub Pages has no SPA fallback for
  * deep links, and hash URLs always load index.html, online or offline.
  */
-export const routes = ['home', 'library', 'new', 'about', 'cards-preview', 'character'] as const;
+export const routes = ['home', 'library', 'new', 'about', 'cards-preview', 'character', 'settings'] as const;
 export type Route = (typeof routes)[number];
 
 export function parseHash(hash: string): Route {

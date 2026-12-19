@@ -44,7 +44,7 @@ export interface CharacterSpells {
   extra: ExtraSpells[];
 }
 
-/** #7 will fill this in. PBKDF2 over the 4-digit PIN with a per-character salt. */
+/** #7: PBKDF2 over the 4-digit PIN with a per-character salt (see pin.ts). */
 export interface PinHash {
   algorithm: string;
   salt: string;
@@ -98,7 +98,7 @@ export interface CharacterRecord {
    */
   features: string[];
 
-  /** #7: null until the PIN step exists. */
+  /** #7: null only for characters saved before PINs existed (asked to set one on open). */
   pin: PinHash | null;
   /** #9: spent uses, keyed by card id (or "slots:<level>", "pact-slots"). */
   resources: Record<string, { spent: number }>;

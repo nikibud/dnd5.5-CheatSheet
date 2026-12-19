@@ -26,7 +26,10 @@ export function CharacterList() {
       {state.map((c) => (
         <li key={c.id}>
           <a class="char-link" href={characterHref(c.id)}>
-            <strong>{c.name}</strong>
+            <strong>
+              {c.name}
+              {c.pin && <span class="char-lock" aria-label=" (locked with a PIN)" role="img">🔒</span>}
+            </strong>
             <small>
               Level {c.level} {CLASS_LABELS[c.classId]}
             </small>

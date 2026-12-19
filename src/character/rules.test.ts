@@ -151,8 +151,8 @@ describe('choices', () => {
   });
 
   it('steps: subclass only from level 3, spells only for casters', () => {
-    expect(stepsFor(data, draft({ classId: 'monk', level: 2, backgroundId: 'soldier' }), false)).toEqual(['name', 'species', 'class', 'background', 'review']);
-    expect(stepsFor(data, draft({ classId: 'druid', level: 3, backgroundId: 'soldier' }), false)).toEqual(['name', 'species', 'class', 'subclass', 'background', 'choices', 'spells', 'review']);
+    expect(stepsFor(data, draft({ classId: 'monk', level: 2, backgroundId: 'soldier' }), false)).toEqual(['name', 'pin', 'species', 'class', 'background', 'review']);
+    expect(stepsFor(data, draft({ classId: 'druid', level: 3, backgroundId: 'soldier' }), false)).toEqual(['name', 'pin', 'species', 'class', 'subclass', 'background', 'choices', 'spells', 'review']);
   });
 });
 
