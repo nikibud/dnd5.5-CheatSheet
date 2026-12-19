@@ -59,7 +59,7 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
 
   "features": ["feature-druid-druidic", "…", "species-elf-darkvision", "background-sage", "feat-magic-initiate"],
 
-  "pin": null,             // #7: { algorithm, salt, iterations, hash }
+  "pin": { "algorithm": "PBKDF2-SHA-256", "salt": "<base64, 16 random bytes>", "iterations": 100000, "hash": "<base64, 32 bytes>" }, // #7; null = saved before PINs
   "resources": {},         // #9: spent uses, e.g. { "feature-druid-wild-shape": { "spent": 1 }, "slots:1": { "spent": 2 } }
   "levelHistory": [        // #10: one entry per level reached
     { "level": 3, "at": "2026-12-19T10:00:00.000Z", "gained": ["…"] }

@@ -1,5 +1,5 @@
-// Read-only look at a saved character. A placeholder until the PIN lock (#7) and the tabbed
-// character page (#8) arrive.
+// Read-only look at a saved character, behind its PIN (#7). A placeholder until the tabbed
+// character page (#8) arrives.
 import { useEffect, useState } from 'preact/hooks';
 import { Screen } from '../components/Screen.tsx';
 import { Card } from '../components/Card.tsx';
@@ -9,6 +9,7 @@ import { characterIdFromHash } from './links.ts';
 import { useRulesData } from './useRulesData.ts';
 import { CharacterSummary, NumbersPanel } from './Wizard.tsx';
 import { casting } from './rules.ts';
+import { PinGate } from './PinGate.tsx';
 import { ExportButton } from './Backup.tsx';
 import './character.css';
 
@@ -45,7 +46,25 @@ export function CharacterView() {
           Could not load the rules data: {loaded.message}
         </p>
       ) : (
-        <Details record={record} data={loaded.value} />
+        <PinGate key={record.id} record={record}>
+          {(r, lock) => (
+            <>
+              <div class="lock-bar">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onClick={() => {
+                    lock();
+                    location.hash = '#/';
+                  }}
+                >
+                  <span aria-hidden="true">🔒 </span>Lock
+                </button>
+              </div>
+              <Details record={r} data={loaded.value} />
+            </>
+          )}
+        </PinGate>
       )}
     </Screen>
   );
@@ -61,7 +80,7 @@ function Details({ record, data }: { record: CharacterRecord; data: import('./ru
   const cast = casting(data.rules, record.classId, record.level, record.choices);
   return (
     <>
-      <p class="muted note">Read-only for now. The PIN lock, tabs and use tracking are coming in later updates.</p>
+      <p class="muted note">Read-only for now. Tabs and use tracking are coming in later updates.</p>
       <CharacterSummary data={data} draft={{ ...record, subclassId: record.subclassId ?? undefined }} />
       <NumbersPanel data={data} classId={record.classId} level={record.level} slots={cast?.slots} pact={cast?.kind === 'pact'} />
       <div class="character-export">

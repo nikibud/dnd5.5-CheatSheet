@@ -127,6 +127,23 @@ export async function requestPersistentStorage(
   }
 }
 
+/** #7: save a (hashed) PIN on a character that has none yet, e.g. one saved before PINs existed. */
+export async function setCharacterPin(id: string, pin: CharacterRecord['pin']): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  if (record.pin) throw new Error('This character already has a PIN.');
+  await tx.store.put({ ...record, pin, updatedAt: new Date().toISOString() });
+  await tx.done;
+}
+
+/** #7: delete a character from this phone for good ("Forgot PIN"). */
+export async function deleteCharacter(id: string): Promise<void> {
+  const db = await openCharacterDb();
+  await db.delete(STORE, id);
+}
+
 /**
  * Save an imported character (#13) in one transaction. `replace: true` first deletes the
  * character with the same name; otherwise a clash throws DuplicateNameError. The imported id is

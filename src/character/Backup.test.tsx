@@ -40,7 +40,7 @@ describe('Import character on Home', () => {
     await screen.findByRole('heading', { name: /Mira Thornbloom imported/ });
     expect(screen.getByText(/with its PIN lock/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Open Mira Thornbloom' }).getAttribute('href')).toBe('#/character/id-mira');
-    await screen.findByRole('link', { name: /Mira Thornbloom\s*Level 3 Druid/ });
+    await screen.findByRole('link', { name: /Mira Thornbloom.*Level 3 Druid/ });
     expect(await getCharacter(r.id)).toEqual(r);
   });
 

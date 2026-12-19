@@ -62,6 +62,11 @@ try {
   await save(page, '01-name');
   await next(page);
 
+  await step(page, 'Lock with a PIN'); // #7
+  await page.getByLabel('Choose a 4-digit PIN').fill('1357');
+  await page.getByLabel('Type the PIN again').fill('1357');
+  await next(page);
+
   await step(page, 'Species');
   await radio(page, 'Elf');
   await radio(page, 'Wood Elf');
@@ -170,6 +175,10 @@ try {
 
   // Level 2 Monk review (Focus Points 2).
   await page.getByLabel('Character name').fill('Kai');
+  await next(page);
+  await step(page, 'Lock with a PIN');
+  await page.getByLabel('Choose a 4-digit PIN').fill('2468');
+  await page.getByLabel('Type the PIN again').fill('2468');
   await next(page);
   await step(page, 'Species');
   await radio(page, 'Human');

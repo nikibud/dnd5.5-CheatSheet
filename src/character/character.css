@@ -55,7 +55,8 @@
 }
 
 .field > span,
-.field > label {
+.field > label,
+.pin-field label > span {
   display: block;
   font-weight: bold;
   margin-bottom: 4px;
@@ -395,6 +396,137 @@
   outline: 3px solid var(--oxblood);
   outline-offset: 3px;
 }
+
+/* ---------- PIN lock (#7) ---------- */
+.pin-panel {
+  margin-bottom: 16px;
+}
+
+.pin-title {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.pin-title:focus {
+  outline: none;
+}
+
+.pin-field input.pin-input {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  min-height: 60px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 2rem; /* big digits / dots; ≥16px also stops iOS zooming on focus */
+  letter-spacing: 0.5em;
+  text-align: center;
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+
+/* Dots instead of digits without type="password" (no password-manager prompts). */
+.pin-input.is-masked {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
+
+.pin-input[aria-invalid='true'] {
+  border-color: var(--oxblood);
+}
+
+.pin-input:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.pin-field small {
+  display: block;
+  margin-top: 4px;
+}
+
+.pin-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--oxblood);
+  background: #f6d9cf;
+  color: var(--oxblood);
+  font-weight: bold;
+}
+
+.pin-done {
+  margin: 0 0 12px;
+  font-weight: bold;
+  color: #2f5d2a;
+}
+
+.link-button {
+  display: block;
+  min-height: 48px;
+  margin: 8px auto 0;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--oxblood);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-button:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.btn-danger {
+  color: #fff;
+  background: #8b1a1a;
+  border: 2px solid #8b1a1a;
+}
+
+.danger-box {
+  margin: 12px 0 16px;
+  padding: 10px 12px;
+  border: 2px solid #8b1a1a;
+  border-radius: 10px;
+  background: #f6d9cf;
+}
+
+.danger-box p {
+  margin: 0;
+}
+
+.forgot-options {
+  padding-left: 1.2em;
+}
+
+.forgot-options li {
+  margin-bottom: 8px;
+}
+
+.lock-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.lock-bar .btn {
+  flex: 0 0 auto;
+}
+
+.char-lock {
+  margin-left: 6px;
+  font-size: 0.85em;
+}
+
+/* Inside a PIN panel the buttons sit in the panel, not in a sticky bar. */
+.pin-panel .wizard-nav {
+  position: static;
+  margin: 16px 0 0;
+  padding: 0;
+  background: none;
 
 /* ---------- Export / import (#13) ---------- */
 .export-result:empty {

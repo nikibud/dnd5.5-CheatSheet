@@ -37,6 +37,13 @@ async function nameStep(name: string) {
   next();
 }
 
+async function pinStep(pin = '2468') {
+  await heading('Lock with a PIN');
+  fireEvent.input(screen.getByLabelText('Choose a 4-digit PIN'), { target: { value: pin } });
+  fireEvent.input(screen.getByLabelText('Type the PIN again'), { target: { value: pin } });
+  next();
+}
+
 async function speciesStep() {
   await heading('Species');
   pick(/^Elf\b/);
@@ -62,6 +69,7 @@ describe('New character wizard', () => {
   it('creates a level 3 Druid with Wild Shape, Wild Companion and subclass cards, saved across restarts', async () => {
     render(<CharacterWizard newId={() => 'druid-1'} />);
     await nameStep('Mira Thornbloom');
+    await pinStep();
     await speciesStep();
     await classStep(/^Druid/, 3);
     await heading('Subclass');
@@ -97,6 +105,9 @@ describe('New character wizard', () => {
     expect(saved).toMatchObject({ name: 'Mira Thornbloom', classId: 'druid', level: 3, subclassId: 'circle-of-the-land', schemaVersion: 1 });
     expect(saved!.features).toEqual(expect.arrayContaining(['feature-druid-wild-shape', 'feature-druid-wild-companion', 'feature-circle-of-the-land-lands-aid']));
     expect(saved!.spells.prepared).toHaveLength(6);
+    // #7: the PIN is saved only as a salted hash.
+    expect(saved!.pin).toMatchObject({ algorithm: 'PBKDF2-SHA-256', iterations: 100_000 });
+    expect(JSON.stringify(saved)).not.toContain('2468');
     cleanup();
     render(<CharacterList />);
     expect(await screen.findByRole('link', { name: /Mira Thornbloom.*Level 3 Druid/ })).toBeTruthy();
@@ -105,11 +116,12 @@ describe('New character wizard', () => {
   it('level 2 Monk: no subclass or spell steps, Focus Points 2 and the Focus features', async () => {
     render(<CharacterWizard newId={() => 'monk-1'} />);
     await nameStep('Kai');
+    await pinStep();
     await speciesStep();
     await classStep(/^Monk/, 2);
     await backgroundStep();
     await heading('Check and save');
-    expect(screen.getByText(/Step 5\s*of 5/)).toBeTruthy();
+    expect(screen.getByText(/Step 6\s*of 6/)).toBeTruthy();
     const numbers = screen.getByRole('region', { name: 'At level 2' });
     expect(within(numbers).getByText('Focus Points').nextElementSibling?.textContent).toBe('2');
     for (const name of ["Monk's Focus", 'Flurry of Blows', 'Patient Defense', 'Step of the Wind'])
@@ -119,6 +131,7 @@ describe('New character wizard', () => {
   it('spell picker enforces counts: limit reached disables the rest and Next explains what is missing', async () => {
     render(<CharacterWizard />);
     await nameStep('Zed');
+    await pinStep();
     await speciesStep();
     await classStep(/^Wizard/, 1);
     await backgroundStep();
@@ -153,6 +166,7 @@ describe('New character wizard', () => {
   it('refuses a duplicate created meanwhile (e.g. in another tab) when saving', async () => {
     render(<CharacterWizard newId={() => 'late'} />);
     await nameStep('Ash');
+    await pinStep();
     await speciesStep();
     await classStep(/^Fighter/, 1);
     await backgroundStep();
@@ -166,9 +180,27 @@ describe('New character wizard', () => {
     expect(await listCharacters()).toHaveLength(1);
   });
 
+  it('PIN step: needs 4 digits typed twice the same', async () => {
+    render(<CharacterWizard />);
+    await nameStep('Pip');
+    await heading('Lock with a PIN');
+    fireEvent.input(screen.getByLabelText('Choose a 4-digit PIN'), { target: { value: '12a' } });
+    expect((screen.getByLabelText('Choose a 4-digit PIN') as HTMLInputElement).value).toBe('12');
+    next();
+    expect((await screen.findByRole('alert')).textContent).toContain('exactly 4 digits');
+    fireEvent.input(screen.getByLabelText('Choose a 4-digit PIN'), { target: { value: '1234' } });
+    fireEvent.input(screen.getByLabelText('Type the PIN again'), { target: { value: '1243' } });
+    next();
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('don’t match'));
+    fireEvent.input(screen.getByLabelText('Type the PIN again'), { target: { value: '1234' } });
+    next();
+    await heading('Species');
+  });
+
   it('hides Half-Elf and Half-Orc until "Show 2014 options" is on', async () => {
     render(<CharacterWizard />);
     await nameStep('Tess');
+    await pinStep();
     await heading('Species');
     expect(screen.queryByRole('radio', { name: /^Half-Elf/ })).toBeNull();
     fireEvent.click(screen.getByRole('checkbox', { name: /Show 2014 options/ }));

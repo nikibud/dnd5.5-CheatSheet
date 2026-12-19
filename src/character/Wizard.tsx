@@ -36,6 +36,10 @@ import {
 import { cleanName, nameProblem, MAX_NAME_LENGTH, type CharacterRecord } from './schema.ts';
 import { addCharacter, DuplicateNameError, existingName, requestPersistentStorage } from './store.ts';
 import { characterHref } from './links.ts';
+import { hashPin } from './pin.ts';
+import { markUnlocked } from './lock.ts';
+import { NewPinFields, emptyNewPin, newPinProblems, type NewPin } from './PinField.tsx';
+import { NOT_SECURITY_TEXT } from './PinGate.tsx';
 import { useRulesData } from './useRulesData.ts';
 import { ExportButton } from './Backup.tsx';
 import './character.css';
@@ -51,6 +55,7 @@ export const ABILITY_NAMES: Record<Ability, string> = {
 
 const STEP_TITLES: Record<StepId, string> = {
   name: 'Name',
+  pin: 'Lock with a PIN',
   species: 'Species',
   class: 'Class and level',
   subclass: 'Subclass',
@@ -70,6 +75,8 @@ export interface WizardProps {
 export function CharacterWizard({ newId = () => crypto.randomUUID() }: WizardProps) {
   const loaded = useRulesData();
   const [draft, setDraft] = useState<Draft>(emptyDraft);
+  // #7: kept out of the draft so the plain PIN is never saved; only its hash goes in the record.
+  const [pin, setPin] = useState<NewPin>(emptyNewPin);
   const [show2014, setShow] = useState(getShow2014);
   const [stepIndex, setStepIndex] = useState(0);
   const [tried, setTried] = useState(false);
@@ -112,7 +119,9 @@ export function CharacterWizard({ newId = () => crypto.randomUUID() }: WizardPro
     setShow(on);
     setShow2014(on);
   };
-  const problems = step === 'name' ? (nameProblem(draft.name) ? [nameProblem(draft.name)!] : []) : stepProblems(step, rules, draft, show2014);
+  const problemsFor = (s: StepId) =>
+    s === 'name' ? (nameProblem(draft.name) ? [nameProblem(draft.name)!] : []) : s === 'pin' ? newPinProblems(pin) : stepProblems(s, rules, draft, show2014);
+  const problems = problemsFor(step);
 
   const goNext = async () => {
     setTried(true);
@@ -140,16 +149,18 @@ export function CharacterWizard({ newId = () => crypto.randomUUID() }: WizardPro
   };
 
   const save = async () => {
-    const firstBad = steps.find((s) => s !== 'review' && (s === 'name' ? !!nameProblem(draft.name) : stepProblems(s, rules, draft, show2014).length));
+    const firstBad = steps.find((s) => s !== 'review' && problemsFor(s).length > 0);
     if (firstBad) {
       setStepIndex(steps.indexOf(firstBad));
       setTried(true);
       return;
     }
     setBusy(true);
-    const record = buildRecord(rules, draft, { id: newId(), now: new Date() });
     try {
+      const record = { ...buildRecord(rules, draft, { id: newId(), now: new Date() }), pin: await hashPin(pin.pin) };
       await addCharacter(record);
+      // Just created on this phone: open it without asking for the PIN in this session.
+      markUnlocked(record.id);
       // Ask the browser to keep our data (helps against iOS/low-space eviction). Silent.
       void requestPersistentStorage();
       setSaved(record);
@@ -183,6 +194,7 @@ export function CharacterWizard({ newId = () => crypto.randomUUID() }: WizardPro
       </h2>
 
       {step === 'name' && <NameStep draft={draft} update={update} />}
+      {step === 'pin' && <PinStep name={cleanName(draft.name)} value={pin} onChange={(v) => { setPin(v); setError(null); }} />}
       {step === 'species' && <SpeciesStep data={rules} draft={draft} update={update} show2014={show2014} onShow2014={toggle2014} />}
       {step === 'class' && <ClassStep data={rules} draft={draft} update={update} />}
       {step === 'subclass' && <SubclassStep data={rules} draft={draft} update={update} />}
@@ -242,8 +254,21 @@ function NameStep({ draft, update }: { draft: Draft; update: Update }) {
         />
       </label>
       <p class="muted">Each name can be used once on this phone.</p>
-      {/* #7: the PIN step slots in after this one (see stepsFor). */}
-      <p class="muted note">🔒 Locking a character with a 4-digit PIN is coming in a later update.</p>
+    </>
+  );
+}
+
+function PinStep({ name, value, onChange }: { name: string; value: NewPin; onChange: (v: NewPin) => void }) {
+  return (
+    <>
+      <p>
+        Home lists every character on this phone. Opening <strong>{name}</strong> will ask for this PIN.
+      </p>
+      <NewPinFields value={value} onChange={onChange} />
+      <p class="muted note">
+        {NOT_SECURITY_TEXT} If you forget it, your DM’s master PIN can open the character, or you can delete it and start
+        again.
+      </p>
     </>
   );
 }

@@ -286,7 +286,7 @@ export function tableNumbers(rules: RulesFile, classId: ClassId, level: number):
 
 // ---------- Checks per step ----------
 
-export type StepId = 'name' | 'species' | 'class' | 'subclass' | 'background' | 'choices' | 'spells' | 'review';
+export type StepId = 'name' | 'pin' | 'species' | 'class' | 'subclass' | 'background' | 'choices' | 'spells' | 'review';
 
 /** What still needs doing on a step (plain English), empty when the step is complete. */
 export function stepProblems(step: StepId, data: RulesData, draft: Draft, show2014: boolean): string[] {
@@ -362,6 +362,7 @@ export function stepProblems(step: StepId, data: RulesData, draft: Draft, show20
       break;
     }
     case 'name':
+    case 'pin': // checked in the wizard (the PIN is never part of the draft)
     case 'review':
       break;
   }
@@ -376,8 +377,8 @@ function countText(diff: number, what: string): string {
 
 /** The steps that apply to this draft, in order. */
 export function stepsFor(data: RulesData | undefined, draft: Draft, show2014: boolean): StepId[] {
-  const steps: StepId[] = ['name'];
-  // #7: the "Lock with a PIN" step goes here, right after the name.
+  // #7: "Lock with a PIN" right after the name.
+  const steps: StepId[] = ['name', 'pin'];
   steps.push('species', 'class');
   const cls = data && draft.classId ? findClass(data.rules, draft.classId) : undefined;
   if (cls && needsSubclass(cls, draft.level)) steps.push('subclass');
