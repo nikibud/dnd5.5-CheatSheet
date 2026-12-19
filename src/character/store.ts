@@ -176,3 +176,21 @@ export async function saveImportedCharacter(
     throw err;
   }
 }
+
+/**
+ * #12: change a character's custom cards. `change` gets the record as saved now (read in the
+ * same transaction, so nothing saved meanwhile, e.g. spent uses, is lost) and returns the new one.
+ */
+export async function updateCustomCards(
+  id: string,
+  change: (record: CharacterRecord) => CharacterRecord,
+): Promise<CharacterRecord> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const saved = await tx.store.get(id);
+  if (!saved) throw new Error('This character is not on this phone.');
+  const next = { ...change(migrate(saved)), id: saved.id, nameKey: saved.nameKey, updatedAt: new Date().toISOString() };
+  await tx.store.put(next);
+  await tx.done;
+  return next;
+}

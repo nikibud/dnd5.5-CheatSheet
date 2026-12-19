@@ -25,9 +25,11 @@ import {
   spellsByLevel,
   spellsWithCost,
   tabFromHash,
+  tabFor,
   type CardTabId,
   type TabId,
 } from './characterTabs.ts';
+import { useCustomCards } from './CustomCards.tsx';
 import './character.css';
 
 export function CharacterView() {
@@ -95,7 +97,8 @@ const COST_WORDS = { actions: 'an action', bonus: 'a Bonus Action', reactions: '
 const EVERYONE_ACTIONS = ['Attack', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Influence', 'Magic', 'Ready', 'Search', 'Study', 'Utilize'];
 
 export function CharacterPage(props: { record: CharacterRecord; data: RulesData; onLock: () => void }) {
-  const { record, data } = props;
+  const [record, setRecord] = useState(props.record);
+  const { data } = props;
   const cast = casting(data.rules, record.classId, record.level, record.choices);
   const tabs = useMemo(() => cardsByTab(characterCards(record, data)), [record, data]);
   const groups = useMemo(() => spellsByLevel(tabs.spells), [tabs.spells]);
@@ -104,6 +107,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
+  const custom = useCustomCards({ record, onChange: setRecord, onSaved: (c) => select(tabFor(c)) });
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
   // Layout effect: listening from the first paint, so no link is missed.
@@ -138,7 +142,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
     <div class="card-list">
       {cards.map((c) => (
-        <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} />
+        custom.wrap(c, <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} />)
       ))}
     </div>
   );
@@ -169,6 +173,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
     );
   };
 
+  if (custom.editor) return custom.editor;
   return (
     <div class="char-page">
       <CharacterHeader record={record} data={data} />
@@ -177,6 +182,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
           <span aria-hidden="true">🔒 </span>Lock
         </button>
         <ExportButton record={record} label="Export" />
+        {custom.addButton}
       </div>
 
       <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
