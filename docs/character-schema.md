@@ -73,6 +73,7 @@ All ids are card ids from `public/data/*.json` or ids from `rules.json` (see [ca
 
 - `features` is a **snapshot** of every non-spell card the character has: class and subclass features up to the level (`featuresUpTo`), species traits, background, origin feat(s) and chosen options, in the order gained. A rules-data update never changes a saved character silently; Level Up (#10) rebuilds the list and appends to `levelHistory`.
 - Numbers that come from the class table (Focus Points, Wild Shape uses, spell slots) are **not stored**: they are read from `rules.json` for the character's level, so they can't go out of step. Only *spent* amounts go in `resources` (#9).
+- `resources` (#9): keys are card ids (the card whose `uses` make the pool, e.g. `feature-monk-monks-focus`), `slots:<level>` for spell slots and `pact-slots` for Warlock Pact Magic. A missing key means nothing spent. A spent count above the current maximum (after a level change) is read as "all spent". The only stored maximum is `max` on pools sized by an ability modifier (Bardic Inspiration = Charisma modifier): the record has no ability scores, so the player sets it, e.g. `{ "feature-bard-bardic-inspiration": { "spent": 1, "max": 3 } }`. Logic and 2024 recharge rules: [`src/character/resources.ts`](../src/character/resources.ts); saving: `updateResources()` in `store.ts`.
 - Export (#13) writes this record as JSON, with `schemaVersion`. A new format bumps `schemaVersion` and adds a step to `migrate()` in `schema.ts`; a record from a newer app is refused instead of being damaged.
 
 ## Export file (#13)
@@ -128,3 +129,7 @@ Code: [`src/character/customCards.ts`](../src/character/customCards.ts) (draft �
 - Non-spell cards: `actionCost` follows `type` (passive → `none`), `level` is the character level when the card was made, `concentration` is false. Spells: level 0–9, school (picks the medallion art), casting time (Action, Bonus Action, Reaction or a "longer" text), components, Concentration (prefixed to `duration`) and Ritual.
 - Optional `uses` is `{ max: <1–99>, recharge }`, the card schema shape, so use tracking (#9) can count it by card id. Deleting a card also removes its spent uses from `resources`.
 - An empty "Full rules text" saves the summary as `fullText` (the field is required).
+
+## The live record on the character page
+
+[`useLiveRecord`](../src/character/useLiveRecord.ts) holds the one copy of the open character in `CharacterPage`. Use counters (#9, `useTracker`) and custom cards (#12, `useCustomCards`) change it with a function (`update(r => …)`), so changes from different places never overwrite each other, and Export always gets the latest full record. Saving is per field: `updateResources()` and `updateCustomCards()` each read the stored record and write back only their own field in one IndexedDB transaction, so two saves at the same moment keep both changes.

@@ -7,6 +7,7 @@
 // whole card text (a button's content is flattened into its name, which would be unusable for
 // a 3,500-character spell). Only the visible face is rendered, so the hidden side is never read
 // out or focusable.
+import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import type { Card as CardData } from '../data/cardSchema.ts';
 import type { CharacterStats } from '../data/rules.ts';
@@ -25,12 +26,14 @@ export interface CardProps {
   headingLevel?: 2 | 3 | 4;
   /** On a character page: show this character's number of uses, not the whole level table. */
   stats?: CharacterStats;
+  /** #9: Use / Cast buttons shown under the front face (character page only). */
+  action?: ComponentChildren;
 }
 
 const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function Card({ card, defaultFlipped = false, headingLevel = 3, stats }: CardProps) {
+export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, action }: CardProps) {
   const [flipped, setFlipped] = useState(defaultFlipped);
   const ref = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
@@ -111,6 +114,8 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3, stats }: 
       <div class="card-body" id={bodyId}>
         {flipped ? <Back card={card} /> : <Front card={card} stats={stats} />}
       </div>
+
+      {!flipped && action}
 
       <p class="card-hint" id={hintId}>
         <span aria-hidden="true">↻ </span>

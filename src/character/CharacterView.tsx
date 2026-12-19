@@ -15,6 +15,9 @@ import { PinGate } from './PinGate.tsx';
 import { ExportButton } from './Backup.tsx';
 import { SlotPips } from './SlotPips.tsx';
 import { CharacterTabBar, CharacterTabPanel } from './CharacterTabs.tsx';
+import { useTracker } from './useTracker.ts';
+import { slotKey, slotRows } from './resources.ts';
+import { CardUseButtons, ResourcePanel } from './ResourceTracker.tsx';
 import {
   TAB_IDS,
   cardsByTab,
@@ -30,6 +33,7 @@ import {
   type TabId,
 } from './characterTabs.ts';
 import { useCustomCards } from './CustomCards.tsx';
+import { useLiveRecord } from './useLiveRecord.ts';
 import './character.css';
 
 export function CharacterView() {
@@ -97,7 +101,8 @@ const COST_WORDS = { actions: 'an action', bonus: 'a Bonus Action', reactions: '
 const EVERYONE_ACTIONS = ['Attack', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Influence', 'Magic', 'Ready', 'Search', 'Study', 'Utilize'];
 
 export function CharacterPage(props: { record: CharacterRecord; data: RulesData; onLock: () => void }) {
-  const [record, setRecord] = useState(props.record);
+  // One live record for the whole page (#9 counters, #12 custom cards): Export gets every change.
+  const { record, update } = useLiveRecord(props.record);
   const { data } = props;
   const cast = casting(data.rules, record.classId, record.level, record.choices);
   const tabs = useMemo(() => cardsByTab(characterCards(record, data)), [record, data]);
@@ -107,7 +112,8 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
-  const custom = useCustomCards({ record, onChange: setRecord, onSaved: (c) => select(tabFor(c)) });
+  const tracker = useTracker(record, data, update);
+  const custom = useCustomCards({ record, onChange: update, onSaved: (c) => select(tabFor(c)) });
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
   // Layout effect: listening from the first paint, so no link is missed.
@@ -142,7 +148,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
     <div class="card-list">
       {cards.map((c) => (
-        custom.wrap(c, <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} />)
+        custom.wrap(c, <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} action={<CardUseButtons card={c} tracker={tracker} />} />)
       ))}
     </div>
   );
@@ -184,6 +190,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         <ExportButton record={record} label="Export" />
         {custom.addButton}
       </div>
+      <ResourcePanel tracker={tracker} />
 
       <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
 
@@ -199,7 +206,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         </CharacterTabPanel>
         {shown.includes('spells') && (
           <CharacterTabPanel tab="spells" active={active}>
-            <SlotPips slots={cast?.slots ?? []} pact={cast?.kind === 'pact'} />
+            <SlotPips slots={slotRows(tracker.pools)} pact={cast?.kind === 'pact'} onUse={(l) => tracker.spend(slotKey(cast, l))} onReturn={(l) => tracker.restore(slotKey(cast, l))} />
             {groups.length ? (
               groups.map((g) => (
                 <section key={g.level} class="spell-group" aria-labelledby={`spell-level-${g.level}`}>

@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import { validateCard } from '../data/validateCards.ts';
 import { CharacterView } from './CharacterView.tsx';
-import { addCharacter, closeCharacterDb, getCharacter, updateCustomCards } from './store.ts';
+import { addCharacter, closeCharacterDb, getCharacter, updateCustomCards, updateResources } from './store.ts';
+import { cardUse, derivePools, findPool, shortRest } from './resources.ts';
 import { hashPin } from './pin.ts';
 import { clearCardCache } from '../data/loadCards.ts';
 import { clearRulesDataCache } from './useRulesData.ts';
@@ -188,6 +189,42 @@ describe('custom cards on a character', () => {
   });
 });
 
+describe('custom cards and use tracking (#9 + #12)', () => {
+  const withBonus = (r: CharacterRecord) => withCustomCard(r, build(bonusDraft, 'custom-bonus').card);
+
+  it('a custom card with uses gets its own pool, keyed by the card id, with its recharge', () => {
+    const record = withBonus(monk5(data));
+    const pools = derivePools(record, data, { 'custom-bonus': { spent: 2 } });
+    const p = findPool(pools, 'custom-bonus');
+    expect(p).toMatchObject({ kind: 'card', title: 'Shadow Step', max: 2, used: 2, left: 0, shortRest: 2 });
+    expect(cardUse(build(bonusDraft, 'custom-bonus').card, pools)?.spends[0].pool.key).toBe('custom-bonus');
+    // A short-rest custom card comes back on a Short Rest.
+    expect(shortRest({ 'custom-bonus': { spent: 2 } }, pools).counters['custom-bonus']).toBeUndefined();
+    // Without uses: no pool.
+    const plain = withCustomCard(monk5(data), build({ ...bonusDraft, usesMax: '' }, 'custom-plain').card);
+    expect(findPool(derivePools(plain, data), 'custom-plain')).toBeUndefined();
+  });
+
+  it('saving counters and custom cards at the same moment keeps both (each writes only its field)', async () => {
+    await addCharacter(monk5(data));
+    await Promise.all([
+      updateResources('monk5', { 'feature-monk-monks-focus': { spent: 2 } }),
+      updateCustomCards('monk5', (x) => withBonus(x)),
+    ]);
+    let saved = (await getCharacter('monk5'))!;
+    expect(saved.resources).toEqual({ 'feature-monk-monks-focus': { spent: 2 } });
+    expect(saved.customCards.map((c) => c.id)).toEqual(['custom-bonus']);
+    // And the other way round.
+    await Promise.all([
+      updateCustomCards('monk5', (x) => withoutCustomCard(x, 'custom-bonus')),
+      updateResources('monk5', { 'feature-monk-monks-focus': { spent: 3 } }),
+    ]);
+    saved = (await getCharacter('monk5'))!;
+    expect(saved.resources).toEqual({ 'feature-monk-monks-focus': { spent: 3 } });
+    expect(saved.customCards).toEqual([]);
+  });
+});
+
 // ---------- The page ----------
 
 async function openUnlocked(record: CharacterRecord) {
@@ -301,5 +338,31 @@ describe('Custom cards on the character page', () => {
     expect(document.getElementById('char-tab-spells')?.getAttribute('aria-selected')).toBe('true');
     expect(screen.getByRole('heading', { name: /Level 2/ })).toBeTruthy();
     expect(within(screen.getByRole('tabpanel')).getByRole('button', { name: 'Frost Fingers' })).toBeTruthy();
+  });
+
+  it('uses of a custom card are tracked on the page; deleting it drops them for good', async () => {
+    await openUnlocked(withCustomCard(monk5(data), build(bonusDraft, 'custom-bonus').card));
+    const uses = () => screen.getByRole('region', { name: /Uses & rests/ });
+    const row = (key: string) => uses().querySelector(`[data-pool="${key}"]`) as HTMLElement;
+    const useBtn = (key: string) => within(row(key)).getByRole('button', { name: /^Use / });
+    expect(useBtn('custom-bonus').getAttribute('aria-label')).toMatch(/Shadow Step.*2 of 2 left/);
+    fireEvent.click(useBtn('custom-bonus'));
+    await waitFor(async () => expect((await getCharacter('monk5'))!.resources).toEqual({ 'custom-bonus': { spent: 1 } }));
+
+    // The card's own Use button (Card `action`) sits inside the custom wrapper with Edit / Delete.
+    fireEvent.click(screen.getByRole('tab', { name: /Bonus/ }));
+    const wrapper = document.getElementById('card-custom-bonus')!;
+    expect(within(wrapper).getByRole('button', { name: 'Edit Shadow Step' })).toBeTruthy();
+    expect(within(wrapper).getAllByRole('button', { name: /^Use .*Shadow Step/ }).length).toBeGreaterThan(0);
+
+    fireEvent.click(within(wrapper).getByRole('button', { name: 'Delete Shadow Step' }));
+    await act(async () => {
+      fireEvent.click(within(wrapper).getByRole('button', { name: 'Yes, delete' }));
+    });
+    await waitFor(() => expect(row('custom-bonus')).toBeNull());
+    // A later counter save doesn't bring the deleted card's uses back.
+    fireEvent.click(useBtn('feature-monk-monks-focus'));
+    await waitFor(async () => expect((await getCharacter('monk5'))!.resources).toEqual({ 'feature-monk-monks-focus': { spent: 1 } }));
+    expect((await getCharacter('monk5'))!.customCards).toEqual([]);
   });
 });

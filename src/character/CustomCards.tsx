@@ -9,6 +9,7 @@ import { SPELL_SCHOOLS, type Card as CardData, type CardType, type SpellComponen
 import { MAX_SUMMARY_LENGTH } from '../data/validateCards.ts';
 import type { CharacterRecord } from './schema.ts';
 import { updateCustomCards } from './store.ts';
+import type { RecordChange } from './useLiveRecord.ts';
 import {
   CUSTOM_KINDS,
   MAX_CUSTOM_NAME,
@@ -63,7 +64,11 @@ export const customCardDomId = (id: string) => `card-${id}`;
  */
 export function useCustomCards(opts: {
   record: CharacterRecord;
-  onChange: (record: CharacterRecord) => void;
+  /**
+   * Called after a save with the change itself (not the saved record), so the page applies it to
+   * its live record (useLiveRecord) and keeps counters spent meanwhile that are still being saved.
+   */
+  onChange: (change: RecordChange) => void;
   /** After a save: e.g. show the tab the card is in. */
   onSaved?: (card: CardData) => void;
 }) {
@@ -85,8 +90,9 @@ export function useCustomCards(opts: {
   }, [focusCard, editing]);
 
   const save = async (card: CardData) => {
-    const next = await updateCustomCards(record.id, (r) => withCustomCard(r, card));
-    onChange(next);
+    const change: RecordChange = (r) => withCustomCard(r, card);
+    await updateCustomCards(record.id, change);
+    onChange(change);
     setEditing(null);
     setFocusCard(card.id);
     opts.onSaved?.(card);
@@ -94,10 +100,11 @@ export function useCustomCards(opts: {
 
   const remove = async (id: string) => {
     try {
-      const next = await updateCustomCards(record.id, (r) => withoutCustomCard(r, id));
+      const change: RecordChange = (r) => withoutCustomCard(r, id);
+      await updateCustomCards(record.id, change);
       setConfirmDelete(null);
       setError(null);
-      onChange(next);
+      onChange(change);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
