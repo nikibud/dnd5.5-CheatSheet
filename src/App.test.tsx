@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/preact';
 import { App } from './App';
@@ -18,13 +19,13 @@ afterEach(() => {
 });
 
 describe('App shell', () => {
-  it('shows Home with Library, New character and About links', () => {
+  it('shows Home with Library, New character and About links', async () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('D&D 5.5 Cheat Sheet');
     expect(screen.getByRole('link', { name: /Library/ }).getAttribute('href')).toBe('#/library');
     expect(screen.getByRole('link', { name: /New character/ }).getAttribute('href')).toBe('#/new');
     expect(screen.getByRole('link', { name: /About/ }).getAttribute('href')).toBe('#/about');
-    expect(screen.getByText('No characters on this phone yet.')).toBeTruthy();
+    expect(await screen.findByText('No characters on this phone yet.')).toBeTruthy();
   });
 
   it('navigates to placeholder screens and back', () => {

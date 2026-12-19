@@ -1,0 +1,170 @@
+import { describe, expect, it } from 'vitest';
+import { data, rules } from './testData.ts';
+import {
+  assembleFeatures,
+  buildRecord,
+  casting,
+  emptyDraft,
+  extraSpellSources,
+  optionGroups,
+  spellOptions,
+  stepProblems,
+  stepsFor,
+  tableNumbers,
+  unmetPrerequisite,
+  type Draft,
+} from './rules.ts';
+import { usesMax } from '../data/rules.ts';
+
+const draft = (over: Partial<Draft>): Draft => ({ ...emptyDraft(), name: 'Test', ...over });
+
+describe('feature assembly', () => {
+  it('level 3 Druid gets Wild Shape, Wild Companion and the subclass cards', () => {
+    const ids = assembleFeatures(data, draft({ classId: 'druid', level: 3, subclassId: 'circle-of-the-land' }));
+    expect(ids).toContain('feature-druid-wild-shape');
+    expect(ids).toContain('feature-druid-wild-companion');
+    expect(ids).toContain('feature-druid-subclass');
+    expect(ids).toContain('feature-circle-of-the-land-spells');
+    expect(ids).toContain('feature-circle-of-the-land-lands-aid');
+    expect(ids).not.toContain('feature-circle-of-the-land-natural-recovery'); // level 6
+    expect(ids).not.toContain('feature-druid-wild-resurgence'); // level 5
+  });
+
+  it('a level 2 Druid does not get subclass cards even if one was picked earlier', () => {
+    const ids = assembleFeatures(data, draft({ classId: 'druid', level: 2, subclassId: 'circle-of-the-land' }));
+    expect(ids).toContain('feature-druid-wild-shape');
+    expect(ids.some((id) => id.startsWith('feature-circle-of-the-land'))).toBe(false);
+  });
+
+  it('level 2 Monk gets Focus Points (2) and its Focus features', () => {
+    const ids = assembleFeatures(data, draft({ classId: 'monk', level: 2 }));
+    for (const id of ['feature-monk-monks-focus', 'feature-monk-flurry-of-blows', 'feature-monk-patient-defense', 'feature-monk-step-of-the-wind'])
+      expect(ids).toContain(id);
+    const focus = data.cards.get('feature-monk-monks-focus')!;
+    expect(usesMax(focus.uses!, { level: 2 })).toBe(2);
+    expect(tableNumbers(rules, 'monk', 2)).toContainEqual({ label: 'Focus Points', value: '2' });
+  });
+
+  it('adds species traits, background card and origin feat', () => {
+    const ids = assembleFeatures(data, draft({ classId: 'fighter', level: 1, speciesId: 'elf', backgroundId: 'soldier' }));
+    expect(ids).toContain('species-elf-elven-lineage');
+    expect(ids).toContain('background-soldier');
+    expect(ids).toContain('feat-savage-attacker');
+  });
+
+  it('adds chosen options only while the granting feature applies', () => {
+    const d = draft({ classId: 'fighter', level: 1, choices: { ...emptyDraft().choices, classOptions: { 'feature-fighter-fighting-style': ['feat-defense'], 'feature-warlock-eldritch-invocations': ['feature-warlock-invocation-armor-of-shadows'] } } });
+    const ids = assembleFeatures(data, d);
+    expect(ids).toContain('feat-defense');
+    expect(ids).not.toContain('feature-warlock-invocation-armor-of-shadows');
+  });
+});
+
+describe('spell counts (2024 tables)', () => {
+  it.each([
+    ['wizard', 1, 3, 4, 1],
+    ['druid', 3, 2, 6, 2],
+    ['sorcerer', 1, 4, 2, 1],
+    ['cleric', 5, 4, 9, 3],
+    ['paladin', 1, 0, 2, 1],
+    ['ranger', 5, 0, 6, 2],
+    ['warlock', 1, 2, 2, 1],
+    ['warlock', 5, 3, 6, 3],
+    ['warlock', 11, 4, 11, 5],
+  ] as const)('%s level %i: %i cantrips, %i prepared, up to level %i', (cls, level, c, p, max) => {
+    const cast = casting(rules, cls, level)!;
+    expect([cast.cantrips, cast.prepared, cast.maxSpellLevel]).toEqual([c, p, max]);
+  });
+
+  it('non-casters have no spellcasting', () => {
+    expect(casting(rules, 'monk', 5)).toBeUndefined();
+  });
+
+  it('Magician / Thaumaturge add a cantrip', () => {
+    const choices = { ...emptyDraft().choices, classOrders: { 'feature-druid-primal-order': 'Magician' } };
+    expect(casting(rules, 'druid', 1, choices)!.cantrips).toBe(3);
+    const cleric = { ...emptyDraft().choices, classOrders: { 'feature-cleric-divine-order': 'Thaumaturge' } };
+    expect(casting(rules, 'cleric', 1, cleric)!.cantrips).toBe(4);
+  });
+
+  it('spell options are only the class list and castable levels; replaced 2014 spells hidden', () => {
+    const { cantrips, spells } = spellOptions(data.spells, 'druid', 2, false);
+    expect(cantrips.length).toBeGreaterThan(0);
+    expect([...cantrips, ...spells].every((s) => s.classes.includes('druid'))).toBe(true);
+    expect(spells.every((s) => s.level >= 1 && s.level <= 2)).toBe(true);
+    expect(spells.some((s) => s.level === 2)).toBe(true);
+    expect(spells.map((s) => s.id)).not.toContain('spell-fireball');
+    const wiz = spellOptions(data.spells, 'wizard', 9, false).spells.map((s) => s.id);
+    expect(wiz).not.toContain('spell-feeblemind-2014');
+    expect(spellOptions(data.spells, 'wizard', 9, true).spells.map((s) => s.id)).toContain('spell-feeblemind-2014');
+    // Other 2014 spells show (with their tag).
+    expect(spellOptions(data.spells, 'paladin', 2, false).spells.map((s) => s.id)).toContain('spell-branding-smite-2014');
+  });
+
+  it('spell step requires exact counts', () => {
+    const d = draft({ classId: 'wizard', level: 1 });
+    expect(stepProblems('spells', data, d, false)).toEqual(['Pick 3 more cantrips.', 'Pick 4 more spells.']);
+    d.spells.cantrips = ['spell-fire-bolt', 'spell-light', 'spell-mage-hand'];
+    d.spells.prepared = ['spell-magic-missile', 'spell-shield', 'spell-sleep', 'spell-mage-armor'];
+    expect(stepProblems('spells', data, d, false)).toEqual([]);
+    d.spells.prepared = [...d.spells.prepared, 'spell-detect-magic'];
+    expect(stepProblems('spells', data, d, false)).toEqual(['Remove 1 spell.']);
+    d.spells.prepared = ['spell-magic-missile', 'spell-shield', 'spell-sleep', 'spell-fireball'];
+    expect(stepProblems('spells', data, d, false)[0]).toMatch(/not on your list/);
+  });
+});
+
+describe('choices', () => {
+  it('Warlock invocations: count from the table and prerequisites', () => {
+    const d = draft({ classId: 'warlock', level: 2 });
+    const g = optionGroups(data, d, false).find((x) => x.feature === 'feature-warlock-eldritch-invocations')!;
+    expect(g.count).toBe(3);
+    expect(g.options.map((o) => o.id)).not.toContain('feature-warlock-invocation-book-of-ancient-secrets-2014');
+    const thirsting = data.cards.get('feature-warlock-invocation-thirsting-blade')!;
+    expect(unmetPrerequisite(thirsting, 2, [])).toBe('Needs level 5');
+    expect(unmetPrerequisite(thirsting, 5, [])).toBe('Needs Pact of the Blade');
+    expect(unmetPrerequisite(thirsting, 5, [data.cards.get('feature-warlock-invocation-pact-of-the-blade')!])).toBeUndefined();
+  });
+
+  it('Metamagic 2 at level 2, 4 at level 10; Fighting Style 1', () => {
+    const mm = (level: number) => optionGroups(data, draft({ classId: 'sorcerer', level }), false).find((g) => g.feature === 'feature-sorcerer-metamagic')?.count;
+    expect([mm(1), mm(2), mm(10), mm(17)]).toEqual([undefined, 2, 4, 6]);
+    expect(optionGroups(data, draft({ classId: 'fighter', level: 1 }), false)[0]).toMatchObject({ feature: 'feature-fighter-fighting-style', count: 1 });
+  });
+
+  it('background ability boosts must be +2/+1 or +1/+1/+1 from its three abilities', () => {
+    const d = draft({ backgroundId: 'sage' });
+    expect(stepProblems('background', data, d, false)).toHaveLength(1);
+    d.choices.abilityBoosts = { mode: 'two-one', bonuses: { int: 2, wis: 1 } };
+    expect(stepProblems('background', data, d, false)).toEqual([]);
+    d.choices.abilityBoosts = { mode: 'two-one', bonuses: { int: 2, str: 1 } };
+    expect(stepProblems('background', data, d, false)).toHaveLength(1);
+    d.choices.abilityBoosts = { mode: 'one-one-one', bonuses: { con: 1, int: 1, wis: 1 } };
+    expect(stepProblems('background', data, d, false)).toEqual([]);
+  });
+
+  it('Magic Initiate from Acolyte uses the Cleric list; from Human Versatile the player picks', () => {
+    const d = draft({ backgroundId: 'acolyte', speciesId: 'human', choices: { ...emptyDraft().choices, speciesFeats: { 'species-human-versatile': 'feat-magic-initiate' } } });
+    const src = extraSpellSources(data, d);
+    expect(src.map((s) => s.list)).toEqual(['cleric', undefined]);
+    expect(stepsFor(data, d, false)).toContain('spells');
+  });
+
+  it('steps: subclass only from level 3, spells only for casters', () => {
+    expect(stepsFor(data, draft({ classId: 'monk', level: 2, backgroundId: 'soldier' }), false)).toEqual(['name', 'species', 'class', 'background', 'review']);
+    expect(stepsFor(data, draft({ classId: 'druid', level: 3, backgroundId: 'soldier' }), false)).toEqual(['name', 'species', 'class', 'subclass', 'background', 'choices', 'spells', 'review']);
+  });
+});
+
+describe('buildRecord', () => {
+  it('builds a versioned record with reserved fields and drops stale picks', () => {
+    const d = draft({ name: '  Elara   Moon ', classId: 'monk', level: 2, speciesId: 'elf', backgroundId: 'soldier', subclassId: 'warrior-of-the-open-hand' });
+    d.choices.species = { 'species-elf-elven-lineage': 'Wood Elf' };
+    d.spells.cantrips = ['spell-light'];
+    const r = buildRecord(data, d, { id: 'abc', now: new Date('2026-12-19T10:00:00Z') });
+    expect(r).toMatchObject({ schemaVersion: 1, name: 'Elara Moon', nameKey: 'elara moon', subclassId: null, pin: null, inventory: [], customCards: [], resources: {} });
+    expect(r.spells.cantrips).toEqual([]);
+    expect(r.features).toContain('feature-monk-monks-focus');
+    expect(r.levelHistory).toEqual([{ level: 2, at: '2026-12-19T10:00:00.000Z', gained: r.features }]);
+  });
+});

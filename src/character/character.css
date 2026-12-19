@@ -1,0 +1,397 @@
+/* Character creation wizard (#6), Home character list and the read-only character view. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wizard-progress {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.wizard-bar {
+  height: 6px;
+  margin: 0 0 12px;
+  border-radius: 999px;
+  background: var(--parchment-dark);
+  overflow: hidden;
+}
+
+.wizard-bar span {
+  display: block;
+  height: 100%;
+  background: var(--oxblood);
+  transition: width 200ms ease;
+}
+
+.wizard-title {
+  font-size: 1.5rem;
+}
+
+.wizard-title:focus {
+  outline: none;
+}
+
+.step-sub {
+  font-family: var(--font-display);
+  color: var(--oxblood);
+  font-size: 1.15rem;
+  margin: 20px 0 8px;
+}
+
+.note {
+  font-size: 1rem;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  display: block;
+  margin: 0 0 16px;
+}
+
+.field > span,
+.field > label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.field input[type='text'],
+.field input[type='search'],
+.field input[type='number'],
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  font: inherit; /* 18px: no iOS zoom on focus */
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.switch input:focus-visible,
+.choice input:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.stepper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.stepper input[type='number'] {
+  width: 5rem;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.stepper .btn {
+  min-width: 56px;
+  font-size: 1.5rem;
+  padding: 0;
+}
+
+.boost-pickers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.switch input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--oxblood);
+}
+
+/* ---------- Choice lists ---------- */
+.choices {
+  border: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  min-width: 0;
+}
+
+.choices legend {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--oxblood);
+  font-weight: bold;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  background: var(--parchment-light);
+  border: 2px solid var(--parchment-dark);
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice.is-checked {
+  border-color: var(--oxblood);
+  box-shadow: inset 0 0 0 1px var(--oxblood);
+  background: #fbf0d6;
+}
+
+.choice.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.choice input {
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--oxblood);
+}
+
+.choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.choice-label {
+  font-weight: bold;
+}
+
+.choice-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--ink-soft);
+  color: var(--parchment-light);
+  font-size: 0.8rem;
+  font-weight: bold;
+  vertical-align: 2px;
+}
+
+.choice-hint {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.spell-line {
+  display: block;
+  font-style: italic;
+}
+
+.choice-why {
+  font-size: 0.95rem;
+  color: var(--oxblood);
+  font-weight: bold;
+}
+
+.choice-group {
+  margin: 14px 0 6px;
+  font-weight: bold;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+
+.pick-count {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--parchment-dark);
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.pick-count.is-full {
+  background: var(--oxblood);
+  color: var(--parchment-light);
+}
+
+.extra-spells {
+  margin-top: 24px;
+}
+
+/* ---------- Errors and navigation ---------- */
+.wizard-error {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 2px solid #9b1c1c;
+  border-radius: 12px;
+  background: #fbe3dc;
+  color: #6b1010;
+  font-size: 1rem;
+}
+
+.wizard-error p,
+.wizard-error ul {
+  margin: 0;
+}
+
+.wizard-error ul {
+  padding-left: 1.2em;
+}
+
+.wizard-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  margin: 16px -4px 0;
+  padding: 12px 4px calc(env(safe-area-inset-bottom) + 8px);
+  background: linear-gradient(180deg, rgb(243 228 195 / 0), rgb(243 228 195 / 0.92) 40%);
+}
+
+.btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  border: 2px solid var(--oxblood);
+}
+
+.btn-secondary {
+  color: var(--oxblood);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+}
+
+/* ---------- Review / character view ---------- */
+.summary,
+.numbers dl {
+  margin: 0 0 16px;
+}
+
+.summary div,
+.numbers dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--gold-light);
+}
+
+.summary div:last-child,
+.numbers dl div:last-child {
+  border-bottom: 0;
+}
+
+.summary dt,
+.numbers dt {
+  color: var(--ink-soft);
+}
+
+.summary dd,
+.numbers dd {
+  margin: 0;
+  font-weight: bold;
+  text-align: right;
+}
+
+.numbers .step-sub,
+.backup .step-sub {
+  margin-top: 0;
+}
+
+.card-list {
+  display: grid;
+  gap: 4px;
+}
+
+.backup .btn {
+  margin: 4px 0;
+  width: 100%;
+}
+
+/* ---------- Home list ---------- */
+.char-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.char-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 2px solid var(--parchment-dark);
+  border-radius: 12px;
+  background: var(--parchment-light);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.char-link strong {
+  font-family: var(--font-display);
+  color: var(--oxblood);
+  font-size: 1.15rem;
+}
+
+.char-link small {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.char-link:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 3px;
+}

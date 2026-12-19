@@ -1,0 +1,138 @@
+// The saved character record (IndexedDB, store "characters"). Documented in
+// docs/character-schema.md — keep both in sync. Version 1 already reserves the fields later
+// issues need: PIN (#7), resource counters (#9), level history (#10), inventory (#11),
+// custom cards (#12) and export (#13), so they can be filled in without a migration.
+
+import type { Ability, Card, ClassId } from '../data/cardSchema.ts';
+
+export const CHARACTER_SCHEMA_VERSION = 1;
+
+/** +2/+1 to two of the background's abilities, or +1 to all three (2024 rules). */
+export interface AbilityBoosts {
+  mode: 'two-one' | 'one-one-one';
+  /** Ability → bonus (1 or 2). Only the background's three abilities appear. */
+  bonuses: Partial<Record<Ability, number>>;
+}
+
+/** A group of spells that comes from somewhere other than the class (e.g. Magic Initiate). */
+export interface ExtraSpells {
+  /** Card that grants them, e.g. "feat-magic-initiate". */
+  source: string;
+  /** Spell list used, e.g. "cleric". */
+  list: ClassId;
+  cantrips: string[];
+  spells: string[];
+}
+
+export interface CharacterChoices {
+  /** Species choice card id → option name, e.g. { "species-elf-elven-lineage": "Wood Elf" }. */
+  species: Record<string, string>;
+  abilityBoosts?: AbilityBoosts;
+  /** Class feature card id → named option, e.g. { "feature-druid-primal-order": "Magician" }. */
+  classOrders: Record<string, string>;
+  /** Feature card id → chosen option card ids (Fighting Style feat, Invocations, Metamagic, Epic Boon). */
+  classOptions: Record<string, string[]>;
+  /** Origin feat chosen through a species trait (Human → Versatile): trait card id → feat card id. */
+  speciesFeats: Record<string, string>;
+}
+
+export interface CharacterSpells {
+  /** Class cantrips (spell card ids, level 0). */
+  cantrips: string[];
+  /** Prepared level 1+ class spells. */
+  prepared: string[];
+  extra: ExtraSpells[];
+}
+
+/** #7 will fill this in. PBKDF2 over the 4-digit PIN with a per-character salt. */
+export interface PinHash {
+  algorithm: string;
+  salt: string;
+  iterations: number;
+  hash: string;
+}
+
+/** #11 */
+export interface InventoryItem {
+  id: string;
+  name: string;
+  quantity: number;
+  notes: string;
+  equipped: boolean;
+}
+
+/** #10: one entry per level reached, newest last. */
+export interface LevelHistoryEntry {
+  level: number;
+  /** ISO date-time. */
+  at: string;
+  /** Card ids gained at this level. */
+  gained: string[];
+}
+
+export interface CharacterRecord {
+  schemaVersion: typeof CHARACTER_SCHEMA_VERSION;
+  /** Random UUID; also used in the URL (#/character/<id>). */
+  id: string;
+  name: string;
+  /** normalizeName(name): unique per phone (IndexedDB unique index). */
+  nameKey: string;
+  createdAt: string;
+  updatedAt: string;
+  /** Rules data version the features were assembled from (card/rules schemaVersion). */
+  rulesVersion: number;
+
+  classId: ClassId;
+  subclassId: string | null;
+  speciesId: string;
+  backgroundId: string;
+  /** Character level = class level (single class only). */
+  level: number;
+
+  choices: CharacterChoices;
+  spells: CharacterSpells;
+  /**
+   * Every non-spell card the character has (class, subclass, species, background, feats,
+   * options), in the order gained. A snapshot: a rules-data update never changes a saved
+   * character silently; Level Up (#10) rebuilds it.
+   */
+  features: string[];
+
+  /** #7: null until the PIN step exists. */
+  pin: PinHash | null;
+  /** #9: spent uses, keyed by card id (or "slots:<level>", "pact-slots"). */
+  resources: Record<string, { spent: number }>;
+  levelHistory: LevelHistoryEntry[];
+  inventory: InventoryItem[];
+  /** #12: player-made cards (source "Custom"). */
+  customCards: Card[];
+}
+
+/** Trim, collapse spaces, ignore case and accents' encoding: "  Elara  Moon" ≡ "elara moon". */
+export function normalizeName(name: string): string {
+  return name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('en');
+}
+
+/** Tidy a name for display: trimmed, single spaces. */
+export function cleanName(name: string): string {
+  return name.normalize('NFKC').trim().replace(/\s+/g, ' ');
+}
+
+export const MAX_NAME_LENGTH = 40;
+
+/** Problem with a name typed by the player, or undefined when it is fine. */
+export function nameProblem(name: string): string | undefined {
+  const clean = cleanName(name);
+  if (!clean) return 'Type a name for your character.';
+  if (clean.length > MAX_NAME_LENGTH) return `Keep the name to ${MAX_NAME_LENGTH} letters or fewer.`;
+  return undefined;
+}
+
+/** Bring an older stored record up to the current version. */
+export function migrate(record: unknown): CharacterRecord {
+  const r = record as Partial<CharacterRecord> & { schemaVersion?: number };
+  if (r.schemaVersion === CHARACTER_SCHEMA_VERSION) return r as CharacterRecord;
+  // Future versions add `case` steps here; a newer record than this app knows is kept as is
+  // so an old app never damages it.
+  throw new Error(`Character "${r.name ?? '?'}" was saved by a newer version of the app (format ${r.schemaVersion}).`);
+}

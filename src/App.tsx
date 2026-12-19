@@ -4,6 +4,7 @@ import { Library } from './screens/Library';
 import { NewCharacter } from './screens/NewCharacter';
 import { About } from './screens/About';
 import { CardsPreview } from './screens/CardsPreview';
+import { CharacterView } from './character/CharacterView';
 import type { JSX } from 'preact';
 
 const screens: Record<Route, () => JSX.Element> = {
@@ -12,6 +13,7 @@ const screens: Record<Route, () => JSX.Element> = {
   new: NewCharacter,
   about: About,
   'cards-preview': CardsPreview,
+  character: CharacterView,
 };
 
 export function App() {
