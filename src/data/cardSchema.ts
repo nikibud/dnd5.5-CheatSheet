@@ -15,8 +15,11 @@ export type CardType = (typeof CARD_TYPES)[number];
 export const ACTION_COSTS = ['action', 'bonus-action', 'reaction', 'longer', 'none'] as const;
 export type ActionCost = (typeof ACTION_COSTS)[number];
 
-/** Where a card's content came from. */
-export const SOURCES = ['SRD 5.2', 'SRD 5.1 (2014)', 'Custom'] as const;
+/**
+ * Where a card's content came from. "PHB 2024": rules that are not in the SRD (Circle of the
+ * Moon), written as our own short summaries in data/extra/, never the book's wording.
+ */
+export const SOURCES = ['SRD 5.2', 'SRD 5.1 (2014)', 'PHB 2024', 'Custom'] as const;
 export type Source = (typeof SOURCES)[number];
 
 /** What a card describes. */

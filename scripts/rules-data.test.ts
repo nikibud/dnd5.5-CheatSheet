@@ -51,7 +51,8 @@ describe('class features, levels 1–20', () => {
       expect(c.levels.map((l) => l.level)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
       expect(c.levels[0].features.length, c.id).toBeGreaterThan(0);
       expect(c.levels[19].features.length + (c.levels[19].subclassFeature ? 1 : 0), c.id).toBeGreaterThan(0);
-      expect(c.subclasses).toHaveLength(1);
+      // One SRD subclass each; the Druid also has Circle of the Moon (data/extra/).
+      expect(c.subclasses).toEqual(c.id === 'druid' ? ['circle-of-the-land', 'circle-of-the-moon'] : [expect.any(String)]);
     }
   });
 
@@ -170,7 +171,7 @@ describe('acceptance examples', () => {
 
 describe('subclasses, species, backgrounds, feats', () => {
   it('has the 12 SRD 5.2.1 subclasses, all chosen at level 3', () => {
-    expect(rules.subclasses.map((s) => s.name).sort()).toEqual([
+    expect(rules.subclasses.filter((s) => s.source === 'SRD 5.2').map((s) => s.name).sort()).toEqual([
       'Champion', 'Circle of the Land', 'College of Lore', 'Draconic Sorcery', 'Evoker', 'Fiend Patron',
       'Hunter', 'Life Domain', 'Oath of Devotion', 'Path of the Berserker', 'Thief', 'Warrior of the Open Hand',
     ]);
@@ -229,6 +230,30 @@ describe('2014 fallback', () => {
     expect(card('feature-warlock-invocation-voice-of-the-chain-master-2014').replacedBy).toBe(
       'feature-warlock-invocation-investment-of-the-chain-master',
     );
-    expect(rules.subclasses.every((s) => s.source === 'SRD 5.2')).toBe(true);
+    expect(rules.subclasses.filter((s) => s.source !== 'PHB 2024').every((s) => s.source === 'SRD 5.2')).toBe(true);
+  });
+});
+
+describe('Circle of the Moon (non-SRD, our own summaries in data/extra/)', () => {
+  const moon = rules.subclasses.find((s) => s.id === 'circle-of-the-moon')!;
+
+  it('is a Druid subclass with features at 3, 6, 10 and 14', () => {
+    expect(moon).toMatchObject({ classId: 'druid', name: 'Circle of the Moon', source: 'PHB 2024' });
+    expect(names('druid', 3, 'circle-of-the-moon')).toEqual(expect.arrayContaining(['Circle Forms', 'Circle of the Moon Spells']));
+    expect(featuresUpTo(rules, 'druid', 14, 'circle-of-the-moon').map((id) => card(id).name)).toEqual(
+      expect.arrayContaining(['Circle Forms', 'Improved Circle Forms', 'Moonlight Step', 'Lunar Form']),
+    );
+    for (const ids of Object.values(moon.features))
+      for (const id of ids) expect(card(id)).toMatchObject({ source: 'PHB 2024', category: 'subclass-feature', tags: ['circle-of-the-moon'] });
+  });
+
+  it('always prepares spells that exist, Fount of Moonlight included', () => {
+    const spellIds = new Set(spells.cards.map((c) => c.id));
+    for (const ids of Object.values(moon.alwaysPrepared!)) for (const id of ids) expect(spellIds.has(id), id).toBe(true);
+    expect(spells.cards.find((c) => c.id === 'spell-fount-of-moonlight')).toMatchObject({ level: 4, source: 'PHB 2024', concentration: true });
+  });
+
+  it('gives Moonlight Step Wisdom-modifier uses per Long Rest', () => {
+    expect(card('feature-circle-of-the-moon-moonlight-step').uses).toEqual({ max: { abilityModifier: 'wis', min: 1 }, recharge: 'long-rest' });
   });
 });

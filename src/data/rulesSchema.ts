@@ -72,6 +72,12 @@ export interface SubclassInfo {
   source: Source;
   /** Class level → ids of the subclass feature cards gained at that level. */
   features: Record<string, string[]>;
+  /**
+   * Class level → spell card ids the subclass always has prepared from that level (they don't
+   * count against prepared spells), e.g. Circle of the Moon Spells. Added to the character
+   * automatically as an extra spell group (see alwaysPreparedSpells in src/character/rules.ts).
+   */
+  alwaysPrepared?: Record<string, string[]>;
 }
 
 /** A choice made when picking a species, e.g. Elven Lineage → Drow / High Elf / Wood Elf. */

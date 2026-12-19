@@ -272,6 +272,25 @@ export function extraSpellSources(data: RulesData, draft: Draft): ExtraSpellSour
   return out;
 }
 
+/**
+ * The subclass's always-prepared spells up to the draft's level (Circle of the Moon Spells), as
+ * one extra spell group. Not picked by the player: buildRecord adds it, so a Level Up refreshes it.
+ * Its source is the subclass feature card that grants them.
+ */
+export function alwaysPreparedSpells(data: RulesData, draft: Draft): ExtraSpells[] {
+  const sub = findSubclass(data.rules, subclassFor(data, draft));
+  if (!sub?.alwaysPrepared) return [];
+  const ids = Object.entries(sub.alwaysPrepared)
+    .filter(([level]) => Number(level) <= draft.level)
+    .flatMap(([, list]) => list)
+    .filter((id) => data.cards.has(id));
+  if (ids.length === 0) return [];
+  const features = Object.values(sub.features).flat();
+  const source = features.find((id) => id.endsWith('-spells')) ?? features[0];
+  const isCantrip = (id: string) => data.cards.get(id)?.level === 0;
+  return [{ source, list: sub.classId, cantrips: ids.filter(isCantrip), spells: ids.filter((id) => !isCantrip(id)) }];
+}
+
 export function extraFor(draft: Draft, source: string): ExtraSpells | undefined {
   return draft.spells.extra.find((e) => e.source === source);
 }
@@ -470,9 +489,12 @@ export function buildRecord(
     spells: {
       cantrips: cls.spellcasting ? [...draft.spells.cantrips] : [],
       prepared: cls.spellcasting ? [...draft.spells.prepared] : [],
-      extra: draft.spells.extra
-        .filter((e) => extraSources.has(e.source))
-        .map((e) => ({ ...e, list: extraSources.get(e.source)!.list ?? e.list })),
+      extra: [
+        ...draft.spells.extra
+          .filter((e) => extraSources.has(e.source))
+          .map((e) => ({ ...e, list: extraSources.get(e.source)!.list ?? e.list })),
+        ...alwaysPreparedSpells(data, draft),
+      ],
     },
     features,
     pin: null,

@@ -35,7 +35,7 @@ Every rules card in the app uses one JSON shape. That includes SRD spells (#2), 
 | `level` | ✔ | integer | Spells: spell level, 0 = cantrip (0–9). Features: the level at which you gain it (1–20). |
 | `summary` | ✔ | string (≤ 220 chars) | One or two short plain-English sentences for new players, written for this app. Shown on the front of the card. |
 | `fullText` | ✔ | string | The full rules text, shown on the back of the card. Uses a small Markdown subset, described below. |
-| `source` | ✔ | `SRD 5.2` \| `SRD 5.1 (2014)` \| `Custom` | Where the content came from. |
+| `source` | ✔ | `SRD 5.2` \| `SRD 5.1 (2014)` \| `PHB 2024` \| `Custom` | Where the content came from. `PHB 2024`: non-SRD rules written as our own short summaries in `data/extra/` (see below). |
 | `tags` | ✔ | string[] | Free-form labels. **Every `SRD 5.1 (2014)` card must have `"2014"`, and no other card may have it.** |
 | `spell` | spells | `{ school, ritual, components, material? }` | `components` is a list of `V`, `S`, `M`. `material` is present exactly when `M` is. |
 | `replacedBy` | – | card id | Set on an older card that a renamed 2024 card replaces (e.g. Feeblemind → `spell-befuddlement`). The UI can hide or label these cards. |
@@ -125,7 +125,10 @@ Not cards: the choices a character makes and the numbers that change by level. T
     ]
   }],
   "subclasses": [{ "id": "circle-of-the-land", "classId": "druid", "name": "…", "tagline": "…", "description": "…",
-                   "source": "SRD 5.2", "features": { "3": ["feature-circle-of-the-land-spells", …], "6": […] } }],
+                   "source": "SRD 5.2", "features": { "3": ["feature-circle-of-the-land-spells", …], "6": […] },
+                   "alwaysPrepared": { "3": ["spell-cure-wounds", …], "5": […] } }],  // optional: spells the subclass
+                                                             // always has prepared from that level (added to the
+                                                             // character automatically as one extra spell group)
   "species": [{ "id": "elf", "name": "Elf", "source": "SRD 5.2", "tags": [], "creatureType": "Humanoid",
                 "size": "Medium (about 5–6 feet tall)", "speed": 30, "traits": ["species-elf-darkvision", …],
                 "choices": [{ "card": "species-elf-elven-lineage", "name": "Elven Lineage", "options": ["Drow", "High Elf", "Wood Elf"] }],
@@ -171,3 +174,10 @@ Only things SRD 5.2.1 has no entry for at all are added from SRD 5.1:
 - The 14 Eldritch Invocations that SRD 5.2.1 dropped. Book of Ancient Secrets and Voice of the Chain Master have `replacedBy` pointing to Pact of the Tome and Investment of the Chain Master.
 
 Not added: 2014 versions of things that still exist in 2024 (the 12 SRD subclasses are the same in both SRDs, renamed or updated), 2014 class features removed in 2024 (they would mix editions inside one class), and the Hill Dwarf / High Elf / Lightfoot Halfling / Rock Gnome subraces (the 2024 species replace them).
+
+### Non-SRD content (`data/extra/`)
+
+A few things players asked for are not in either SRD. They live in hand-written files in `data/extra/*.json`, which `npm run data:rules` (subclass and feature cards) and `npm run data:spells` (spell cards) merge into `public/data/`. Their `source` is `PHB 2024`, and every summary and full text is **our own short description of the rule, never the book's wording**.
+
+- **Circle of the Moon** (Druid, `circle-of-the-moon`): Circle Forms, Circle of the Moon Spells, Improved Circle Forms, Moonlight Step and Lunar Form. Its always-prepared spells are in `alwaysPrepared`.
+- **Fount of Moonlight** (level 4 spell), which Circle of the Moon prepares at level 7.

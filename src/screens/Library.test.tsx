@@ -46,9 +46,9 @@ async function renderLoaded() {
 describe('Library screen', () => {
   it('lists cards a page at a time with a "Show more" button', async () => {
     const { container } = await renderLoaded();
-    expect(count()).toBe('684 cards');
+    expect(count()).toBe('690 cards');
     expect(container.querySelectorAll('article.card')).toHaveLength(PAGE_SIZE);
-    expect(screen.getByText(`Showing ${PAGE_SIZE} of 684`)).toBeTruthy();
+    expect(screen.getByText(`Showing ${PAGE_SIZE} of 690`)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Show more cards' }));
     expect(container.querySelectorAll('article.card')).toHaveLength(PAGE_SIZE * 2);
   });
@@ -87,7 +87,7 @@ describe('Library screen', () => {
     expect(count()).toBe('0 cards');
     fireEvent.click(screen.getByRole('button', { name: 'Clear search and filters' }));
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('');
-    expect(count()).toBe('684 cards');
+    expect(count()).toBe('690 cards');
   });
 
   it('"Show 2014 rules" shows Feeblemind and the Half-Elf traits, and remembers the choice', async () => {
@@ -108,7 +108,7 @@ describe('Library screen', () => {
     const card = screen.getByRole('button', { name: 'Feeblemind' }).closest('article')!;
     expect(within(card).getByText('2014 rules')).toBeTruthy();
     fireEvent.input(search, { target: { value: '' } });
-    expect(count()).toBe('694 cards');
+    expect(count()).toBe('700 cards');
 
     // Unmount and come back: the switch stays on.
     cleanup();
