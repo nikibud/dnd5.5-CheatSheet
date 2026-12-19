@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { RulesData } from './rules.ts';
 import type { CharacterRecord } from './schema.ts';
+import type { RecordChange } from './useLiveRecord.ts';
 import { updateResources } from './store.ts';
 import * as R from './resources.ts';
 import type { Counters, Pool } from './resources.ts';
@@ -16,8 +17,6 @@ export interface Toast {
 }
 
 export interface Tracker {
-  /** The record with the current counters (for Export). */
-  record: CharacterRecord;
   pools: Pool[];
   spend: (key: string, amount?: number) => boolean;
   restore: (key: string, amount?: number) => void;
@@ -32,8 +31,12 @@ export interface Tracker {
 
 const TOAST_MS = { done: 7000, hint: 6000 };
 
-export function useTracker(record: CharacterRecord, data: RulesData): Tracker {
-  const [counters, setCounters] = useState<Counters>(() => record.resources ?? {});
+/**
+ * `record` is the live record (useLiveRecord): the counters are its `resources`, and every change
+ * goes back through `update`, so the page has one source of truth (Export included).
+ */
+export function useTracker(record: CharacterRecord, data: RulesData, update: (change: RecordChange) => void): Tracker {
+  const counters: Counters = record.resources ?? {};
   const [toast, setToast] = useState<Toast | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const saving = useRef<Promise<void>>(Promise.resolve());
@@ -54,7 +57,7 @@ export function useTracker(record: CharacterRecord, data: RulesData): Tracker {
   // Saved on every change, one write after another so the last tap always wins.
   const commit = (next: Counters) => {
     current.current = next;
-    setCounters(next);
+    update((r) => ({ ...r, resources: next }));
     saving.current = saving.current
       .then(() => updateResources(record.id, next))
       .then(
@@ -66,7 +69,6 @@ export function useTracker(record: CharacterRecord, data: RulesData): Tracker {
   const find = (key: string) => R.findPool(poolsRef.current, key);
 
   return {
-    record: useMemo(() => ({ ...record, resources: counters }), [record, counters]),
     pools,
     spend(key, amount = 1) {
       const p = find(key);

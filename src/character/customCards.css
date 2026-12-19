@@ -1,0 +1,134 @@
+/* Custom cards (#12): the form, its preview and the Edit / Delete buttons under a custom card. */
+.char-tools .custom-add {
+  grid-column: 1 / -1;
+}
+
+.custom-editor .field textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit; /* 18px: no iOS zoom on focus */
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.custom-editor .field textarea:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.custom-editor .field select:disabled {
+  opacity: 0.55;
+}
+
+.custom-editor [aria-invalid='true'] {
+  border-color: #9b1c1c;
+}
+
+.custom-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.custom-hint.is-over {
+  color: #9b1c1c;
+  font-weight: bold;
+}
+
+.custom-optional {
+  font-weight: normal;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.custom-field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #9b1c1c;
+}
+
+/* Two short fields side by side; stacked on a narrow phone. */
+.custom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.custom-row > .field {
+  min-width: 0;
+}
+
+@media (max-width: 359px) {
+  .custom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.custom-group,
+.custom-components {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 8px 12px 4px;
+  border: 2px solid var(--gold-light);
+  border-radius: 12px;
+}
+
+.custom-group > legend,
+.custom-components > legend {
+  padding: 0 6px;
+  font-weight: bold;
+}
+
+.custom-components {
+  padding-top: 4px;
+}
+
+.custom-components:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.custom-components .switch {
+  margin-bottom: 0;
+}
+
+.custom-preview {
+  margin-top: 8px;
+}
+
+.custom-preview .step-sub {
+  margin-top: 8px;
+}
+
+.custom-preview .custom-hint {
+  margin: 0 0 8px;
+}
+
+/* Under a custom card on the character page. */
+.custom-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.custom-card-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.custom-card-tools .btn {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+.custom-confirm p {
+  margin: 0 0 12px;
+}

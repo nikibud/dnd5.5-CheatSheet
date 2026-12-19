@@ -119,3 +119,17 @@ One character per file, named `<Name>.dnd55.json`:
 - **Options**: Fighting Style 1, Eldritch Invocations = the table's *Invocations* column (level and "X Invocation" prerequisites checked), Metamagic 2 / 4 / 6 at levels 2 / 10 / 17, Epic Boon 1.
 
 Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Weapon Mastery / Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.
+
+## Custom cards (#12)
+
+Code: [`src/character/customCards.ts`](../src/character/customCards.ts) (draft → card, add / replace / remove), [`CustomCards.tsx`](../src/character/CustomCards.tsx) (form with live preview, Edit / Delete on the page), `updateCustomCards()` in `store.ts`.
+
+- Stored per character in `customCards`, so they travel with an export. Each is a full Card (see [card-schema.md](card-schema.md)) with `source: "Custom"`, `tags: []`, `classes: []` and an id `custom-<uuid>`. Saving runs `validateCard()`, the same check the importer uses.
+- Their ids are **not** added to `features` or `spells`: `characterCards()` appends every custom card, and `tabFor()` puts it in its tab like any other card (spells in Spells by level, the rest by `type`). The importer doesn't report them as unknown.
+- Non-spell cards: `actionCost` follows `type` (passive → `none`), `level` is the character level when the card was made, `concentration` is false. Spells: level 0–9, school (picks the medallion art), casting time (Action, Bonus Action, Reaction or a "longer" text), components, Concentration (prefixed to `duration`) and Ritual.
+- Optional `uses` is `{ max: <1–99>, recharge }`, the card schema shape, so use tracking (#9) can count it by card id. Deleting a card also removes its spent uses from `resources`.
+- An empty "Full rules text" saves the summary as `fullText` (the field is required).
+
+## The live record on the character page
+
+[`useLiveRecord`](../src/character/useLiveRecord.ts) holds the one copy of the open character in `CharacterPage`. Use counters (#9, `useTracker`) and custom cards (#12, `useCustomCards`) change it with a function (`update(r => …)`), so changes from different places never overwrite each other, and Export always gets the latest full record. Saving is per field: `updateResources()` and `updateCustomCards()` each read the stored record and write back only their own field in one IndexedDB transaction, so two saves at the same moment keep both changes.

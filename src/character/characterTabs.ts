@@ -58,6 +58,8 @@ export function characterCards(record: CharacterRecord, data: RulesData): Card[]
     const card = data.cards.get(id) ?? custom.get(id);
     if (card) out.push(card);
   }
+  // #12: custom cards live only in `customCards` (no id in the lists above); add the rest.
+  for (const c of record.customCards) if (!seen.has(c.id)) out.push(c);
   return out;
 }
 
