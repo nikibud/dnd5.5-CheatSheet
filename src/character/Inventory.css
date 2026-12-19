@@ -1,0 +1,247 @@
+/* Inventory tab (#11). Reuses .panel, .btn, .field, .stepper and .danger-box from the shared styles. */
+.inv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.inv-summary {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.inv-add {
+  flex: 0 0 auto;
+}
+
+.inv-empty p {
+  margin: 0 0 0.4rem;
+}
+
+.inv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inv-item {
+  padding: 14px 16px;
+}
+
+.inv-item.is-equipped {
+  border-color: var(--oxblood);
+  box-shadow:
+    inset 0 0 0 4px var(--parchment-light),
+    inset 0 0 0 5px var(--gold),
+    0 2px 6px rgb(60 30 10 / 0.18);
+}
+
+.inv-item.is-empty .inv-name,
+.inv-item.is-empty .inv-notes,
+.inv-item.is-empty .inv-qty-value {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+.inv-item.is-empty .inv-name {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.inv-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 6px;
+}
+
+.inv-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.inv-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  border-radius: 999px;
+}
+
+.inv-notes {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.inv-qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inv-qty-btn {
+  flex: 0 0 auto;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--oxblood);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inv-qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.inv-qty-value {
+  min-width: 3ch;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-equip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px 0 10px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inv-equip[aria-pressed='true'] {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+.inv-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.inv-qty-btn:focus-visible,
+.inv-equip:focus-visible,
+.inv-form textarea:focus-visible,
+.inv-form-equip input:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.inv-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.inv-actions .btn {
+  min-height: 48px;
+}
+
+.inv-delete {
+  color: #8b1a1a;
+}
+
+.inv-confirm {
+  margin: 0;
+}
+
+.inv-confirm p {
+  margin: 0 0 10px;
+}
+
+/* ---------- Add / edit form ---------- */
+.inv-form-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.inv-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  padding: 8px 12px;
+  font: inherit; /* 18px: no iOS zoom on focus */
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.inv-form input[aria-invalid='true'] {
+  border-color: #8b1a1a;
+}
+
+.inv-form .stepper input[type='number'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #8b1a1a;
+}
+
+.inv-form-equip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 0 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.inv-form-equip input {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--oxblood);
+}
