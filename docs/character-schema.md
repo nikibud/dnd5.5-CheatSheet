@@ -120,6 +120,15 @@ One character per file, named `<Name>.dnd55.json`:
 
 Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Weapon Mastery / Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.
 
+## Inventory (#11)
+
+Code: [`src/character/inventory.ts`](../src/character/inventory.ts) (rules, pure), [`Inventory.tsx`](../src/character/Inventory.tsx) (the tab), `updateInventory()` in `store.ts`.
+
+- Item: `{ id, name, quantity, notes, equipped }`. `id` is a random UUID; `name` is trimmed with single spaces, 1–80 characters; `quantity` a whole number 0–9999; `notes` optional free text (line breaks kept, up to 2000 characters); `equipped` true/false.
+- Items keep the order they were added in. Equipped items get a badge instead of moving, so nothing jumps under the player's finger.
+- Quantity 0 keeps the item on the list (greyed, name struck through): a used-up potion or empty quiver you may refill. Delete removes it, after a confirm step.
+- Every change (add, edit, −/+, Equipped, delete) saves the whole list at once with `updateInventory(id, items)`, which also sets `updatedAt`. No `schemaVersion` change: the field was reserved in version 1. Export/import carry it unchanged (tested in `inventory.test.ts`).
+
 ## Custom cards (#12)
 
 Code: [`src/character/customCards.ts`](../src/character/customCards.ts) (draft → card, add / replace / remove), [`CustomCards.tsx`](../src/character/CustomCards.tsx) (form with live preview, Edit / Delete on the page), `updateCustomCards()` in `store.ts`.
@@ -132,4 +141,4 @@ Code: [`src/character/customCards.ts`](../src/character/customCards.ts) (draft �
 
 ## The live record on the character page
 
-[`useLiveRecord`](../src/character/useLiveRecord.ts) holds the one copy of the open character in `CharacterPage`. Use counters (#9, `useTracker`) and custom cards (#12, `useCustomCards`) change it with a function (`update(r => …)`), so changes from different places never overwrite each other, and Export always gets the latest full record. Saving is per field: `updateResources()` and `updateCustomCards()` each read the stored record and write back only their own field in one IndexedDB transaction, so two saves at the same moment keep both changes.
+[`useLiveRecord`](../src/character/useLiveRecord.ts) holds the one copy of the open character in `CharacterPage`. Use counters (#9, `useTracker`), custom cards (#12, `useCustomCards`) and the inventory (#11, the Inventory tab, its count and Export) change it with a function (`update(r => …)`), so changes from different places never overwrite each other, and Export always gets the latest full record. Saving is per field: `updateResources()`, `updateCustomCards()` and `updateInventory()` each read the stored record and write back only their own field in one IndexedDB transaction, so two saves at the same moment keep both changes.

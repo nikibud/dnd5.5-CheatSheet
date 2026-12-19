@@ -1,7 +1,7 @@
 // The character page (#8), behind its PIN (#7): a short header with the key numbers, Lock and
 // Export, then the cards in tabs — Actions, Bonus Actions, Reactions, Spells (by level, slot
-// counters on top), Features and Inventory (placeholder until #11).
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+// counters on top), Features and Inventory (#11).
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Screen } from '../components/Screen.tsx';
 import { Card } from '../components/Card.tsx';
 import type { Card as CardData } from '../data/cardSchema.ts';
@@ -15,6 +15,7 @@ import { PinGate } from './PinGate.tsx';
 import { ExportButton } from './Backup.tsx';
 import { SlotPips } from './SlotPips.tsx';
 import { CharacterTabBar, CharacterTabPanel } from './CharacterTabs.tsx';
+import { Inventory } from './Inventory.tsx';
 import { useTracker } from './useTracker.ts';
 import { slotKey, slotRows } from './resources.ts';
 import { CardUseButtons, ResourcePanel } from './ResourceTracker.tsx';
@@ -101,7 +102,7 @@ const COST_WORDS = { actions: 'an action', bonus: 'a Bonus Action', reactions: '
 const EVERYONE_ACTIONS = ['Attack', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Influence', 'Magic', 'Ready', 'Search', 'Study', 'Utilize'];
 
 export function CharacterPage(props: { record: CharacterRecord; data: RulesData; onLock: () => void }) {
-  // One live record for the whole page (#9 counters, #12 custom cards): Export gets every change.
+  // One live record for the whole page (#9 counters, #12 custom cards, #11 inventory): Export gets every change.
   const { record, update } = useLiveRecord(props.record);
   const { data } = props;
   const cast = casting(data.rules, record.classId, record.level, record.choices);
@@ -114,6 +115,8 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const stats = { level: record.level };
   const tracker = useTracker(record, data, update);
   const custom = useCustomCards({ record, onChange: update, onSaved: (c) => select(tabFor(c)) });
+  // #11: the Inventory tab saves the list itself, then puts it in the live record (tab count, Export).
+  const setInventory = useCallback((inventory: CharacterRecord['inventory']) => update((r) => ({ ...r, inventory })), [update]);
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
   // Layout effect: listening from the first paint, so no link is missed.
@@ -143,6 +146,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
     reactions: tabs.reactions.length,
     spells: tabs.spells.length,
     features: tabs.features.length,
+    inventory: record.inventory.length,
   };
 
   const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
@@ -225,7 +229,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
           {tabs.features.length ? cardList(tabs.features) : <p class="panel empty-tab">{EMPTY.features}</p>}
         </CharacterTabPanel>
         <CharacterTabPanel tab="inventory" active={active}>
-          <p class="panel empty-tab">Inventory is coming soon.</p>
+          <Inventory characterId={record.id} items={record.inventory} onChange={setInventory} />
         </CharacterTabPanel>
       </div>
     </div>

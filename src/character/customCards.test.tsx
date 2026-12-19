@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import { validateCard } from '../data/validateCards.ts';
 import { CharacterView } from './CharacterView.tsx';
-import { addCharacter, closeCharacterDb, getCharacter, updateCustomCards, updateResources } from './store.ts';
+import { addCharacter, closeCharacterDb, getCharacter, updateCustomCards, updateInventory, updateResources } from './store.ts';
 import { cardUse, derivePools, findPool, shortRest } from './resources.ts';
 import { hashPin } from './pin.ts';
 import { clearCardCache } from '../data/loadCards.ts';
@@ -205,15 +205,17 @@ describe('custom cards and use tracking (#9 + #12)', () => {
     expect(findPool(derivePools(plain, data), 'custom-plain')).toBeUndefined();
   });
 
-  it('saving counters and custom cards at the same moment keeps both (each writes only its field)', async () => {
+  it('saving counters, custom cards and the inventory at the same moment keeps all (each writes only its field)', async () => {
     await addCharacter(monk5(data));
     await Promise.all([
       updateResources('monk5', { 'feature-monk-monks-focus': { spent: 2 } }),
       updateCustomCards('monk5', (x) => withBonus(x)),
+      updateInventory('monk5', [{ id: 'i1', name: 'Rope', quantity: 1, notes: '', equipped: false }]),
     ]);
     let saved = (await getCharacter('monk5'))!;
     expect(saved.resources).toEqual({ 'feature-monk-monks-focus': { spent: 2 } });
     expect(saved.customCards.map((c) => c.id)).toEqual(['custom-bonus']);
+    expect(saved.inventory.map((i) => i.name)).toEqual(['Rope']);
     // And the other way round.
     await Promise.all([
       updateCustomCards('monk5', (x) => withoutCustomCard(x, 'custom-bonus')),
@@ -222,6 +224,7 @@ describe('custom cards and use tracking (#9 + #12)', () => {
     saved = (await getCharacter('monk5'))!;
     expect(saved.resources).toEqual({ 'feature-monk-monks-focus': { spent: 3 } });
     expect(saved.customCards).toEqual([]);
+    expect(saved.inventory.map((i) => i.name)).toEqual(['Rope']);
   });
 });
 
@@ -364,5 +367,46 @@ describe('Custom cards on the character page', () => {
     fireEvent.click(useBtn('feature-monk-monks-focus'));
     await waitFor(async () => expect((await getCharacter('monk5'))!.resources).toEqual({ 'feature-monk-monks-focus': { spent: 1 } }));
     expect((await getCharacter('monk5'))!.customCards).toEqual([]);
+  });
+});
+
+describe('one live record on the character page (#9 + #11 + #12)', () => {
+  it('counters, custom cards and the inventory all reach the tab count, storage and Export', async () => {
+    const shared: File[] = [];
+    Object.assign(navigator, {
+      canShare: () => true,
+      share: async (d: { files: File[] }) => void shared.push(...d.files),
+    });
+    try {
+      await openUnlocked(withCustomCard(monk5(data), build(bonusDraft, 'custom-bonus').card));
+      const uses = () => screen.getByRole('region', { name: /Uses & rests/ });
+      const useBtn = (key: string) => within(uses().querySelector(`[data-pool="${key}"]`) as HTMLElement).getByRole('button', { name: /^Use / });
+      fireEvent.click(useBtn('custom-bonus'));
+      fireEvent.click(useBtn('feature-monk-monks-focus'));
+
+      fireEvent.click(screen.getByRole('tab', { name: /Inventory/ }));
+      fireEvent.click(screen.getByRole('button', { name: /Add item/ }));
+      fireEvent.input(screen.getByLabelText(/^Name/), { target: { value: 'Rope' } });
+      fireEvent.submit(screen.getByRole('form', { name: 'New item' }));
+      expect(screen.getByRole('tab', { name: /Inventory/ }).textContent).toBe('1Inventory');
+
+      await waitFor(async () => {
+        const saved = (await getCharacter('monk5'))!;
+        expect(saved.resources).toEqual({ 'custom-bonus': { spent: 1 }, 'feature-monk-monks-focus': { spent: 1 } });
+        expect(saved.inventory.map((i) => i.name)).toEqual(['Rope']);
+        expect(saved.customCards.map((c) => c.id)).toEqual(['custom-bonus']);
+      });
+
+      // Export gets the live record with every change.
+      fireEvent.click(screen.getByRole('button', { name: /Export/ }));
+      await waitFor(() => expect(shared).toHaveLength(1));
+      const exported = parseExport(await shared[0].text());
+      expect(exported.resources).toEqual({ 'custom-bonus': { spent: 1 }, 'feature-monk-monks-focus': { spent: 1 } });
+      expect(exported.inventory.map((i) => i.name)).toEqual(['Rope']);
+      expect(exported.customCards.map((c) => c.id)).toEqual(['custom-bonus']);
+    } finally {
+      delete (navigator as Partial<Navigator>).share;
+      delete (navigator as Partial<Navigator>).canShare;
+    }
   });
 });
