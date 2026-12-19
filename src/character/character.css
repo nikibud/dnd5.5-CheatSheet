@@ -381,6 +381,56 @@
   color: var(--ink);
 }
 
+.char-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.char-row .char-link {
+  flex: 1;
+  min-width: 0;
+}
+
+.char-delete {
+  flex: none;
+  width: 56px;
+  min-height: 56px;
+  border: 2px solid var(--parchment-dark);
+  border-radius: 12px;
+  background: var(--parchment-light);
+  color: #8b1a1a;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.char-delete[aria-expanded='true'] {
+  border-color: #8b1a1a;
+  background: #f6d9cf;
+}
+
+.char-delete:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.delete-panel {
+  margin-top: 8px;
+}
+
+/* Inside the delete panel the buttons sit in the panel, not in a sticky bar. */
+.delete-panel .wizard-nav {
+  position: static;
+  margin: 16px 0 0;
+  padding: 0;
+  background: none;
+}
+
+.char-deleted {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+}
+
 .char-link strong {
   font-family: var(--font-display);
   color: var(--oxblood);
