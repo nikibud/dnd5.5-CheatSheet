@@ -25,14 +25,18 @@ const oneOf = (list: readonly string[], v: unknown): boolean =>
   typeof v === 'string' && list.includes(v);
 
 const REQUIRED_STRINGS = ['id', 'name', 'summary', 'fullText'] as const;
-const OPTIONAL_STRINGS = ['castingTime', 'range', 'duration', 'replacedBy'] as const;
+const OPTIONAL_STRINGS = ['castingTime', 'range', 'duration', 'replacedBy', 'prerequisite'] as const;
 
 function validateUses(uses: unknown, err: (m: string) => void) {
   if (!isObj(uses)) return err('"uses" must be an object');
-  const { max, recharge, regainOnShortRest } = uses;
+  const { max, recharge, regainOnShortRest, shortRestFromLevel, label } = uses;
   if (!oneOf(RECHARGES, recharge)) err(`"uses.recharge" must be one of ${RECHARGES.join(', ')}`);
   if (regainOnShortRest !== undefined && !(isInt(regainOnShortRest) && regainOnShortRest > 0))
     err('"uses.regainOnShortRest" must be a positive integer');
+  if (shortRestFromLevel !== undefined &&
+    !(isInt(shortRestFromLevel) && shortRestFromLevel >= 1 && shortRestFromLevel <= 20))
+    err('"uses.shortRestFromLevel" must be a level 1–20');
+  if (label !== undefined && !isNonEmptyString(label)) err('"uses.label" must be a non-empty string');
   if (isInt(max)) {
     if (max < 1) err('"uses.max" must be at least 1');
   } else if (max === 'proficiency-bonus') {
@@ -131,11 +135,26 @@ export function validateCard(card: unknown): string[] {
           (g.level !== undefined && (!isInt(g.level) || g.level < 1 || g.level > 20)))
           err('"grantedBy" entries need kind, id and an optional level 1–20');
   }
+
+  if (card.spends !== undefined) {
+    if (!Array.isArray(card.spends) || card.spends.length === 0) err('"spends" must be a non-empty array');
+    else
+      for (const s of card.spends)
+        if (!isObj(s) || !isNonEmptyString(s.card) || !isInt(s.amount) || s.amount < 1)
+          err('"spends" entries need a card id and a positive integer amount');
+  }
+  if (card.optionOf !== undefined &&
+    (!Array.isArray(card.optionOf) || card.optionOf.length === 0 ||
+      card.optionOf.some((o) => !isNonEmptyString(o))))
+    err('"optionOf" must be a non-empty list of card ids');
   return errors;
 }
 
-/** Validates a whole data file: shape, every card, unique ids and cross-references. */
-export function validateCardFile(data: unknown): string[] {
+/**
+ * Validates a whole data file: shape, every card, unique ids and cross-references.
+ * `knownIds` adds ids from other data files that `replacedBy`, `spends` and `optionOf` may point to.
+ */
+export function validateCardFile(data: unknown, knownIds: ReadonlySet<string> = new Set()): string[] {
   if (!isObj(data)) return ['data file must be a JSON object'];
   const errors: string[] = [];
   if (data.schemaVersion !== SCHEMA_VERSION)
@@ -153,8 +172,19 @@ export function validateCardFile(data: unknown): string[] {
       ids.add(card.id);
     }
   }
-  for (const card of data.cards)
-    if (isObj(card) && isNonEmptyString(card.replacedBy) && !ids.has(card.replacedBy))
+  const known = (id: string) => ids.has(id) || knownIds.has(id);
+  for (const card of data.cards) {
+    if (!isObj(card)) continue;
+    if (isNonEmptyString(card.replacedBy) && !known(card.replacedBy))
       errors.push(`${String(card.id)}: "replacedBy" points to unknown id "${card.replacedBy}"`);
+    if (Array.isArray(card.spends))
+      for (const s of card.spends)
+        if (isObj(s) && isNonEmptyString(s.card) && !known(s.card))
+          errors.push(`${String(card.id)}: "spends" points to unknown id "${s.card}"`);
+    if (Array.isArray(card.optionOf))
+      for (const o of card.optionOf)
+        if (isNonEmptyString(o) && !known(o))
+          errors.push(`${String(card.id)}: "optionOf" points to unknown id "${o}"`);
+  }
   return errors;
 }

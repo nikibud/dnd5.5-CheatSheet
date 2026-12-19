@@ -1,0 +1,44 @@
+$ npx vitest run scripts/rules-data.test.ts scripts/validate-rules.test.ts src/data/rules.test.ts scripts/lib/rules-text.test.ts --reporter=verbose
+ RUN  v5.1.2 /home/user/wt-3
+ ✓ scripts/validate-rules.test.ts > validateRulesFile > accepts the committed rules.json 4ms
+ ✓ scripts/validate-rules.test.ts > validateRulesFile > reports missing classes, short level tables and wrong proficiency bonus 4ms
+ ✓ scripts/validate-rules.test.ts > validateRulesFile > reports card ids that do not exist 4ms
+ ✓ scripts/validate-rules.test.ts > validateRulesFile > reports a pool card whose uses disagree with its table column 2ms
+ ✓ scripts/validate-rules.test.ts > validateRulesFile > reports subclass feature levels that do not match the class table 1ms
+ ✓ scripts/validate-rules.test.ts > validateRulesFile > checks spell slot shape, species tags and backgrounds 1ms
+ ✓ scripts/rules-data.test.ts > rules data files > pass schema validation, including links between files 6ms
+ ✓ scripts/rules-data.test.ts > rules data files > give every card a summary that is not copied from the rules text 8ms
+ ✓ scripts/rules-data.test.ts > class features, levels 1–20 > has a 20-row level table and features for every class 2ms
+ ✓ scripts/rules-data.test.ts > class features, levels 1–20 > puts each feature card at the level the table first lists it 6ms
+ ✓ scripts/rules-data.test.ts > class features, levels 1–20 > lists features gained again (ASI, Epic Boon) at every level 1ms
+ ✓ scripts/rules-data.test.ts > class features, levels 1–20 > has the SRD 5.2.1 core features at the right levels 0ms
+ ✓ scripts/rules-data.test.ts > acceptance examples > Druid level 2 gets Wild Shape with 2 uses (one back on a Short Rest, all on a Long Rest) 0ms
+ ✓ scripts/rules-data.test.ts > acceptance examples > Monk level 2 gets Focus Points = 2, all back on a Short Rest, plus the three Focus techniques 1ms
+ ✓ scripts/rules-data.test.ts > acceptance examples > gives slots and resource maxima for any class and level 10ms
+ ✓ scripts/rules-data.test.ts > acceptance examples > encodes the other limited-use features 1ms
+ ✓ scripts/rules-data.test.ts > acceptance examples > builds a full character card list for creation and Level Up 0ms
+ ✓ scripts/rules-data.test.ts > subclasses, species, backgrounds, feats > has the 12 SRD 5.2.1 subclasses, all chosen at level 3 0ms
+ ✓ scripts/rules-data.test.ts > subclasses, species, backgrounds, feats > has the 9 SRD 5.2.1 species with traits, sizes, speeds and choices 0ms
+ ✓ scripts/rules-data.test.ts > subclasses, species, backgrounds, feats > has the 4 SRD 5.2.1 backgrounds with their origin feats 0ms
+ ✓ scripts/rules-data.test.ts > subclasses, species, backgrounds, feats > links option cards to the feature that offers them 0ms
+ ✓ scripts/rules-data.test.ts > 2014 fallback > tags every SRD 5.1 card "2014" and gives it a -2014 id 5ms
+ ✓ scripts/rules-data.test.ts > 2014 fallback > adds only things SRD 5.2.1 lacks: Half-Elf, Half-Orc, two Fighting Styles, dropped invocations 0ms
+ ✓ scripts/lib/rules-text.test.ts > rules text helpers > slugs names 1ms
+ ✓ scripts/lib/rules-text.test.ts > rules text helpers > converts the source Markdown into card blocks 1ms
+ ✓ scripts/lib/rules-text.test.ts > rules text helpers > splits option lists and run-in sections 1ms
+ ✓ scripts/lib/rules-text.test.ts > rules text helpers > turns 5e-bits slash tables into Markdown tables 0ms
+ ✓ scripts/lib/rules-text.test.ts > rules text helpers > compresses a level column to change points 0ms
+ ✓ scripts/lib/rules-text.test.ts > rules text helpers > compares texts from two sources 1ms
+ ✓ src/data/rules.test.ts > usesMax > handles every kind of max 3ms
+ ✓ src/data/rules.test.ts > shortRestRegain > follows recharge, regainOnShortRest and shortRestFromLevel 1ms
+ ✓ src/data/rules.test.ts > level tables > proficiencyBonus follows the character level 0ms
+ ✓ src/data/rules.test.ts > level tables > classLevel returns the row and rejects bad input 1ms
+ ✓ src/data/rules.test.ts > level tables > featuresAt adds subclass features; featuresUpTo removes repeats 1ms
+ Test Files  4 passed (4)
+      Tests  34 passed (34)
+   Start at  14:47:54
+   Duration  731ms (environment 66%, transform 21%, tests 6%, import 5%, worker 1%)
+
+$ npm test
+ Test Files  11 passed (11)
+      Tests  97 passed (97)

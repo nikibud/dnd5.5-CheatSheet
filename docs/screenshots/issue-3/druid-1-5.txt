@@ -1,0 +1,22 @@
+$ npm run data:show -- druid 1-5 circle-of-the-land
+Druid (d8, saves INT/WIS, full caster (WIS))
+
+Level 1: PB +2 · cantrips 2 · prepared 4 · slots 1st:2
+  • Druidic (passive)
+  • Primal Order (passive)
+  • Spellcasting (passive)
+
+Level 2: PB +2 · cantrips 2 · prepared 5 · slots 1st:3 · Wild Shape 2
+  • Wild Shape (bonus-action) [2 Wild Shape, Long Rest, Short Rest: +1]
+  • Wild Companion (action)
+
+Level 3: PB +2 · cantrips 2 · prepared 6 · slots 1st:4 2nd:2 · Wild Shape 2
+  • Druid Subclass (passive)
+  • Circle of the Land Spells (passive, subclass)
+  • Land's Aid (action, subclass) [spends 1 from Wild Shape]
+
+Level 4: PB +2 · cantrips 3 · prepared 7 · slots 1st:4 2nd:3 · Wild Shape 2
+  • Ability Score Improvement (passive)
+
+Level 5: PB +3 · cantrips 3 · prepared 9 · slots 1st:4 2nd:3 3rd:2 · Wild Shape 2
+  • Wild Resurgence (passive) [1 Wild Shape → spell slot, Long Rest]
