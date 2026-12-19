@@ -106,10 +106,10 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** high
 - **Description:** Name, PIN, species, class, subclass, background, level; auto-add feature cards; choose spells from class list within level limits.
 - **Acceptance criteria:**
-  - [ ] Creating a level 3 2024 Druid adds Wild Shape, Wild Companion and the subclass cards.
-  - [ ] Creating a level 2 Monk adds Focus Points (2) and its Focus features.
-  - [ ] Spell picker only offers spells on that class list and of castable level, and enforces cantrip/prepared counts.
-  - [ ] Two characters with the same name on one phone are refused with a message.
+  - [x] Creating a level 3 2024 Druid adds Wild Shape, Wild Companion and the subclass cards.
+  - [x] Creating a level 2 Monk adds Focus Points (2) and its Focus features.
+  - [x] Spell picker only offers spells on that class list and of castable level, and enforces cantrip/prepared counts.
+  - [x] Two characters with the same name on one phone are refused with a message.
 - **Depends on:** F2
 
 ### F6. Name + PIN lock and DM master PIN — #7
