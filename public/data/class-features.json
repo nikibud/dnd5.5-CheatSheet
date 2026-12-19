@@ -7686,6 +7686,139 @@
     "feature-warlock-eldritch-invocations"
    ],
    "prerequisite": "Level 15+ Warlock, Pact of the Chain Invocation"
+  },
+  {
+   "id": "feature-circle-of-the-moon-circle-forms",
+   "category": "subclass-feature",
+   "name": "Circle Forms",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 3,
+   "summary": "Wild Shape forms up to CR = Druid level ÷ 3 (round down). In a form, AC is the beast's or 13 + Wis mod, whichever is higher, and you gain 3 × Druid level Temp HP.",
+   "fullText": "Your Wild Shape forms get stronger.\n\n**Challenge Rating.** The highest Challenge Rating a form can have equals your Druid level divided by 3, rounded down (CR 1 at levels 3–5, CR 2 at 6–8, and so on). The usual Wild Shape rule still applies: no forms with a Fly Speed until Druid level 8.\n\n**Armor Class.** While in a form, your AC is the form's AC or 13 + your Wisdom modifier, whichever is higher.\n\n**Temporary Hit Points.** When you use Wild Shape, you gain Temporary Hit Points equal to three times your Druid level, instead of the normal amount.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-moon"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-moon",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-moon-spells",
+   "category": "subclass-feature",
+   "name": "Circle of the Moon Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 3,
+   "summary": "Always prepared, and not counted in your prepared spells: Cure Wounds, Moonbeam, Starry Wisp (3), Conjure Animals (5), Fount of Moonlight (7), Mass Cure Wounds (9).",
+   "fullText": "From the Druid level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Druid Level | Spells |\n| --- | --- |\n| 3 | Cure Wounds, Moonbeam, Starry Wisp |\n| 5 | Conjure Animals |\n| 7 | Fount of Moonlight |\n| 9 | Mass Cure Wounds |\n\nYou can cast these spells while you are in a Wild Shape form.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-moon"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-moon",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-moon-improved-circle-forms",
+   "category": "subclass-feature",
+   "name": "Improved Circle Forms",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 6,
+   "summary": "In a Wild Shape form, your attacks can deal Radiant damage instead of their normal type, and you add your Wisdom modifier to Constitution saving throws.",
+   "fullText": "While you are in a Wild Shape form, you gain these benefits.\n\n**Lunar Radiance.** Each time you hit with an attack of the form, you can choose to make its damage Radiant instead of its normal type.\n\n**Increased Toughness.** You add your Wisdom modifier to your Constitution saving throws, including the ones that keep your Concentration.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-moon"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-moon",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-moon-moonlight-step",
+   "category": "subclass-feature",
+   "name": "Moonlight Step",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "druid"
+   ],
+   "level": 10,
+   "summary": "Bonus Action: teleport up to 30 ft to a space you can see, then have Advantage on your next attack roll this turn. Uses = Wis mod (min 1) per Long Rest.",
+   "fullText": "As a Bonus Action, you teleport up to 30 feet to an unoccupied space you can see, and you have Advantage on the next attack roll you make before the end of this turn.\n\nYou can use this a number of times equal to your Wisdom modifier (minimum once), and you regain all uses when you finish a Long Rest. You can also get one use back by spending a spell slot of level 2 or higher (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-moon"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-moon",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-moon-lunar-form",
+   "category": "subclass-feature",
+   "name": "Lunar Form",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 14,
+   "summary": "Once per turn, a Wild Shape form's attack hit deals an extra 2d10 Radiant damage. Moonlight Step can also take a willing creature within 10 ft with you.",
+   "fullText": "Moonlight fills your forms.\n\n**Improved Lunar Radiance.** Once on each of your turns, when you hit with an attack of your Wild Shape form, you can deal an extra 2d10 Radiant damage to the target.\n\n**Shared Moonlight.** When you use Moonlight Step, you can also teleport one willing creature you can see within 10 feet of you. It appears in an unoccupied space you can see within 10 feet of where you arrive.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-moon"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-moon",
+     "level": 14
+    }
+   ]
   }
  ]
 }

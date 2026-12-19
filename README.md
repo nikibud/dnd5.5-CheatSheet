@@ -123,4 +123,6 @@ The app is built for the project-page path `/dnd5.5-CheatSheet/`. For a custom d
 
 Rules text comes from the System Reference Document 5.2.1 and 5.1 by Wizards of the Coast LLC,
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). Full
-attribution is on the app’s About screen. Not affiliated with or endorsed by Wizards of the Coast.
+attribution is on the app’s About screen. Circle of the Moon and Fount of Moonlight are not in the SRD;
+their cards (`data/extra/`) are our own short summaries of the 2024 rules, not the book’s text.
+Not affiliated with or endorsed by Wizards of the Coast.

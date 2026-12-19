@@ -6,7 +6,8 @@
 //   npm run data:rules -- --check # same, but fail if a committed file is out of date
 //   npm run data:rules -- --todo  # list cards that still need a summary, with their text
 //
-// Hand-written inputs: data/summaries/{class-features,species,backgrounds,feats}.json and
+// Hand-written inputs: data/summaries/{class-features,species,backgrounds,feats}.json,
+// data/extra/*.json (non-SRD subclasses, our own summaries) and
 // data/card-meta.json (type, uses, spends…). Configuration: scripts/lib/rules-config.ts.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -16,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRules } from './lib/rules.ts';
 import type { CardMeta, OutputName } from './lib/rules.ts';
 import type { RulesSources } from './lib/rules-sources.ts';
+import { addExtraSubclasses, extraFeatureCards, loadExtraFiles } from './lib/extra-content.ts';
 import type { Card } from '../src/data/cardSchema.ts';
 import { validateCardFile } from '../src/data/validateCards.ts';
 import { validateRulesFile } from '../src/data/validateRules.ts';
@@ -84,6 +86,10 @@ const summaries = Object.fromEntries(
 const meta = await readJson<Record<string, CardMeta>>(join(root, 'data', 'card-meta.json'), {});
 
 const result = buildRules({ sources, summaries, meta });
+// Non-SRD subclasses we summarised ourselves (data/extra/, e.g. Circle of the Moon).
+const extra = loadExtraFiles(root);
+result.errors.push(...addExtraSubclasses(result.rules, extra));
+for (const f of extra) result.files['class-features'].cards.push(...extraFeatureCards(f));
 const allCards: Card[] = OUTPUTS.flatMap((o) => result.files[o].cards);
 
 if (process.argv.includes('--todo')) {

@@ -14,6 +14,7 @@ import {
   unmetPrerequisite,
   type Draft,
 } from './rules.ts';
+import { applyLevelUp, levelUpDraft } from './levelUp.ts';
 import { usesMax } from '../data/rules.ts';
 
 const draft = (over: Partial<Draft>): Draft => ({ ...emptyDraft(), name: 'Test', ...over });
@@ -166,5 +167,37 @@ describe('buildRecord', () => {
     expect(r.spells.cantrips).toEqual([]);
     expect(r.features).toContain('feature-monk-monks-focus');
     expect(r.levelHistory).toEqual([{ level: 2, at: '2026-12-19T10:00:00.000Z', gained: r.features }]);
+  });
+});
+
+describe('Circle of the Moon always-prepared spells', () => {
+  const moon = (level: number) =>
+    buildRecord(data, draft({ name: 'Boris', classId: 'druid', level, subclassId: 'circle-of-the-moon', speciesId: 'orc', backgroundId: 'soldier' }), {
+      id: 'moon',
+      now: new Date('2026-12-19T10:00:00Z'),
+    });
+
+  it('adds the level 3 and 5 Moon spells as their own group at level 5, apart from prepared spells', () => {
+    const r = moon(5);
+    expect(r.subclassId).toBe('circle-of-the-moon');
+    expect(r.features).toEqual(expect.arrayContaining(['feature-circle-of-the-moon-circle-forms', 'feature-circle-of-the-moon-spells']));
+    expect(r.spells.prepared).toEqual([]);
+    expect(r.spells.extra).toEqual([
+      {
+        source: 'feature-circle-of-the-moon-spells',
+        list: 'druid',
+        cantrips: ['spell-starry-wisp'],
+        spells: ['spell-cure-wounds', 'spell-moonbeam', 'spell-conjure-animals'],
+      },
+    ]);
+  });
+
+  it('has none before level 3, and a Level Up to 7 adds Fount of Moonlight without duplicating the group', () => {
+    expect(moon(2).spells.extra).toEqual([]);
+    const r = moon(6);
+    const next = applyLevelUp(data, r, levelUpDraft(r), new Date('2026-12-20T10:00:00Z'));
+    expect(next.spells.extra).toHaveLength(1);
+    expect(next.spells.extra[0].spells).toContain('spell-fount-of-moonlight');
+    expect(next.levelHistory.at(-1)!.gained).toContain('spell-fount-of-moonlight');
   });
 });

@@ -1327,7 +1327,8 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "circle-of-the-land"
+    "circle-of-the-land",
+    "circle-of-the-moon"
    ],
    "resources": [
     {
@@ -5102,6 +5103,45 @@
     ],
     "14": [
      "feature-evoker-overchannel"
+    ]
+   }
+  },
+  {
+   "id": "circle-of-the-moon",
+   "classId": "druid",
+   "name": "Circle of the Moon",
+   "tagline": "Take on animal forms to guard the wilds",
+   "description": "Moon Druids draw on lunar magic to change shape. Their Wild Shape forms are tougher and stronger than other Druids', and they can cast some spells while transformed.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-circle-of-the-moon-circle-forms",
+     "feature-circle-of-the-moon-spells"
+    ],
+    "6": [
+     "feature-circle-of-the-moon-improved-circle-forms"
+    ],
+    "10": [
+     "feature-circle-of-the-moon-moonlight-step"
+    ],
+    "14": [
+     "feature-circle-of-the-moon-lunar-form"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-cure-wounds",
+     "spell-moonbeam",
+     "spell-starry-wisp"
+    ],
+    "5": [
+     "spell-conjure-animals"
+    ],
+    "7": [
+     "spell-fount-of-moonlight"
+    ],
+    "9": [
+     "spell-mass-cure-wounds"
     ]
    }
   }

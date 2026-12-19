@@ -57,6 +57,15 @@ export function validateRulesFile(data: unknown, cards: readonly Card[] = []): s
         if (!isStrList(ids) || ids.length === 0) err(`${at}: level ${lvl} needs card ids`);
         else ids.forEach((id) => needCard(`${at} level ${lvl}`, id));
       }
+    if (s.alwaysPrepared !== undefined) {
+      if (!isObj(s.alwaysPrepared)) err(`${at}: "alwaysPrepared" must be an object`);
+      else
+        for (const [lvl, ids] of Object.entries(s.alwaysPrepared)) {
+          if (!/^\d+$/.test(lvl) || +lvl < 1 || +lvl > 20) err(`${at}: alwaysPrepared has bad level "${lvl}"`);
+          if (!isStrList(ids) || ids.length === 0 || !ids.every((id) => id.startsWith('spell-')))
+            err(`${at}: alwaysPrepared level ${lvl} needs spell ids`);
+        }
+    }
   }
 
   const classIds = new Set<string>();

@@ -4018,6 +4018,34 @@
    }
   },
   {
+   "id": "spell-fount-of-moonlight",
+   "category": "spell",
+   "name": "Fount of Moonlight",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self",
+   "duration": "Concentration, up to 10 minutes",
+   "concentration": true,
+   "classes": [
+    "bard",
+    "druid"
+   ],
+   "level": 4,
+   "summary": "You glow with moonlight: Resistance to Radiant damage, your melee attacks deal +2d6 Radiant, and a Reaction can blind a creature that just hurt you (Con save).",
+   "fullText": "Cool light wreathes you for the duration. You shed Bright Light in a 20-foot radius and Dim Light for 20 feet beyond that.\n\nUntil the spell ends, you have Resistance to Radiant damage, and your melee attacks deal an extra 2d6 Radiant damage when they hit.\n\nRight after a creature you can see within 60 feet of you damages you, you can take a Reaction to force it to make a Constitution saving throw. On a failed save, it has the Blinded condition until the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
    "id": "spell-freedom-of-movement",
    "category": "spell",
    "name": "Freedom of Movement",
