@@ -241,3 +241,58 @@ h2 {
   font-size: 0.9rem;
   font-weight: bold;
 }
+
+/* ---------- Card preview (temporary, #4) ---------- */
+.preview-switch {
+  display: inline-flex;
+  margin: 0 0 16px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preview-switch button {
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--oxblood);
+  background: var(--parchment-light);
+  border: 0;
+}
+
+.preview-switch button[aria-pressed='true'] {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+}
+
+.preview-switch button:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: -5px;
+}
+
+/* Temporary card preview (#4): school cards and the medallion gallery. */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 16px;
+}
+
+.preview-art {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-art li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.2;
+}

@@ -46,6 +46,10 @@ npm run build      # type-check + production build into dist/ (with service work
 npm run preview    # serve dist/ at http://localhost:4173/dnd5.5-CheatSheet/
 ```
 
+Card design preview (temporary, not in the menu): open `#/cards-preview`, e.g.
+http://localhost:5173/dnd5.5-CheatSheet/#/cards-preview. `npm run build && node scripts/screenshots-cards.mjs`
+checks the cards in headless Chrome and saves screenshots to `docs/screenshots/issue-4/`.
+
 The service worker only runs in the production build, so test offline behaviour with
 `npm run build && npm run preview`, then in Chrome DevTools → Application → Service workers
 tick **Offline** and reload.

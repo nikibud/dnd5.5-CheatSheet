@@ -11,6 +11,7 @@ describe('parseHash', () => {
     ['#/about', 'about'],
     ['#about', 'about'],
     ['#/library/fireball', 'library'],
+    ['#/cards-preview', 'cards-preview'],
     ['#/nope', 'home'],
   ])('%s -> %s', (hash, route) => {
     expect(parseHash(hash)).toBe(route);

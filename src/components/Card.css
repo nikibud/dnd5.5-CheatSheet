@@ -1,0 +1,383 @@
+/* Rules card (#4). Builds on the ornate .panel look from styles.css.
+ * Type colours are dark enough for parchment-light text on them (≥ 4.5:1, WCAG AA) and for
+ * the border against the page (≥ 3:1, WCAG 1.4.11). See the PR for the contrast table. */
+:root {
+  --type-spell: #5b3a8c;
+  --type-action: #a1262b;
+  --type-bonus-action: #9a4a00;
+  --type-reaction: #1d5c8c;
+  --type-passive: #2e6b3c;
+  --tag-2014: #5c4631;
+  --tag-custom: #2b5d5d;
+  /* Corner flourish, drawn once as SVG and used as a mask so it takes the type colour. */
+  --corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(0 24 24)'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M3 46V14Q3 3 14 3h32' stroke-width='2.5'/%3E%3Cpath d='M9 40V17q0-8 8-8h23' stroke-width='1.3'/%3E%3Cpath d='M15 15q11 1 13 12q-11-1-13-12z' stroke-width='1.3'/%3E%3C/g%3E%3Cpath d='M8 1l7 7-7 7-7-7z'/%3E%3Ccircle cx='46' cy='3' r='2.2'/%3E%3Ccircle cx='3' cy='46' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(90 24 24)'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M3 46V14Q3 3 14 3h32' stroke-width='2.5'/%3E%3Cpath d='M9 40V17q0-8 8-8h23' stroke-width='1.3'/%3E%3Cpath d='M15 15q11 1 13 12q-11-1-13-12z' stroke-width='1.3'/%3E%3C/g%3E%3Cpath d='M8 1l7 7-7 7-7-7z'/%3E%3Ccircle cx='46' cy='3' r='2.2'/%3E%3Ccircle cx='3' cy='46' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(180 24 24)'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M3 46V14Q3 3 14 3h32' stroke-width='2.5'/%3E%3Cpath d='M9 40V17q0-8 8-8h23' stroke-width='1.3'/%3E%3Cpath d='M15 15q11 1 13 12q-11-1-13-12z' stroke-width='1.3'/%3E%3C/g%3E%3Cpath d='M8 1l7 7-7 7-7-7z'/%3E%3Ccircle cx='46' cy='3' r='2.2'/%3E%3Ccircle cx='3' cy='46' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(270 24 24)'%3E%3Cg fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath d='M3 46V14Q3 3 14 3h32' stroke-width='2.5'/%3E%3Cpath d='M9 40V17q0-8 8-8h23' stroke-width='1.3'/%3E%3Cpath d='M15 15q11 1 13 12q-11-1-13-12z' stroke-width='1.3'/%3E%3C/g%3E%3Cpath d='M8 1l7 7-7 7-7-7z'/%3E%3Ccircle cx='46' cy='3' r='2.2'/%3E%3Ccircle cx='3' cy='46' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.card {
+  --type: var(--type-spell);
+  position: relative;
+  margin: 0 0 20px;
+  padding: 16px 18px 12px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgb(150 100 40 / 0.16), transparent 55%),
+    linear-gradient(180deg, var(--parchment-light), var(--parchment));
+  border: 3px solid var(--type);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 3px var(--parchment-light),
+    inset 0 0 0 4.5px var(--gold),
+    0 3px 8px rgb(60 30 10 / 0.22);
+  overflow-wrap: break-word;
+  transform-origin: center;
+  /* Keep the 3D turn from showing a mirror image mid-flip. */
+  backface-visibility: hidden;
+}
+
+.card--action { --type: var(--type-action); }
+.card--bonus-action { --type: var(--type-bonus-action); }
+.card--reaction { --type: var(--type-reaction); }
+.card--passive { --type: var(--type-passive); }
+
+/* Four corner flourishes on one pseudo-element (one mask, four layers). */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background: var(--type);
+  -webkit-mask:
+    var(--corner-tl) top left / 40px 40px no-repeat,
+    var(--corner-tr) top right / 40px 40px no-repeat,
+    var(--corner-br) bottom right / 40px 40px no-repeat,
+    var(--corner-bl) bottom left / 40px 40px no-repeat;
+  mask:
+    var(--corner-tl) top left / 40px 40px no-repeat,
+    var(--corner-tr) top right / 40px 40px no-repeat,
+    var(--corner-br) bottom right / 40px 40px no-repeat,
+    var(--corner-bl) bottom left / 40px 40px no-repeat;
+}
+
+/* ---------- Top row: type ribbon + source tag ---------- */
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 28px 8px; /* leave room for the corner flourishes */
+}
+
+.card-type,
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--parchment-light);
+}
+
+.card-type {
+  background: var(--type);
+  text-transform: uppercase;
+  box-shadow: 0 0 0 1.5px var(--gold-light);
+}
+
+.card-tag {
+  color: var(--tag-2014);
+  background: var(--parchment-light);
+  border: 2px dashed currentColor;
+}
+
+.card-tag--custom {
+  color: var(--tag-custom);
+  border-style: solid;
+}
+
+/* ---------- Name (the flip button) ---------- */
+.card-name {
+  margin: 0;
+  text-align: center;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.card-flip {
+  font: inherit;
+  color: var(--oxblood);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Stretch the button over the whole card: a tap anywhere flips it. */
+.card-flip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  z-index: 0;
+}
+
+.card-flip:focus-visible {
+  outline: none;
+}
+
+.card-flip:focus-visible::after {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 4px;
+}
+
+.card:has(.card-flip:active) {
+  filter: brightness(0.97);
+}
+
+.card-sub {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+/* ---------- Body ---------- */
+.card-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--gold);
+  font-size: 1rem; /* 18px base, never below 16px */
+}
+
+.card-stats,
+.card-facts {
+  margin: 0 0 10px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+}
+
+/* Each <div> row spans both columns and shares the label column width (subgrid). */
+.card-stats div,
+.card-facts div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 6.2em 1fr; /* fallback for browsers without subgrid */
+  grid-template-columns: subgrid;
+  gap: 8px 14px;
+}
+
+.card-stats dt,
+.card-facts dt {
+  font-family: var(--font-display);
+  font-weight: bold;
+  color: var(--type);
+}
+
+.card-stats dd,
+.card-facts dd {
+  margin: 0;
+}
+
+.card-summary {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.card-facts {
+  margin: 14px 0 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gold);
+  font-size: 1rem;
+}
+
+.card-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ---------- Full rules text (back) ---------- */
+.rules-text p {
+  margin: 0 0 0.7em;
+}
+
+.rules-text ul {
+  margin: 0 0 0.7em;
+  padding-left: 1.2em;
+}
+
+.rules-text li {
+  margin-bottom: 0.3em;
+}
+
+.rules-text strong {
+  color: var(--oxblood);
+}
+
+/* Tables can be wider than a phone card: they scroll sideways in their own box, which sits
+ * above the stretched flip button so a swipe scrolls the table instead of flipping. */
+.rules-table {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 0.8em;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  /* Scroll shadows: a dark edge appears on the side that has more table to swipe to. */
+  background:
+    linear-gradient(90deg, var(--parchment-light) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(270deg, var(--parchment-light) 30%, transparent) right / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(60 30 10 / 0.35), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(60 30 10 / 0.35), transparent) right / 12px 100% no-repeat scroll,
+    var(--parchment-light);
+}
+
+.rules-table:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.rules-table table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.rules-table th,
+.rules-table td {
+  /* Never split a word ("Simila|r"): let the table scroll sideways instead. */
+  overflow-wrap: normal;
+  hyphens: manual;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgb(184 137 47 / 0.45);
+}
+
+.rules-table th {
+  font-family: var(--font-display);
+  color: var(--parchment-light);
+  background: var(--type);
+}
+
+.rules-table tbody tr:nth-child(even) {
+  background: rgb(226 205 159 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border-color: CanvasText;
+  }
+  .card::before {
+    background: CanvasText;
+  }
+}
+
+/* ---------- Front medallion (art by school / type) ---------- */
+/* Sits in the gold divider between the title and the stats: gold line, medallion, gold line.
+ * Adds ~40px to the front; the back keeps the plain divider. */
+.card-crest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 -2px;
+}
+
+.card-crest::before,
+.card-crest::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.card-crest + .card-body {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.card-art {
+  flex: none;
+  display: block;
+  color: var(--type);
+  filter: drop-shadow(0 1px 1.5px rgb(60 30 10 / 0.25));
+}
+
+.card-art .art-medal {
+  fill: var(--parchment-light);
+  stroke: var(--type);
+  stroke-width: 3;
+}
+
+.card-art .art-ring-gold {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+}
+
+.card-art .art-line,
+.card-art .art-gold-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-art .art-gold-line {
+  stroke: var(--gold);
+}
+
+.card-art .art-gold {
+  fill: var(--gold-light);
+  stroke: var(--gold);
+  stroke-width: 0.8;
+}
+
+.card-art .art-fill {
+  fill: currentColor;
+}
+
+@media (forced-colors: active) {
+  .card-art .art-medal {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .card-art,
+  .card-art .art-gold-line,
+  .card-art .art-ring-gold {
+    color: CanvasText;
+    stroke: CanvasText;
+  }
+  .card-art .art-gold {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}
