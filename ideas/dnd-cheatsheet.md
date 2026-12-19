@@ -127,8 +127,8 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - **Complexity:** medium
 - **Description:** Cards grouped in tabs: Actions, Bonus Actions, Reactions, Spells by level, Features, Inventory.
 - **Acceptance criteria:**
-  - [ ] Every card appears in exactly one tab matching its action cost.
-  - [ ] Spells tab groups by level with slot counters at the top.
+  - [x] Every card appears in exactly one tab matching its action cost. (#8: spells → Spells; other cards by type/action cost; rest → Features)
+  - [x] Spells tab groups by level with slot counters at the top. (#8: read-only pips; spending comes with #9)
 - **Depends on:** F3, F5
 
 ### F8. Use tracking and rests — #9
@@ -264,3 +264,11 @@ lock it with a name + PIN, track uses during play and keep an inventory.
 - [2026-12-19] 💡 (#6) Add Weapon Mastery, Expertise, skills and ASI-level feat picks to creation / Level Up.
 - [2026-12-19] 💡 (#6) Keep a draft of an unfinished creation wizard (sessionStorage) so leaving doesn't lose it.
 - [2026-12-19] 💡 (#4/#5/#6) Run the Playwright screenshot checks in CI.
+- [2026-12-19] 💡 (#7) Real-phone check of the PIN number pad and digit masking.
+- [2026-12-19] 💡 (#13) Show a "last exported" date and remind players to export again every few sessions.
+- [2026-12-19] 💡 (#8) "Everyone can" cards for the standard actions (Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study, Utilize) from the SRD 5.2 Rules Glossary; today the Actions tab lists their names only.
+- [2026-12-19] 💡 (#8) Ability scores on the character (even just the six numbers) would unlock spell save DC / spell attack in the header and "Wisdom modifier" uses on cards.
+- [2026-12-19] 💡 (#8) Circle/Domain/Oath always-prepared spells as cards in the Spells tab (e.g. Circle of the Land spells), marked "always prepared".
+- [2026-12-19] 💡 (#8) Real-phone check of the bottom tab bar on iPhone Safari (browser, not installed) — the floating toolbar can sit near fixed bottom bars.
+- [2026-12-19] 💡 (#8) A compact header option (collapse name/numbers on scroll) so more of each card fits on small phones.
+- [2026-12-19] 💡 (#8) Fixed a CSS merge slip on main (a missing `}` after `.pin-panel .wizard-nav`) that switched off every style after it, including the page background and fonts; a CSS lint (stylelint) in CI would catch this.

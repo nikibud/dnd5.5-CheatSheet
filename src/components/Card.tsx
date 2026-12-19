@@ -9,11 +9,12 @@
 // out or focusable.
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import type { Card as CardData } from '../data/cardSchema.ts';
+import type { CharacterStats } from '../data/rules.ts';
 import { CLASS_LABELS } from './classLabels.ts';
 import { TypeIcon } from './cardIcons.tsx';
 import { CardArt } from './cardArt.tsx';
 import { RulesText } from './RulesText.tsx';
-import { TYPE_LABELS, costText, sourceBadge, spellLine, usesText } from './cardFormat.ts';
+import { TYPE_LABELS, costText, sourceBadge, spellLine, usesText, usesTextFor } from './cardFormat.ts';
 import './Card.css';
 
 export interface CardProps {
@@ -22,12 +23,14 @@ export interface CardProps {
   defaultFlipped?: boolean;
   /** Heading level of the card name inside the page outline. */
   headingLevel?: 2 | 3 | 4;
+  /** On a character page: show this character's number of uses, not the whole level table. */
+  stats?: CharacterStats;
 }
 
 const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function Card({ card, defaultFlipped = false, headingLevel = 3 }: CardProps) {
+export function Card({ card, defaultFlipped = false, headingLevel = 3, stats }: CardProps) {
   const [flipped, setFlipped] = useState(defaultFlipped);
   const ref = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
@@ -106,7 +109,7 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3 }: CardPro
       )}
 
       <div class="card-body" id={bodyId}>
-        {flipped ? <Back card={card} /> : <Front card={card} />}
+        {flipped ? <Back card={card} /> : <Front card={card} stats={stats} />}
       </div>
 
       <p class="card-hint" id={hintId}>
@@ -117,7 +120,7 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3 }: CardPro
   );
 }
 
-function Front({ card }: { card: CardData }) {
+function Front({ card, stats }: { card: CardData; stats?: CharacterStats }) {
   return (
     <>
       <dl class="card-stats">
@@ -140,7 +143,7 @@ function Front({ card }: { card: CardData }) {
         {card.uses && (
           <div>
             <dt>Uses</dt>
-            <dd>{usesText(card.uses)}</dd>
+            <dd>{stats ? usesTextFor(card.uses, stats) : usesText(card.uses)}</dd>
           </div>
         )}
       </dl>

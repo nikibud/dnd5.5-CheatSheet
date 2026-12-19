@@ -1,5 +1,6 @@
 // Plain-English labels for card fields, shared by the Card component and (later) lists/filters.
 import type { Ability, ActionCost, Card, CardType, Uses, UsesMax } from '../data/cardSchema.ts';
+import { usesMax, type CharacterStats } from '../data/rules.ts';
 
 export const TYPE_LABELS: Record<CardType, string> = {
   spell: 'Spell',
@@ -59,6 +60,20 @@ export function usesText(uses: Uses): string {
   return typeof uses.max === 'object' && 'byLevel' in uses.max
     ? `${max} (${per})${extra}`
     : `${max} ${per}${extra}`;
+}
+
+/**
+ * Uses for one character (#8): "5 times per Short or Long Rest" instead of the whole level table.
+ * Falls back to the general text when the number can't be worked out (e.g. it needs an ability
+ * modifier, which characters don't store yet).
+ */
+export function usesTextFor(uses: Uses, stats: CharacterStats): string {
+  const n = usesMax(uses, stats);
+  if (n === undefined) return usesText(uses);
+  const shortRest = uses.recharge === 'short-rest' || (uses.shortRestFromLevel !== undefined && stats.level >= uses.shortRestFromLevel);
+  const per = shortRest ? 'per Short or Long Rest' : 'per Long Rest';
+  const extra = !shortRest && uses.regainOnShortRest ? `; regain ${Math.min(uses.regainOnShortRest, n)} on a Short Rest` : '';
+  return `${n === 1 ? 'Once' : `${n} times`} ${per}${extra}`;
 }
 
 /** What using the card costs, in the card's own words when it has them (spells). */

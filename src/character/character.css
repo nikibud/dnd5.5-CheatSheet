@@ -527,6 +527,7 @@
   margin: 16px 0 0;
   padding: 0;
   background: none;
+}
 
 /* ---------- Export / import (#13) ---------- */
 .export-result:empty {
@@ -580,4 +581,251 @@ button.menu-button {
 
 .import .step-sub:focus {
   outline: none;
+}
+
+/* ---------- Character page with tabs (#8) ---------- */
+/* Room under the last card for the fixed tab bar (and the iPhone home indicator). */
+.char-page {
+  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px);
+  --tabbar-h: 68px;
+}
+
+.char-header {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.char-header p {
+  margin: 0 0 2px;
+}
+
+.char-class {
+  font-family: var(--font-display);
+  font-weight: bold;
+  color: var(--oxblood);
+  font-size: 1.15rem;
+}
+
+.char-origin {
+  color: var(--ink-soft);
+}
+
+.char-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.char-numbers div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--parchment-light);
+  font-size: 0.95rem;
+}
+
+.char-numbers dt {
+  color: var(--ink-soft);
+}
+
+.char-numbers dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.char-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.char-tools .export-result {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.char-tools .export-result:empty {
+  display: none;
+}
+
+/* Fixed to the bottom: in the thumb zone for one-handed play. The bar's background runs under
+   the home indicator; its buttons sit above it (env(safe-area-inset-bottom), viewport-fit=cover). */
+.char-tabbar {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px calc(env(safe-area-inset-right) + 4px) calc(env(safe-area-inset-bottom) + 4px)
+    calc(env(safe-area-inset-left) + 4px);
+  background: var(--parchment-light);
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 -4px 12px rgb(60 40 20 / 0.18);
+}
+
+.char-tabs {
+  display: flex;
+}
+
+.char-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 1px;
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.char-tab[aria-selected='true'] {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  font-weight: bold;
+}
+
+.char-tab:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--parchment-light);
+}
+
+.char-tab-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.char-tab-count {
+  position: absolute;
+  top: -6px;
+  right: -14px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  font-size: 0.7rem;
+  line-height: 18px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--parchment-light);
+  background: var(--gold);
+}
+
+.char-tab[aria-selected='true'] .char-tab-count {
+  color: var(--oxblood);
+  background: var(--gold-light);
+}
+
+.char-tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.char-panel:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.empty-tab {
+  padding: 14px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.spell-hint {
+  margin: 12px 0;
+  font-size: 1rem;
+}
+
+.everyone {
+  margin-top: 16px;
+  padding: 12px 14px;
+}
+
+.everyone .step-sub {
+  margin-top: 0;
+}
+
+/* Spell slots: one row per level, pips read-only until #9. */
+.slots {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.slots-title {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.slot-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.slot-row {
+  display: grid;
+  grid-template-columns: 4.5em 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.slot-level {
+  font-weight: bold;
+}
+
+.slot-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-pip {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--oxblood);
+  background: transparent;
+}
+
+.slot-pip.is-full {
+  background: radial-gradient(circle at 35% 35%, #8a4a2f, var(--oxblood));
+}
+
+.slot-left {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.spell-group + .spell-group {
+  margin-top: 16px;
+}
+
+.spell-group-title {
+  font-family: var(--font-display);
+  color: var(--oxblood);
+  font-size: 1.15rem;
+  margin: 0 0 6px;
 }

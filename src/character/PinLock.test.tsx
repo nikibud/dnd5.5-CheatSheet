@@ -54,7 +54,7 @@ const typePin = async (pin: string) => {
     fireEvent.input(box, { target: { value: pin } });
   });
 };
-const opened = () => screen.findByRole('heading', { level: 2, name: /^Features/ });
+const opened = () => screen.findByRole('tablist', { name: 'Character sections' });
 
 describe('PIN hashing', () => {
   it('stores a salted PBKDF2 hash, never the PIN itself', async () => {
