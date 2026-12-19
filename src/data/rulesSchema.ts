@@ -95,6 +95,8 @@ export interface SpeciesInfo {
   traits: string[];
   choices: SpeciesChoice[];
   replacedBy?: string;
+  /** Hide in pickers and the Library unless the user turns on "show 2014". */
+  hiddenByDefault?: boolean;
   /** Extra guidance, e.g. how to use a 2014 species with the 2024 rules. */
   notes?: string;
 }

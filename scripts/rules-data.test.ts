@@ -217,6 +217,10 @@ describe('2014 fallback', () => {
 
   it('adds only things SRD 5.2.1 lacks: Half-Elf, Half-Orc, two Fighting Styles, dropped invocations', () => {
     expect(rules.species.filter((s) => s.source === 'SRD 5.1 (2014)').map((s) => s.name)).toEqual(['Half-Elf', 'Half-Orc']);
+    // User decision on #3: 2014-only species are hidden unless "show 2014" is on.
+    for (const s of rules.species) expect(s.hiddenByDefault === true).toBe(s.source === 'SRD 5.1 (2014)');
+    for (const c of files.species.cards)
+      expect(c.tags.includes('hidden-by-default')).toBe(c.source === 'SRD 5.1 (2014)');
     expect(files.feats.cards.filter((c) => c.source === 'SRD 5.1 (2014)').map((c) => c.name)).toEqual(['Dueling', 'Protection']);
     const inv = files.classFeatures.cards.filter((c) => c.source === 'SRD 5.1 (2014)');
     expect(inv.every((c) => c.optionOf?.[0] === 'feature-warlock-eldritch-invocations')).toBe(true);

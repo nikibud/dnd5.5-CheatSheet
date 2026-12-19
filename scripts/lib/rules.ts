@@ -703,7 +703,7 @@ export function buildRules(input: RulesInput): RulesResult {
         fullText: toCardText(o5e?.fields.desc ?? trait.desc.join('\n\n')),
         source: S51,
         grantedBy: [{ kind: 'species', id: `${raceId}-2014` }],
-        tags: [`${raceId}-2014`],
+        tags: [`${raceId}-2014`, 'hidden-by-default'],
       });
     }
     const asi = race.ability_bonuses.map((b) => `${b.ability_score.name} +${b.bonus}`).join(', ');
@@ -712,12 +712,14 @@ export function buildRules(input: RulesInput): RulesResult {
       id: `${raceId}-2014`,
       name: race.name,
       source: S51,
-      tags: ['2014'],
+      tags: ['2014', 'hidden-by-default'],
       creatureType: 'Humanoid',
       size: race.size,
       speed: race.speed,
       traits: ids,
       choices: [],
+      // User decision (issue #3): 2014-only species sit behind the "show 2014" switch.
+      hiddenByDefault: true,
       notes:
         `SRD 5.1 (2014) species, not in SRD 5.2.1. With the 2024 rules your background gives your ability score increases and every character knows Common plus two languages, so skip the 2014 increase (${asiText ?? asi}) and the 2014 language list.`,
     });

@@ -5312,7 +5312,8 @@
    "name": "Half-Elf",
    "source": "SRD 5.1 (2014)",
    "tags": [
-    "2014"
+    "2014",
+    "hidden-by-default"
    ],
    "creatureType": "Humanoid",
    "size": "Medium",
@@ -5323,6 +5324,7 @@
     "species-half-elf-skill-versatility-2014"
    ],
    "choices": [],
+   "hiddenByDefault": true,
    "notes": "SRD 5.1 (2014) species, not in SRD 5.2.1. With the 2024 rules your background gives your ability score increases and every character knows Common plus two languages, so skip the 2014 increase (Your Charisma score increases by 2, and two other ability scores of your choice increase by 1.) and the 2014 language list."
   },
   {
@@ -5330,7 +5332,8 @@
    "name": "Half-Orc",
    "source": "SRD 5.1 (2014)",
    "tags": [
-    "2014"
+    "2014",
+    "hidden-by-default"
    ],
    "creatureType": "Humanoid",
    "size": "Medium",
@@ -5342,6 +5345,7 @@
     "species-half-orc-menacing-2014"
    ],
    "choices": [],
+   "hiddenByDefault": true,
    "notes": "SRD 5.1 (2014) species, not in SRD 5.2.1. With the 2024 rules your background gives your ability score increases and every character knows Common plus two languages, so skip the 2014 increase (Your Strength score increases by 2, and your Constitution score increases by 1.) and the 2014 language list."
   }
  ],

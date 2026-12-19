@@ -196,9 +196,12 @@ export function validateRulesFile(data: unknown, cards: readonly Card[] = []): s
         }
       }
   }
-  for (const s of data.species as Obj[])
+  for (const s of data.species as Obj[]) {
     if (isStr(s.replacedBy) && !speciesIds.has(s.replacedBy))
       err(`species ${String(s.id)}: "replacedBy" points to unknown species "${s.replacedBy}"`);
+    if (s.hiddenByDefault !== undefined && typeof s.hiddenByDefault !== 'boolean')
+      err(`species ${String(s.id)}: "hiddenByDefault" must be true or false`);
+  }
 
   const bgIds = new Set<string>();
   for (const b of data.backgrounds as unknown[]) {

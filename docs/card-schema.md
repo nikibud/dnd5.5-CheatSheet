@@ -130,6 +130,8 @@ Not cards: the choices a character makes and the numbers that change by level. T
                 "size": "Medium (about 5–6 feet tall)", "speed": 30, "traits": ["species-elf-darkvision", …],
                 "choices": [{ "card": "species-elf-elven-lineage", "name": "Elven Lineage", "options": ["Drow", "High Elf", "Wood Elf"] }],
                 "notes": "…" }],                             // notes: e.g. how to use a 2014 species with 2024 rules
+                                                             // hiddenByDefault: true on 2014-only species (Half-Elf, Half-Orc);
+                                                             // they and their trait cards (tag "hidden-by-default") show only with "show 2014"
   "backgrounds": [{ "id": "acolyte", "name": "Acolyte", "source": "SRD 5.2", "card": "background-acolyte",
                     "abilityScores": ["int", "wis", "cha"], "feat": { "card": "feat-magic-initiate", "note": "Cleric" },
                     "skills": ["Insight", "Religion"], "tool": "…", "equipment": "…" }]
