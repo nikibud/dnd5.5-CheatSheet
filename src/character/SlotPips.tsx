@@ -1,6 +1,6 @@
-// Spell slot counters at the top of the Spells tab (#8). Read-only for now: `used` defaults to 0
-// and there is no button yet. Use tracking (#9) passes `used` (from record.resources
-// "slots:<level>" / "pact-slots") and can wrap each row in a button.
+// Spell slot counters at the top of the Spells tab (#8). `used` comes from record.resources
+// ("slots:<level>" / "pact-slots"). With `onUse` / `onReturn` (#9) each row gets a big "Use"
+// button that spends a slot and a "+" that gives one back (Arcane Recovery, a mistaken tap).
 
 export interface SlotRow {
   level: number;
@@ -10,8 +10,9 @@ export interface SlotRow {
 }
 
 /** "Level 1 ●●●○ 3 of 4 left" for each slot level. */
-export function SlotPips(props: { slots: SlotRow[]; pact?: boolean }) {
+export function SlotPips(props: { slots: SlotRow[]; pact?: boolean; onUse?: (level: number) => void; onReturn?: (level: number) => void }) {
   if (!props.slots.length) return null;
+  const { onUse, onReturn } = props;
   return (
     <section class="panel slots" aria-labelledby="slots-heading">
       <h2 id="slots-heading" class="slots-title">
@@ -21,8 +22,9 @@ export function SlotPips(props: { slots: SlotRow[]; pact?: boolean }) {
         {props.slots.map((s) => {
           const used = Math.min(s.used ?? 0, s.count);
           const left = s.count - used;
+          const what = props.pact ? 'Pact Magic slot' : `level ${s.level} slot`;
           return (
-            <li key={s.level} class="slot-row" data-level={s.level}>
+            <li key={s.level} class={`slot-row${onUse ? ' slot-row--track' : ''}`} data-level={s.level}>
               <span class="slot-level">Level {s.level}</span>
               <span class="slot-pips" aria-hidden="true">
                 {Array.from({ length: s.count }, (_, i) => (
@@ -33,11 +35,36 @@ export function SlotPips(props: { slots: SlotRow[]; pact?: boolean }) {
                 {left} of {s.count}
                 <span class="visually-hidden"> level {s.level} slots left</span>
               </span>
+              {onUse && (
+                <span class="res-stepper">
+                  <button
+                    type="button"
+                    class="res-btn res-use"
+                    aria-disabled={left <= 0}
+                    aria-label={`Use a ${what} (${left} of ${s.count} left)`}
+                    onClick={() => onUse(s.level)}
+                  >
+                    Use
+                  </button>
+                  {onReturn && (
+                    <button
+                      type="button"
+                      class="res-btn res-back"
+                      aria-disabled={used <= 0}
+                      aria-label={`Give back a ${what}`}
+                      onClick={() => onReturn(s.level)}
+                    >
+                      +
+                    </button>
+                  )}
+                </span>
+              )}
             </li>
           );
         })}
       </ul>
       {props.pact && <p class="muted note">Pact slots come back on a Short Rest.</p>}
+      {!props.pact && onUse && <p class="muted note">Spell slots come back on a Long Rest.</p>}
     </section>
   );
 }

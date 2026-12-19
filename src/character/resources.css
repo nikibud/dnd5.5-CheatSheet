@@ -1,0 +1,343 @@
+/* Use tracking (#9): Uses panel, Use / + buttons, card Use buttons and the Undo toast. */
+
+.res-panel {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.res-heading {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.res-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.res-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name step'
+    'count step'
+    'ask ask';
+  align-items: center;
+  column-gap: 8px;
+  padding: 6px 0;
+}
+
+.res-row + .res-row {
+  border-top: 1px solid var(--parchment-dark);
+}
+
+.res-name {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  min-width: 0;
+}
+
+.res-title {
+  font-weight: bold;
+}
+
+.res-unit {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.res-count {
+  grid-area: count;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.res-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.res-pip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--oxblood);
+  background: transparent;
+}
+
+.res-pip.is-full {
+  background: radial-gradient(circle at 35% 35%, #8a4a2f, var(--oxblood));
+}
+
+.res-big {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--oxblood);
+}
+
+.res-left {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.res-stepper {
+  grid-area: step;
+  display: inline-flex;
+  gap: 6px;
+}
+
+/* 44×44px minimum touch target (WCAG 2.5.5 / Apple HIG). */
+.res-btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--oxblood);
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.res-btn.res-use {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  min-width: 58px;
+}
+
+.res-btn.res-back {
+  font-size: 1.3rem;
+  padding: 0;
+}
+
+.res-btn:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* Still tappable (it explains why nothing happened), but looks spent. */
+.res-btn[aria-disabled='true'] {
+  opacity: 0.45;
+}
+
+.res-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.res-btn:active:not([aria-disabled='true']) {
+  filter: brightness(0.92);
+}
+
+.res-ask {
+  grid-area: ask;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.res-ask-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.res-btn.res-small {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.res-rests {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.res-note {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.res-confirm {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--oxblood);
+  border-radius: 12px;
+  background: var(--parchment-light);
+}
+
+.res-confirm p {
+  margin: 0;
+}
+
+.res-error {
+  color: #8b1a1a;
+  font-weight: bold;
+  margin: 8px 0 0;
+}
+
+/* Slot rows with Use / + (Spells tab): name and count on top, pips under, buttons on the right. */
+.slot-row.slot-row--track {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'level left step'
+    'pips pips step';
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: 4px 0;
+}
+
+.slot-row.slot-row--track + .slot-row--track {
+  border-top: 1px solid var(--parchment-dark);
+  padding-top: 8px;
+}
+
+.slot-row--track .slot-level {
+  grid-area: level;
+}
+
+.slot-row--track .slot-left {
+  grid-area: left;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.slot-row--track .slot-pips {
+  grid-area: pips;
+}
+
+.slot-row--track .res-stepper {
+  grid-area: step;
+}
+
+/* Card Use / Cast buttons: above the card's stretched flip button. */
+.card-use {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+}
+
+.card-use-label {
+  font-weight: bold;
+  color: var(--oxblood);
+}
+
+.card-use-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-use-btn {
+  min-height: 48px;
+}
+
+.card-use-main {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+.card-use-left {
+  font-weight: normal;
+}
+
+.card-use-note {
+  font-size: 0.85rem;
+  flex-basis: 100%;
+}
+
+/* Toast: above the bottom tab bar. */
+.use-toast-region {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-h, 68px) + env(safe-area-inset-bottom) + 10px);
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.use-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 12px;
+  color: var(--parchment-light);
+  background: #2b1d12;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+  animation: use-toast-in 160ms ease-out;
+}
+
+.use-toast--hint {
+  background: #7a1f12;
+}
+
+.use-toast-msg {
+  flex: 1;
+  min-width: 0;
+}
+
+.use-toast-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-weight: bold;
+  color: var(--gold-light);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.use-toast-close {
+  border-color: transparent;
+  font-size: 1.3rem;
+  padding: 0;
+}
+
+@keyframes use-toast-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .use-toast {
+    animation: none;
+  }
+}
+
+.res-rest > span[aria-hidden='true'] {
+  margin-right: 6px;
+}

@@ -176,3 +176,16 @@ export async function saveImportedCharacter(
     throw err;
   }
 }
+
+/**
+ * #9: save the use counters (spent spell slots, Focus Points, Wild Shape…). Only this field is
+ * written, read-modify-write in one transaction, so it never undoes another change to the record.
+ */
+export async function updateResources(id: string, resources: CharacterRecord['resources']): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  await tx.store.put({ ...record, resources, updatedAt: new Date().toISOString() });
+  await tx.done;
+}

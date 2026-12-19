@@ -15,6 +15,9 @@ import { PinGate } from './PinGate.tsx';
 import { ExportButton } from './Backup.tsx';
 import { SlotPips } from './SlotPips.tsx';
 import { CharacterTabBar, CharacterTabPanel } from './CharacterTabs.tsx';
+import { useTracker } from './useTracker.ts';
+import { slotKey, slotRows } from './resources.ts';
+import { CardUseButtons, ResourcePanel } from './ResourceTracker.tsx';
 import {
   TAB_IDS,
   cardsByTab,
@@ -104,6 +107,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
+  const tracker = useTracker(record, data);
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
   // Layout effect: listening from the first paint, so no link is missed.
@@ -138,7 +142,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
     <div class="card-list">
       {cards.map((c) => (
-        <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} />
+        <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} action={<CardUseButtons card={c} tracker={tracker} />} />
       ))}
     </div>
   );
@@ -176,8 +180,9 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         <button type="button" class="btn btn-secondary" onClick={props.onLock}>
           <span aria-hidden="true">🔒 </span>Lock
         </button>
-        <ExportButton record={record} label="Export" />
+        <ExportButton record={tracker.record} label="Export" />
       </div>
+      <ResourcePanel tracker={tracker} />
 
       <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
 
@@ -193,7 +198,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         </CharacterTabPanel>
         {shown.includes('spells') && (
           <CharacterTabPanel tab="spells" active={active}>
-            <SlotPips slots={cast?.slots ?? []} pact={cast?.kind === 'pact'} />
+            <SlotPips slots={slotRows(tracker.pools)} pact={cast?.kind === 'pact'} onUse={(l) => tracker.spend(slotKey(cast, l))} onReturn={(l) => tracker.restore(slotKey(cast, l))} />
             {groups.length ? (
               groups.map((g) => (
                 <section key={g.level} class="spell-group" aria-labelledby={`spell-level-${g.level}`}>
