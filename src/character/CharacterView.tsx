@@ -1,16 +1,33 @@
-// Read-only look at a saved character, behind its PIN (#7). A placeholder until the tabbed
-// character page (#8) arrives.
-import { useEffect, useState } from 'preact/hooks';
+// The character page (#8), behind its PIN (#7): a short header with the key numbers, Lock and
+// Export, then the cards in tabs — Actions, Bonus Actions, Reactions, Spells (by level, slot
+// counters on top), Features and Inventory (placeholder until #11).
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Screen } from '../components/Screen.tsx';
 import { Card } from '../components/Card.tsx';
+import type { Card as CardData } from '../data/cardSchema.ts';
+import { findClass, proficiencyBonus } from '../data/rules.ts';
 import type { CharacterRecord } from './schema.ts';
 import { getCharacter } from './store.ts';
 import { characterIdFromHash } from './links.ts';
 import { useRulesData } from './useRulesData.ts';
-import { CharacterSummary, NumbersPanel } from './Wizard.tsx';
-import { casting } from './rules.ts';
+import { casting, findBackground, findSpecies, findSubclass, tableNumbers, type RulesData } from './rules.ts';
 import { PinGate } from './PinGate.tsx';
 import { ExportButton } from './Backup.tsx';
+import { SlotPips } from './SlotPips.tsx';
+import { CharacterTabBar, CharacterTabPanel } from './CharacterTabs.tsx';
+import {
+  TAB_IDS,
+  cardsByTab,
+  characterCards,
+  hashWithTab,
+  initialTab,
+  rememberTab,
+  spellsByLevel,
+  spellsWithCost,
+  tabFromHash,
+  type CardTabId,
+  type TabId,
+} from './characterTabs.ts';
 import './character.css';
 
 export function CharacterView() {
@@ -48,21 +65,14 @@ export function CharacterView() {
       ) : (
         <PinGate key={record.id} record={record}>
           {(r, lock) => (
-            <>
-              <div class="lock-bar">
-                <button
-                  type="button"
-                  class="btn btn-secondary"
-                  onClick={() => {
-                    lock();
-                    location.hash = '#/';
-                  }}
-                >
-                  <span aria-hidden="true">🔒 </span>Lock
-                </button>
-              </div>
-              <Details record={r} data={loaded.value} />
-            </>
+            <CharacterPage
+              record={r}
+              data={loaded.value}
+              onLock={() => {
+                lock();
+                location.hash = '#/';
+              }}
+            />
           )}
         </PinGate>
       )}
@@ -70,38 +80,171 @@ export function CharacterView() {
   );
 }
 
-function Details({ record, data }: { record: CharacterRecord; data: import('./rules.ts').RulesData }) {
-  const cards = record.features.map((id) => data.cards.get(id)).filter((c) => !!c);
-  const spellIds = [...new Set([...record.spells.cantrips, ...record.spells.prepared, ...record.spells.extra.flatMap((e) => [...e.cantrips, ...e.spells])])];
-  const spells = spellIds
-    .map((id) => data.cards.get(id))
-    .filter((c) => !!c)
-    .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
+const EMPTY: Record<CardTabId, string> = {
+  actions: 'No action cards yet.',
+  bonus: 'No bonus actions yet.',
+  reactions: 'No reactions yet.',
+  spells: 'No spells yet.',
+  features: 'No features yet.',
+};
+
+const SPELL_COST = { actions: 'action', bonus: 'bonus-action', reactions: 'reaction' } as const;
+const COST_WORDS = { actions: 'an action', bonus: 'a Bonus Action', reactions: 'a Reaction' } as const;
+
+/** The standard actions in the 2024 rules glossary (SRD 5.2); names only — they have no cards yet. */
+const EVERYONE_ACTIONS = ['Attack', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Influence', 'Magic', 'Ready', 'Search', 'Study', 'Utilize'];
+
+export function CharacterPage(props: { record: CharacterRecord; data: RulesData; onLock: () => void }) {
+  const { record, data } = props;
   const cast = casting(data.rules, record.classId, record.level, record.choices);
+  const tabs = useMemo(() => cardsByTab(characterCards(record, data)), [record, data]);
+  const groups = useMemo(() => spellsByLevel(tabs.spells), [tabs.spells]);
+  // A Monk or Fighter has no spells: no empty Spells tab in the way.
+  const shown: TabId[] = TAB_IDS.filter((t) => t !== 'spells' || !!cast || tabs.spells.length > 0);
+  const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
+  const panelsRef = useRef<HTMLDivElement>(null);
+  const stats = { level: record.level };
+
+  // A pasted link or Back/Forward to ?tab=… on the open page.
+  // Layout effect: listening from the first paint, so no link is missed.
+  const shownKey = shown.join();
+  useLayoutEffect(() => {
+    const onHash = () => {
+      const t = tabFromHash(location.hash);
+      if (t && shownKey.split(',').includes(t)) setActive(t);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, [shownKey]);
+
+  const select = (t: TabId) => {
+    setActive(t);
+    rememberTab(record.id, t);
+    // replaceState: no hashchange (the router would jump to the top) and no history entry per tab.
+    history.replaceState(history.state, '', hashWithTab(location.hash || `#/character/${record.id}`, t));
+    // Coming from far down a long tab: show the new tab from its start.
+    const top = panelsRef.current?.getBoundingClientRect().top;
+    if (top !== undefined && top < 0) window.scrollTo(0, window.scrollY + top - 8);
+  };
+
+  const counts: Partial<Record<TabId, number>> = {
+    actions: tabs.actions.length,
+    bonus: tabs.bonus.length,
+    reactions: tabs.reactions.length,
+    spells: tabs.spells.length,
+    features: tabs.features.length,
+  };
+
+  const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
+    <div class="card-list">
+      {cards.map((c) => (
+        <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} />
+      ))}
+    </div>
+  );
+
+  const actionTab = (t: 'actions' | 'bonus' | 'reactions') => {
+    const n = spellsWithCost(tabs.spells, SPELL_COST[t]);
+    return (
+      <>
+        {tabs[t].length ? cardList(tabs[t]) : <p class="panel empty-tab">{EMPTY[t]}</p>}
+        {n > 0 && shown.includes('spells') && (
+          <p class="spell-hint">
+            {n === 1 ? '1 of your spells takes' : `${n} of your spells take`} {COST_WORDS[t]}.{' '}
+            <button type="button" class="link-button" onClick={() => select('spells')}>
+              See Spells
+            </button>
+          </p>
+        )}
+        {t === 'actions' && (
+          <section class="panel everyone" aria-labelledby="everyone-heading">
+            <h3 id="everyone-heading" class="step-sub">
+              Everyone can also
+            </h3>
+            <p>{EVERYONE_ACTIONS.join(' · ')}</p>
+            <p class="muted note">The standard actions every character has. Their rules are in the Rules Glossary (SRD 5.2).</p>
+          </section>
+        )}
+      </>
+    );
+  };
+
   return (
-    <>
-      <p class="muted note">Read-only for now. Tabs and use tracking are coming in later updates.</p>
-      <CharacterSummary data={data} draft={{ ...record, subclassId: record.subclassId ?? undefined }} />
-      <NumbersPanel data={data} classId={record.classId} level={record.level} slots={cast?.slots} pact={cast?.kind === 'pact'} />
-      <div class="character-export">
-        <ExportButton record={record} label="Export character" />
+    <div class="char-page">
+      <CharacterHeader record={record} data={data} />
+      <div class="char-tools">
+        <button type="button" class="btn btn-secondary" onClick={props.onLock}>
+          <span aria-hidden="true">🔒 </span>Lock
+        </button>
+        <ExportButton record={record} label="Export" />
       </div>
-      <h2>Features ({cards.length})</h2>
-      <div class="card-list">
-        {cards.map((c) => (
-          <Card key={c.id} card={c} />
-        ))}
+
+      <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
+
+      <div ref={panelsRef} class="char-panels">
+        <CharacterTabPanel tab="actions" active={active}>
+          {actionTab('actions')}
+        </CharacterTabPanel>
+        <CharacterTabPanel tab="bonus" active={active}>
+          {actionTab('bonus')}
+        </CharacterTabPanel>
+        <CharacterTabPanel tab="reactions" active={active}>
+          {actionTab('reactions')}
+        </CharacterTabPanel>
+        {shown.includes('spells') && (
+          <CharacterTabPanel tab="spells" active={active}>
+            <SlotPips slots={cast?.slots ?? []} pact={cast?.kind === 'pact'} />
+            {groups.length ? (
+              groups.map((g) => (
+                <section key={g.level} class="spell-group" aria-labelledby={`spell-level-${g.level}`}>
+                  <h3 id={`spell-level-${g.level}`} class="spell-group-title">
+                    {g.label} <span class="muted">({g.spells.length})</span>
+                  </h3>
+                  {cardList(g.spells, 4)}
+                </section>
+              ))
+            ) : (
+              <p class="panel empty-tab">{EMPTY.spells}</p>
+            )}
+          </CharacterTabPanel>
+        )}
+        <CharacterTabPanel tab="features" active={active}>
+          {tabs.features.length ? cardList(tabs.features) : <p class="panel empty-tab">{EMPTY.features}</p>}
+        </CharacterTabPanel>
+        <CharacterTabPanel tab="inventory" active={active}>
+          <p class="panel empty-tab">Inventory is coming soon.</p>
+        </CharacterTabPanel>
       </div>
-      {spells.length > 0 && (
-        <>
-          <h2>Spells ({spells.length})</h2>
-          <div class="card-list">
-            {spells.map((c) => (
-              <Card key={c.id} card={c} />
-            ))}
+    </div>
+  );
+}
+
+function CharacterHeader({ record, data }: { record: CharacterRecord; data: RulesData }) {
+  const cls = findClass(data.rules, record.classId);
+  const sub = findSubclass(data.rules, record.subclassId ?? undefined);
+  const species = findSpecies(data.rules, record.speciesId);
+  const lineage = Object.values(record.choices.species).join(', ');
+  const background = findBackground(data.rules, record.backgroundId);
+  const numbers = [{ label: 'Proficiency Bonus', value: `+${proficiencyBonus(record.level)}` }, ...tableNumbers(data.rules, record.classId, record.level)];
+  return (
+    <header class="char-header panel">
+      <p class="char-class">
+        Level {record.level} {cls.name}
+        {sub && <span> · {sub.name}</span>}
+      </p>
+      <p class="char-origin">
+        {lineage || species?.name}
+        {lineage && species && !lineage.includes(species.name) && ` (${species.name})`}
+        {background && ` · ${background.name}`}
+      </p>
+      <dl class="char-numbers">
+        {numbers.map((n) => (
+          <div key={n.label}>
+            <dt>{n.label}</dt>
+            <dd>{n.value}</dd>
           </div>
-        </>
-      )}
-    </>
+        ))}
+      </dl>
+    </header>
   );
 }
