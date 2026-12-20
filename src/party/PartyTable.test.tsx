@@ -148,6 +148,21 @@ describe('PartyTable', () => {
     expect(screen.queryByRole('link', { name: 'Open my character' })).toBeNull();
   });
 
+  it('a player sees their own card first, on its own row and larger; the DM sees the table order', () => {
+    render(<PartyTable seats={seats(4)} uid="uid-Kael" />);
+    const cards = screen.getAllByRole('button', { name: /level 3/ });
+    expect(cards[0].getAttribute('aria-label')).toMatch(/^Kael/);
+    expect(cards[0].classList.contains('ptable-card--mine')).toBe(true);
+    expect(cards[0].closest('li')?.classList.contains('ptable-seat--mine')).toBe(true);
+    expect(cards.slice(1).map((c) => c.getAttribute('aria-label')?.split(',')[0])).toEqual(['Boris', 'Mira', 'Sera']);
+    expect(cards.slice(1).some((c) => c.classList.contains('ptable-card--mine'))).toBe(false);
+    cleanup();
+    render(<PartyTable seats={seats(4)} uid="dm-uid" />);
+    const dm = screen.getAllByRole('button', { name: /level 3/ });
+    expect(dm.map((c) => c.getAttribute('aria-label')?.split(',')[0])).toEqual(['Boris', 'Mira', 'Kael', 'Sera']);
+    expect(document.querySelector('.ptable-card--mine')).toBeNull();
+  });
+
   it('open details update live, and say so when the character leaves', () => {
     const { rerender } = render(<PartyTable seats={seats(2)} uid="me" />);
     fireEvent.click(screen.getByRole('button', { name: /^Mira/ }));
@@ -165,5 +180,19 @@ describe('PartyTable', () => {
     expect(mira.textContent).toContain('Mira’s turn');
     expect(mira.querySelector('.ptable-turn-no')?.textContent).toBe('1');
     expect(screen.getByRole('button', { name: /^Boris/ }).className).not.toContain('turn');
+  });
+});
+
+describe('PartyTable: own HP controls (PR 45)', () => {
+  it("renderMine shows in the player's own card details only", () => {
+    const renderMine = vi.fn(() => <p>own controls</p>);
+    render(<PartyTable seats={seats(3)} uid="uid-Mira" renderMine={renderMine} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Boris/ }));
+    expect(screen.queryByText('own controls')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close details' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Mira \(you\)/ }));
+    expect(screen.getByText('own controls')).toBeTruthy();
+    expect(screen.getByText(/Conditions, spell slots and uses change on your character page/)).toBeTruthy();
+    expect(renderMine).toHaveBeenCalledWith(expect.objectContaining({ id: 'c1' }));
   });
 });

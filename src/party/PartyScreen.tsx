@@ -13,6 +13,7 @@ import { CopyCode } from './CopyCode';
 import { PartySignal } from './SignalBanner';
 import { PartyTable } from './PartyTable';
 import { DmControls } from './DmControls';
+import { OwnHpPanel } from './OwnHpPanel';
 import { sameSeats, type Seat } from './tableModel';
 import type { PartyClient } from './index';
 import { SERVER_TIMEOUT_MS } from './PartiesScreen';
@@ -147,6 +148,7 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
             uid={uid}
             fight={party.fight}
             renderDm={isDm ? (seat) => <DmControls partyId={partyId} characterId={seat.id} member={seat.member} client={client} /> : undefined}
+            renderMine={(seat) => <OwnHpPanel seat={seat} partyId={partyId} client={client} />}
           />
         )}
       </section>

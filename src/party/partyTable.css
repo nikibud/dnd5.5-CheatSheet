@@ -386,6 +386,76 @@
   color: var(--oxblood);
 }
 
+/* ---- the player's own card (user request on PR 45): first, on its own row, larger ---------- */
+
+.ptable-seat--mine {
+  flex: 0 1 100%;
+  justify-content: center;
+  max-width: none;
+  /* room for its tilted corners above the next row (also when it and the card below are at 0 HP) */
+  margin-bottom: 8px;
+}
+
+.ptable-card--mine {
+  width: min(100%, 280px);
+  min-height: 140px;
+  gap: 6px;
+  padding: 11px 12px 10px;
+  font-size: 1rem;
+}
+
+.ptable-card--mine .ptable-class {
+  width: 36px;
+  height: 36px;
+}
+
+.ptable-card--mine .ptable-name {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  /* a long name gets two lines on the big card instead of being cut */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ptable-card--mine .ptable-you {
+  font-size: 0.8rem;
+}
+
+.ptable-card--mine .ptable-hp-now {
+  font-size: 1.6rem;
+}
+
+.ptable-card--mine .ptable-hp-temp {
+  font-size: 0.9rem;
+}
+
+.ptable-card--mine .ptable-bar {
+  height: 11px;
+}
+
+.ptable-card--mine .ptable-conds {
+  font-size: 1.25rem;
+}
+
+.ptable-card--mine .ptable-down,
+.ptable-card--mine .ptable-saves,
+.ptable-card--mine .ptable-turn-label {
+  font-size: 0.9rem;
+}
+
+.ptable-card--mine .ptable-pip {
+  width: 13px;
+  height: 13px;
+}
+
+/* A wide card tilted 7° would swing its corners far out: tilt it less, still clearly fallen. */
+.ptable-card--mine.ptable-card--down {
+  --tilt: -4deg !important;
+}
+
 /* ---- dealing: each card slides in once, when it first lands on the table -------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -610,4 +680,64 @@
 
 .party-table-section > .muted {
   margin: 0 0 10px;
+}
+
+/* ---- the player's own HP controls in their card's details (user request on PR 45) ----------- */
+
+.ptable-own-hp {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--parchment-dark);
+}
+
+/* The controls have their own (tappable) death save pips: don't show them twice. */
+.ptable-own-hp:has(.ptable-hpctl-ds) + .ptable-ds-view {
+  display: none;
+}
+
+.ptable-hpctl .hp-entry-label {
+  margin-top: 0;
+}
+
+.ptable-hpctl .link-button {
+  display: inline-block;
+  min-height: 44px;
+  margin: 4px 0 0;
+  padding: 0 4px;
+  font-weight: bold;
+}
+
+/* Inline after the message; the padding still gives a big enough tap area. */
+.ptable-hpctl-undo.link-button {
+  display: inline;
+  margin: 0 0 0 4px;
+  min-height: 0;
+  padding: 12px 6px;
+}
+
+.ptable-hpctl-ds {
+  margin-top: 10px;
+}
+
+.ptable-hpctl-status {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+}
+
+.ptable-hpctl-status--none {
+  margin: 0;
+}
+
+.ptable-hpctl-status--done {
+  color: #2f6b2c;
+}
+
+.ptable-hpctl-status--error {
+  color: #8b1a1a;
+  font-weight: bold;
+}
+
+.ptable-own-locked {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--parchment);
 }

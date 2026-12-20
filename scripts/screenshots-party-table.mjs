@@ -9,6 +9,10 @@
 //   - the details sheet: the DM's view (DM tools), a player's view of another card (no tools),
 //     the player's own card (link to the character page); Esc and the close button return
 //     focus to the card;
+//   - PR 45: the player's own card is first, on its own row and larger (360/390/landscape, also
+//     at low HP, at 0 HP and with the fight glow), and the player changes their own HP from its
+//     details (Damage / Heal / Temp HP): the change shows on the DM's table at once and on the
+//     character page (saved in the phone's record);
 //   - live: an HP change on the server shows on the open table; a fight (#38's data) makes the
 //     current card glow.
 // Saves compressed PNGs to docs/screenshots/issue-35/. Set CHROME_PATH for another browser.
@@ -223,6 +227,26 @@ try {
   await cards(page).nth(7).waitFor();
   await sizes(page, 'player', 8);
 
+  // PR 45: the player's own card is first, alone on its row and larger; the DM's table keeps the order.
+  const ownLook = async (label) => {
+    for (const [key, [w, h]] of Object.entries(SIZES)) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.waitForTimeout(150);
+      await fits(page, `player, own card ${label}, ${key}`);
+      const r = await page.evaluate(() => {
+        const all = [...document.querySelectorAll('.ptable-card')];
+        const own = all[0].getBoundingClientRect();
+        const next = all[1].getBoundingClientRect();
+        return { mine: all[0].classList.contains('ptable-card--mine'), ownW: own.width, otherW: next.width, alone: next.top >= own.bottom - 2 };
+      });
+      check(r.mine && r.ownW > r.otherW + 20 && r.alone, `player, ${key}: own card first, alone on its row and larger (${Math.round(r.ownW)} vs ${Math.round(r.otherW)}px)`);
+      if (label === 'bigger' || key !== '390') await tableShot(page, `own-card-${label}-${key}`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+  };
+  await ownLook('bigger');
+  check((await cards(dm.page).first().getAttribute('class')).includes('ptable-card--mine') === false, 'DM: no own card, no bigger card');
+
   // 0 HP looks different.
   const boris = dm.page.getByRole('button', { name: /^Boris,/ });
   const look = await boris.evaluate((el) => ({ cls: el.className, filter: getComputedStyle(el).filter, transform: getComputedStyle(el).transform }));
@@ -269,12 +293,65 @@ try {
   check((await sheet(page).getByRole('button').count()) === 1, 'player: the only button in another character\'s details is Close');
   await viewShot(page, 'details-player-other-390');
   await sheet(page).getByRole('button', { name: 'Close details' }).click();
-  await page.getByRole('button', { name: /^Mira Thornbloom \(you\)/ }).click();
+  const mira = () => page.getByRole('button', { name: /^Mira Thornbloom \(you\)/ });
+  await mira().click();
   await sheet(page).waitFor();
   check(await sheet(page).getByRole('link', { name: 'Open my character' }).isVisible(), "player: own card's details link to the character page");
   await sheet(page).getByRole('link', { name: 'Open my character' }).scrollIntoViewIfNeeded();
   await viewShot(page, 'details-player-own-390');
+
+  // PR 45: the player changes their own HP at the table.
+  const amount = sheet(page).getByLabel('Amount of HP');
+  const hpAct = async (n, name) => {
+    await amount.fill(String(n));
+    await sheet(page).getByRole('button', { name, exact: true }).click();
+  };
+  await amount.scrollIntoViewIfNeeded();
+  await hpAct(5, 'Temp HP');
+  await hpAct(25, 'Damage');
+  await sheet(page).getByText('Took 25 damage (5 from temporary HP). 4/31 HP.').waitFor();
+  check(true, 'player: Damage at the table takes temp HP first (24 + 5 temp − 25 → 4)');
+  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 4 of 31 HP/ }).waitFor({ timeout: 5000 });
+  check(true, "the player's change shows on the DM's table");
+  await page.evaluate(() => document.querySelector('.ptable-hpctl')?.scrollIntoView({ block: 'center' }));
+  await viewShot(page, 'own-hp-damage-player-390');
+  await tableShot(dm.page, 'own-hp-damage-dm-table-390');
   await sheet(page).getByRole('button', { name: 'Close details' }).click();
+  await sheet(page).waitFor({ state: 'detached' });
+  check((await mira().getAttribute('class')).includes('ptable-card--low'), 'own card at 4 HP: low look (red, flicker)');
+  await ownLook('low');
+
+  await mira().click();
+  await sheet(page).waitFor();
+  await hpAct(10, 'Damage');
+  await sheet(page).getByText(/Down to 0 HP/).waitFor();
+  await sheet(page).getByRole('button', { name: 'Success 1' }).click();
+  check(true, 'player: Damage to 0 HP → dying, death save pips at the table');
+  await page.evaluate(() => document.querySelector('.ptable-hpctl')?.scrollIntoView({ block: 'center' }));
+  await viewShot(page, 'own-hp-0hp-player-390');
+  await sheet(page).getByRole('button', { name: 'Close details' }).click();
+  await sheet(page).waitFor({ state: 'detached' });
+  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 0 of 31 HP, Dying, death saves 1 successes/ }).waitFor({ timeout: 5000 });
+  check(true, "0 HP and the death save show on the DM's table");
+  await ownLook('0hp');
+
+  await mira().click();
+  await sheet(page).waitFor();
+  await hpAct(12, 'Heal');
+  await sheet(page).getByText('Healed 12. 12/31 HP. Death saves cleared.').waitFor();
+  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 12 of 31 HP/ }).waitFor({ timeout: 5000 });
+  check(true, "player: Heal at the table; the DM's table shows 12 of 31");
+  await page.waitForTimeout(500); // the phone's record is saved once the server confirms
+  await sheet(page).getByRole('link', { name: 'Open my character' }).click();
+  await page.locator('.hp-current').waitFor({ timeout: 10000 });
+  const pageHp = (await page.locator('.hp-current').textContent()).trim();
+  check(pageHp === '12', `the character page shows the HP changed at the table (${pageHp})`);
+  await page.locator('.hp-panel').scrollIntoViewIfNeeded();
+  await viewShot(page, 'own-hp-character-page-390');
+  await page.waitForTimeout(800);
+  check((await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 12 of 31 HP/ }).count()) === 1, 'opening the character page writes nothing back (still 12 on the DM table)');
+  await partyPanel.getByRole('link', { name: 'Party table' }).click();
+  await mira().waitFor({ timeout: 10000 });
 
   // Live: an HP change shows on both tables; a fight makes the current card glow.
   await adminPatch(`parties/${partyId}/members/c-tok`, { hp: { current: 5, max: 31, temp: 0 } });
@@ -287,6 +364,7 @@ try {
   await page.getByRole('button', { name: /^Mira Thornbloom \(you\), Your turn/ }).waitFor({ timeout: 3000 });
   check(true, "fight data (#38): the player's own card says Your turn");
   await tableShot(page, 'fight-turn-player-390');
+  await ownLook('fight');
 } catch (e) {
   failures.push(String(e?.stack ?? e));
 } finally {

@@ -1,8 +1,9 @@
 // #35 (F6) The party table: a felt table with one small card per character (name, class icon,
 // HP number + bar, condition icons). Tapping a card opens its details in a sheet (a native
 // <dialog>); closing returns to the table, with focus back on that card. Everyone in the party
-// sees the table; only a DM gets `renderDm` (the DM tools area, #36). Players change their own
-// numbers on their character page, which their own card links to.
+// sees the table; only a DM gets `renderDm` (the DM tools area, #36). A player's own card is dealt
+// first and larger, and its details have Damage / Heal / Temp HP (`renderMine`, user request on
+// PR 45); other numbers change on the character page, which the card links to.
 import { Fragment, type ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { conditionInfo, MAX_EXHAUSTION } from '../character/hp';
@@ -37,9 +38,11 @@ export interface PartyTableProps {
   fight?: Fight | null;
   /** The DM's tools inside a card's details. Pass it only to DMs. */
   renderDm?: (seat: Seat) => ComponentChildren;
+  /** The player's own HP controls inside their own card's details (user request on PR 45). */
+  renderMine?: (seat: Seat) => ComponentChildren;
 }
 
-export function PartyTable({ seats, uid, fight = null, renderDm }: PartyTableProps) {
+export function PartyTable({ seats, uid, fight = null, renderDm, renderMine }: PartyTableProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const turns = turnsFor(fight);
   const cardRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -59,8 +62,8 @@ export function PartyTable({ seats, uid, fight = null, renderDm }: PartyTablePro
             <p class="ptable-empty">Nobody has joined yet. Share the join code: each player&rsquo;s card is dealt here.</p>
           ) : (
             <ul class="ptable-seats" aria-label={`${seats.length} of ${MAX_PARTY_CHARACTERS} characters at the table`}>
-              {seats.slice(0, MAX_PARTY_CHARACTERS).map((seat, i) => (
-                <li class="ptable-seat" key={seat.id}>
+              {ownFirst(seats.slice(0, MAX_PARTY_CHARACTERS), uid).map((seat, i) => (
+                <li class={seat.member.ownerUid === uid ? 'ptable-seat ptable-seat--mine' : 'ptable-seat'} key={seat.id}>
                   <SummaryCard
                     seat={seat}
                     index={i}
@@ -80,11 +83,19 @@ export function PartyTable({ seats, uid, fight = null, renderDm }: PartyTablePro
           seat={seats.find((s) => s.id === openId) ?? null}
           mine={(seat) => seat.member.ownerUid === uid}
           renderDm={renderDm}
+          renderMine={renderMine}
           onClose={close}
         />
       )}
     </>
   );
+}
+
+/** A player's own card is dealt first, on its own row and larger (user request on PR 45). The DM has no own card. */
+export function ownFirst(seats: Seat[], uid: string | null | undefined): Seat[] {
+  if (!uid) return seats;
+  const own = seats.filter((s) => s.member.ownerUid === uid);
+  return own.length ? [...own, ...seats.filter((s) => s.member.ownerUid !== uid)] : seats;
 }
 
 function SummaryCard({
@@ -114,6 +125,7 @@ function SummaryCard({
     look.down && 'ptable-card--down',
     look.low && 'ptable-card--low',
     turn?.current && 'ptable-card--turn',
+    mine && 'ptable-card--mine',
   ]
     .filter(Boolean)
     .join(' ');
@@ -131,7 +143,7 @@ function SummaryCard({
       {turn && <span class="ptable-turn-no">{turn.position}</span>}
       <span class="ptable-card-top">
         <span class="ptable-class">
-          <ClassIcon classId={member.classId} />
+          <ClassIcon classId={member.classId} size={mine ? 24 : 18} />
         </span>
         <span class="ptable-name">{member.name}</span>
         {mine && <span class="ptable-you">you</span>}
@@ -200,11 +212,13 @@ function DetailsSheet({
   seat,
   mine,
   renderDm,
+  renderMine,
   onClose,
 }: {
   seat: Seat | null;
   mine: (s: Seat) => boolean;
   renderDm?: (seat: Seat) => ComponentChildren;
+  renderMine?: (seat: Seat) => ComponentChildren;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -292,8 +306,9 @@ function DetailsSheet({
             )}
           </dl>
         </section>
+        {isMine && seat && renderMine && <div class="ptable-own-hp">{renderMine(seat)}</div>}
         {(look.down || h.deathSaves.successes > 0 || h.deathSaves.failures > 0) && (
-          <section aria-labelledby="ptable-ds-h">
+          <section class="ptable-ds-view" aria-labelledby="ptable-ds-h">
             <h3 id="ptable-ds-h">Death saves</h3>
             <SavePips successes={h.deathSaves.successes} failures={h.deathSaves.failures} label />
           </section>
@@ -355,8 +370,11 @@ function DetailsSheet({
           )}
         </section>
         {isMine && (
-          <section class="ptable-own">
-            <p>This is your character. Change your HP, conditions, slots and uses on its page; the table updates live.</p>
+          <section class="ptable-own" aria-label="Your character">
+            <p>
+              {renderMine ? 'Conditions, spell slots and uses' : 'Your HP, conditions, slots and uses'} change on your character page; the
+              table updates live.
+            </p>
             <a class="btn btn-secondary" href={characterHref(shown.id)}>
               Open my character
             </a>
