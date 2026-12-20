@@ -1,0 +1,443 @@
+/* HP, death saves and conditions (#30). Buttons reuse .res-btn (48px touch targets) from resources.css. */
+
+.hp-panel {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.hp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.hp-numbers {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--oxblood);
+  line-height: 1;
+}
+
+.hp-current {
+  font-size: 2.6rem;
+  font-weight: bold;
+}
+
+.hp-max {
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+
+.hp-temp {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 0 0 10px;
+  border-radius: 999px;
+  font-weight: bold;
+  color: #1f3f5e;
+  background: #dde8f0;
+  border: 2px solid #4a7396;
+}
+
+.hp-temp-clear {
+  min-width: 44px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.hp-temp-clear:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: -3px;
+  border-radius: 999px;
+}
+
+.hp-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+
+.hp-ring-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-ring-track {
+  fill: var(--parchment-light);
+  stroke: var(--parchment-dark);
+  stroke-width: 12;
+}
+
+.hp-ring-fill {
+  fill: none;
+  stroke: #3d7a3a;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 250ms ease-out;
+}
+
+.hp-ring--bloodied .hp-ring-fill {
+  stroke: #b5651d;
+}
+
+.hp-ring--dying .hp-ring-fill,
+.hp-ring--stable .hp-ring-fill,
+.hp-ring--dead .hp-ring-fill {
+  stroke: #8b1a1a;
+}
+
+.hp-ring .hp-numbers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hp-ring .hp-max {
+  margin-left: 0;
+  font-size: 1.05rem;
+}
+
+/* 8 HP or less: the ring flickers red, about once a second (well under 3 flashes a second). */
+.hp-ring--low .hp-ring-fill {
+  stroke: #c0201e;
+}
+
+.hp-ring--low .hp-ring-track {
+  stroke: #f0c2bd;
+}
+
+.hp-ring--low .hp-ring-svg {
+  animation: hp-flicker 1.2s steps(1, end) infinite;
+}
+
+.hp-ring--low .hp-current {
+  color: #c0201e;
+}
+
+@keyframes hp-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  55% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  78% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-ring-fill {
+    transition: none;
+  }
+  .hp-ring--low .hp-ring-svg {
+    animation: none;
+  }
+}
+
+.hp-state {
+  margin: 4px 0 0;
+  font-weight: bold;
+  color: var(--oxblood);
+}
+
+.hp-panel--dying,
+.hp-panel--dead {
+  border-color: #8b1a1a;
+}
+
+/* Amount box + Damage / Heal / Temp HP: one row, fits 360px. */
+.hp-entry {
+  display: grid;
+  grid-template-columns: 60px repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.hp-input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 2px solid var(--ink-soft);
+  border-radius: 12px;
+}
+
+.hp-input:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+}
+
+.res-btn.hp-act {
+  padding: 0 4px;
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.hp-entry-label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--ink-soft);
+}
+
+.hp-entry-label + .hp-entry {
+  margin-top: 4px;
+}
+
+.res-btn.hp-damage {
+  color: #fff8ee;
+  background: #8b1a1a;
+  border-color: #8b1a1a;
+}
+
+.res-btn.hp-heal {
+  color: #fff8ee;
+  background: #2f6b2c;
+  border-color: #2f6b2c;
+}
+
+.res-btn.hp-tempbtn {
+  color: #1f3f5e;
+  background: #dde8f0;
+  border-color: #4a7396;
+}
+
+.hp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.hp-row .hp-input {
+  width: 88px;
+}
+
+.hp-maxform {
+  margin-top: 8px;
+}
+
+.hp-maxlabel {
+  display: block;
+  font-weight: bold;
+  color: var(--oxblood);
+  font-size: 1.05rem;
+}
+
+.hp-unset {
+  font-weight: normal;
+  color: var(--ink-soft);
+}
+
+.hp-help {
+  margin: 4px 0 8px;
+  font-size: 0.88rem;
+}
+
+.hp-editmax {
+  display: inline-block;
+  margin-top: 8px;
+  min-height: 44px;
+}
+
+/* Death saves */
+.ds {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 2px solid #8b1a1a;
+  border-radius: 12px;
+  background: var(--parchment-light);
+}
+
+.ds-heading {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--oxblood);
+}
+
+.ds-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.ds-label {
+  font-weight: bold;
+}
+
+.ds-pips {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.ds-pip {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: #fffaf0;
+  border: 2px solid var(--ink-soft);
+  color: #fff8ee;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-row--successes .ds-pip.is-on {
+  background: #2f6b2c;
+  border-color: #2f6b2c;
+}
+
+.ds-row--failures .ds-pip.is-on {
+  background: #8b1a1a;
+  border-color: #8b1a1a;
+}
+
+.ds-pip:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* Conditions */
+.cond {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--parchment-dark);
+}
+
+.cond-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cond-head .ds-heading {
+  margin: 0;
+}
+
+.cond-none {
+  margin: 2px 0 0;
+}
+
+.cond-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.cond-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.cond-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  flex: none;
+}
+
+.cond-summary {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.cond-picker {
+  margin-top: 8px;
+}
+
+.cond-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cond-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 2px solid var(--parchment-dark);
+  border-radius: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cond-chip.is-on {
+  font-weight: bold;
+  color: var(--parchment-light);
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+.cond-chip.is-on::after {
+  content: '✓';
+  margin-left: auto;
+}
+
+.cond-chip:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.cond-ex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cond-ex-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.cond-ex-level {
+  min-width: 2.5em;
+  text-align: center;
+}

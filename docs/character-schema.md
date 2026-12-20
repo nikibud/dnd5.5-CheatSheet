@@ -66,7 +66,15 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
     { "level": 4, "from": 3, "at": "…", "gained": ["…"], "undo": { "level": 3, "subclassId": "…", "rulesVersion": 1, "choices": {}, "spells": {}, "features": [] } }
   ],
   "inventory": [],         // #11: { id, name, quantity, notes, equipped }
-  "customCards": []        // #12: full Card objects with source "Custom"
+  "customCards": [],       // #12: full Card objects with source "Custom"
+  "health": {              // #30, optional: absent on characters saved before HP tracking
+    "maxHp": 31,           // typed by the player; null = not set yet
+    "hp": 24,              // 0–maxHp
+    "tempHp": 5,           // 0–999
+    "deathSaves": { "successes": 1, "failures": 0 },  // 0–3 each
+    "conditions": ["poisoned", "prone"],              // 2024 conditions except Exhaustion, rules order
+    "exhaustion": 2        // 0–6
+  }
 }
 ```
 
@@ -143,3 +151,14 @@ Code: [`src/character/customCards.ts`](../src/character/customCards.ts) (draft �
 ## The live record on the character page
 
 [`useLiveRecord`](../src/character/useLiveRecord.ts) holds the one copy of the open character in `CharacterPage`. Use counters (#9, `useTracker`), custom cards (#12, `useCustomCards`) and the inventory (#11, the Inventory tab, its count and Export) change it with a function (`update(r => …)`), so changes from different places never overwrite each other, and Export always gets the latest full record. Saving is per field: `updateResources()`, `updateCustomCards()` and `updateInventory()` each read the stored record and write back only their own field in one IndexedDB transaction, so two saves at the same moment keep both changes.
+
+## HP, death saves and conditions (#30)
+
+Code: [`src/character/hp.ts`](../src/character/hp.ts) (shape, 2024 rules, pure: reused by party sync, table and DM controls), [`useHealth.ts`](../src/character/useHealth.ts) (state, toast with Undo), [`HealthPanel.tsx`](../src/character/HealthPanel.tsx) (the Hit Points block), `updateHealth()` in `store.ts`.
+
+- **No `schemaVersion` bump.** `health` is an optional field: a character saved before #30 has none and opens with "Max HP · not set yet" (`readHealth()` returns the defaults). The field is written the first time the player changes anything in the block. Old apps importing a file with `health` simply drop it (the importer copies only known fields). `readHealth()` also clamps anything out of range, so a damaged record never breaks the page.
+- `maxHp` is typed by the player: the record has no Constitution score or Hit Dice rolls. Changing it at full HP keeps you full (after a Level Up); otherwise HP only drop if above the new maximum.
+- `conditions` holds the 2024 condition ids except Exhaustion: `blinded`, `charmed`, `deafened`, `frightened`, `grappled`, `incapacitated`, `invisible`, `paralyzed`, `petrified`, `poisoned`, `prone`, `restrained`, `stunned`, `unconscious`. Exhaustion has levels, so it is the number `exhaustion` (0–6).
+- Rules (2024, SRD 5.2.1): damage takes `tempHp` first, then `hp`, never below 0. Damage at 0 HP adds a death save failure (`damage(h, n, { critical: true })`: two). Massive damage (what is left after 0 HP ≥ `maxHp`) sets 3 failures. Healing is capped at `maxHp`; healing at 0 HP resets the death saves. Temporary HP don't stack: the higher amount is kept. Three successes = Stable, three failures or Exhaustion 6 = dead (`healthState()`).
+- **Long Rest** (the existing button in "Uses & rests", `useTracker` → `onLongRest`): `hp` = `maxHp`, `tempHp` 0, death saves cleared, `exhaustion` −1. Conditions are kept (they end by their own rules). One Undo puts back both the use counters and HP.
+- Export/import: `health` is checked when present (`maxHp` null or 1–999, `hp` 0–`maxHp`, `tempHp` 0–999, death saves 0–3, `exhaustion` 0–6, `conditions` a list); condition ids this app doesn't know are dropped (a newer app may have more). Round trip tested in `exportImport.test.ts`.

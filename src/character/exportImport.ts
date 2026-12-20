@@ -9,6 +9,7 @@
 import { ABILITIES, CLASS_IDS, type ClassId } from '../data/cardSchema.ts';
 import { validateCard } from '../data/validateCards.ts';
 import type { RulesData } from './rules.ts';
+import { CONDITION_IDS, MAX_EXHAUSTION, MAX_HP_LIMIT, type Health } from './hp.ts';
 import {
   CHARACTER_SCHEMA_VERSION,
   cleanName,
@@ -221,6 +222,29 @@ function checkSnapshot(c: Checker, v: unknown, path: string): LevelSnapshot | un
   return { level: v.level, subclassId: v.subclassId, rulesVersion: v.rulesVersion, choices, spells, features };
 }
 
+/** #30: optional `health`. Numbers must be in range; conditions this app doesn't know are dropped. */
+function checkHealth(c: Checker, v: unknown): Health | undefined {
+  if (!isObj(v)) return c.bad('health', 'must be an object');
+  const inRange = (x: unknown, lo: number, hi: number): x is number => isInt(x) && x >= lo && x <= hi;
+  if (v.maxHp !== null && !inRange(v.maxHp, 1, MAX_HP_LIMIT)) return c.bad('health.maxHp', `must be null or 1–${MAX_HP_LIMIT}`);
+  const max = v.maxHp ?? 0;
+  if (!inRange(v.hp, 0, max)) return c.bad('health.hp', `must be 0–${max}`);
+  if (!inRange(v.tempHp, 0, MAX_HP_LIMIT)) return c.bad('health.tempHp', `must be 0–${MAX_HP_LIMIT}`);
+  const ds = v.deathSaves;
+  if (!isObj(ds) || !inRange(ds.successes, 0, 3) || !inRange(ds.failures, 0, 3)) return c.bad('health.deathSaves', 'needs successes and failures 0–3');
+  if (!Array.isArray(v.conditions) || !v.conditions.every((x) => isStr(x, 40))) return c.bad('health.conditions', 'must be a list of names');
+  if (!inRange(v.exhaustion, 0, MAX_EXHAUSTION)) return c.bad('health.exhaustion', `must be 0–${MAX_EXHAUSTION}`);
+  const list = v.conditions as string[];
+  return {
+    maxHp: v.maxHp as number | null,
+    hp: v.hp,
+    tempHp: v.tempHp,
+    deathSaves: { successes: ds.successes, failures: ds.failures },
+    conditions: CONDITION_IDS.filter((id) => list.includes(id)),
+    exhaustion: v.exhaustion,
+  };
+}
+
 function checkRecord(c: Checker, r: Obj): CharacterRecord | undefined {
   const name = typeof r.name === 'string' ? r.name : '';
   const nameErr = nameProblem(name);
@@ -306,6 +330,9 @@ function checkRecord(c: Checker, r: Obj): CharacterRecord | undefined {
       customCards.push(jsonCopy(card) as CharacterRecord['customCards'][number]);
     }
 
+  // #30: absent on characters from before HP tracking; kept absent.
+  const health = r.health === undefined ? undefined : checkHealth(c, r.health);
+
   if (c.problems.length || !choices || !spells || !features || !resources) return undefined;
   return {
     schemaVersion: CHARACTER_SCHEMA_VERSION,
@@ -328,6 +355,7 @@ function checkRecord(c: Checker, r: Obj): CharacterRecord | undefined {
     levelHistory,
     inventory,
     customCards,
+    ...(health && { health }),
   };
 }
 

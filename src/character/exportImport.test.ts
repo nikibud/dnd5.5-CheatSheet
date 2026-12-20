@@ -220,3 +220,60 @@ describe('saveExport', () => {
     expect(clicks).toHaveLength(1);
   });
 });
+
+describe('#30 health (HP, death saves, conditions, Exhaustion)', () => {
+  const health = {
+    maxHp: 31,
+    hp: 0,
+    tempHp: 4,
+    deathSaves: { successes: 1, failures: 2 },
+    conditions: ['poisoned', 'prone'],
+    exhaustion: 2,
+  } as const;
+  const withHealth = (): CharacterRecord => ({ ...fullRecord(), health: { ...health, deathSaves: { ...health.deathSaves }, conditions: [...health.conditions] } });
+
+  it('round-trips through export → import → storage', async () => {
+    const original = withHealth();
+    const imported = parseExport(exportJson(original));
+    expect(imported.health).toEqual(original.health);
+    const saved = await saveImportedCharacter(imported);
+    expect(saved).toEqual(original);
+    await closeCharacterDb();
+    expect((await getCharacter(original.id))!.health).toEqual(original.health);
+  });
+
+  it('a character from before #30 (no health) imports fine and stays without it', () => {
+    const r = parseExport(exportJson(fullRecord()));
+    expect('health' in r).toBe(false);
+  });
+
+  it('max HP not set yet (null) is accepted', () => {
+    const r = { ...fullRecord(), health: { ...health, maxHp: null, hp: 0 } } as unknown as CharacterRecord;
+    expect(parseExport(exportJson(r)).health?.maxHp).toBeNull();
+  });
+
+  it('drops conditions this app doesn’t know (a newer app may have more)', () => {
+    const r = { ...withHealth(), health: { ...health, conditions: ['prone', 'bloodied'] } } as unknown as CharacterRecord;
+    expect(parseExport(exportJson(r)).health?.conditions).toEqual(['prone']);
+  });
+
+  it.each([
+    ['not an object', 'x', 'health'],
+    ['HP above max', { ...health, hp: 40 }, 'health.hp'],
+    ['negative HP', { ...health, hp: -1 }, 'health.hp'],
+    ['max HP 0', { ...health, maxHp: 0 }, 'health.maxHp'],
+    ['temp HP not a number', { ...health, tempHp: '5' }, 'health.tempHp'],
+    ['4 death save failures', { ...health, deathSaves: { successes: 0, failures: 4 } }, 'health.deathSaves'],
+    ['conditions not a list', { ...health, conditions: 'prone' }, 'health.conditions'],
+    ['Exhaustion 7', { ...health, exhaustion: 7 }, 'health.exhaustion'],
+  ])('refuses %s', (_, bad, field) => {
+    const r = { ...fullRecord(), health: bad } as unknown as CharacterRecord;
+    try {
+      parseExport(exportJson(r));
+      expect.unreachable();
+    } catch (err) {
+      expect(err).toBeInstanceOf(ImportError);
+      expect((err as ImportError).details.join()).toContain(field);
+    }
+  });
+});

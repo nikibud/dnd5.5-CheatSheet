@@ -12,8 +12,14 @@ export interface Toast {
   id: number;
   kind: 'done' | 'hint';
   message: string;
-  /** Counters before the change: Undo puts them back. */
-  undo?: Counters;
+  /** Puts back what the change did (counters, and since #30 also HP). */
+  undo?: () => void;
+}
+
+/** #30: a Long Rest also restores HP: the page passes this in (useHealth). */
+export interface LongRestExtra {
+  /** Applies the extra Long Rest effects and returns how to undo them, and whether anything changed. */
+  onLongRest?: () => { changed: boolean; undo: () => void };
 }
 
 export interface Tracker {
@@ -27,6 +33,8 @@ export interface Tracker {
   undo: () => void;
   dismiss: () => void;
   saveError: string | null;
+  /** #30: show a message in the same toast (HP changes), with an optional Undo. */
+  notify: (kind: Toast['kind'], message: string, undo?: () => void) => void;
 }
 
 const TOAST_MS = { done: 7000, hint: 6000 };
@@ -35,7 +43,7 @@ const TOAST_MS = { done: 7000, hint: 6000 };
  * `record` is the live record (useLiveRecord): the counters are its `resources`, and every change
  * goes back through `update`, so the page has one source of truth (Export included).
  */
-export function useTracker(record: CharacterRecord, data: RulesData, update: (change: RecordChange) => void): Tracker {
+export function useTracker(record: CharacterRecord, data: RulesData, update: (change: RecordChange) => void, extra: LongRestExtra = {}): Tracker {
   const counters: Counters = record.resources ?? {};
   const [toast, setToast] = useState<Toast | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -65,7 +73,8 @@ export function useTracker(record: CharacterRecord, data: RulesData, update: (ch
         (err: unknown) => setSaveError(`Could not save: ${err instanceof Error ? err.message : String(err)}`),
       );
   };
-  const show = (kind: Toast['kind'], message: string, undo?: Counters) => setToast({ id: ++toastId.current, kind, message, undo });
+  const show = (kind: Toast['kind'], message: string, undo?: () => void) => setToast({ id: ++toastId.current, kind, message, undo });
+  const undoTo = (before: Counters) => () => commit(before);
   const find = (key: string) => R.findPool(poolsRef.current, key);
 
   return {
@@ -80,7 +89,7 @@ export function useTracker(record: CharacterRecord, data: RulesData, update: (ch
         return false;
       }
       commit(res.counters);
-      show('done', res.message, before);
+      show('done', res.message, undoTo(before));
       return true;
     },
     restore(key, amount = 1) {
@@ -88,7 +97,7 @@ export function useTracker(record: CharacterRecord, data: RulesData, update: (ch
       if (!p || p.used <= 0) return;
       const before = current.current;
       commit(R.restore(before, p, amount));
-      show('done', `Gave back ${amount === 1 ? `1 ${p.unitOne}` : `${amount} ${p.unit}`}. ${Math.min(p.max, p.left + amount)} left.`, before);
+      show('done', `Gave back ${amount === 1 ? `1 ${p.unitOne}` : `${amount} ${p.unit}`}. ${Math.min(p.max, p.left + amount)} left.`, undoTo(before));
     },
     setMax(key, max) {
       const p = find(key);
@@ -98,21 +107,33 @@ export function useTracker(record: CharacterRecord, data: RulesData, update: (ch
       const before = current.current;
       const res = R.shortRest(before, poolsRef.current);
       commit(res.counters);
-      show('done', res.regained.length ? `Short Rest done. Back: ${res.regained.join(', ')}.` : 'Short Rest done. Nothing to get back.', res.regained.length ? before : undefined);
+      show('done', res.regained.length ? `Short Rest done. Back: ${res.regained.join(', ')}.` : 'Short Rest done. Nothing to get back.', res.regained.length ? undoTo(before) : undefined);
     },
     longRest() {
       const before = current.current;
       const res = R.longRest(before, poolsRef.current);
       commit(res.counters);
-      show('done', res.regained.length ? 'Long Rest done. Everything is back.' : 'Long Rest done. Everything was already full.', res.regained.length ? before : undefined);
+      const more = extra.onLongRest?.();
+      const changed = res.regained.length > 0 || !!more?.changed;
+      show(
+        'done',
+        changed ? 'Long Rest done. Everything is back.' : 'Long Rest done. Everything was already full.',
+        changed
+          ? () => {
+              commit(before);
+              more?.undo();
+            }
+          : undefined,
+      );
     },
     toast,
     undo() {
       if (!toast?.undo) return;
-      commit(toast.undo);
+      toast.undo();
       show('done', 'Undone.');
     },
     dismiss: () => setToast(null),
     saveError,
+    notify: show,
   };
 }

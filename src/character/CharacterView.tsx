@@ -36,6 +36,9 @@ import {
 import { useCustomCards } from './CustomCards.tsx';
 import { useLiveRecord } from './useLiveRecord.ts';
 import { useLevelUp } from './LevelUp.tsx';
+import { useHealth } from './useHealth.ts';
+import { HealthPanel } from './HealthPanel.tsx';
+import type { Tracker } from './useTracker.ts';
 import './character.css';
 
 export function CharacterView() {
@@ -114,7 +117,11 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
-  const tracker = useTracker(record, data, update);
+  // #30: HP block; its messages use the tracker's toast, and the tracker's Long Rest restores HP.
+  const notify = useRef<Tracker['notify']>(undefined);
+  const health = useHealth(record, update, notify);
+  const tracker = useTracker(record, data, update, { onLongRest: health.longRest });
+  notify.current = tracker.notify;
   const custom = useCustomCards({ record, onChange: update, onSaved: (c) => select(tabFor(c)) });
   // #11: the Inventory tab saves the list itself, then puts it in the live record (tab count, Export).
   const levelUp = useLevelUp({ record, data, onChange: update });
@@ -198,7 +205,8 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         <ExportButton record={record} label="Export" />
         {custom.addButton}
       </div>
-      <ResourcePanel tracker={tracker} />
+      <HealthPanel controls={health} />
+      <ResourcePanel tracker={tracker} showRests />
 
       <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
 

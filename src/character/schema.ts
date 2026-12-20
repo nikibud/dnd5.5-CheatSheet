@@ -4,6 +4,7 @@
 // custom cards (#12) and export (#13), so they can be filled in without a migration.
 
 import type { Ability, Card, ClassId } from '../data/cardSchema.ts';
+import type { Health } from './hp.ts';
 
 export const CHARACTER_SCHEMA_VERSION = 1;
 
@@ -123,6 +124,11 @@ export interface CharacterRecord {
   inventory: InventoryItem[];
   /** #12: player-made cards (source "Custom"). */
   customCards: Card[];
+  /**
+   * #30: HP, temporary HP, death saves, conditions and Exhaustion (see hp.ts). Optional, no
+   * schemaVersion bump: records saved before #30 have none and read as "max HP not set yet".
+   */
+  health?: Health;
 }
 
 /** Trim, collapse spaces, ignore case and accents' encoding: "  Elara  Moon" ≡ "elara moon". */
