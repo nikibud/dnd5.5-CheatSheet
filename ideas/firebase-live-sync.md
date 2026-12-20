@@ -231,3 +231,4 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 - [2026-12-20] 💡 Show a small "DM" crown on the table for the DM device, and the party name + join code at the top for easy sharing.
 - [2026-12-20] 💡 Issues created (#30–#38). #30 (HP) and #31 (Firebase) have no blockers and can run in parallel. #31 is the riskiest: it needs the user's firebaseConfig and the rules deployed to their project, so it will need the user once.
 - [2026-12-20] 💡 Defaults used for the open questions: class icon on each table card, max 8 characters per party.
+- [2026-12-20] 💡 Firebase project is `dnd-cheetsheet`; its web config is in /mnt/project-files/firebase/firebase-config.json (shared project folder). Commit it in the app (e.g. src/party/firebaseConfig.ts) instead of GitHub Actions variables: it's public by design, and this environment can't set Actions variables. Restrict the API key to the nikibud.github.io referrer later.
