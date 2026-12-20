@@ -37,7 +37,7 @@ function fakeApi(over: Record<string, unknown> = {}) {
   let partyListener: ((p: { value: PartyDoc | null }) => void) | null = null;
   const api = {
     watchParty: vi.fn((_db, _id, onChange: (p: { value: PartyDoc | null }) => void) => {
-      partyListener = onChange;
+      partyListener ??= onChange; // the screen's own listener (#37's banner adds a second)
       onChange({ value: friday });
       return () => {};
     }),

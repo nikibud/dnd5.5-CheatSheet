@@ -10,6 +10,7 @@ import { PARTIES_HREF, partyIdFromHash, setFlash, takeFlash, type Flash } from '
 import { offlineMessage, partyErrorMessage, withTimeout } from './errors';
 import { usePartyClient } from './usePartyClient';
 import { CopyCode } from './CopyCode';
+import { PartySignal } from './SignalBanner';
 import { PartyTable } from './PartyTable';
 import { DmControls } from './DmControls';
 import { sameSeats, type Seat } from './tableModel';
@@ -121,6 +122,7 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
   const isDm = party.dmUids.includes(uid);
   return (
     <Screen title={party.name} backTo={isDm ? back : { href: href('home'), label: 'Home' }}>
+      <PartySignal client={client} partyId={partyId} />
       {flash?.kind === 'created' && (
         <p class="pin-done party-flash" role="status">
           ✓ Party created. Share the join code with your players.
