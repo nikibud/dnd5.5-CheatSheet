@@ -30,6 +30,7 @@ import {
   type Seat,
   type TurnInfo,
 } from './tableModel';
+import { useHpFeedback } from '../feedback/useHpFeedback';
 import './partyTable.css';
 
 export interface PartyTableProps {
@@ -128,6 +129,9 @@ function SummaryCard({
   const { member } = seat;
   const look = cardLook(member);
   const { health } = look;
+  // #50: the player's own card reacts to HP changes (their own taps, or the DM's arriving).
+  const root = useRef<HTMLElement | null>(null);
+  useHpFeedback(root, health, { key: seat.id, enabled: mine, shape: 'box' });
   const icons = health.conditions.slice(0, CARD_ICONS);
   const more = health.conditions.length - icons.length;
   const cls = [
@@ -196,14 +200,29 @@ function SummaryCard({
   );
   if (!controls) {
     return (
-      <button type="button" class={cls} ref={buttonRef} style={style} aria-label={label} aria-haspopup="dialog" data-seat={seat.id} onClick={onOpen}>
+      <button
+        type="button"
+        class={cls}
+        ref={(el) => {
+          root.current = el;
+          buttonRef(el);
+        }}
+        style={style}
+        aria-label={label}
+        aria-haspopup="dialog"
+        data-seat={seat.id}
+        onClick={onOpen}
+      >
         {summary}
       </button>
     );
   }
   // The own card with HP controls: a box with the summary as a details button, then the controls.
   return (
-    <div class={cls} style={style} data-seat={seat.id}>
+    <div class={cls} style={style} data-seat={seat.id} ref={(el) => {
+        root.current = el;
+      }}
+    >
       <button type="button" class="ptable-card-open" ref={buttonRef} aria-label={label} aria-haspopup="dialog" onClick={onOpen}>
         {summary}
         <span class="ptable-more" aria-hidden="true">

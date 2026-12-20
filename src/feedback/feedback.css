@@ -1,0 +1,101 @@
+/* Feedback effects (#50). Elements are added by cardFeedback.ts / hpFeedback.ts and animated
+   there (opacity / transform only); this file only says how they look. Original CSS shapes. */
+
+.fx-card-glow,
+.fx-sparks,
+.fx-hp {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* The card's glow: a ring in the card's colour plus a soft halo, faded in and out. */
+.fx-card-glow {
+  inset: -4px;
+  border-radius: inherit;
+  opacity: 0;
+  box-shadow:
+    0 0 0 3px var(--fx-colour),
+    0 0 18px 6px var(--fx-colour);
+  box-shadow:
+    0 0 0 3px var(--fx-colour),
+    0 0 18px 6px color-mix(in srgb, var(--fx-colour) 70%, transparent),
+    inset 0 0 22px 2px color-mix(in srgb, var(--fx-colour) 45%, transparent);
+}
+
+/* The burst: a zero-size anchor at the button's centre; each spark flies out from it. */
+.fx-sparks {
+  width: 0;
+  height: 0;
+  z-index: 4;
+}
+
+.fx-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 30%, var(--fx-colour) 60%);
+  box-shadow: 0 0 6px 1px var(--fx-colour);
+}
+
+/* The flare: a ring in the card's colour that grows out of the button and fades. */
+.fx-flare {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid var(--fx-colour);
+  box-shadow: 0 0 14px 2px var(--fx-colour);
+  opacity: 0;
+}
+
+/* Every third spark is a small four-pointed star. */
+.fx-spark--star {
+  border-radius: 0;
+  background: #fff8d8;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  box-shadow: none;
+  filter: drop-shadow(0 0 3px var(--fx-colour));
+}
+
+/* HP flash: red for a hit, green for a heal. On the ring it sits on the ring's band. */
+.fx-hp {
+  inset: 0;
+  opacity: 0;
+}
+
+.fx-hp--ring {
+  border-radius: 50%;
+}
+
+.fx-hp--box {
+  inset: -3px;
+  border-radius: 12px;
+}
+
+.fx-hp--ring.fx-hp--hit {
+  background: radial-gradient(circle, transparent 0 58%, rgb(214 30 30 / 0.7) 66%, rgb(214 30 30 / 0.25) 75%, transparent 78%);
+  box-shadow: 0 0 18px 4px rgb(214 30 30 / 0.55);
+}
+
+.fx-hp--ring.fx-hp--heal {
+  background: radial-gradient(circle, rgb(80 190 90 / 0.15) 0 50%, rgb(60 180 80 / 0.6) 66%, transparent 78%);
+  box-shadow: 0 0 22px 6px rgb(60 180 80 / 0.55);
+}
+
+.fx-hp--box.fx-hp--hit {
+  background: rgb(214 30 30 / 0.18);
+  box-shadow:
+    0 0 0 3px rgb(200 24 24 / 0.9),
+    0 0 18px 4px rgb(214 30 30 / 0.55);
+}
+
+.fx-hp--box.fx-hp--heal {
+  background: rgb(60 180 80 / 0.12);
+  box-shadow:
+    0 0 0 3px rgb(46 150 66 / 0.9),
+    0 0 20px 6px rgb(60 180 80 / 0.5);
+}

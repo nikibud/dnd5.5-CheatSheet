@@ -24,6 +24,7 @@ import {
   type SpellUse,
 } from './resources.ts';
 import type { Tracker } from './useTracker.ts';
+import { playCardUse } from '../feedback/cardFeedback.ts';
 import './resources.css';
 
 const MAX_PIPS = 12;
@@ -201,6 +202,8 @@ declare global {
 
 function announceUse(el: EventTarget | null, detail: CardUsedDetail, onUsed?: (d: CardUsedDetail) => void) {
   el?.dispatchEvent(new CustomEvent<CardUsedDetail>(CARD_USED_EVENT, { bubbles: true, detail }));
+  // #50: glow + sparks on the card, a short vibration on Android.
+  playCardUse(el instanceof Element ? el : null, detail.card);
   onUsed?.(detail);
 }
 
