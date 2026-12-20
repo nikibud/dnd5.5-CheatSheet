@@ -244,4 +244,25 @@ describe('PartyJoinPanel — in a party', () => {
     expect(await screen.findByText('Saturday group')).toBeTruthy();
     await waitFor(async () => expect((await getCharacter(r.id))?.party?.name).toBe('Saturday group'));
   });
+
+  it('#38: in a fight the page says when it is this character’s turn, with End my turn', async () => {
+    const nextTurn = vi.fn().mockRejectedValue(Object.assign(new Error('moved on'), { code: 'permission-denied' }));
+    const { api, listeners } = fakeApi({ nextTurn });
+    state.load.mockResolvedValue(client(api));
+    const r = await saved(link);
+    render(<Page initial={r} />);
+    await waitFor(() => expect(listeners.party).not.toBeNull());
+    const fight = { round: 2, order: [{ id: 'other', position: 1 }, { id: r.id, position: 2 }], currentIndex: 0, turn: 4 };
+    act(() => listeners.party!({ value: { name: 'Friday group', fight }, fromCache: false, pending: false }));
+    expect((await screen.findByText(/Round 2/)).textContent).toContain('you’re number 2');
+    expect(screen.queryByRole('button', { name: 'End my turn' })).toBeNull();
+    const mine = { ...fight, currentIndex: 1, turn: 5 };
+    act(() => listeners.party!({ value: { name: 'Friday group', fight: mine }, fromCache: false, pending: false }));
+    expect(screen.getByText('Your turn!')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'End my turn' }));
+    await waitFor(() => expect(nextTurn).toHaveBeenCalledWith({}, 'party-1', mine));
+    expect(screen.queryByRole('alert')).toBeNull(); // refused (turn already moved): nothing to say
+    act(() => listeners.party!({ value: { name: 'Friday group', fight: null }, fromCache: false, pending: false }));
+    expect(screen.queryByText(/Round/)).toBeNull();
+  });
 });

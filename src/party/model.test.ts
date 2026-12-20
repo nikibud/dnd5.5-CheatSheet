@@ -12,6 +12,8 @@ import {
   readMember,
   readParty,
   reorderFight,
+  rosterFight,
+  orderDraft,
   spentFromResources,
   summaryFromRecord,
   withLateJoiners,
@@ -133,5 +135,48 @@ describe('fight (F9)', () => {
       { id: DM_SPOT, position: 2 },
       { id: 'c3', position: 4 },
     ]);
+  });
+});
+
+describe('fight roster (#38)', () => {
+  const f0 = newFight([
+    { id: 'c1', position: 1 },
+    { id: DM_SPOT, position: 5 },
+    { id: 'c2', position: 9 },
+  ]);
+  it('stores places 1..n whatever numbers were typed', () => {
+    expect(f0.order).toEqual([
+      { id: 'c1', position: 1 },
+      { id: DM_SPOT, position: 2 },
+      { id: 'c2', position: 3 },
+    ]);
+  });
+  it('nothing to change: null', () => {
+    expect(rosterFight(f0, ['c2', 'c1'])).toBeNull();
+  });
+  it('a joiner goes at the end; whose turn it is stays', () => {
+    const f = advanceFight(f0); // DM's turn
+    const r = rosterFight(f, ['c1', 'c2', 'c3'])!;
+    expect(r.order.map((e) => [e.id, e.position])).toEqual([['c1', 1], [DM_SPOT, 2], ['c2', 3], ['c3', 4]]);
+    expect(currentTurnId(r)).toBe(DM_SPOT);
+    expect(r).toMatchObject({ round: 1, turn: f.turn + 1 });
+  });
+  it('a removed player drops out; if it was their turn, the next one plays', () => {
+    const r = rosterFight(f0, ['c2'])!; // c1's turn, c1 removed
+    expect(r.order.map((e) => [e.id, e.position])).toEqual([[DM_SPOT, 1], ['c2', 2]]);
+    expect(currentTurnId(r)).toBe(DM_SPOT);
+    expect(r.round).toBe(1);
+    const before = rosterFight(advanceFight(f0), ['c2'])!; // DM's turn, c1 (before it) removed
+    expect(currentTurnId(before)).toBe(DM_SPOT);
+  });
+  it('the last one removed on their turn: back to 1 and a new round', () => {
+    const last = advanceFight(advanceFight(f0)); // c2's turn
+    const r = rosterFight(last, ['c1'])!;
+    expect(currentTurnId(r)).toBe('c1');
+    expect(r).toMatchObject({ currentIndex: 0, round: 2 });
+  });
+  it('orderDraft: blanks before a fight, the order (with joiners) during one', () => {
+    expect(orderDraft(null, ['c1', DM_SPOT])).toEqual({ c1: null, [DM_SPOT]: null });
+    expect(orderDraft(f0, ['c1', 'c2', 'c3', DM_SPOT])).toEqual({ c1: 1, c2: 3, c3: 4, [DM_SPOT]: 2 });
   });
 });

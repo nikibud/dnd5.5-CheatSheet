@@ -38,6 +38,7 @@ import {
   readMember,
   readParty,
   reorderFight,
+  rosterFight,
   type Fight,
   type MemberDoc,
   type MemberNumbers,
@@ -433,6 +434,16 @@ export const nextTurn = (db: Firestore, partyId: string, seen: Fight) => setFigh
 /** DM: change the numbers mid-fight (players joined or were removed). */
 export const reorder = (db: Firestore, partyId: string, seen: Fight, entries: { id: string; position: number | null }[]) =>
   setFight(db, partyId, reorderFight(seen, entries));
+
+/**
+ * DM's phone (#38): keeps the order in step with the table — characters who left or were
+ * removed drop out, characters who joined mid-fight go at the end (model.rosterFight). Writes
+ * nothing when the order already fits. Like nextTurn, a change based on an old turn is refused.
+ */
+export function syncRoster(db: Firestore, partyId: string, seen: Fight, memberIds: string[]): Promise<void> {
+  const next = rosterFight(seen, memberIds);
+  return next ? setFight(db, partyId, next) : Promise.resolve();
+}
 
 /** DM: end the fight for everyone. */
 export const endFight = (db: Firestore, partyId: string) => setFight(db, partyId, null);

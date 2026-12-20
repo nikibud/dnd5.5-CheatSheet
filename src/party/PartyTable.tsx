@@ -12,7 +12,7 @@ import { characterHref } from '../character/links';
 import { useRulesData } from '../character/useRulesData';
 import type { RulesData } from '../character/rules';
 import { ClassIcon } from './classIcons';
-import { MAX_PARTY_CHARACTERS, cleanNumbers, type Fight } from './model';
+import { DM_SPOT, MAX_PARTY_CHARACTERS, cleanNumbers, type Fight } from './model';
 import {
   CARD_ICONS,
   STATE_WORD,
@@ -46,6 +46,8 @@ export interface PartyTableProps {
 export function PartyTable({ seats, uid, fight = null, renderDm, renderMine }: PartyTableProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const turns = turnsFor(fight);
+  // #38: during a fight the DM's spot (monsters and NPCs) is a card of its own.
+  const dmTurn = turns.get(DM_SPOT) ?? null;
   const cardRefs = useRef(new Map<string, HTMLButtonElement>());
 
   const close = () => {
@@ -76,6 +78,11 @@ export function PartyTable({ seats, uid, fight = null, renderDm, renderMine }: P
                   />
                 </li>
               ))}
+              {dmTurn && (
+                <li class="ptable-seat ptable-seat--dm" key={DM_SPOT}>
+                  <DmSpotCard turn={dmTurn} index={seats.length} />
+                </li>
+              )}
             </ul>
           )}
         </div>
@@ -204,6 +211,31 @@ function SummaryCard({
         </span>
       </button>
       <div class="ptable-card-hp">{controls(seat)}</div>
+    </div>
+  );
+}
+
+/** #38: the DM's spot in the turn order, as a plain card (nothing to open). */
+function DmSpotCard({ turn, index }: { turn: TurnInfo; index: number }) {
+  const cls = ['ptable-card', 'ptable-card--dealt', 'ptable-card--dm', turn.current && 'ptable-card--turn'].filter(Boolean).join(' ');
+  const label = ['DM, monsters and NPCs', turn.current && turnText('DM', false), `number ${turn.position} in the turn order`].filter(Boolean).join(', ');
+  return (
+    <div class={cls} style={{ '--tilt': `${tiltFor(index)}deg`, '--seat': index }} role="group" aria-label={label} data-seat={DM_SPOT}>
+      <span class="ptable-turn-no" aria-hidden="true">
+        {turn.position}
+      </span>
+      <span class="ptable-card-top" aria-hidden="true">
+        <span class="ptable-class ptable-dm-crown">👑</span>
+        <span class="ptable-name">DM</span>
+      </span>
+      <span class="ptable-dm-sub" aria-hidden="true">
+        Monsters &amp; NPCs
+      </span>
+      {turn.current && (
+        <span class="ptable-turn-label" aria-hidden="true">
+          {turnText('DM', false)}
+        </span>
+      )}
     </div>
   );
 }

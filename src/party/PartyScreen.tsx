@@ -14,6 +14,8 @@ import { PartySignal } from './SignalBanner';
 import { PartyTable } from './PartyTable';
 import { DmControls } from './DmControls';
 import { OwnHpPanel } from './OwnHpPanel';
+import { FightBar } from './FightBar';
+import { useFightRoster } from './useFightRoster';
 import { sameSeats, type Seat } from './tableModel';
 import type { PartyClient } from './index';
 import { SERVER_TIMEOUT_MS } from './PartiesScreen';
@@ -78,6 +80,8 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
   });
   const [state, setState] = useState<PartyState>({ status: 'loading' });
   const [members, setMembers] = useState<Seat[] | null>(null);
+  // #38: the members as the server has them (not just this phone's cache), for the fight order.
+  const [membersConfirmed, setMembersConfirmed] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(
@@ -95,7 +99,15 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
     if (!canSee) return;
     // The listener also fires on metadata-only changes (pending → synced): keep the same list then,
     // so the table doesn't re-render for nothing.
-    return api.watchMembers(db, partyId, ({ value }) => setMembers((old) => (sameSeats(old, value) ? old : value)), () => setMembers(null));
+    return api.watchMembers(
+      db,
+      partyId,
+      ({ value, fromCache }) => {
+        setMembers((old) => (sameSeats(old, value) ? old : value));
+        setMembersConfirmed(!fromCache);
+      },
+      () => setMembers(null),
+    );
   }, [partyId, canSee]);
 
   const back = { href: PARTIES_HREF, label: 'Parties' };
@@ -122,6 +134,45 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
 
   const isDm = party.dmUids.includes(uid);
   return (
+    <PartyBody
+      partyId={partyId}
+      party={party}
+      client={client}
+      isDm={isDm}
+      members={members}
+      membersConfirmed={membersConfirmed}
+      flash={flash}
+      back={back}
+      onDeleting={setDeleting}
+    />
+  );
+}
+
+function PartyBody({
+  partyId,
+  party,
+  client,
+  isDm,
+  members,
+  membersConfirmed,
+  flash,
+  back,
+  onDeleting,
+}: {
+  partyId: string;
+  party: PartyDoc;
+  client: PartyClient;
+  isDm: boolean;
+  members: Seat[] | null;
+  membersConfirmed: boolean;
+  flash: Flash | null;
+  back: { href: string; label: string };
+  onDeleting: (b: boolean) => void;
+}) {
+  const { uid } = client;
+  // #38: the DM's phone keeps the turn order in step with who is at the table.
+  useFightRoster(client, partyId, isDm ? party.fight : null, membersConfirmed ? members : null);
+  return (
     <Screen title={party.name} backTo={isDm ? back : { href: href('home'), label: 'Home' }}>
       <PartySignal client={client} partyId={partyId} />
       {flash?.kind === 'created' && (
@@ -142,6 +193,7 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
           {members === null ? 'Loading…' : `${members.length} of ${MAX_PARTY_CHARACTERS} characters`}
           {members && members.length > 0 && ' · tap a card for details'}
         </p>
+        {members && <FightBar fight={party.fight} seats={members} uid={uid} isDm={isDm} partyId={partyId} client={client} />}
         {members && (
           <PartyTable
             seats={members}
@@ -164,7 +216,7 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
           partyId={partyId}
           party={party}
           client={client}
-          onDeleting={setDeleting}
+          onDeleting={onDeleting}
         />
       )}
     </Screen>
