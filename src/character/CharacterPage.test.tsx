@@ -171,7 +171,7 @@ describe('Character page', () => {
     expect(document.querySelector('.char-origin')?.textContent).toBe('Wood Elf · Sage');
     expect(screen.getByText('Proficiency Bonus').nextElementSibling?.textContent).toBe('+3');
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((t) => t.textContent)).toEqual(['2Actions', '1Bonus Actions', '0Reactions', '16Spells', expect.stringMatching(/^\d+Features$/), '0Inventory']);
+    expect(tabs.map((t) => t.textContent)).toEqual(['2Actions', '1Bonus Actions', '0Reactions', '16Spells', expect.stringMatching(/^\d+Features$/), 'Tactics', '0Inventory']);
     expect(document.getElementById('char-tab-actions')?.getAttribute('aria-selected')).toBe('true');
     const panel = activePanel();
     expect(panel.getAttribute('aria-labelledby')).toBe('char-tab-actions');

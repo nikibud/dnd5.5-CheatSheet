@@ -1,0 +1,363 @@
+{
+ "schemaVersion": 1,
+ "classId": "druid",
+ "tips": [
+  {
+   "id": "moon-open-entangle-shape",
+   "group": "opening",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Open with {spell-entangle}, then use {feature-druid-wild-shape} as a Bonus Action in the same turn. Changing shape doesn't end the spell, and Restrained enemies are easy prey for your beast.",
+   "fallback": "Open with a spell that holds enemies in place, then change shape with your Bonus Action."
+  },
+  {
+   "id": "moon-open-shape-first",
+   "group": "opening",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Shift first with {feature-druid-wild-shape} and take the front line. {feature-circle-of-the-moon-circle-forms} gives you 3 × your Druid level in Temporary HP and AC of at least 13 + your Wisdom modifier.",
+   "fallback": "Open by changing into a tough form and standing between the enemy and your friends."
+  },
+  {
+   "id": "moon-open-moonbeam",
+   "group": "opening",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Already in beast form? You can still cast {spell-moonbeam} on a group of enemies, because your {feature-circle-of-the-moon-spells} work while you're shifted.",
+   "fallback": "Open with an area spell you can cast without leaving your beast form."
+  },
+  {
+   "id": "moon-open-conjure-animals",
+   "group": "opening",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 5,
+   "text": "Summon {spell-conjure-animals} beside the enemy line, then charge in with your beast form. The pack follows you when you move and hurts every enemy that ends up near it.",
+   "fallback": "Open by summoning spirits that hurt enemies around them, then fight next to them."
+  },
+  {
+   "id": "moon-open-fount",
+   "group": "opening",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 7,
+   "text": "Cast {spell-fount-of-moonlight} in beast form before you close in: every melee hit then adds Radiant damage, and you resist Radiant damage yourself.",
+   "fallback": "Open with a spell that adds extra damage to your melee hits."
+  },
+  {
+   "id": "moon-turn-beast-attacks",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "In beast form, use the beast's own attacks every turn. Your {feature-circle-of-the-moon-circle-forms} AC and Temporary HP are what let you stay in the enemy's face.",
+   "fallback": "In beast form, attack with the beast's own attacks and keep enemies busy with you."
+  },
+  {
+   "id": "moon-turn-starry-wisp",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Nobody in reach of your claws? Cast {spell-starry-wisp} from beast form instead: it's one of your Circle spells, so you don't have to change back.",
+   "fallback": "Keep a ranged cantrip ready for turns when you can't reach anyone."
+  },
+  {
+   "id": "moon-turn-moonbeam-self",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Steer {spell-moonbeam} away from yourself while you're shifted. A failed save inside the beam forces shape-shifters, you included, back to their true form.",
+   "fallback": "Keep your own area spells away from yourself, especially while you're shifted."
+  },
+  {
+   "id": "moon-turn-concentration",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 6,
+   "text": "{feature-circle-of-the-moon-improved-circle-forms} adds your Wisdom modifier to Constitution saves in beast form, so it's safe to hold {spell-moonbeam} while you brawl.",
+   "fallback": "Hold a Concentration spell while you fight in beast form, where your saves are stronger."
+  },
+  {
+   "id": "moon-turn-radiant",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 6,
+   "text": "Fighting something that shrugs off bites and claws? Switch your hits to Radiant damage with {feature-circle-of-the-moon-improved-circle-forms}.",
+   "fallback": "Against enemies that resist normal weapon damage, use a feature that changes your damage type."
+  },
+  {
+   "id": "moon-turn-moonlight-step",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 10,
+   "text": "Use {feature-circle-of-the-moon-moonlight-step} as a Bonus Action to teleport next to your target, then attack with Advantage.",
+   "fallback": "Use a Bonus Action teleport to reach your target and attack with Advantage."
+  },
+  {
+   "id": "moon-turn-lunar-form",
+   "group": "every-turn",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 14,
+   "text": "{feature-circle-of-the-moon-lunar-form} adds 2d10 Radiant damage to one hit each turn in beast form, so make sure at least one attack lands before you do anything fancy.",
+   "fallback": "Make sure at least one beast attack lands each turn to get your extra damage."
+  },
+  {
+   "id": "moon-trouble-reshape",
+   "group": "trouble",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Temporary HP nearly gone? Use {feature-druid-wild-shape} again for a fresh 3 × Druid level Temporary HP from {feature-circle-of-the-moon-circle-forms}.",
+   "fallback": "When your form is about to drop, change shape again for a new layer of Temporary HP."
+  },
+  {
+   "id": "moon-trouble-cure-self",
+   "group": "trouble",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Low on your own hit points? Cast {spell-cure-wounds} on yourself or an ally without leaving beast form, thanks to {feature-circle-of-the-moon-spells}.",
+   "fallback": "Heal with a spell you can cast without leaving your beast form."
+  },
+  {
+   "id": "moon-trouble-resurgence",
+   "group": "trouble",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 5,
+   "text": "Out of Wild Shape uses? {feature-druid-wild-resurgence} turns a spell slot into one, with no action, so you can shift again right away.",
+   "fallback": "When you're out of shape-changes, trade a spell slot for one."
+  },
+  {
+   "id": "moon-trouble-mass-cure",
+   "group": "trouble",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 9,
+   "text": "When the whole party is hurting, {spell-mass-cure-wounds} heals up to six creatures at once, and you can cast it in beast form.",
+   "fallback": "When several allies are hurt, use a healing spell that reaches many creatures at once."
+  },
+  {
+   "id": "moon-trouble-step-out",
+   "group": "trouble",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 10,
+   "text": "Surrounded? {feature-circle-of-the-moon-moonlight-step} teleports you up to 30 feet away as a Bonus Action, and teleporting doesn't provoke Opportunity Attacks.",
+   "fallback": "When you're surrounded, teleport out instead of walking away."
+  },
+  {
+   "id": "moon-ooc-forms",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Know a mix of forms for {feature-druid-wild-shape}: one tough fighter, one fast mover and one tiny scout. You can swap one known form after each Long Rest.",
+   "fallback": "Pick a mix of forms: one to fight, one to travel fast and one to scout."
+  },
+  {
+   "id": "moon-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Your toughness comes from {feature-druid-wild-shape} uses, so ask for a Short Rest before the next fight: it gives one use back.",
+   "fallback": "Ask for a Short Rest when your shape-changes run low."
+  },
+  {
+   "id": "moon-ooc-challenge",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 3,
+   "text": "Your best form's Challenge Rating grows with {feature-circle-of-the-moon-circle-forms} (CR 1 at level 3, CR 2 at level 6, and so on). Swap in a stronger fighter form whenever it goes up.",
+   "fallback": "Check the strongest form you're allowed, and swap in a better one when you level up."
+  },
+  {
+   "id": "moon-ooc-step-refill",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-moon",
+   "minLevel": 10,
+   "text": "{feature-circle-of-the-moon-moonlight-step} comes back on a Long Rest, and a spare level 2+ slot buys one use back, so you can top it up before a big fight.",
+   "fallback": "Before a big fight, turn spare spell slots into uses of your best movement feature."
+  },
+  {
+   "id": "druid-open-faerie-fire",
+   "group": "opening",
+   "minLevel": 1,
+   "text": "Start with {spell-faerie-fire} on a cluster of enemies. Every glowing target gives your whole party Advantage on attacks against it.",
+   "fallback": "Open with a spell that makes enemies easier for your party to hit."
+  },
+  {
+   "id": "druid-open-entangle",
+   "group": "opening",
+   "minLevel": 1,
+   "text": "Cast {spell-entangle} where enemies are bunched up before they reach you. Restrained foes can't move, and attacks against them have Advantage.",
+   "fallback": "Open with a spell that holds enemies in place."
+  },
+  {
+   "id": "druid-open-fog",
+   "group": "opening",
+   "minLevel": 1,
+   "text": "Outnumbered by archers? {spell-fog-cloud} blocks their sight so your party can close in or slip past.",
+   "fallback": "Open with a spell that blocks the enemy's line of sight."
+  },
+  {
+   "id": "druid-open-spike-growth",
+   "group": "opening",
+   "minLevel": 3,
+   "text": "Drop {spell-spike-growth} between you and charging enemies. The ground looks normal, so they walk in and take damage for every 5 feet they move.",
+   "fallback": "Open with a spell that turns the ground into a trap."
+  },
+  {
+   "id": "druid-open-call-lightning",
+   "group": "opening",
+   "minLevel": 5,
+   "text": "Cast {spell-call-lightning} early: the storm lasts the whole fight, and each later turn a new bolt costs only your action, not another slot.",
+   "fallback": "Open with a damage spell you can repeat every turn without spending more slots."
+  },
+  {
+   "id": "druid-open-conjure-woodland",
+   "group": "opening",
+   "minLevel": 7,
+   "text": "With {spell-conjure-woodland-beings} running, walk into the enemy line. Spirits around you hurt everyone who comes close, and you can Disengage as a Bonus Action.",
+   "fallback": "Open with a spell that hurts every enemy who comes near you."
+  },
+  {
+   "id": "druid-open-wall-of-stone",
+   "group": "opening",
+   "minLevel": 9,
+   "text": "Use {spell-wall-of-stone} to cut the fight in half: wall off some of the enemies and beat the rest first.",
+   "fallback": "Open with a wall spell that splits the enemy group."
+  },
+  {
+   "id": "druid-turn-one-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "text": "You can hold only one Concentration spell at a time, and casting a second ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallback": "Keep your best Concentration spell going and fill the other turns with cantrips."
+  },
+  {
+   "id": "druid-turn-produce-flame",
+   "group": "every-turn",
+   "minLevel": 1,
+   "text": "Light {spell-produce-flame} with a Bonus Action and throw it with your action in the same turn. After that, every turn's throw costs only your action and no slot.",
+   "fallback": "Use a damage cantrip when you don't want to spend a spell slot."
+  },
+  {
+   "id": "druid-turn-shillelagh",
+   "group": "every-turn",
+   "minLevel": 1,
+   "text": "{spell-shillelagh} makes your club or quarterstaff hit with Wisdom instead of Strength, so you can fight in melee as a caster.",
+   "fallback": "Use a cantrip that lets you attack with your spellcasting ability."
+  },
+  {
+   "id": "druid-turn-starry-wisp",
+   "group": "every-turn",
+   "minLevel": 1,
+   "text": "{spell-starry-wisp} is a solid ranged attack, and the target can't turn Invisible until the end of your next turn.",
+   "fallback": "Keep a ranged damage cantrip for turns when you don't want to spend a slot."
+  },
+  {
+   "id": "druid-turn-flaming-sphere",
+   "group": "every-turn",
+   "minLevel": 3,
+   "text": "Keep {spell-flaming-sphere} rolling: ram it into an enemy with your Bonus Action each turn, and keep your action for something else.",
+   "fallback": "Use a spell you can keep steering with your Bonus Action."
+  },
+  {
+   "id": "druid-turn-moonbeam",
+   "group": "every-turn",
+   "minLevel": 3,
+   "text": "Move {spell-moonbeam} onto the enemy who just ended their turn next to your friends. Shape-shifters that fail the save are forced back to their true form.",
+   "fallback": "Use a damage area you can move onto a new target each turn."
+  },
+  {
+   "id": "druid-turn-elemental-fury",
+   "group": "every-turn",
+   "minLevel": 7,
+   "text": "{feature-druid-elemental-fury} pays off every turn: add your extra damage to the first hit with Primal Strike, or lean on cantrips if you took Potent Spellcasting.",
+   "fallback": "Use your strongest every-turn attack, the one your class features make better."
+  },
+  {
+   "id": "druid-trouble-healing-word",
+   "group": "trouble",
+   "minLevel": 1,
+   "text": "When an ally drops to 0 HP, {spell-healing-word} gets them back up from 60 feet away with just a Bonus Action. You can't also cast a slot spell that turn, so use a cantrip with your action.",
+   "fallback": "Get a fallen ally back up with a Bonus Action healing spell."
+  },
+  {
+   "id": "druid-trouble-thunderwave",
+   "group": "trouble",
+   "minLevel": 1,
+   "text": "Crowded? {spell-thunderwave} blasts a 15-foot cube next to you, and enemies that fail the save are pushed 10 feet back.",
+   "fallback": "When enemies crowd you, use a spell that pushes them away."
+  },
+  {
+   "id": "druid-trouble-fog-retreat",
+   "group": "trouble",
+   "minLevel": 1,
+   "text": "If the fight turns against you, {spell-fog-cloud} covers your retreat: enemies can't see through it, so many of their spells can't target you.",
+   "fallback": "When you need to retreat, block the enemy's sight first."
+  },
+  {
+   "id": "druid-trouble-lesser-restoration",
+   "group": "trouble",
+   "minLevel": 3,
+   "text": "An ally Paralyzed or Poisoned? {spell-lesser-restoration} ends it with a touch and only a Bonus Action.",
+   "fallback": "Use a spell that ends harmful conditions on an ally."
+  },
+  {
+   "id": "druid-trouble-dispel",
+   "group": "trouble",
+   "minLevel": 5,
+   "text": "Is an enemy spell holding an ally? {spell-dispel-magic} ends spells of level 3 or lower right away, and has a chance against stronger ones.",
+   "fallback": "Use a spell that ends another spell's effect."
+  },
+  {
+   "id": "druid-trouble-revivify",
+   "group": "trouble",
+   "minLevel": 5,
+   "text": "{spell-revivify} only works within a minute of death, so keep a level 3 slot and the diamond it needs for when it counts.",
+   "fallback": "Keep a spell that brings back a creature that just died, and the means to cast it."
+  },
+  {
+   "id": "druid-ooc-goodberry",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "text": "Cast {spell-goodberry} before setting out and share the berries: each one heals 1 HP with a Bonus Action and feeds a person for a day.",
+   "fallback": "Prepare healing that your allies can use later without your help."
+  },
+  {
+   "id": "druid-ooc-druidic",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "text": "{feature-druid-druidic} gives you Speak with Animals for free. Ask the local birds and dogs what they've seen before you walk into trouble.",
+   "fallback": "Use a way of talking to animals to scout ahead."
+  },
+  {
+   "id": "druid-ooc-guidance",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "text": "Before a check that matters, like a lock, a climb or a tense talk, touch the ally with {spell-guidance} so they add 1d4.",
+   "fallback": "Use a cantrip that helps allies with ability checks."
+  },
+  {
+   "id": "druid-ooc-detect-magic",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "text": "Cast {spell-detect-magic} as a Ritual (10 extra minutes, no slot) on loot and suspicious rooms.",
+   "fallback": "Cast spells as Rituals when you have the time, to save slots."
+  },
+  {
+   "id": "druid-ooc-wild-companion",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "text": "Spend a Wild Shape use on {feature-druid-wild-companion} to get a familiar, then send it ahead to scout corners and rooms.",
+   "fallback": "Send a summoned animal ahead to scout."
+  },
+  {
+   "id": "druid-ooc-scout-form",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "text": "Tiny forms make great scouts: use {feature-druid-wild-shape} to become a spider or a rat and slip into places your party can't go.",
+   "fallback": "Turn into something small to scout where your party can't fit."
+  },
+  {
+   "id": "druid-ooc-pass-without-trace",
+   "group": "out-of-combat",
+   "minLevel": 3,
+   "text": "Before sneaking up on enemies, cast {spell-pass-without-trace}: the whole party gets +10 to Stealth checks, which sets up a surprise opening.",
+   "fallback": "Use a spell that helps the whole party sneak."
+  }
+ ]
+}

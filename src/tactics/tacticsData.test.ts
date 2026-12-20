@@ -1,0 +1,107 @@
+// Data tests for the combat tips (#49): the committed files are valid (every named card exists,
+// fits the class and level), and every class/subclass with tips has enough of them.
+import { describe, expect, it } from 'vitest';
+import { data, rules } from '../character/testData.ts';
+import { TIP_GROUPS, namedCards, type TacticsFile } from './tacticsSchema.ts';
+import { earliestLevel, sentenceCount, tipsPerGroup, validateTacticsFile } from './validateTactics.ts';
+
+const files = Object.values(import.meta.glob<TacticsFile>('../../data/tactics/*.json', { eager: true, import: 'default' }));
+const ctx = { rules, cards: data.cards };
+const druid = files.find((f) => f.classId === 'druid')!;
+
+/**
+ * Classes and subclasses that must have tips. #52 (martial classes) and #53 (casters) add theirs;
+ * the end goal is every class and subclass in rules.json.
+ */
+const REQUIRED: { classId: string; subclass?: string }[] = [{ classId: 'druid' }, { classId: 'druid', subclass: 'circle-of-the-moon' }];
+const MIN_PER_GROUP = 2;
+
+describe('tips data', () => {
+  it('every file is valid: format, unique ids, card ids exist and fit the class and level', () => {
+    expect(files.length).toBeGreaterThan(0);
+    const seen = new Set<string>();
+    for (const f of files) expect(validateTacticsFile(f, ctx, seen), f.classId).toEqual([]);
+  });
+
+  it('every card id named in the tips exists', () => {
+    const missing = files.flatMap((f) => f.tips.flatMap((t) => [...namedCards(t.text), ...(t.requires ?? [])].filter((id) => !data.cards.has(id)).map((id) => `${t.id} → ${id}`)));
+    expect(missing).toEqual([]);
+  });
+
+  it('one file per class, named after it', () => {
+    const paths = Object.keys(import.meta.glob('../../data/tactics/*.json'));
+    expect(paths.map((p) => p.split('/').pop())).toEqual(files.map((f) => `${f.classId}.json`));
+  });
+
+  it(`Druid and Circle of the Moon have at least ${MIN_PER_GROUP} tips per group from level 1 (and every class/subclass with tips)`, () => {
+    const targets = [...REQUIRED];
+    for (const f of files) {
+      targets.push({ classId: f.classId });
+      for (const s of new Set(f.tips.map((t) => t.subclass).filter((s): s is string => !!s))) targets.push({ classId: f.classId, subclass: s });
+    }
+    for (const t of targets) {
+      const f = files.find((x) => x.classId === t.classId);
+      expect(f, `${t.classId} has no tips file`).toBeTruthy();
+      const cls = rules.classes.find((c) => c.id === t.classId)!;
+      // Class tips: already at level 1. Subclass tips: at the level the subclass is chosen.
+      const level = t.subclass ? cls.subclassLevel : 1;
+      const counts = tipsPerGroup(f!, { subclass: t.subclass, level, subclassOnly: !!t.subclass });
+      for (const g of TIP_GROUPS) expect(counts[g], `${t.subclass ?? t.classId} · ${g} at level ${level}`).toBeGreaterThanOrEqual(MIN_PER_GROUP);
+    }
+  });
+
+  it('Druid tips cover levels 1 to 14 (Lunar Form) at least once each tier', () => {
+    const levels = new Set(druid.tips.map((t) => t.minLevel));
+    for (const l of [1, 2, 3, 5, 6, 7, 9, 10, 14]) expect(levels.has(l), `a tip unlocking at level ${l}`).toBe(true);
+  });
+});
+
+describe('tips validation', () => {
+  const base = { schemaVersion: 1, classId: 'druid' } as const;
+  const one = (tip: Record<string, unknown>) =>
+    validateTacticsFile({ ...base, tips: [{ id: 't', group: 'opening', minLevel: 5, text: 'Ok.', fallback: 'A spell that does things.', ...tip }] }, ctx);
+
+  it('accepts a good tip', () => {
+    expect(one({ text: 'Open with {spell-entangle}.' })).toEqual([]);
+  });
+
+  it('rejects unknown cards, 2014 cards, cards of another class and missing fields', () => {
+    expect(one({ text: 'Use {spell-nope}.' })).toEqual(['t: unknown card "spell-nope"']);
+    expect(one({ text: 'Cast {spell-feeblemind-2014}.' })).toEqual(['t: "spell-feeblemind-2014" is a 2014 card; name the 2024 one']);
+    expect(one({ text: 'Cast {spell-fireball}.' })).toEqual(['t: "spell-fireball" is not on the Druid spell list']);
+    expect(one({ text: 'Rage {feature-barbarian-rage}.' })).toEqual(['t: "feature-barbarian-rage" is not a Druid feature']);
+    expect(one({ fallback: undefined })).toEqual(['t: missing "fallback"']);
+    expect(one({ group: 'later' })[0]).toMatch(/"group" must be one of/);
+  });
+
+  it('rejects a tip that unlocks before its cards can be had', () => {
+    expect(one({ minLevel: 1, text: 'Use {feature-druid-wild-shape}.' })).toEqual(['t: "minLevel" 1 is too low: "feature-druid-wild-shape" needs level 2']);
+    expect(one({ minLevel: 4, text: 'Cast {spell-call-lightning}.' })).toEqual(['t: "minLevel" 4 is too low: "spell-call-lightning" needs level 5']);
+    expect(one({ text: 'Use {feature-circle-of-the-moon-circle-forms}.' })).toEqual([
+      't: "feature-circle-of-the-moon-circle-forms" is a Circle of the Moon feature; give the tip "subclass": "circle-of-the-moon"',
+    ]);
+    expect(one({ subclass: 'circle-of-the-moon', minLevel: 2, text: 'Hi.' })).toEqual(['t: "minLevel" 2 is below the subclass level 3']);
+    expect(one({ subclass: 'path-of-the-berserker' })[0]).toMatch(/is not a druid subclass/);
+  });
+
+  it('Circle spells count from the subclass level, before the class could prepare them', () => {
+    // Conjure Animals is a level 3 spell (Druid level 5) and always prepared by Moon from level 5.
+    expect(earliestLevel('spell-moonbeam', 'druid', 'circle-of-the-moon', ctx)).toBe(3);
+    expect(earliestLevel('spell-fount-of-moonlight', 'druid', 'circle-of-the-moon', ctx)).toBe(7);
+    expect(earliestLevel('spell-fount-of-moonlight', 'druid', undefined, ctx)).toBe(7);
+  });
+
+  it('keeps tips short: at most two sentences and no cards in the fallback', () => {
+    expect(sentenceCount('One. Two! Three?')).toBe(3);
+    expect(sentenceCount('CR 1 at level 3 (and so on). Swap it.')).toBe(2);
+    expect(one({ text: 'One. Two. Three.' })).toEqual(['t: "text" has 3 sentences; keep it to 2']);
+    expect(one({ fallback: 'Use {spell-entangle}.' })).toEqual(['t: "fallback" must not name cards: name a type of card instead']);
+    expect(one({ text: 'Broken {spell-entangle.' })).toEqual(['t: "text" has a broken {card-id} token']);
+  });
+
+  it('rejects duplicate ids across files and unknown fields', () => {
+    const seen = new Set(['t']);
+    expect(validateTacticsFile({ ...base, tips: [{ id: 't', group: 'opening', minLevel: 1, text: 'a', fallback: 'b' }] }, ctx, seen)).toEqual(['t: duplicate id']);
+    expect(one({ cards: ['spell-entangle'] })).toEqual(['t: unknown field "cards"']);
+  });
+});
