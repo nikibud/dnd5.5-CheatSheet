@@ -90,10 +90,11 @@ describe('Uses & rests panel', () => {
     fireEvent.click(useBtn('feature-druid-wild-shape'));
     const slots = screen.getByRole('region', { name: 'Spell slots' });
     fireEvent.click(within(slots).getByRole('button', { name: /Use a level 1 slot/ }));
-    // Cast Moonbeam with a level 3 slot from its card.
+    // Cast Moonbeam with a level 3 slot from its card (#48: "Higher" opens the upcast row).
     const moon = screen.getByRole('heading', { name: 'Moonbeam' }).closest('article')!;
+    fireEvent.click(within(moon).getByRole('button', { name: 'Cast Moonbeam at a higher level' }));
     expect(within(moon).getAllByRole('button', { name: /^Cast Moonbeam with/ }).map((b) => b.textContent)).toEqual(['Lv 2 (3)', 'Lv 3 (2)']);
-    fireEvent.click(within(moon).getByRole('button', { name: /level 3 slot/ }));
+    fireEvent.click(within(moon).getByRole('button', { name: /^Cast Moonbeam with a level 3 slot/ }));
     expect(within(slots).getByRole('button', { name: /Use a level 3 slot/ }).getAttribute('aria-label')).toMatch(/1 of 2 left/);
 
     fireEvent.click(screen.getByRole('button', { name: /Short Rest/ }));

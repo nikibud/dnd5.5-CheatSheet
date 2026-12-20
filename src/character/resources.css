@@ -271,6 +271,48 @@
   flex-basis: 100%;
 }
 
+/* Spell cards (#48): Use + "Higher" on one row, the upcast row under it. */
+.card-use--spell .card-use-buttons {
+  align-items: center;
+}
+
+.card-use-more {
+  padding: 0 12px;
+}
+
+.card-use-levels {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: var(--parchment-light);
+}
+
+.card-use-levels .card-use-label {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+
+/* No free slot: grey and not tappable (a real `disabled` button). */
+.res-btn.card-use-main:disabled {
+  opacity: 1;
+  color: #57524a;
+  background: #d9d4cb;
+  border-color: #b7b0a5;
+  cursor: not-allowed;
+}
+
+.card-use-none {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: bold;
+  color: var(--ink-soft);
+}
+
 /* Toast: above the bottom tab bar. */
 .use-toast-region {
   position: fixed;

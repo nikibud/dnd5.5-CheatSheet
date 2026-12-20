@@ -25,6 +25,11 @@ export interface LongRestExtra {
 export interface Tracker {
   pools: Pool[];
   spend: (key: string, amount?: number) => boolean;
+  /**
+   * #48: spend one use of `key` (a spell slot) with the given toast message. Undo gives back
+   * exactly that one use, without reverting anything else that changed since (e.g. a party sync).
+   */
+  cast: (key: string, message: string) => boolean;
   restore: (key: string, amount?: number) => void;
   setMax: (key: string, max: number) => void;
   shortRest: () => void;
@@ -90,6 +95,21 @@ export function useTracker(record: CharacterRecord, data: RulesData, update: (ch
       }
       commit(res.counters);
       show('done', res.message, undoTo(before));
+      return true;
+    },
+    cast(key, message) {
+      const p = find(key);
+      if (!p) return false;
+      const res = R.spend(current.current, p, 1);
+      if (!res.ok) {
+        show('hint', res.hint);
+        return false;
+      }
+      commit(res.counters);
+      show('done', message, () => {
+        const q = find(key);
+        if (q && q.used > 0) commit(R.restore(current.current, q, 1));
+      });
       return true;
     },
     restore(key, amount = 1) {
