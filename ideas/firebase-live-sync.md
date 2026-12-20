@@ -101,6 +101,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 - **Complexity:** high
 - **Description:** Synced fields: current/max/temp HP, death saves, conditions and Exhaustion level, spell slots spent, and every resource's spent uses (Wild Shape, Focus Points, Adrenaline Rush…). A change on the player's phone is written to the party; a change from the DM is applied to the player's local record. If both change the same field, the latest write wins. The PIN, features, spells and inventory never go online.
 - **Acceptance criteria:**
+  - [ ] In a party, a player can still change their own HP, temp HP, death saves, conditions, spell slots and uses from their character page, exactly as without a party.
   - [ ] A player's change shows on the DM's table within 2 seconds on a normal connection.
   - [ ] A DM's change shows on the player's character page within 2 seconds, and is saved in the player's local record.
   - [ ] Only the listed fields are online; the online data contains no PIN hash, inventory, notes or spell lists (test).
@@ -198,6 +199,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 16. Who is the DM? → "3A" (creator, plus a DM code for another device).
 17. Same character on a second device → "4B" (not needed).
 18. Anything I didn't ask? → "once there is a party connected i want the player to be able to see the table icons like the dm but cant change things only view the other party members".
+19. "i just want to make sure that players are still able to change their hp and spell usage" → yes: players change their own numbers from their character page (added to F5); only other members are read-only.
 
 ## Suggestions from Claude
 <!-- Claude keeps adding here. Never delete; mark handled items with ✅ or ❌. -->
