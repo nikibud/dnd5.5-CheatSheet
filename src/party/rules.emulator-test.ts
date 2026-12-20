@@ -354,6 +354,87 @@ describe('F4 join and leave', () => {
   });
 });
 
+// ---- F4 (#33): join from the character page, leave, removed by the DM -----------------------
+
+describe('F4 joining with a code (#33)', () => {
+  it('a wrong code writes nothing; a right one (any case, spaces) joins and returns the party name', async () => {
+    const { partyId, joinCode } = await table();
+    expect(await api.joinWithCode(as('p3'), 'p3', 'ZZZZZZ', 'c3', elara, numbers())).toBeNull();
+    expect(await api.joinWithCode(as('p3'), 'p3', 'nonsense', 'c3', elara, numbers())).toBeNull();
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p1', 'p2']);
+    const typed = ` ${joinCode.slice(0, 3).toLowerCase()} ${joinCode.slice(3)} `;
+    expect(await api.joinWithCode(as('p3'), 'p3', typed, 'c3', elara, numbers())).toEqual({ partyId, name: 'The Red Hand' });
+    expect((await getDoc(memberDoc('dm', partyId, 'c3'))).data()).toMatchObject({ ownerUid: 'p3', name: 'Elara', level: 5 });
+  });
+  it('joining again with the same character just rewrites its card', async () => {
+    const { joinCode, partyId } = await table();
+    await api.joinWithCode(as('p1'), 'p1', joinCode, 'c1', { ...boris, level: 4 }, numbers());
+    expect((await getDoc(memberDoc('dm', partyId, 'c1'))).data()).toMatchObject({ level: 4 });
+    expect((await getDocs(collection(as('dm'), 'parties', partyId, 'members'))).size).toBe(2);
+  });
+  it('a full party (8 characters) refuses a 9th and gives the seat back', async () => {
+    const { partyId, joinCode } = await table();
+    // p1 plays 6 more characters: 8 at the table, on 2 devices.
+    for (let i = 0; i < 6; i++) await api.joinWithCode(as('p1'), 'p1', joinCode, `c1-${i}`, boris, numbers());
+    await expect(api.joinWithCode(as('p3'), 'p3', joinCode, 'c3', elara, numbers())).rejects.toBeInstanceOf(api.PartyFullError);
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p1', 'p2']);
+    await expect(api.joinWithCode(as('p2'), 'p2', joinCode, 'c2-b', elara, numbers())).rejects.toBeInstanceOf(api.PartyFullError);
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p1', 'p2']); // p2 keeps its seat (c2)
+    expect((await getDocs(collection(as('dm'), 'parties', partyId, 'members'))).size).toBe(8);
+  });
+  it("another phone can't join with a character that is already at the table", async () => {
+    const { partyId, joinCode } = await table();
+    await expect(api.joinWithCode(as('p1-copy'), 'p1-copy', joinCode, 'c1', boris, numbers())).rejects.toBeInstanceOf(api.CharacterTakenError);
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p1', 'p2']);
+  });
+  it('leaving after the DM already removed the character just tidies up', async () => {
+    const { partyId } = await table();
+    await api.removeMember(as('dm'), partyId, 'c1');
+    await assertSucceeds(api.leaveWithCharacter(as('p1'), 'p1', partyId, 'c1'));
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p2']);
+    await api.removeMember(as('dm'), partyId, 'c2', 'p2');
+    await assertSucceeds(api.leaveWithCharacter(as('p2'), 'p2', partyId, 'c2'));
+  });
+  it('leaveWithCharacter keeps the seat while the device has another character there', async () => {
+    const { partyId } = await table();
+    await api.joinParty(as('p1'), 'p1', partyId, 'c1b', elara, numbers());
+    await api.leaveWithCharacter(as('p1'), 'p1', partyId, 'c1');
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p1', 'p2']);
+    await api.leaveWithCharacter(as('p1'), 'p1', partyId, 'c1b');
+    expect((await getDoc(partyDoc('dm', partyId))).data()?.memberUids).toEqual(['p2']);
+  });
+  it('whyGone tells a removal from a closed party', async () => {
+    const { partyId } = await table();
+    await api.removeMember(as('dm'), partyId, 'c1');
+    expect(await api.whyGone(as('p1'), partyId)).toBe('removed');
+    await api.removeMember(as('dm'), partyId, 'c2', 'p2');
+    expect(await api.whyGone(as('p2'), partyId)).toBe('removed');
+    await api.deleteParty(as('dm'), partyId);
+    expect(await api.whyGone(as('p1'), partyId)).toBe('closed');
+  });
+});
+
+describe("F4 a player can only write their own character's data", () => {
+  it("can't create, change, rewrite or delete another player's card, or take it over", async () => {
+    const { partyId } = await table();
+    const stamp = { updatedAt: serverTimestamp(), updatedBy: 'p1' };
+    // numbers, summary, a whole rewrite, a takeover, a delete — all refused
+    await assertFails(api.updateNumbers(as('p1'), 'p1', partyId, 'c2', numbers()));
+    await assertFails(api.updateSummary(as('p1'), 'p1', partyId, 'c2', { ...elara, name: 'Elara the Bad' }));
+    await assertFails(setDoc(memberDoc('p1', partyId, 'c2'), memberData('p2', 'p1')));
+    await assertFails(setDoc(memberDoc('p1', partyId, 'c2'), memberData('p1')));
+    await assertFails(updateDoc(memberDoc('p1', partyId, 'c2'), { ownerUid: 'p1', ...stamp }));
+    await assertFails(deleteDoc(memberDoc('p1', partyId, 'c2')));
+    // a card for a new character always belongs to the writer
+    await assertFails(setDoc(memberDoc('p1', partyId, 'c9'), memberData('p2', 'p1')));
+    // their own card: every part
+    await assertSucceeds(api.updateNumbers(as('p1'), 'p1', partyId, 'c1', numbers({ exhaustion: 2 })));
+    await assertSucceeds(api.updateSummary(as('p1'), 'p1', partyId, 'c1', { ...boris, level: 4 }));
+    await assertSucceeds(deleteDoc(memberDoc('p1', partyId, 'c1')));
+    expect((await getDoc(memberDoc('p2', partyId, 'c2'))).data()).toMatchObject({ name: 'Elara', ownerUid: 'p2' });
+  });
+});
+
 // ---- F5–F7: live numbers -------------------------------------------------------------------
 
 describe('F5 a player changes their own numbers', () => {

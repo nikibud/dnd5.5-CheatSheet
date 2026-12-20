@@ -26,6 +26,7 @@ import {
 } from 'firebase/firestore';
 import { isDmCode, isJoinCode, newDmCode, newJoinCode, normalizeCode } from './codes';
 import {
+  MAX_PARTY_CHARACTERS,
   advanceFight,
   cleanNumbers,
   cleanPartyName,
@@ -206,6 +207,110 @@ export async function removeMember(db: Firestore, partyId: string, characterId: 
 export async function myCharacterIds(db: Firestore, uid: string, partyId: string): Promise<string[]> {
   const snap = await getDocs(query(collection(db, 'parties', partyId, 'members'), where('ownerUid', '==', uid)));
   return snap.docs.map((d) => d.id);
+}
+
+// ---- F4 (#33): join with a code from the character page, leave, notice a removal -----------
+
+/** The party already has MAX_PARTY_CHARACTERS characters (or 8 player devices). Nothing was written. */
+export class PartyFullError extends Error {
+  readonly code = 'party-full';
+  constructor() {
+    super(`This party is full (${MAX_PARTY_CHARACTERS} characters). Ask the DM to make room.`);
+  }
+}
+
+/** This character's card at that table belongs to another device (e.g. an imported copy). Nothing was written. */
+export class CharacterTakenError extends Error {
+  readonly code = 'character-taken';
+  constructor() {
+    super('This character is already at that table from another phone. Ask the DM to remove it first.');
+  }
+}
+
+export interface JoinedParty {
+  partyId: string;
+  name: string;
+}
+
+/**
+ * Joins with a typed join code (F4). Returns null for a wrong code ("No party with that code"),
+ * with nothing written. Security rules can't count documents, so the 8-character cap is
+ * checked here: take a seat (memberUids, needed to read the members), count the characters,
+ * then write this character's card — or give the seat back and throw PartyFullError.
+ * Joining again with a character that is already there (same device) just rewrites its card.
+ * Needs a connection.
+ */
+export async function joinWithCode(
+  db: Firestore,
+  uid: string,
+  typedCode: string,
+  characterId: string,
+  summary: MemberSummary,
+  numbers: MemberNumbers,
+): Promise<JoinedParty | null> {
+  const partyId = await findPartyByJoinCode(db, typedCode);
+  if (!partyId) return null;
+  try {
+    await updateDoc(partyRef(db, partyId), { memberUids: arrayUnion(uid) });
+  } catch (e) {
+    const code = (e as { code?: string })?.code;
+    if (code === 'not-found') return null; // closed a moment ago; its code is a leftover
+    if (isPermissionDenied(e)) throw new PartyFullError(); // the rules allow 8 player devices
+    throw e;
+  }
+  const [partySnap, members] = await Promise.all([
+    getDoc(partyRef(db, partyId)),
+    getDocs(collection(db, 'parties', partyId, 'members')),
+  ]);
+  const party = readParty(partySnap.data());
+  if (!party) return null;
+  const owners = new Map(members.docs.map((d) => [d.id, String(d.data().ownerUid ?? '')]));
+  const giveSeatBack = async () => {
+    const mine = [...owners].some(([id, owner]) => id !== characterId && owner === uid);
+    if (!mine) await updateDoc(partyRef(db, partyId), { memberUids: arrayRemove(uid) }).catch(() => undefined);
+  };
+  const owner = owners.get(characterId);
+  if (owner !== undefined && owner !== uid) {
+    await giveSeatBack();
+    throw new CharacterTakenError();
+  }
+  if (owner === undefined && owners.size >= MAX_PARTY_CHARACTERS) {
+    await giveSeatBack();
+    throw new PartyFullError();
+  }
+  await joinParty(db, uid, partyId, characterId, summary, numbers);
+  return { partyId, name: party.name };
+}
+
+/**
+ * "Leave party": deletes this character's card, and this device's seat unless it still has
+ * another character at the table. Already removed (by the DM): just tidies the seat.
+ * Needs a connection.
+ */
+export async function leaveWithCharacter(db: Firestore, uid: string, partyId: string, characterId: string): Promise<void> {
+  let mine: string[];
+  try {
+    mine = await myCharacterIds(db, uid, partyId);
+  } catch (e) {
+    if (isPermissionDenied(e)) return; // no longer at the table (removed, or the party is closed)
+    throw e;
+  }
+  const keepSeat = mine.some((id) => id !== characterId);
+  if (mine.includes(characterId)) return leaveParty(db, uid, partyId, characterId, keepSeat);
+  if (!keepSeat) await updateDoc(partyRef(db, partyId), { memberUids: arrayRemove(uid) }).catch(() => undefined);
+}
+
+/**
+ * Why this character's card is gone (its watchMember() said null, or failed): the party was
+ * closed (deleted), or the DM removed the character. Needs a connection; defaults to 'removed'.
+ */
+export async function whyGone(db: Firestore, partyId: string): Promise<'closed' | 'removed'> {
+  try {
+    const snap = await getDocFromServer(partyRef(db, partyId));
+    return snap.exists() ? 'removed' : 'closed';
+  } catch {
+    return 'removed'; // permission-denied: this device no longer has a seat
+  }
 }
 
 // ---- F5–F7: live numbers -------------------------------------------------------------------

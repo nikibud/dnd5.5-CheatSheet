@@ -129,6 +129,21 @@ export interface CharacterRecord {
    * schemaVersion bump: records saved before #30 have none and read as "max HP not set yet".
    */
   health?: Health;
+  /**
+   * #33: the party this character has joined (one at a time). Optional, no schemaVersion bump:
+   * absent when not in a party. Kept on this phone only; an import drops it (the copy is on
+   * another device, which isn't at that table).
+   */
+  party?: PartyLink;
+}
+
+/** #33: link from a local character to its party (parties/{partyId}/members/{character id}). */
+export interface PartyLink {
+  partyId: string;
+  /** Party name when last seen, so "Removed from …" can be shown even offline. */
+  name: string;
+  /** ISO date-time of the join. */
+  joinedAt: string;
 }
 
 /** Trim, collapse spaces, ignore case and accents' encoding: "  Elara  Moon" ≡ "elara moon". */

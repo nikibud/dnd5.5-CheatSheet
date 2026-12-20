@@ -2,7 +2,7 @@
 import { connectionProblem } from './PartyConnection';
 
 /** What the person was doing: decides the wording. */
-export type PartyAction = 'connect' | 'create' | 'claim' | 'rename' | 'delete' | 'open';
+export type PartyAction = 'connect' | 'create' | 'claim' | 'rename' | 'delete' | 'open' | 'join' | 'leave';
 
 const NEEDS_SIGNAL: Record<PartyAction, string> = {
   connect: 'Party play needs a connection the first time.',
@@ -11,6 +11,8 @@ const NEEDS_SIGNAL: Record<PartyAction, string> = {
   rename: 'Renaming needs a connection.',
   delete: 'Deleting a party needs a connection.',
   open: 'Opening this party needs a connection the first time.',
+  join: 'Joining a party needs a connection.',
+  leave: 'Leaving a party needs a connection.',
 };
 
 /** Thrown by withTimeout() when the server doesn't answer in time. */
@@ -40,6 +42,8 @@ export function offlineMessage(action: PartyAction): string {
 /** A plain-English message for a failed party action (never a raw Firebase error). */
 export function partyErrorMessage(e: unknown, action: PartyAction): string {
   const code = String((e as { code?: unknown })?.code ?? '');
+  // #33: PartyFullError / CharacterTakenError (api.ts) already say it in plain English.
+  if ((code === 'party-full' || code === 'character-taken') && e instanceof Error) return e.message;
   if (code === 'deadline-exceeded') {
     if (action === 'create') return 'The connection is too slow. If the party gets through, it shows up in your list. Otherwise try again.';
     return 'The connection is too slow. Check the signal and try again.';
