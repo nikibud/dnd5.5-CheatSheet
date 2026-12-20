@@ -1,6 +1,6 @@
 # Spell Use button, feedback animations and combat tips
 
-> Status: drilled
+> Status: issues-created
 > Repo: nikibud/dnd5.5-CheatSheet
 > Last updated: 2026-12-21
 
@@ -43,7 +43,7 @@ Make spells as quick to use as features. Every spell card on the character page 
 5. If a group would end up empty, it shows a general tip that names a type of card instead, such as "Open with a spell that holds enemies in place".
 
 ## Features
-### F1. One Use button on spell cards
+### F1. One Use button on spell cards — #48
 - **Priority:** must
 - **Complexity:** medium
 - **Description:**
@@ -67,7 +67,7 @@ Make spells as quick to use as features. Every spell card on the character page 
   - [ ] Works at 360px with tap targets of at least 44px.
 - **Depends on:** none
 
-### F2. Feedback animations and vibration
+### F2. Feedback animations and vibration — #50
 - **Priority:** must
 - **Complexity:** medium
 - **Description:**
@@ -83,7 +83,7 @@ Make spells as quick to use as features. Every spell card on the character page 
   - [ ] With "reduce motion" on, the movement is replaced by a short colour change.
 - **Depends on:** F1 (for the spell Use button)
 
-### F3. Settings: vibration and animations
+### F3. Settings: vibration and animations — #51
 - **Priority:** should
 - **Complexity:** low
 - **Description:**
@@ -96,7 +96,7 @@ Make spells as quick to use as features. Every spell card on the character page 
   - [ ] Both settings stay after closing and reopening the app.
 - **Depends on:** F2
 
-### F4. Tactics tab with combat tips
+### F4. Tactics tab with combat tips — #49 (engine + Druid/Moon), #52 (martial tips), #53 (caster tips)
 - **Priority:** must
 - **Complexity:** high (writing good tips for 12 classes and 13 subclasses across levels 1–20)
 - **Description:**
@@ -173,6 +173,7 @@ Make spells as quick to use as features. Every spell card on the character page 
 16. Should DM damage from the party table shake and vibrate the player's phone? Answer: **A, yes.**
 17. Tappable card names in tips? Answer: **A**, plus: "if the character doesnt have the card then dont show the suggestion and if there are no cards avaliable write a similar card type"
 18. Build order? Answer: **A, the Use button and animations first, then Tactics.**
+19. User added when creating issues: "i want the issues for the animations to have clips of the animation in the issue report when finish" → #50 and #51 require GIF clips in the report.
 
 ## Suggestions from Claude
 <!-- Claude keeps adding here. Never delete; mark handled items with ✅ or ❌. -->
@@ -180,3 +181,5 @@ Make spells as quick to use as features. Every spell card on the character page 
 - [2026-12-21] 💡 Concentration: when a concentration spell is cast while another is active, show "You'll drop Bless". This helps new players and fits the Use button.
 - [2026-12-21] 💡 Tactics could highlight a tip during the player's own turn in fight mode (#38), e.g. "Your turn: try …".
 - [2026-12-21] 💡 Let the user mark a tip as "not useful" to hide it, stored on the device.
+- [2026-12-21] 💡 (issues) F4 split into the engine + Druid/Moon tips (#49) and two tip-writing batches (#52 martial, #53 casters) so each fits one agent. #48 and #49 can run in parallel, as can #52 and #53.
+- [2026-12-21] 💡 (issues) GIF clips for #50/#51: record Playwright frames and assemble with ffmpeg or a small gif encoder; keep each clip under ~2 MB so it plays inline on GitHub.
