@@ -9,10 +9,12 @@
 //   - the details sheet: the DM's view (DM tools), a player's view of another card (no tools),
 //     the player's own card (link to the character page); Esc and the close button return
 //     focus to the card;
-//   - PR 45: the player's own card is first, on its own row and larger (360/390/landscape, also
-//     at low HP, at 0 HP and with the fight glow), and the player changes their own HP from its
-//     details (Damage / Heal / Temp HP): the change shows on the DM's table at once and on the
-//     character page (saved in the phone's record);
+//   - PR 45: the player's own card is first, on its own row and larger, with Damage / Heal /
+//     Temp HP right on the card (360/390/landscape, also at low HP, at 0 HP with tappable death
+//     saves and with the fight glow; every tap target ≥ 44px, nothing sticks out of the card).
+//     A change on the card shows on the DM's table at once and on the character page (saved in
+//     the phone's record); the details only point to the card; a locked character gets a small
+//     "Unlock on its page" link instead of the controls;
 //   - live: an HP change on the server shows on the open table; a fight (#38's data) makes the
 //     current card glow.
 // Saves compressed PNGs to docs/screenshots/issue-35/. Set CHROME_PATH for another browser.
@@ -237,14 +239,26 @@ try {
         const all = [...document.querySelectorAll('.ptable-card')];
         const own = all[0].getBoundingClientRect();
         const next = all[1].getBoundingClientRect();
-        return { mine: all[0].classList.contains('ptable-card--mine'), ownW: own.width, otherW: next.width, alone: next.top >= own.bottom - 2 };
+        const taps = [...all[0].querySelectorAll('.ptable-card-hp button, .ptable-card-hp input, .ptable-card-hp a, .ptable-card-open')]
+          .filter((el) => !el.classList.contains('ptable-hpctl-undo'))
+          .map((el) => el.getBoundingClientRect());
+        return {
+          mine: all[0].classList.contains('ptable-card--mine'),
+          controls: all[0].querySelector('.ptable-card-hp button, .ptable-card-hp a') !== null,
+          ownW: own.width,
+          otherW: next.width,
+          alone: next.top >= own.bottom - 2,
+          small: taps.filter((t) => t.width < 44 || t.height < 44).length,
+          out: taps.filter((t) => t.left < own.left - 1 || t.right > own.right + 1).length,
+        };
       });
       check(r.mine && r.ownW > r.otherW + 20 && r.alone, `player, ${key}: own card first, alone on its row and larger (${Math.round(r.ownW)} vs ${Math.round(r.otherW)}px)`);
-      if (label === 'bigger' || key !== '390') await tableShot(page, `own-card-${label}-${key}`);
+      check(r.controls && r.small === 0 && r.out === 0, `player, ${key}: HP controls on the own card, all tap targets ≥ 44px and inside the card`);
+      if (label === 'hp' || label === '0hp' || key !== '390') await tableShot(page, `own-card-${label}-${key}`);
     }
     await page.setViewportSize({ width: 390, height: 844 });
   };
-  await ownLook('bigger');
+  await ownLook('hp');
   check((await cards(dm.page).first().getAttribute('class')).includes('ptable-card--mine') === false, 'DM: no own card, no bigger card');
 
   // 0 HP looks different.
@@ -294,54 +308,60 @@ try {
   await viewShot(page, 'details-player-other-390');
   await sheet(page).getByRole('button', { name: 'Close details' }).click();
   const mira = () => page.getByRole('button', { name: /^Mira Thornbloom \(you\)/ });
+  const ownCard = () => page.locator('.ptable-card--mine');
   await mira().click();
   await sheet(page).waitFor();
   check(await sheet(page).getByRole('link', { name: 'Open my character' }).isVisible(), "player: own card's details link to the character page");
+  check((await sheet(page).getByRole('button', { name: 'Damage' }).count()) === 0, 'player: own details have no second set of HP controls');
+  check(await sheet(page).getByText(/Change your HP on your card at the table/).isVisible(), 'player: own details point to the card for HP');
   await sheet(page).getByRole('link', { name: 'Open my character' }).scrollIntoViewIfNeeded();
   await viewShot(page, 'details-player-own-390');
+  await sheet(page).getByRole('button', { name: 'Close details' }).click();
+  await sheet(page).waitFor({ state: 'detached' });
+  await page.waitForTimeout(100);
+  check(await mira().evaluate((el) => el === document.activeElement), 'closing the own details returns focus to the own card');
 
-  // PR 45: the player changes their own HP at the table.
-  const amount = sheet(page).getByLabel('Amount of HP');
+  // PR 45: the player changes their own HP right on their card.
+  const amount = () => ownCard().getByLabel('Amount of HP');
   const hpAct = async (n, name) => {
-    await amount.fill(String(n));
-    await sheet(page).getByRole('button', { name, exact: true }).click();
+    await amount().fill(String(n));
+    await ownCard().getByRole('button', { name, exact: true }).click();
   };
-  await amount.scrollIntoViewIfNeeded();
   await hpAct(5, 'Temp HP');
   await hpAct(25, 'Damage');
-  await sheet(page).getByText('Took 25 damage (5 from temporary HP). 4/31 HP.').waitFor();
-  check(true, 'player: Damage at the table takes temp HP first (24 + 5 temp − 25 → 4)');
+  await ownCard().getByText('Took 25 damage (5 from temporary HP). 4/31 HP.').waitFor();
+  check(true, 'player: Damage on the card takes temp HP first (24 + 5 temp − 25 → 4)');
   await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 4 of 31 HP/ }).waitFor({ timeout: 5000 });
   check(true, "the player's change shows on the DM's table");
-  await page.evaluate(() => document.querySelector('.ptable-hpctl')?.scrollIntoView({ block: 'center' }));
-  await viewShot(page, 'own-hp-damage-player-390');
+  await mira().getByText('4', { exact: true }).waitFor();
+  await tableShot(page, 'own-hp-damage-card-390');
   await tableShot(dm.page, 'own-hp-damage-dm-table-390');
-  await sheet(page).getByRole('button', { name: 'Close details' }).click();
-  await sheet(page).waitFor({ state: 'detached' });
-  check((await mira().getAttribute('class')).includes('ptable-card--low'), 'own card at 4 HP: low look (red, flicker)');
+  check((await ownCard().getAttribute('class')).includes('ptable-card--low'), 'own card at 4 HP: low look (red, flicker)');
   await ownLook('low');
 
-  await mira().click();
-  await sheet(page).waitFor();
   await hpAct(10, 'Damage');
-  await sheet(page).getByText(/Down to 0 HP/).waitFor();
-  await sheet(page).getByRole('button', { name: 'Success 1' }).click();
-  check(true, 'player: Damage to 0 HP → dying, death save pips at the table');
-  await page.evaluate(() => document.querySelector('.ptable-hpctl')?.scrollIntoView({ block: 'center' }));
-  await viewShot(page, 'own-hp-0hp-player-390');
-  await sheet(page).getByRole('button', { name: 'Close details' }).click();
-  await sheet(page).waitFor({ state: 'detached' });
+  await ownCard().getByText(/Down to 0 HP/).waitFor();
+  await ownCard().getByRole('button', { name: 'Success 1' }).click();
+  check(true, 'player: Damage to 0 HP → dying, tappable death save pips on the card');
+  check((await ownCard().locator('.ptable-card-open .ptable-saves').isVisible()) === false, '0 HP: the death saves show once on the own card (the tappable pips)');
+  const btnFilter = await ownCard().getByRole('button', { name: 'Heal', exact: true }).evaluate((el) => getComputedStyle(el.closest('.ptable-card')).filter);
+  check(btnFilter === 'none', `0 HP: the controls are not greyed (${btnFilter})`);
   await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 0 of 31 HP, Dying, death saves 1 successes/ }).waitFor({ timeout: 5000 });
   check(true, "0 HP and the death save show on the DM's table");
   await ownLook('0hp');
 
+  await hpAct(12, 'Heal');
+  await ownCard().getByText('Healed 12. 12/31 HP. Death saves cleared.').waitFor();
+  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 12 of 31 HP/ }).waitFor({ timeout: 5000 });
+  check(true, "player: Heal on the card; the DM's table shows 12 of 31");
+  await ownCard().getByRole('button', { name: 'Undo' }).click();
+  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 0 of 31 HP/ }).waitFor({ timeout: 5000 });
+  await hpAct(12, 'Heal');
+  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 12 of 31 HP/ }).waitFor({ timeout: 5000 });
+  check(true, "Undo on the card goes back (0 HP on the DM's table), then Heal again");
+  await page.waitForTimeout(500); // the phone's record is saved once the server confirms
   await mira().click();
   await sheet(page).waitFor();
-  await hpAct(12, 'Heal');
-  await sheet(page).getByText('Healed 12. 12/31 HP. Death saves cleared.').waitFor();
-  await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 12 of 31 HP/ }).waitFor({ timeout: 5000 });
-  check(true, "player: Heal at the table; the DM's table shows 12 of 31");
-  await page.waitForTimeout(500); // the phone's record is saved once the server confirms
   await sheet(page).getByRole('link', { name: 'Open my character' }).click();
   await page.locator('.hp-current').waitFor({ timeout: 10000 });
   const pageHp = (await page.locator('.hp-current').textContent()).trim();
@@ -352,6 +372,26 @@ try {
   check((await dm.page.getByRole('button', { name: /^Mira Thornbloom, Druid level 5, 12 of 31 HP/ }).count()) === 1, 'opening the character page writes nothing back (still 12 on the DM table)');
   await partyPanel.getByRole('link', { name: 'Party table' }).click();
   await mira().waitFor({ timeout: 10000 });
+
+  // Locked (PIN not entered in this session): a small link instead of the controls.
+  const tableUrl = page.url();
+  await page.evaluate(() => sessionStorage.removeItem('dnd55.unlocked'));
+  await page.reload();
+  await page.goto(tableUrl);
+  const unlock = ownCard().getByRole('link', { name: /^Unlock Mira Thornbloom on its page to change HP/ });
+  await unlock.waitFor({ timeout: 10000 });
+  check((await ownCard().getByRole('button', { name: 'Damage' }).count()) === 0, 'locked: no HP controls on the own card');
+  check((await unlock.getAttribute('href')) === `#/character/${record.id}`, 'locked: the link opens the character page to unlock');
+  const ub = await unlock.boundingBox();
+  check(ub.height >= 44, `locked: the link is a 44px tap target (${Math.round(ub.height)})`);
+  await tableShot(page, 'own-card-locked-390');
+  await mira().click();
+  await sheet(page).waitFor();
+  await sheet(page).getByRole('link', { name: 'Open my character' }).click();
+  await page.getByLabel(/^Enter .*PIN$/).fill(PIN);
+  await partyPanel.getByRole('link', { name: 'Party table' }).click();
+  await ownCard().getByRole('button', { name: 'Damage' }).waitFor({ timeout: 10000 });
+  check(true, 'unlocking on the page brings the controls back on the card');
 
   // Live: an HP change shows on both tables; a fight makes the current card glow.
   await adminPatch(`parties/${partyId}/members/c-tok`, { hp: { current: 5, max: 31, temp: 0 } });

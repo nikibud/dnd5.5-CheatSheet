@@ -184,15 +184,27 @@ describe('PartyTable', () => {
 });
 
 describe('PartyTable: own HP controls (PR 45)', () => {
-  it("renderMine shows in the player's own card details only", () => {
-    const renderMine = vi.fn(() => <p>own controls</p>);
+  it("renderMine puts the controls on the player's own card, outside its details button; the details point there", async () => {
+    const renderMine = vi.fn(() => <button type="button">Damage</button>);
     render(<PartyTable seats={seats(3)} uid="uid-Mira" renderMine={renderMine} />);
-    fireEvent.click(screen.getByRole('button', { name: /^Boris/ }));
-    expect(screen.queryByText('own controls')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Close details' }));
-    fireEvent.click(screen.getByRole('button', { name: /^Mira \(you\)/ }));
-    expect(screen.getByText('own controls')).toBeTruthy();
-    expect(screen.getByText(/Conditions, spell slots and uses change on your character page/)).toBeTruthy();
+    const open = screen.getByRole('button', { name: /^Mira \(you\)/ });
+    const card = open.closest('.ptable-card')!;
+    expect(card.tagName).toBe('DIV');
+    expect(card.classList.contains('ptable-card--mine')).toBe(true);
+    expect(card.classList.contains('ptable-card--controls')).toBe(true);
+    const dmg = within(card as HTMLElement).getByRole('button', { name: 'Damage' });
+    expect(open.contains(dmg)).toBe(false);
     expect(renderMine).toHaveBeenCalledWith(expect.objectContaining({ id: 'c1' }));
+    // other cards stay plain buttons, without controls
+    const boris = screen.getByRole('button', { name: /^Boris/ });
+    expect(boris.classList.contains('ptable-card')).toBe(true);
+    expect(within(boris).queryByRole('button')).toBeNull();
+    // details: no second set of controls, a pointer to the card instead; focus back on the card
+    fireEvent.click(open);
+    const sheet = screen.getByRole('dialog');
+    expect(within(sheet).queryByRole('button', { name: 'Damage' })).toBeNull();
+    expect(within(sheet).getByText(/Change your HP on your card at the table/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close details' }));
+    await waitFor(() => expect(document.activeElement).toBe(open));
   });
 });

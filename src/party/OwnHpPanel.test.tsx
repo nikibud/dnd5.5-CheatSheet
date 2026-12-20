@@ -79,17 +79,19 @@ describe('OwnHpPanel', () => {
 
   it('locked (PIN not entered this session): no controls, unlock on the page', async () => {
     render(<OwnHpPanel seat={seat} partyId="p1" client={client()} />);
-    expect(await screen.findByText(/Unlock Mira Thornbloom with its PIN on its page/)).toBeTruthy();
+    const link = await screen.findByRole('link', { name: 'Unlock Mira Thornbloom on its page to change HP' });
+    expect(link.getAttribute('href')).toBe(`#/character/${rec.id}`);
+    expect(link.textContent).toBe('Unlock on its page to change HP');
     expect(screen.queryByRole('button', { name: 'Damage' })).toBeNull();
   });
 
   it('not on this phone (or no longer linked to this party): no controls', async () => {
     markUnlocked('other');
     render(<OwnHpPanel seat={{ ...seat, id: 'other' }} partyId="p1" client={client()} />);
-    expect(await screen.findByText(/isn.t on this phone/)).toBeTruthy();
+    expect(await screen.findByText(/Not on this phone/)).toBeTruthy();
     cleanup();
     markUnlocked(rec.id);
     render(<OwnHpPanel seat={seat} partyId="p2" client={client()} />);
-    expect(await screen.findByText(/isn.t on this phone/)).toBeTruthy();
+    expect(await screen.findByText(/Not on this phone/)).toBeTruthy();
   });
 });

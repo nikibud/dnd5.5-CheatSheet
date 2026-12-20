@@ -682,45 +682,158 @@
   margin: 0 0 10px;
 }
 
-/* ---- the player's own HP controls in their card's details (user request on PR 45) ----------- */
+/* ---- the player's own HP controls, on their own card (user requests on PR 45) --------------- */
 
-.ptable-own-hp {
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--parchment-dark);
+/* The card is then a box: the summary is a details button, the controls sit below it. */
+.ptable-card--controls {
+  width: min(100%, 320px);
+  cursor: auto;
+  /* typing in a tilted box is awkward: the own card lies straight, still a little fallen at 0 HP */
+  --tilt: 0deg !important;
 }
 
-/* The controls have their own (tappable) death save pips: don't show them twice. */
-.ptable-own-hp:has(.ptable-hpctl-ds) + .ptable-ds-view {
+.ptable-card--controls:hover {
+  box-shadow:
+    inset 0 0 0 3px var(--parchment-light),
+    inset 0 0 0 4px var(--parchment-dark),
+    0 3px 6px rgb(0 0 0 / 0.35);
+}
+
+.ptable-card--controls.ptable-card--turn,
+.ptable-card--controls.ptable-card--turn:hover {
+  box-shadow:
+    inset 0 0 0 3px var(--parchment-light),
+    inset 0 0 0 4px var(--parchment-dark),
+    0 0 0 3px #f6d77a,
+    0 0 16px 4px rgb(246 215 122 / 0.85);
+}
+
+.ptable-card--controls.ptable-card--down {
+  --tilt: -2deg !important;
+  filter: none;
+}
+
+/* Only the summary greys at 0 HP: the buttons stay clear to read and tap. */
+.ptable-card--controls.ptable-card--down .ptable-card-open {
+  filter: grayscale(0.85);
+}
+
+.ptable-card-open {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ptable-card-open:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.ptable-more {
+  align-self: flex-end;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--oxblood);
+  text-decoration: underline;
+}
+
+.ptable-card-hp {
+  padding-top: 6px;
+  border-top: 1px dashed var(--parchment-dark);
+}
+
+/* The controls have their own (tappable) death save pips: don't show them twice on the card. */
+.ptable-card--controls:has(.ptable-hpctl-ds) .ptable-card-open .ptable-saves {
   display: none;
 }
 
-.ptable-hpctl .hp-entry-label {
-  margin-top: 0;
+/* The group keeps its "Change your HP" name for screen readers; the card shows the label only. */
+.ptable-card-hp .ptable-hpctl-h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ptable-card-hp .hp-entry-label {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.ptable-card-hp .hp-entry {
+  grid-template-columns: 56px repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.ptable-card-hp .hp-input,
+.ptable-card-hp .res-btn.hp-act {
+  min-width: 0;
+  min-height: 44px;
+}
+
+.ptable-card-hp .hp-input {
+  font-size: 1.1rem;
+}
+
+.ptable-card-hp .res-btn.hp-act {
+  font-size: 0.85rem;
 }
 
 .ptable-hpctl .link-button {
   display: inline-block;
   min-height: 44px;
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   padding: 0 4px;
+  font-size: 0.85rem;
   font-weight: bold;
 }
 
 /* Inline after the message; the padding still gives a big enough tap area. */
 .ptable-hpctl-undo.link-button {
-  display: inline;
-  margin: 0 0 0 4px;
+  display: inline-block;
+  /* 44px tall tap area that doesn't push the status lines apart */
+  margin: -12px 0 -12px 4px;
   min-height: 0;
   padding: 12px 6px;
 }
 
 .ptable-hpctl-ds {
-  margin-top: 10px;
+  margin-top: 6px;
+}
+
+.ptable-card-hp .ds-heading {
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+}
+
+.ptable-card-hp .ds-row {
+  font-size: 0.85rem;
+}
+
+.ptable-card-hp .ds-pips {
+  gap: 6px;
 }
 
 .ptable-hpctl-status {
-  margin: 6px 0 0;
-  font-size: 0.92rem;
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
 }
 
 .ptable-hpctl-status--none {
@@ -736,8 +849,20 @@
   font-weight: bold;
 }
 
-.ptable-own-locked {
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--parchment);
+.ptable-own-locked,
+.ptable-own-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.ptable-own-note {
+  color: var(--ink-soft);
+}
+
+.ptable-own-locked a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  font-weight: bold;
+  color: var(--oxblood);
 }

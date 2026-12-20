@@ -1,11 +1,12 @@
-// #35 (user request on PR 45): the player changes their own HP from the party table, in their own
-// card's details. Same PIN rule as the character page (F4: "on their character page, unlocked
+// #35 (user requests on PR 45): the player changes their own HP from the party table, right on
+// their own (big) card. Same PIN rule as the character page (F4: "on their character page, unlocked
 // with its PIN"): the controls show only while the character is unlocked in this session (it
-// is, when the player came here with the page's "Party table" button); otherwise a link to unlock
-// it on its page. Writes go through tableWrite.ts (the card online, then the phone's record).
+// is, when the player came here with the page's "Party table" button); otherwise a small link to
+// unlock it on its page. Writes go through tableWrite.ts (the card online, then the phone's record).
 import { useEffect, useState } from 'preact/hooks';
 import { getCharacter } from '../character/store.ts';
 import { isUnlocked } from '../character/lock.ts';
+import { characterHref } from '../character/links';
 import type { PartyClient } from './index';
 import { cleanNumbers } from './model.ts';
 import { memberHealth, type Seat } from './tableModel.ts';
@@ -34,12 +35,15 @@ export function OwnHpPanel({ seat, partyId, client }: { seat: Seat; partyId: str
 
   if (access === 'loading') return null;
   if (access === 'elsewhere') {
-    return <p class="muted">This character isn&rsquo;t on this phone, so its HP can&rsquo;t be changed here.</p>;
+    return <p class="ptable-own-note">Not on this phone: HP can&rsquo;t be changed here.</p>;
   }
   if (access === 'locked') {
     return (
       <p class="ptable-own-locked">
-        <span aria-hidden="true">🔒 </span>Unlock {seat.member.name} with its PIN on its page to change HP here.
+        <span aria-hidden="true">🔒 </span>
+        <a href={characterHref(seat.id)} aria-label={`Unlock ${seat.member.name} on its page to change HP`}>
+          Unlock on its page to change HP
+        </a>
       </p>
     );
   }

@@ -2,8 +2,9 @@
 // HP number + bar, condition icons). Tapping a card opens its details in a sheet (a native
 // <dialog>); closing returns to the table, with focus back on that card. Everyone in the party
 // sees the table; only a DM gets `renderDm` (the DM tools area, #36). A player's own card is dealt
-// first and larger, and its details have Damage / Heal / Temp HP (`renderMine`, user request on
-// PR 45); other numbers change on the character page, which the card links to.
+// first and larger, with Damage / Heal / Temp HP right on it (`renderMine`, user requests on
+// PR 45): then the card is a box holding a details button and the controls (no controls inside a
+// button). Other numbers change on the character page, which the details link to.
 import { Fragment, type ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { conditionInfo, MAX_EXHAUSTION } from '../character/hp';
@@ -38,7 +39,7 @@ export interface PartyTableProps {
   fight?: Fight | null;
   /** The DM's tools inside a card's details. Pass it only to DMs. */
   renderDm?: (seat: Seat) => ComponentChildren;
-  /** The player's own HP controls inside their own card's details (user request on PR 45). */
+  /** The player's own HP controls, on their own card at the table (user request on PR 45). */
   renderMine?: (seat: Seat) => ComponentChildren;
 }
 
@@ -69,6 +70,7 @@ export function PartyTable({ seats, uid, fight = null, renderDm, renderMine }: P
                     index={i}
                     mine={seat.member.ownerUid === uid}
                     turn={turns.get(seat.id) ?? null}
+                    controls={seat.member.ownerUid === uid ? renderMine : undefined}
                     onOpen={() => setOpenId(seat.id)}
                     buttonRef={(el) => (el ? cardRefs.current.set(seat.id, el) : cardRefs.current.delete(seat.id))}
                   />
@@ -83,7 +85,7 @@ export function PartyTable({ seats, uid, fight = null, renderDm, renderMine }: P
           seat={seats.find((s) => s.id === openId) ?? null}
           mine={(seat) => seat.member.ownerUid === uid}
           renderDm={renderDm}
-          renderMine={renderMine}
+          hpOnCard={!!renderMine}
           onClose={close}
         />
       )}
@@ -103,6 +105,7 @@ function SummaryCard({
   index,
   mine,
   turn,
+  controls,
   onOpen,
   buttonRef,
 }: {
@@ -110,6 +113,8 @@ function SummaryCard({
   index: number;
   mine: boolean;
   turn: TurnInfo | null;
+  /** HP controls shown on the card itself (the player's own card only). */
+  controls?: (seat: Seat) => ComponentChildren;
   onOpen: () => void;
   buttonRef: (el: HTMLButtonElement | null) => void;
 }) {
@@ -126,20 +131,14 @@ function SummaryCard({
     look.low && 'ptable-card--low',
     turn?.current && 'ptable-card--turn',
     mine && 'ptable-card--mine',
+    controls && 'ptable-card--controls',
   ]
     .filter(Boolean)
     .join(' ');
-  return (
-    <button
-      type="button"
-      class={cls}
-      ref={buttonRef}
-      style={{ '--tilt': `${tiltFor(index)}deg`, '--seat': index }}
-      aria-label={cardLabel(member, { mine, turn })}
-      aria-haspopup="dialog"
-      data-seat={seat.id}
-      onClick={onOpen}
-    >
+  const style = { '--tilt': `${tiltFor(index)}deg`, '--seat': index };
+  const label = cardLabel(member, { mine, turn });
+  const summary = (
+    <>
       {turn && <span class="ptable-turn-no">{turn.position}</span>}
       <span class="ptable-card-top">
         <span class="ptable-class">
@@ -186,7 +185,26 @@ function SummaryCard({
           )}
         </span>
       )}
-    </button>
+    </>
+  );
+  if (!controls) {
+    return (
+      <button type="button" class={cls} ref={buttonRef} style={style} aria-label={label} aria-haspopup="dialog" data-seat={seat.id} onClick={onOpen}>
+        {summary}
+      </button>
+    );
+  }
+  // The own card with HP controls: a box with the summary as a details button, then the controls.
+  return (
+    <div class={cls} style={style} data-seat={seat.id}>
+      <button type="button" class="ptable-card-open" ref={buttonRef} aria-label={label} aria-haspopup="dialog" onClick={onOpen}>
+        {summary}
+        <span class="ptable-more" aria-hidden="true">
+          Details ›
+        </span>
+      </button>
+      <div class="ptable-card-hp">{controls(seat)}</div>
+    </div>
   );
 }
 
@@ -212,13 +230,14 @@ function DetailsSheet({
   seat,
   mine,
   renderDm,
-  renderMine,
+  hpOnCard,
   onClose,
 }: {
   seat: Seat | null;
   mine: (s: Seat) => boolean;
   renderDm?: (seat: Seat) => ComponentChildren;
-  renderMine?: (seat: Seat) => ComponentChildren;
+  /** The player's own card has HP controls on it, so the details only point there. */
+  hpOnCard: boolean;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -306,7 +325,6 @@ function DetailsSheet({
             )}
           </dl>
         </section>
-        {isMine && seat && renderMine && <div class="ptable-own-hp">{renderMine(seat)}</div>}
         {(look.down || h.deathSaves.successes > 0 || h.deathSaves.failures > 0) && (
           <section class="ptable-ds-view" aria-labelledby="ptable-ds-h">
             <h3 id="ptable-ds-h">Death saves</h3>
@@ -372,8 +390,9 @@ function DetailsSheet({
         {isMine && (
           <section class="ptable-own" aria-label="Your character">
             <p>
-              {renderMine ? 'Conditions, spell slots and uses' : 'Your HP, conditions, slots and uses'} change on your character page; the
-              table updates live.
+              {hpOnCard
+                ? 'Change your HP on your card at the table. Conditions, spell slots and uses change on your character page; the table updates live.'
+                : 'Your HP, conditions, slots and uses change on your character page; the table updates live.'}
             </p>
             <a class="btn btn-secondary" href={characterHref(shown.id)}>
               Open my character
