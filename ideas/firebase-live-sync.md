@@ -5,7 +5,7 @@
 > Last updated: 2026-12-20
 
 ## Summary
-Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firestore) so a party plays at one shared, live "table". The DM creates a party with a join code. Players join with a character, and its changing numbers (HP, conditions, spell slots, uses) sync live. Everyone sees the party as cards laid out on a table. The DM can change anyone's numbers, and players can only view the others.
+Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firestore) so a party plays at one shared, live "table". The DM creates a party with a join code. Players join with a character, and its changing numbers (HP, conditions, spell slots, uses) sync live. Everyone sees the party as cards laid out on a table. The DM can change anyone's numbers, and players can only view the others. In a fight, the DM sets the turn order and everyone sees whose turn it is.
 
 ## Goals
 - The DM sees every player's HP, conditions, slots and uses live, within about a second of a change.
@@ -20,7 +20,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 - Using the same character on two devices at once (user: 4B).
 - Accounts or Google sign-in. Nobody signs in; the join code is enough.
 - Locking a party's join code (user: 5B, the code always works).
-- Chat, dice rolling, maps, initiative order.
+- Chat, dice rolling, maps, monster stat blocks.
 
 ## Users & flows
 ### Flow: DM creates a party
@@ -140,6 +140,21 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] Outside a party, no banner is shown.
 - **Depends on:** F5
 
+### F9. Fight mode and turn order
+- **Priority:** must
+- **Complexity:** medium
+- **Description:** On the party table the DM has a **Start fight** button. It opens a list of everyone at the table plus a **DM** spot (for monsters and NPCs). The DM types a number for each to set the order of play: 1 goes first, then 2, and so on. When the fight starts, every phone in the party shows the turn order, and the card whose turn it is gets a small highlight (a glow) on the table. The DM taps **Next turn** to move on; after the last one it goes back to 1 and the round number goes up. The DM's spot appears as its own card on the table during a fight. **End fight** clears the order and highlight for everyone.
+- **Acceptance criteria:**
+  - [ ] Only the DM sees Start fight, Next turn and End fight (and the rules refuse these writes from players).
+  - [ ] The DM can't start until every participant, the DM spot included, has a number; two with the same number show an error.
+  - [ ] During a fight, every phone shows the order (1, 2, 3…) and the round, and the current card is highlighted within 2 seconds of Next turn.
+  - [ ] The highlight is not colour-only: the current card also says "Your turn" / "<name>'s turn" for screen readers.
+  - [ ] A player on their own character page also sees when it is their turn.
+  - [ ] After the last one, Next turn goes back to 1 and the round goes up by 1.
+  - [ ] End fight removes the order and highlight from every phone.
+  - [ ] A player who joins or is removed mid-fight: removed players drop out of the order; new players are added at the end until the DM changes it.
+- **Depends on:** F6, F7
+
 ## UI / UX
 - Home gets a **Parties** entry (DM: create / list / "I'm the DM"). The character page gets Join party / Party table / Leave party.
 - Party table: table surface background, small cards like playing cards dealt around it, the app's existing parchment card style and stylized edges. HP as a number plus a coloured bar; conditions as small icons (with text labels for screen readers).
@@ -152,6 +167,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - `parties/{partyId}`: name, joinCode, dmUids[], createdAt.
   - DM code kept so only DMs can read it (e.g. a private subdocument); exact rule design in a design note for F3.
   - `joinCodes/{code}` → partyId (single-document `get` only, no listing).
+  - `parties/{partyId}` also holds the fight: active, round, order [{id: characterId | "dm", position}], currentIndex.
   - `parties/{partyId}/members/{characterId}`: ownerUid, name, speciesId, classId, subclassId, level, hp {current, max, temp}, deathSaves {successes, failures}, conditions[], exhaustion, slotsSpent, resourcesSpent, updatedAt, updatedBy.
 - Local record: new HP/conditions fields (F1) and the party link (partyId, joined at).
 - Nothing personal is stored: anonymous users, character names only. The PIN never leaves the phone.
@@ -179,6 +195,8 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 ## Open questions
 - Card art for the table: reuse the card-type medallions, or a class icon per character?
 - Max members per party (proposed 8, to fit the table layout).
+- Fight: should the current player also be able to tap "End my turn", or only the DM moves turns? (Spec says only the DM for now.)
+- Fight: should the numbers be initiative rolls (highest goes first) instead of positions 1, 2, 3? (Spec uses positions, as asked.)
 
 ## Q&A log
 1. What should update live? → "1D" (DM sees everyone live, own devices, DM changes characters — all of the above).
@@ -200,12 +218,13 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 17. Same character on a second device → "4B" (not needed).
 18. Anything I didn't ask? → "once there is a party connected i want the player to be able to see the table icons like the dm but cant change things only view the other party members".
 19. "i just want to make sure that players are still able to change their hp and spell usage" → yes: players change their own numbers from their character page (added to F5); only other members are read-only.
+20. "add a button for the dm to start fight and be able to choose by numbers the order of playing , so that every one can see who turn it is by the one it his turn a small highlight to indicate his turn , the dm also gets a spot in the turn rotation" → F9.
 
 ## Suggestions from Claude
 <!-- Claude keeps adding here. Never delete; mark handled items with ✅ or ❌. -->
 - [2026-12-20] 💡 Build F1 (HP and conditions) first: it's useful without Firebase and is what the table shows.
 - [2026-12-20] 💡 Load the Firebase SDK lazily (dynamic import) so the offline-first app stays small for people who never join a party.
 - [2026-12-20] 💡 Write the Firestore rules test-first against the emulator; they are the only thing stopping a joiner from editing others.
-- [2026-12-20] 💡 Later: an initiative tracker on the table (DM sets turn order, the current card glows) fits the card-table look.
+- [2026-12-20] 💡 ✅ Initiative / turn order on the table: user asked for it, now F9.
 - [2026-12-20] 💡 Later: a short "last change" line in the details ("DM: −7 HP, 2 min ago") helps players see what the DM did.
 - [2026-12-20] 💡 Show a small "DM" crown on the table for the DM device, and the party name + join code at the top for easy sharing.
