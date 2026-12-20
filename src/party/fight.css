@@ -1,0 +1,234 @@
+/* #38 (F9) Fight mode: the bar above the party table, the order dialog, and the turn notice on
+   the character page. Phone first: fits 360 px with no sideways scroll, every button ≥ 44 px. */
+
+.fight-bar {
+  margin: 0 0 12px;
+}
+
+.fight-bar:not(.fight-bar--idle) {
+  padding: 10px 12px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--parchment-light);
+  box-shadow: 0 2px 6px rgb(43 29 18 / 0.2);
+}
+
+.fight-bar--mine {
+  border-color: #d9a520;
+  box-shadow:
+    0 0 0 2px #f6d77a,
+    0 0 14px 3px rgb(246 215 122 / 0.7);
+}
+
+.fight-start {
+  width: 100%;
+  min-height: 48px;
+}
+
+.fight-note {
+  margin: 6px 0 0;
+}
+
+.fight-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fight-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--oxblood);
+}
+
+.fight-round {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: bold;
+  color: var(--ink);
+  background: var(--gold-light);
+}
+
+.fight-now {
+  margin: 6px 0 8px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--oxblood);
+}
+
+.fight-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.fight-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 9px 3px 3px;
+  border: 1px solid var(--parchment-dark);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background: var(--parchment);
+}
+
+.fight-entry-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fight-entry-no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  background: var(--gold-light);
+}
+
+/* Not colour-only: the current one is bold, outlined, and has aria-current + the words above. */
+.fight-entry--now {
+  font-weight: bold;
+  border: 2px solid #d9a520;
+  background: #fff3cf;
+}
+
+.fight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fight-actions .btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+
+.fight-confirm {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--parchment-dark);
+}
+
+.fight-confirm p {
+  margin: 0 0 8px;
+}
+
+/* ---- order dialog (a .ptable-sheet) -------------------------------------------------------- */
+
+.fight-dialog form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fight-dialog-help {
+  margin: 8px 0;
+}
+
+.fight-dialog-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fight-dialog-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--parchment-dark);
+}
+
+.fight-dialog-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.fight-dialog-name small {
+  font-weight: normal;
+}
+
+.fight-dialog-input {
+  box-sizing: border-box;
+  flex: none;
+  width: 64px;
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+}
+
+.fight-dialog-input:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+}
+
+.fight-dialog-input[aria-invalid='true'] {
+  border: 2px solid #a11;
+  background: #fde8e8;
+}
+
+.fight-dialog-problem {
+  margin: 10px 0;
+}
+
+/* ---- the character page (TurnNotice) ------------------------------------------------------- */
+
+.fight-notice {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: var(--parchment-light);
+}
+
+.fight-notice--mine {
+  border-color: #d9a520;
+  background: #fff3cf;
+  box-shadow:
+    0 0 0 2px #f6d77a,
+    0 0 12px 2px rgb(246 215 122 / 0.7);
+}
+
+.fight-notice p {
+  margin: 0 0 4px;
+}
+
+.fight-notice-now {
+  font-weight: bold;
+  color: var(--oxblood);
+}
+
+.fight-notice--mine .fight-notice-now {
+  font-size: 1.15rem;
+}
+
+.fight-notice .fight-end-turn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+}

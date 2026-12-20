@@ -20,6 +20,8 @@ import { partyHref } from './links';
 import { memberFromRecord } from './fromRecord';
 import { useNumbersSync } from './useNumbersSync';
 import { SignalBanner } from './SignalBanner';
+import { TurnNotice } from './TurnNotice';
+import type { Fight } from './model';
 import './partyJoin.css';
 
 /** Same wait as the Parties screen (PartiesScreen's SERVER_TIMEOUT_MS; not imported, so that screen stays out of this chunk). */
@@ -58,6 +60,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
   linkRef.current = link;
   const sync = useNumbersSync(record, onChange);
   const [unsynced, setUnsynced] = useState(false); // #37: this card's pending writes / not yet confirmed
+  const [fight, setFight] = useState<Fight | null>(null); // #38: the party's fight, from the party listener below
 
   const saveLink = async (next: PartyLink | null) => {
     onChange((r) => {
@@ -122,6 +125,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
               partyId!,
               ({ value, fromCache }) => {
                 const current = linkRef.current;
+                setFight(value?.fight ?? null);
                 if (value === null && !fromCache) void gone();
                 else if (value && current && value.name !== current.name) void saveLink({ ...current, name: value.name }).catch(() => undefined);
               },
@@ -137,6 +141,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
     return () => {
       alive = false;
       setUnsynced(false);
+      setFight(null);
       window.removeEventListener('online', retry);
       stop();
     };
@@ -223,6 +228,15 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
       {link ? (
         <>
           <SignalBanner unsynced={unsynced} />
+          <TurnNotice
+            fight={fight}
+            characterId={record.id}
+            onEndTurn={(seen) =>
+              void loadParty()
+                .then(({ db, api }) => api.nextTurn(db, link.partyId, seen))
+                .catch(() => undefined) // the turn had already moved on: nothing to say
+            }
+          />
           <p class="party-join-name">
             <span class="muted">In party</span> <strong>{link.name}</strong>
           </p>

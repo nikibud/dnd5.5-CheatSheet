@@ -208,3 +208,19 @@ describe('PartyTable: own HP controls (PR 45)', () => {
     await waitFor(() => expect(document.activeElement).toBe(open));
   });
 });
+
+describe('PartyTable in a fight: the DM spot (#38)', () => {
+  it('is a card of its own with its number, and glows on the DM’s turn', () => {
+    const fight = { round: 2, order: [{ id: 'c0', position: 1 }, { id: 'dm', position: 2 }], currentIndex: 1, turn: 3 };
+    render(<PartyTable seats={seats(1)} uid="me" fight={fight} />);
+    const dm = screen.getByRole('group', { name: /^DM, monsters and NPCs/ });
+    expect(dm.getAttribute('aria-label')).toBe('DM, monsters and NPCs, DM’s turn, number 2 in the turn order');
+    expect(dm.className).toContain('ptable-card--turn');
+    expect(dm.querySelector('.ptable-turn-no')?.textContent).toBe('2');
+    expect(screen.getByRole('button', { name: /^Boris/ }).className).not.toContain('ptable-card--turn');
+  });
+  it('no DM card outside a fight', () => {
+    render(<PartyTable seats={seats(1)} uid="me" fight={null} />);
+    expect(screen.queryByRole('group', { name: /^DM/ })).toBeNull();
+  });
+});

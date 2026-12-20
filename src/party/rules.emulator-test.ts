@@ -815,6 +815,38 @@ describe('F9 fight and turn order', () => {
     await assertFails(set({ ...f0, turn: 5 }));
     await assertSucceeds(set({ ...f0, turn: 1 }));
   });
+  it('DM and player tapping at the very same moment: exactly one move; a refused one is permission-denied', async () => {
+    const { partyId, fight: f0 } = await fight();
+    const results = await Promise.allSettled([api.nextTurn(as('dm'), partyId, f0), api.nextTurn(as('p2'), partyId, f0)]);
+    expect(await fightOf(partyId)).toMatchObject({ currentIndex: 1, turn: 1, round: 1 });
+    for (const r of results) if (r.status === 'rejected') expect((r.reason as { code?: string }).code).toBe('permission-denied');
+    // a refused stale write from a player always reads as permission-denied (the UI ignores it quietly)
+    const stale = await api.nextTurn(as('p2'), partyId, f0).then(() => null, (e: { code?: string }) => e.code);
+    expect(stale === null || stale === 'permission-denied').toBe(true);
+    expect(await fightOf(partyId)).toMatchObject({ currentIndex: 1, turn: 1 });
+  });
+  it("players can't start, reorder, add themselves to the order or end a fight", async () => {
+    const { partyId, fight: f0 } = await fight();
+    // (writing back exactly what is there changes nothing, so use a different order)
+    await assertFails(api.startFight(as('p1'), partyId, entries.map((e) => ({ ...e, position: 4 - e.position }))));
+    await assertFails(api.syncRoster(as('p1'), partyId, f0, ['c1', 'c2', 'c9']));
+    await assertFails(api.reorder(as('p2'), partyId, f0, entries.map((e) => ({ ...e, position: 4 - e.position }))));
+    await assertFails(api.endFight(as('p2'), partyId)); // even on their own turn
+    expect(await fightOf(partyId)).toEqual(f0);
+  });
+  it('the DM’s phone keeps the order in step: a removed player drops out, a joiner goes last', async () => {
+    const { partyId, fight: f0 } = await fight(); // c2, dm, c1
+    await api.removeMember(as('dm'), partyId, 'c2', 'p2'); // it was c2's turn
+    await assertSucceeds(api.syncRoster(as('dm'), partyId, f0, ['c1']));
+    const f1 = (await fightOf(partyId))!;
+    expect(f1.order).toEqual([{ id: 'dm', position: 1 }, { id: 'c1', position: 2 }]);
+    expect(f1).toMatchObject({ currentIndex: 0, round: 1, turn: 1 });
+    // a second DM phone doing the same from the same fight changes nothing more
+    await api.syncRoster(as('dm'), partyId, f0, ['c1']).catch(() => undefined);
+    expect(await fightOf(partyId)).toEqual(f1);
+    await assertSucceeds(api.syncRoster(as('dm'), partyId, f1, ['c1', 'c3']));
+    expect((await fightOf(partyId))!.order.map((e) => e.id)).toEqual(['dm', 'c1', 'c3']);
+  });
   it('a removed player drops out of the order (DM reorders)', async () => {
     const { partyId, fight: f0 } = await fight();
     await api.removeMember(as('dm'), partyId, 'c1', 'p1');
