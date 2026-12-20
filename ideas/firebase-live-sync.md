@@ -1,6 +1,6 @@
 # Live party table (Firebase)
 
-> Status: drilled
+> Status: issues-created
 > Repo: nikibud/dnd5.5-CheatSheet
 > Last updated: 2026-12-20
 
@@ -49,7 +49,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 
 ## Features
 
-### F1. HP and conditions on the character
+### F1. HP and conditions on the character — #30
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** The app doesn't track HP today. Add, on the character page: current HP, max HP, temporary HP, death saves (3 successes / 3 failures), conditions from the 2024 rules (Blinded, Charmed, Deafened, Exhaustion with level 1–6, Frightened, Grappled, Incapacitated, Invisible, Paralyzed, Petrified, Poisoned, Prone, Restrained, Stunned, Unconscious). Works offline and without a party, stored in the character record (schema migration) and included in export/import.
@@ -61,7 +61,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] Old characters open without errors (migration) and export/import keeps the new fields.
 - **Depends on:** —
 
-### F2. Firebase connection
+### F2. Firebase connection — #31
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Add the Firebase web SDK (modular, tree-shaken) with Cloud Firestore and Anonymous Authentication, using the user's existing Firebase project. The `firebaseConfig` comes from build-time variables (`VITE_FIREBASE_*`, set as GitHub Actions variables for the Pages build). Firestore uses its persistent local cache (IndexedDB) so changes survive no signal and app restarts. Firestore security rules live in the repo (`firestore.rules`) with tests run against the Firebase emulator. Without config, all party features are hidden.
@@ -72,7 +72,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] README explains how to put the project's config in the GitHub Actions variables and deploy the rules.
 - **Depends on:** —
 
-### F3. Parties: create, list, DM code
+### F3. Parties: create, list, DM code — #32
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** A DM creates any number of parties. Each party has a name, a 6-letter join code (no look-alike letters such as O/0, I/1) and a separate DM code. Typing the DM code on another device adds it as a DM of that party. The join code always works (no lock).
@@ -84,7 +84,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] The DM can delete a party, which deletes all its members' online numbers.
 - **Depends on:** F2
 
-### F4. Join and leave a party with a character
+### F4. Join and leave a party with a character — #33
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** From an unlocked character page, the player joins with the join code. The character's public summary (name, species, class, subclass, level) and live numbers are written to the party. A character is in at most one party. Leaving, or the DM removing the player, deletes that character's online data.
@@ -96,7 +96,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] A player can only write their own character's data (rules test).
 - **Depends on:** F2, F3
 
-### F5. Live sync of the numbers
+### F5. Live sync of the numbers — #34
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Synced fields: current/max/temp HP, death saves, conditions and Exhaustion level, spell slots spent, and every resource's spent uses (Wild Shape, Focus Points, Adrenaline Rush…). A change on the player's phone is written to the party; a change from the DM is applied to the player's local record. If both change the same field, the latest write wins. The PIN, features, spells and inventory never go online.
@@ -108,7 +108,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] Changes made with no signal sync after the connection returns, even if the app was closed in between.
 - **Depends on:** F1, F4
 
-### F6. Party table view
+### F6. Party table view — #35
 - **Priority:** must
 - **Complexity:** high
 - **Description:** A screen that looks like a card game on a table: a table surface (wood or felt) with one small card per character, laid out like cards dealt around a table. Each summary card shows only the character's name, HP (number and bar) and condition icons. Tapping a card opens its full details: HP, temp HP, death saves, conditions, spell slots and resource uses, plus class/level. Everyone in the party sees the table. Only the DM can change numbers on it; players see the others read-only, and change their own numbers from their character page.
@@ -120,7 +120,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] The table fits 2–8 cards on a 360 px wide phone with no sideways scroll, and works in landscape.
 - **Depends on:** F4, F5
 
-### F7. DM controls
+### F7. DM controls — #36
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** In a card's details, the DM can deal damage, heal, set temp HP, add/remove conditions, change Exhaustion, and adjust slots and uses. The DM can remove a member from the party.
@@ -130,7 +130,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] Every DM change is visible on the player's phone (F5).
 - **Depends on:** F6
 
-### F8. "Signal lost" notice
+### F8. "Signal lost" notice — #37
 - **Priority:** should
 - **Complexity:** low
 - **Description:** While in a party, a small banner shows when the device is offline or has changes not yet synced: "No signal · changes will sync". It disappears once online and all changes are synced. Party features never block on the connection.
@@ -140,7 +140,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
   - [ ] Outside a party, no banner is shown.
 - **Depends on:** F5
 
-### F9. Fight mode and turn order
+### F9. Fight mode and turn order — #38
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** On the party table the DM has a **Start fight** button. It opens a list of everyone at the table plus a **DM** spot (for monsters and NPCs). The DM types a number for each to set the order of play: 1 goes first, then 2, and so on. When the fight starts, every phone in the party shows the turn order, and the card whose turn it is gets a small highlight (a glow) on the table. The DM taps **Next turn** to move on, and the player whose turn it is can tap **End my turn** on their phone (only on their own turn); after the last one it goes back to 1 and the round number goes up. The DM's spot appears as its own card on the table during a fight. **End fight** clears the order and highlight for everyone.
@@ -229,3 +229,5 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 - [2026-12-20] 💡 ✅ Initiative / turn order on the table: user asked for it, now F9.
 - [2026-12-20] 💡 Later: a short "last change" line in the details ("DM: −7 HP, 2 min ago") helps players see what the DM did.
 - [2026-12-20] 💡 Show a small "DM" crown on the table for the DM device, and the party name + join code at the top for easy sharing.
+- [2026-12-20] 💡 Issues created (#30–#38). #30 (HP) and #31 (Firebase) have no blockers and can run in parallel. #31 is the riskiest: it needs the user's firebaseConfig and the rules deployed to their project, so it will need the user once.
+- [2026-12-20] 💡 Defaults used for the open questions: class icon on each table card, max 8 characters per party.
