@@ -5,3 +5,6 @@ dev-dist
 .DS_Store
 test-results
 .cache
+firestore-debug.log
+firebase-debug.log
+ui-debug.log

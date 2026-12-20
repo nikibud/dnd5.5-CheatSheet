@@ -1,0 +1,8 @@
+/* Party play (src/party). Own file so it never conflicts with character.css. */
+.party-connection .btn {
+  margin-top: 0.25rem;
+}
+.party-connection [role='status'],
+.party-connection [role='alert'] {
+  margin-top: 0.75rem;
+}

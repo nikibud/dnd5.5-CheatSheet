@@ -109,6 +109,62 @@ GitHub Actions**.
 The app is built for the project-page path `/dnd5.5-CheatSheet/`. For a custom domain or a
 `<user>.github.io` repo, build with `BASE_PATH=/ npm run build`.
 
+## Party play (Firebase)
+
+Party play (a live, shared party table — [spec](ideas/firebase-live-sync.md)) uses the Firebase
+project **`dnd-cheetsheet`**: Cloud Firestore for the data and Anonymous sign-in (nobody makes an
+account). Code: [`src/party/`](src/party/). Security rules: [`firestore.rules`](firestore.rules).
+
+- **Config.** The project's web config is committed in
+  [`src/party/config.ts`](src/party/config.ts). It is public by design (it only names the
+  project); the security rules protect the data. `measurementId` is left out: no analytics.
+  To use another project, set these at build time (e.g. as GitHub Actions *variables* used in the
+  build step): `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`,
+  `VITE_FIREBASE_APP_ID` (optional `VITE_FIREBASE_STORAGE_BUCKET`,
+  `VITE_FIREBASE_MESSAGING_SENDER_ID`).
+- **Off switch.** Build with `VITE_PARTY=off` (or with no config): no party feature is shown, the
+  Firebase SDK is never loaded, and the app is exactly as before.
+- **Nothing connects on app start.** The SDK is a separate chunk loaded with `import()` the first
+  time a party feature is used; the device signs in anonymously then, and stays signed in.
+  Firestore keeps its cache in IndexedDB, so changes made with no signal sync later.
+- **Check the setup:** Settings (the *DM master PIN* link on Home) › **Party play (online)** ›
+  **Test connection**. It says what is missing (anonymous sign-in off, rules not published,
+  no database…).
+
+### Publish the security rules (one time, and after every change to `firestore.rules`)
+
+Works from a phone browser too:
+
+1. Open [the rules file](https://github.com/nikibud/dnd5.5-CheatSheet/blob/main/firestore.rules),
+   tap **Raw**, then select all the text and **Copy**.
+2. Open [console.firebase.google.com](https://console.firebase.google.com) › project
+   **dnd-cheetsheet**.
+3. Menu (☰) › **Build** › **Firestore Database** › tab **Rules**.
+4. Select everything in the editor, delete it, **paste** the copied rules.
+5. Tap **Publish**. (It takes about a minute to apply.)
+6. In the app: Settings › Party play › **Test connection** → "✓ Connected".
+
+Also needed once (already done for `dnd-cheetsheet`): **Authentication › Sign-in method ›
+Anonymous › Enable** (automatic clean-up of anonymous accounts off), and a Firestore database
+(Standard edition).
+
+Recommended: Google Cloud console › APIs & Services › Credentials › the "Browser key" › restrict
+it to the website `https://nikibud.github.io/*` (plus `http://localhost:*` for development).
+
+### Rules tests
+
+`npm run test:rules` starts the Firestore emulator (firebase-tools, needs Java 21+, no login: it
+uses the demo project `demo-dnd55`) and runs
+[`src/party/rules.emulator-test.ts`](src/party/rules.emulator-test.ts): every rule for parties,
+DM code, join/leave, live numbers, DM changes and the fight's turn order. CI runs it in the
+`rules` job. `npm test` does not need the emulator.
+
+To try the app against local emulators: `npm run emulators`, then in another terminal
+`VITE_FIREBASE_EMULATOR=127.0.0.1:8080 VITE_FIREBASE_PROJECT_ID=demo-dnd55
+VITE_FIREBASE_API_KEY=demo VITE_FIREBASE_AUTH_DOMAIN=demo-dnd55.firebaseapp.com
+VITE_FIREBASE_APP_ID=1:1:web:1 npm run dev`. Screenshots and checks:
+`npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party.mjs"`.
+
 ## Tech
 
 - [Vite](https://vite.dev/) + [Preact](https://preactjs.com/) + TypeScript — small (≈9 kB gzip JS)
@@ -117,7 +173,8 @@ The app is built for the project-page path `/dnd5.5-CheatSheet/`. For a custom d
   service worker that precaches the whole build.
 - Hash routes (`#/library`, `#/about`) so every screen works on GitHub Pages and offline without
   server rewrites.
-- No web fonts or runtime network calls.
+- No web fonts or runtime network calls, except party play (Firebase), which connects only when
+  a party feature is used.
 
 ## Licence & credits
 
