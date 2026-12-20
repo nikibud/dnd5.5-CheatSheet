@@ -2,7 +2,8 @@
 // Usage: npm run build && node scripts/screenshots-spell-use.mjs
 //   - stores the level 5 Druid and a level 5 Warlock, opens each with its PIN, Spells tab
 //   - Druid: Use on Entangle (level 1 slot, toast with Undo), the "Higher" upcast row, Undo,
-//     every slot spent (grey, not tappable, Long Rest text), cantrip Cast
+//     level 1 used up (Use takes level 2, Higher stays: PR 54 review), every slot spent (grey,
+//     not tappable, Long Rest text), cantrip Cast
 //   - Warlock: Use on Hex spends a Pact slot
 //   - 44px tap targets, no sideways scroll at 360px; screenshots at 390px and 360px
 //   - saves compressed PNGs to docs/screenshots/issue-48/
@@ -164,9 +165,29 @@ try {
   await sizes(dc.locator('.card-use .res-btn'), 'Cast');
   await shot(page, dc, 'cantrip-cast');
 
-  // Every slot spent → grey
-  for (const [lvl, n] of [[1, 4], [2, 2], [3, 2]]) for (let i = 0; i < n; i++) await slots.getByRole('button', { name: new RegExp(`^Use a level ${lvl} slot`) }).click();
+  // Level 1 used up, higher slots free → Use takes level 2 and Higher stays (PR 54 review)
+  const spend = async (lvl, n) => {
+    for (let i = 0; i < n; i++) await slots.getByRole('button', { name: new RegExp(`^Use a level ${lvl} slot`) }).click();
+  };
+  await spend(1, 4);
   await page.locator('.use-toast-close').click();
+  check((await use.textContent()) === 'Use (Lv 2 · 2 left)', `level 1 used up: Use takes level 2 ("${await use.textContent()}")`);
+  check(await more.isVisible(), 'level 1 used up: Higher stays available');
+  await more.click();
+  const up = await ent.locator('.card-use-levels .res-btn').allTextContents();
+  check(JSON.stringify(up) === JSON.stringify(['Lv 2 (2)', 'Lv 3 (2)']), `level 1 used up: upcast row lists Lv 2 and Lv 3 (${up.join(', ')})`);
+  check((await ent.getByText(/No slots left/).count()) === 0, 'level 1 used up: no "No slots left" text');
+  await shot(page, ent, 'no-lv1-higher-open');
+  await more.click();
+  // Only level 3 left: Higher still offers it.
+  await spend(2, 2);
+  await page.locator('.use-toast-close').click();
+  check(await more.isVisible(), 'only level 3 left: Higher still shows');
+
+  // Every slot spent → grey
+  await spend(3, 2);
+  await page.locator('.use-toast-close').click();
+  check(!(await more.isVisible()), 'no free slot at any level: Higher is gone');
   check(await use.isDisabled(), 'no free slot: Use is disabled (not tappable)');
   const bg = await use.evaluate((el) => getComputedStyle(el).backgroundColor);
   check(bg === 'rgb(217, 212, 203)', `no free slot: Use is grey (${bg})`);

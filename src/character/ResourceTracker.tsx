@@ -208,7 +208,8 @@ const slotShort = (s: SlotChoice) => (s.pool.kind === 'pact' ? 'Pact' : `Lv ${s.
 
 /**
  * Spell card buttons (#48): one Use that spends the lowest free slot at or above the spell's level,
- * and a "Higher" disclosure that shows a row of the other free levels (upcast). A disclosure
+ * and a "Higher" disclosure that shows a row of the free levels (upcast); it stays while any slot
+ * above the spell's level is free, also when the spell's own level is used up. A disclosure
  * (button + aria-expanded + a row of ordinary buttons) rather than an ARIA menu or a <select>:
  * ordinary buttons need no roving focus, every level is a 48px target, the row wraps inside a
  * 360px card, and nothing is spent by moving through a list (a <select> that acts on change can
@@ -239,7 +240,7 @@ function SpellButtons({ card, tracker, use, onUsed }: { card: Card; tracker: Tra
     if (tracker.cast(s.pool.key, castMessage(card.name, s))) announceUse(el, { card, kind: 'spell', poolKey: s.pool.key, slotLevel: s.level }, onUsed);
   };
   const auto = use.auto;
-  const canPick = use.free.length > 1;
+  const canPick = use.upcast;
   const shown = open && canPick;
   const close = () => {
     setOpen(false);

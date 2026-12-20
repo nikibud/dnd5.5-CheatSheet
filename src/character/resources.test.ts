@@ -180,7 +180,7 @@ describe('spellUse (#48)', () => {
   it('Use spends the lowest free slot at or above the spell level', () => {
     const d = druid5(data);
     const u = spellUse(card('spell-entangle'), pools(d))!;
-    expect(u).toMatchObject({ cantrip: false, pact: false, ritual: false });
+    expect(u).toMatchObject({ cantrip: false, upcast: true, pact: false, ritual: false });
     expect(u.auto?.pool.key).toBe('slots:1');
     expect(free(u)).toEqual([1, 2, 3]);
     expect(castMessage('Entangle', u.auto!)).toBe('Cast Entangle · level 1 slot · 3 left');
@@ -191,7 +191,19 @@ describe('spellUse (#48)', () => {
     const u = spellUse(card('spell-entangle'), pools(d, { 'slots:1': { spent: 4 }, 'slots:2': { spent: 3 } }))!;
     expect(u.auto?.pool.key).toBe('slots:3');
     expect(free(u)).toEqual([3]);
+    // PR 54 review: the higher option stays when the spell's own level is used up, even with one level left.
+    expect(u.upcast).toBe(true);
     expect(castMessage('Entangle', u.auto!)).toBe('Cast Entangle · level 3 slot · 1 left');
+  });
+
+  it('only the spell level free: no upcast; one higher level free (own level spent): upcast', () => {
+    const d = druid5(data);
+    const own = spellUse(card('spell-entangle'), pools(d, { 'slots:2': { spent: 3 }, 'slots:3': { spent: 2 } }))!;
+    expect(free(own)).toEqual([1]);
+    expect(own.upcast).toBe(false);
+    const higher = spellUse(card('spell-moonbeam'), pools(d, { 'slots:2': { spent: 3 } }))!;
+    expect(free(higher)).toEqual([3]);
+    expect(higher.upcast).toBe(true);
   });
 
   it('no free eligible slot: no auto, and the Long Rest text', () => {
@@ -199,6 +211,7 @@ describe('spellUse (#48)', () => {
     const u = spellUse(card('spell-moonbeam'), pools(d, { 'slots:2': { spent: 3 }, 'slots:3': { spent: 2 } }))!;
     expect(u.auto).toBeUndefined();
     expect(u.free).toEqual([]);
+    expect(u.upcast).toBe(false);
     expect(noSlotsText(u.pact)).toBe('No slots left: they come back on a Long Rest');
     // A free level 1 slot does not help a level 2 spell.
     expect(spellUse(card('spell-entangle'), pools(d, { 'slots:2': { spent: 3 }, 'slots:3': { spent: 2 } }))!.auto?.level).toBe(1);
@@ -206,7 +219,7 @@ describe('spellUse (#48)', () => {
 
   it('cantrips cast with nothing counted; ritual spells keep the ritual flag', () => {
     const p = pools(druid5(data));
-    expect(spellUse(card('spell-druidcraft'), p)).toEqual({ cantrip: true, free: [], pact: false, ritual: false });
+    expect(spellUse(card('spell-druidcraft'), p)).toEqual({ cantrip: true, free: [], upcast: false, pact: false, ritual: false });
     expect(cantripMessage('Druidcraft')).toBe('Cast Druidcraft · cantrip, no slot used');
     expect(spellUse(card('spell-detect-magic'), p)?.ritual).toBe(true);
   });
@@ -217,6 +230,7 @@ describe('spellUse (#48)', () => {
     expect(u.pact).toBe(true);
     expect(u.auto?.pool.key).toBe('pact-slots');
     expect(free(u)).toEqual([3]);
+    expect(u.upcast).toBe(false);
     expect(castMessage('Hex', u.auto!)).toBe('Cast Hex · Pact slot (level 3) · 1 left');
     const out = spellUse(card('spell-hex'), pools(w, { 'pact-slots': { spent: 2 } }))!;
     expect(out.auto).toBeUndefined();

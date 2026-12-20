@@ -88,6 +88,11 @@ describe('spell card Use button (#48)', () => {
     await open({ ...druid5(data), resources: { 'slots:1': { spent: 4 } } });
     const btn = useOf('Entangle');
     expect(btn.textContent).toBe('Use (Lv 2 · 3 left)');
+    // PR 54 review: the higher-level option stays available when level 1 is used up.
+    const more = within(cardOf('Entangle')).getByRole('button', { name: 'Cast Entangle at a higher level' });
+    fireEvent.click(more);
+    expect(within(cardOf('Entangle')).getAllByRole('button', { name: /^Cast Entangle with/ }).map((b) => b.textContent)).toEqual(['Lv 2 (3)', 'Lv 3 (2)']);
+    fireEvent.click(more);
     fireEvent.click(btn);
     expect(toast().textContent).toMatch(/Cast Entangle · level 2 slot · 2 left/);
     expect(slotLabel(2)).toMatch(/2 of 3 left/);
@@ -96,6 +101,9 @@ describe('spell card Use button (#48)', () => {
     // Spend everything else from the slot rows.
     const rows = screen.getByRole('region', { name: 'Spell slots' });
     for (let i = 0; i < 2; i++) fireEvent.click(within(rows).getByRole('button', { name: /^Use a level 2 slot/ }));
+    // Only one higher level (3) left: Higher still shows it.
+    fireEvent.click(within(cardOf('Entangle')).getByRole('button', { name: 'Cast Entangle at a higher level' }));
+    expect(within(cardOf('Entangle')).getAllByRole('button', { name: /^Cast Entangle with/ }).map((b) => b.textContent)).toEqual(['Lv 3 (2)']);
     for (let i = 0; i < 2; i++) fireEvent.click(within(rows).getByRole('button', { name: /^Use a level 3 slot/ }));
     const grey = useOf('Entangle');
     expect(grey).toHaveProperty('disabled', true);
@@ -127,9 +135,10 @@ describe('spell card Use button (#48)', () => {
     expect(slotLabel(1)).toMatch(/4 of 4 left/);
     expect(more.getAttribute('aria-expanded')).toBe('false');
 
-    // Moonbeam (level 2, level 2 slots spent) never offers level 1: only level 3 is left, so no Higher row.
+    // Moonbeam (level 2, level 2 slots spent) never offers level 1; level 3 is still free, so Higher stays with just Lv 3.
     expect(useOf('Moonbeam').textContent).toBe('Use (Lv 3 · 1 left)');
-    expect(within(cardOf('Moonbeam')).queryByRole('button', { name: /higher level/ })).toBeNull();
+    fireEvent.click(within(cardOf('Moonbeam')).getByRole('button', { name: 'Cast Moonbeam at a higher level' }));
+    expect(within(cardOf('Moonbeam')).getAllByRole('button', { name: /^Cast Moonbeam with/ }).map((b) => b.textContent)).toEqual(['Lv 3 (1)']);
   });
 
   it('cantrips show Cast, which changes no counters; ritual spells keep the ritual note', async () => {
