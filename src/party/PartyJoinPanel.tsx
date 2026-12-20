@@ -19,6 +19,7 @@ import { offlineMessage, partyErrorMessage, withTimeout } from './errors';
 import { partyHref } from './links';
 import { memberFromRecord } from './fromRecord';
 import { useNumbersSync } from './useNumbersSync';
+import { SignalBanner } from './SignalBanner';
 import './partyJoin.css';
 
 /** Same wait as the Parties screen (PartiesScreen's SERVER_TIMEOUT_MS; not imported, so that screen stays out of this chunk). */
@@ -56,6 +57,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
   const linkRef = useRef(link);
   linkRef.current = link;
   const sync = useNumbersSync(record, onChange);
+  const [unsynced, setUnsynced] = useState(false); // #37: this card's pending writes / not yet confirmed
 
   const saveLink = async (next: PartyLink | null) => {
     onChange((r) => {
@@ -108,6 +110,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
               record.id,
               // Only the server's word counts: an empty cache (offline) proves nothing.
               (snap) => {
+                setUnsynced(snap.pending || snap.fromCache);
                 if (snap.value === null) {
                   if (!snap.fromCache) void gone();
                 } else sync.remote(snap);
@@ -133,6 +136,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
     start();
     return () => {
       alive = false;
+      setUnsynced(false);
       window.removeEventListener('online', retry);
       stop();
     };
@@ -218,6 +222,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
 
       {link ? (
         <>
+          <SignalBanner unsynced={unsynced} />
           <p class="party-join-name">
             <span class="muted">In party</span> <strong>{link.name}</strong>
           </p>
