@@ -5,7 +5,6 @@ import { NewPinFields, PinField, emptyNewPin, newPinProblems } from '../characte
 import { changeMasterPin, hasMasterPin, recordWrongPin, waitSecondsLeft, clearWrongPins } from '../character/lock';
 import { NOT_SECURITY_TEXT } from '../character/PinGate';
 import '../character/character.css';
-import { PartyConnection } from '../party/PartyConnection';
 
 const ATTEMPTS_ID = 'master-pin';
 
@@ -98,7 +97,6 @@ export function Settings() {
           </button>
         )}
       </form>
-      <PartyConnection />
     </Screen>
   );
 }

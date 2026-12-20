@@ -6,6 +6,8 @@ import { About } from './screens/About';
 import { CardsPreview } from './screens/CardsPreview';
 import { CharacterView } from './character/CharacterView';
 import { Settings } from './screens/Settings';
+import { PartiesScreen } from './party/PartiesScreen';
+import { PartyScreen } from './party/PartyScreen';
 import type { JSX } from 'preact';
 
 const screens: Record<Route, () => JSX.Element> = {
@@ -16,6 +18,8 @@ const screens: Record<Route, () => JSX.Element> = {
   'cards-preview': CardsPreview,
   character: CharacterView,
   settings: Settings,
+  parties: PartiesScreen,
+  party: PartyScreen,
 };
 
 export function App() {

@@ -2,10 +2,11 @@
 // Usage (needs Java 21+ for the emulator; no Firebase login):
 //   npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party.mjs"
 // Builds the app three ways and checks each at 390px (and 360px for sideways scroll):
-//   - default (committed config): no Firebase request on app start; Settings shows "Party play"
+//   - default (committed config): no Firebase request on app start; Home shows "Parties"
 //   - VITE_PARTY=off (no config): no party UI anywhere, the app is as before
-//   - pointed at the local emulator: "Test connection" signs in anonymously and reads Firestore
-// Saves compressed PNGs to docs/screenshots/issue-31/. Set CHROME_PATH for another browser.
+//   - pointed at the local emulator: Parties › "Test connection" signs in anonymously and reads
+//     Firestore (the panel moved from Settings to Parties in #32)
+// Saves compressed PNGs to docs/screenshots/issue-31/ (or SCREENSHOT_DIR). Set CHROME_PATH for another browser.
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
 import sharp from 'sharp';
@@ -13,7 +14,7 @@ import { mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url).pathname;
-const outDir = `${root}docs/screenshots/issue-31/`;
+const outDir = process.env.SCREENSHOT_DIR ?? `${root}docs/screenshots/issue-31/`;
 await mkdir(outDir, { recursive: true });
 const executablePath =
   process.env.CHROME_PATH ?? (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
@@ -71,11 +72,10 @@ try {
     await page.waitForTimeout(1500);
     check(requests.length === 0, `with config: no Firebase request on app start (${requests.length})`);
     await save(page, 'with-config-home');
+    check(await page.getByRole('link', { name: /Parties/ }).isVisible(), 'with config: Home shows "Parties"');
     await openSettings(page, base);
     await page.waitForTimeout(500);
-    check(await page.getByRole('heading', { name: 'Party play (online)' }).isVisible(), 'with config: Settings shows "Party play (online)"');
     check(requests.length === 0, 'with config: opening Settings does not connect either');
-    await page.getByRole('heading', { name: 'Party play (online)' }).scrollIntoViewIfNeeded();
     await save(page, 'with-config-settings');
     await noSideScroll(page, 'with config: Settings');
   });
@@ -83,6 +83,7 @@ try {
   await variant('off', { VITE_PARTY: 'off' }, 4192, async (page, base, requests) => {
     await page.goto(`${base}#/`);
     await page.getByRole('heading', { level: 1 }).waitFor();
+    check((await page.getByRole('link', { name: /Parties/ }).count()) === 0, 'no config: no Parties on Home');
     await save(page, 'no-config-home');
     await openSettings(page, base);
     await page.waitForTimeout(500);
@@ -106,7 +107,8 @@ try {
       async (page, base, requests) => {
         await openSettings(page, base);
         await page.waitForTimeout(500);
-        check(requests.length === 0, 'emulator: nothing connects before the tap');
+        check(requests.length === 0, 'emulator: nothing connects before a party screen opens');
+        await page.goto(`${base}#/parties`);
         await page.getByRole('button', { name: 'Test connection' }).click();
         await page.getByRole('status').filter({ hasText: 'Connected' }).waitFor({ timeout: 20000 });
         check(requests.some((u) => u.includes(':9099')), 'emulator: signed in anonymously on first use');
