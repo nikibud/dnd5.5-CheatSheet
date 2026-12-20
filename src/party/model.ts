@@ -6,6 +6,8 @@
 import type { CharacterRecord } from '../character/schema.ts';
 
 export const MAX_MEMBER_DEVICES = 8;
+/** Characters per party (spec default, fits the table layout). Joining (#33) checks it. */
+export const MAX_PARTY_CHARACTERS = 8;
 export const MAX_DM_DEVICES = 10;
 export const MAX_ORDER = 20;
 export const MAX_PARTY_NAME = 40;

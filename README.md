@@ -127,7 +127,7 @@ account). Code: [`src/party/`](src/party/). Security rules: [`firestore.rules`](
 - **Nothing connects on app start.** The SDK is a separate chunk loaded with `import()` the first
   time a party feature is used; the device signs in anonymously then, and stays signed in.
   Firestore keeps its cache in IndexedDB, so changes made with no signal sync later.
-- **Check the setup:** Settings (the *DM master PIN* link on Home) › **Party play (online)** ›
+- **Check the setup:** Home › **Parties** › **Party play (online)** (at the bottom) ›
   **Test connection**. It says what is missing (anonymous sign-in off, rules not published,
   no database…).
 
@@ -142,7 +142,7 @@ Works from a phone browser too:
 3. Menu (☰) › **Build** › **Firestore Database** › tab **Rules**.
 4. Select everything in the editor, delete it, **paste** the copied rules.
 5. Tap **Publish**. (It takes about a minute to apply.)
-6. In the app: Settings › Party play › **Test connection** → "✓ Connected".
+6. In the app: Home › Parties › Party play › **Test connection** → "✓ Connected".
 
 Also needed once (already done for `dnd-cheetsheet`): **Authentication › Sign-in method ›
 Anonymous › Enable** (automatic clean-up of anonymous accounts off), and a Firestore database
@@ -164,6 +164,8 @@ To try the app against local emulators: `npm run emulators`, then in another ter
 VITE_FIREBASE_API_KEY=demo VITE_FIREBASE_AUTH_DOMAIN=demo-dnd55.firebaseapp.com
 VITE_FIREBASE_APP_ID=1:1:web:1 npm run dev`. Screenshots and checks:
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party.mjs"`.
+Parties (create, list, join code, DM code, delete) on two emulated devices:
+`npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-parties.mjs"`.
 
 ## Tech
 

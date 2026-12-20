@@ -1,5 +1,6 @@
-// Settings › "Party play (online)": a "Test connection" button that signs this device in and
-// reads from Firestore, telling the owner exactly what is missing in the Firebase console.
+// Parties › "Party play (online)" (on Settings until #32): a "Test connection" button that
+// signs this device in and reads from Firestore, telling the owner exactly what is missing in
+// the Firebase console.
 // Shown only when party play is set up (partyEnabled); nothing connects until it is tapped.
 import { useState } from 'preact/hooks';
 import { loadParty, partyEnabled } from './index';
@@ -47,7 +48,7 @@ export function PartyConnection() {
         you use a party feature, and then only a character&rsquo;s name, species, class, level and those numbers. The PIN,
         spells, inventory and notes never leave this phone.
       </p>
-      <button type="button" class="btn" disabled={check.state === 'busy'} onClick={() => void run()}>
+      <button type="button" class="btn btn-secondary" disabled={check.state === 'busy'} onClick={() => void run()}>
         {check.state === 'busy' ? 'Testing…' : 'Test connection'}
       </button>
       {check.state === 'ok' && (

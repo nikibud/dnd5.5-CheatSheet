@@ -3,6 +3,7 @@ import { useOfflineReady, useOnline } from '../offline';
 import { useState } from 'preact/hooks';
 import { CharacterList } from '../character/CharacterList';
 import { ImportCharacter } from '../character/Backup';
+import { partyEnabled } from '../party/index';
 
 export function Home() {
   const offline = useOfflineReady();
@@ -32,6 +33,15 @@ export function Home() {
             <small>Create and lock with a PIN</small>
           </span>
         </a>
+        {partyEnabled && (
+          <a class="menu-button" href={href('parties')}>
+            <span class="menu-icon" aria-hidden="true">🎲</span>
+            <span>
+              <strong>Parties</strong>
+              <small>DM: run a live party table</small>
+            </span>
+          </a>
+        )}
       </nav>
       <ImportCharacter onImported={() => setListVersion((v) => v + 1)} />
 
