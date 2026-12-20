@@ -16,6 +16,10 @@ export interface HpControlsProps {
   idPrefix: string;
   /** Write `next`. Rejects when it is refused; the message is shown then. */
   onChange: (next: Health, before: Health) => Promise<void>;
+  /** The group's heading (#36: the DM's tools name the character). */
+  heading?: string;
+  /** Shown instead of the controls while the max HP isn't set. */
+  noMax?: string;
 }
 
 type Status = { kind: 'done'; text: string; undo: Health } | { kind: 'hint' | 'error'; text: string } | null;
@@ -26,7 +30,7 @@ const ACTIONS: { action: HpAction; label: string; cls: string; what: string }[] 
   { action: 'temp', label: 'Temp HP', cls: 'hp-tempbtn', what: 'the temporary HP' },
 ];
 
-export function HpControls({ health, idPrefix, onChange }: HpControlsProps) {
+export function HpControls({ health, idPrefix, onChange, heading = 'Change your HP', noMax = 'Set the max HP on the character page first.' }: HpControlsProps) {
   const [amount, setAmount] = useState('');
   const [status, setStatus] = useState<Status>(null);
   // Quick taps: the next one starts from the last change even before the table shows it.
@@ -65,10 +69,10 @@ export function HpControls({ health, idPrefix, onChange }: HpControlsProps) {
   return (
     <div class="ptable-hpctl" role="group" aria-labelledby={`${idPrefix}-h`}>
       <h3 id={`${idPrefix}-h`} class="ptable-hpctl-h">
-        Change your HP
+        {heading}
       </h3>
       {h.maxHp === null ? (
-        <p class="muted">Set the max HP on the character page first.</p>
+        <p class="muted">{noMax}</p>
       ) : (
         <>
           <label for={amountId} class="hp-entry-label">
