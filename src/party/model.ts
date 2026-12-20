@@ -248,7 +248,11 @@ export function orderProblem(entries: { id: string; position: number | null }[])
 export function newFight(entries: { id: string; position: number | null }[]): Fight {
   const problem = orderProblem(entries);
   if (problem) throw new Error(problem);
-  const order = entries.map((e) => ({ id: e.id, position: e.position! })).sort((a, b) => a.position - b.position);
+  // Stored as places 1..n, so every phone shows 1, 2, 3… even if the DM typed 1, 5, 10.
+  const order = entries
+    .map((e) => ({ id: e.id, position: e.position! }))
+    .sort((a, b) => a.position - b.position)
+    .map((e, i) => ({ id: e.id, position: i + 1 }));
   return { round: 1, order, currentIndex: 0, turn: 0 };
 }
 
@@ -279,4 +283,39 @@ export function withLateJoiners(f: Fight, memberIds: string[]): OrderEntry[] {
   const last = f.order.reduce((m, e) => Math.max(m, e.position), 0);
   const kept = f.order.filter((e) => e.id === DM_SPOT || memberIds.includes(e.id));
   return [...kept, ...memberIds.filter((id) => !inOrder.has(id)).map((id, i) => ({ id, position: last + i + 1 }))];
+}
+
+/**
+ * The fight with the table's characters (#38): characters no longer at the table (removed by
+ * the DM, left, deleted) drop out of the order, and characters who joined mid-fight are added
+ * at the end (withLateJoiners). If the one whose turn it is left, the turn passes to the next
+ * one still there (after the last: back to 1 and a new round). Returns null when nothing
+ * changes. The DM's phone writes the result; turn goes up by one like every fight change.
+ */
+export function rosterFight(f: Fight, memberIds: string[]): Fight | null {
+  const order = withLateJoiners(f, memberIds).map((e, i) => ({ id: e.id, position: i + 1 }));
+  if (order.length === f.order.length && order.every((e, i) => e.id === f.order[i].id && e.position === f.order[i].position)) return null;
+  const here = new Set(order.map((e) => e.id));
+  let round = f.round;
+  let currentId: string | undefined;
+  // Walk forward from the current spot to the first one still at the table.
+  for (let step = 0; step < f.order.length; step++) {
+    const i = (f.currentIndex + step) % f.order.length;
+    if (step > 0 && i === 0) round += 1;
+    if (here.has(f.order[i].id)) {
+      currentId = f.order[i].id;
+      break;
+    }
+  }
+  if (!order.length) return null; // nobody left at all (the DM spot always stays, so not in practice)
+  const currentIndex = Math.max(0, order.findIndex((e) => e.id === currentId));
+  return { round: currentId ? round : f.round, order, currentIndex, turn: f.turn + 1 };
+}
+
+/** The numbers the order dialog starts with: the current order (with late joiners), or blanks before a fight. */
+export function orderDraft(f: Fight | null, ids: string[]): Record<string, number | null> {
+  const out: Record<string, number | null> = {};
+  const known = new Map((f ? withLateJoiners(f, ids.filter((id) => id !== DM_SPOT)) : []).map((e) => [e.id, e.position]));
+  for (const id of ids) out[id] = known.get(id) ?? null;
+  return out;
 }
