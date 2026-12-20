@@ -127,6 +127,13 @@ account). Code: [`src/party/`](src/party/). Security rules: [`firestore.rules`](
 - **Nothing connects on app start.** The SDK is a separate chunk loaded with `import()` the first
   time a party feature is used; the device signs in anonymously then, and stays signed in.
   Firestore keeps its cache in IndexedDB, so changes made with no signal sync later.
+- **Live sync (#34).** While a character is in a party, its HP, temp HP, death saves,
+  conditions, Exhaustion, spent slots and uses go to its card at the table, and the DM's changes
+  come back to the phone (saved in its record). Only changed fields are written, so a player and
+  the DM changing different things never undo each other; for the same field the last write
+  wins. Changes made with no signal sync when it returns, even if the app was closed. PIN,
+  features, spells, inventory and notes never go online. How it works:
+  [`src/party/sync.ts`](src/party/sync.ts).
 - **Check the setup:** Home › **Parties** › **Party play (online)** (at the bottom) ›
   **Test connection**. It says what is missing (anonymous sign-in off, rules not published,
   no database…).
@@ -166,6 +173,8 @@ VITE_FIREBASE_APP_ID=1:1:web:1 npm run dev`. Screenshots and checks:
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party.mjs"`.
 Parties (create, list, join code, DM code, delete) on two emulated devices:
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-parties.mjs"`.
+Live sync between a player's phone and the DM (incl. no signal, app closed, signal back):
+`npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party-sync.mjs"`.
 
 ## Tech
 

@@ -7,8 +7,8 @@
 // page opens for a character that is already in a party. A character with no party and a
 // player who never taps Join never download it.
 //
-// #34 (live sync) hooks in next to the watcher below: same client, same link (record.party),
-// numbersFromRecord() from fromRecord.ts for what to write.
+// #34 (live sync): the same watcher also feeds useNumbersSync, which writes the phone's
+// changes and applies the DM's (no second listener).
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { CharacterRecord, PartyLink } from '../character/schema.ts';
 import type { RecordChange } from '../character/useLiveRecord.ts';
@@ -18,6 +18,7 @@ import { isJoinCode, normalizeCode, JOIN_CODE_LENGTH } from './codes';
 import { offlineMessage, partyErrorMessage, withTimeout } from './errors';
 import { partyHref } from './links';
 import { memberFromRecord } from './fromRecord';
+import { useNumbersSync } from './useNumbersSync';
 import './partyJoin.css';
 
 /** Same wait as the Parties screen (PartiesScreen's SERVER_TIMEOUT_MS; not imported, so that screen stays out of this chunk). */
@@ -54,6 +55,7 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
   const leaving = useRef<'no' | 'inflight' | 'maybe'>('no');
   const linkRef = useRef(link);
   linkRef.current = link;
+  const sync = useNumbersSync(record, onChange);
 
   const saveLink = async (next: PartyLink | null) => {
     onChange((r) => {
@@ -74,13 +76,18 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
     let alive = true;
     let handled = false;
     const unsubs: (() => void)[] = [];
-    const stop = () => unsubs.splice(0).forEach((u) => u());
+    const stop = () => {
+      unsubs.splice(0).forEach((u) => u());
+      sync.detach();
+    };
     const retry = () => start();
 
     function start() {
       loadParty().then(
-        ({ db, api }) => {
+        ({ db, uid, api }) => {
           if (!alive) return;
+          // #34: write what changed on the phone (also offline, or before a restart).
+          sync.attach({ db, uid, api });
           const gone = async () => {
             if (handled || leaving.current === 'inflight') return;
             handled = true;
@@ -100,7 +107,11 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
               partyId!,
               record.id,
               // Only the server's word counts: an empty cache (offline) proves nothing.
-              ({ value, fromCache }) => value === null && !fromCache && void gone(),
+              (snap) => {
+                if (snap.value === null) {
+                  if (!snap.fromCache) void gone();
+                } else sync.remote(snap);
+              },
               (e) => e.code === 'permission-denied' && void gone(),
             ),
             api.watchParty(
@@ -153,7 +164,8 @@ function PartyJoin({ record, onChange }: PartyJoinPanelProps) {
         setError(NO_PARTY);
         return;
       }
-      await saveLink({ partyId: joined.partyId, name: joined.name, joinedAt: new Date().toISOString() });
+      // synced: the numbers just written, the base for live sync (#34).
+      await saveLink({ partyId: joined.partyId, name: joined.name, joinedAt: new Date().toISOString(), synced: numbers });
       setNotice(null);
       setFormOpen(false);
       setCode('');

@@ -144,6 +144,12 @@ export interface PartyLink {
   name: string;
   /** ISO date-time of the join. */
   joinedAt: string;
+  /**
+   * #34: the live numbers as the server last confirmed them (src/party/sync.ts). On opening,
+   * whatever differs from this on the phone was changed with no signal and is written again.
+   * Absent for links saved before #34.
+   */
+  synced?: import('../party/model.ts').MemberNumbers;
 }
 
 /** Trim, collapse spaces, ignore case and accents' encoding: "  Elara  Moon" ≡ "elara moon". */

@@ -10,7 +10,9 @@ import {
   arrayRemove,
   arrayUnion,
   collection,
+  deleteField,
   doc,
+  FieldPath,
   getDoc,
   getDocFromServer,
   getDocs,
@@ -24,6 +26,7 @@ import {
   type FirestoreError,
   type Unsubscribe,
 } from 'firebase/firestore';
+import type { PatchOp } from './sync';
 import { isDmCode, isJoinCode, newDmCode, newJoinCode, normalizeCode } from './codes';
 import {
   MAX_PARTY_CHARACTERS,
@@ -321,6 +324,28 @@ export async function whyGone(db: Firestore, partyId: string): Promise<'closed' 
  */
 export function updateNumbers(db: Firestore, uid: string, partyId: string, characterId: string, numbers: MemberNumbers): Promise<void> {
   return updateDoc(memberRef(db, partyId, characterId), { ...cleanNumbers(numbers), updatedAt: serverTimestamp(), updatedBy: uid });
+}
+
+/**
+ * #34: writes only the changed units of the numbers (sync.ts: numbersPatch / NumbersSync), as
+ * field paths, so changes to different fields by the player and the DM never undo each other.
+ * Owner or DM. Like updateNumbers: an update, so a removed character never comes back. Offline
+ * it is queued (IndexedDB) and the promise resolves once the server has it: don't await it in
+ * the UI. Resolves at once for an empty patch.
+ */
+export function patchNumbers(db: Firestore, uid: string, partyId: string, characterId: string, ops: PatchOp[]): Promise<void> {
+  if (!ops.length) return Promise.resolve();
+  const pairs: unknown[] = [];
+  for (const op of ops) {
+    const path = new FieldPath(...op.path);
+    if ('set' in op) pairs.push(path, op.set);
+    else if ('delete' in op) pairs.push(path, deleteField());
+    else if ('add' in op) pairs.push(path, arrayUnion(...op.add));
+    else pairs.push(path, arrayRemove(...op.remove));
+  }
+  pairs.push('updatedAt', serverTimestamp(), 'updatedBy', uid);
+  const [first, value, ...more] = pairs;
+  return updateDoc(memberRef(db, partyId, characterId), first as FieldPath, value, ...more);
 }
 
 /** Owner only: name/level/subclass changed on the phone (e.g. after Level Up). */
