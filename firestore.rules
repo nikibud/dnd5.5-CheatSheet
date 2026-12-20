@@ -1,0 +1,267 @@
+rules_version = '2';
+
+// Security rules for the live party table (ideas/firebase-live-sync.md, F2–F9).
+// Everyone signs in anonymously; these rules are the only protection, so every rule has an
+// emulator test in src/party/rules.emulator-test.ts (`npm run test:rules`).
+//
+// Data model (see README › "Party play (Firebase)"):
+//   parties/{partyId}                  name, joinCode, dmUids[], memberUids[], fight|null, createdAt
+//   parties/{partyId}/private/dm       dmCode                 (DMs only)
+//   parties/{partyId}/dmClaims/{uid}   code, createdAt         (proof a device typed the DM code)
+//   parties/{partyId}/members/{charId} the character's public summary + live numbers
+//   joinCodes/{joinCode}               partyId                 (get by code only, never listed)
+//   dmCodes/{dmCode}                   partyId                 (get by code only, never listed)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- helpers ---------------------------------------------------------------------------
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function partyPath(p) { return /databases/$(database)/documents/parties/$(p); }
+    function dmSecretPath(p) { return /databases/$(database)/documents/parties/$(p)/private/dm; }
+    function claimPath(p, u) { return /databases/$(database)/documents/parties/$(p)/dmClaims/$(u); }
+    function memberPath(p, c) { return /databases/$(database)/documents/parties/$(p)/members/$(c); }
+    function joinCodePath(c) { return /databases/$(database)/documents/joinCodes/$(c); }
+    function dmCodePath(c) { return /databases/$(database)/documents/dmCodes/$(c); }
+
+    // Party as it is now / as it will be when this write (or batch) is committed.
+    function party(p) { return get(partyPath(p)).data; }
+    function partyAfter(p) { return getAfter(partyPath(p)).data; }
+
+    function isDm(p) { return signedIn() && me() in party(p).dmUids; }
+    function isDmAfter(p) { return signedIn() && me() in partyAfter(p).dmUids; }
+    function canSeeParty(p) {
+      let d = party(p);
+      return signedIn() && (me() in d.dmUids || me() in d.memberUids);
+    }
+
+    // Codes use 32 letters/digits with no look-alikes: no I, O, 0 or 1.
+    function isJoinCode(c) { return c is string && c.matches('^[A-HJ-NP-Z2-9]{6}$'); }
+    function isDmCode(c) { return c is string && c.matches('^[A-HJ-NP-Z2-9]{10}$'); }
+
+    function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function intIn(v, min, max) { return v is int && v >= min && v <= max; }
+    function exactKeys(m, keys) { return m.keys().hasOnly(keys) && m.keys().hasAll(keys); }
+
+    // ---- parties ---------------------------------------------------------------------------
+
+    function partyKeys() { return ['name', 'joinCode', 'dmUids', 'memberUids', 'fight', 'createdAt']; }
+    function uidList(l, min, max) { return l is list && l.size() >= min && l.size() <= max; }
+
+    // Fight (F9): null when no fight. order = [{id: characterId | 'dm', position: 1..}], sorted
+    // by position; currentIndex points into order; turn counts every change of the fight and
+    // must go up by exactly one on each write, so two "end turn" taps can't both move it on.
+    function validFight(f) {
+      return f == null || (
+        f is map && exactKeys(f, ['round', 'order', 'currentIndex', 'turn'])
+        && intIn(f.round, 1, 100000)
+        && f.order is list && f.order.size() >= 1 && f.order.size() <= 20
+        && intIn(f.currentIndex, 0, f.order.size() - 1)
+        && intIn(f.turn, 0, 100000000)
+      );
+    }
+
+    function validParty(d) {
+      return exactKeys(d, partyKeys())
+        && text(d.name, 1, 40)
+        && isJoinCode(d.joinCode)
+        && uidList(d.dmUids, 1, 10)
+        && uidList(d.memberUids, 0, 8)
+        && validFight(d.fight)
+        && d.createdAt is timestamp;
+    }
+
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function asSet(l) { return l.toSet(); }
+    function addsMe(before, after) {
+      return after.size() == asSet(after).size()
+        && asSet(after) == asSet(before).union([me()].toSet());
+    }
+    function removesMe(before, after) {
+      return asSet(after) == asSet(before).difference([me()].toSet());
+    }
+
+    // A DM's fight change: turn goes up by one on every write while a fight runs.
+    function dmFightChange(before, after) {
+      return before == after || before == null || after == null || after.turn == before.turn + 1;
+    }
+
+    // A player's "End my turn": only on their own turn, moves on exactly one step.
+    function endsOwnTurn(p) {
+      let before = resource.data.fight;
+      let after = request.resource.data.fight;
+      let next = (before.currentIndex + 1) % before.order.size();
+      let current = before.order[before.currentIndex].id;
+      return changed().hasOnly(['fight'])
+        && before != null && after != null
+        && after.diff(before).affectedKeys().hasOnly(['currentIndex', 'round', 'turn'])
+        && after.currentIndex == next
+        && after.round == before.round + (next == 0 ? 1 : 0)
+        && after.turn == before.turn + 1
+        && current != 'dm'
+        && get(memberPath(p, current)).data.ownerUid == me();
+    }
+
+    match /parties/{partyId} {
+      // get: DMs and members (and anyone may learn that a party no longer exists).
+      // list: only the "my parties" query (where dmUids array-contains my uid).
+      allow get: if signedIn() && (resource == null || me() in resource.data.dmUids || me() in resource.data.memberUids);
+      allow list: if signedIn() && me() in resource.data.dmUids;
+
+      // Created in one batch with joinCodes/{code}, dmCodes/{code} and private/dm.
+      allow create: if signedIn()
+        && validParty(request.resource.data)
+        && request.resource.data.dmUids == [me()]
+        && request.resource.data.memberUids == []
+        && request.resource.data.fight == null
+        && request.resource.data.createdAt == request.time
+        && getAfter(joinCodePath(request.resource.data.joinCode)).data.partyId == partyId
+        && existsAfter(dmSecretPath(partyId));
+
+      allow update: if signedIn() && validParty(request.resource.data)
+        && request.resource.data.joinCode == resource.data.joinCode
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          // DM: rename, manage DMs and members, run the fight.
+          (me() in resource.data.dmUids
+            && dmFightChange(resource.data.fight, request.resource.data.fight))
+          // Player joins (adds own uid) or leaves (removes own uid).
+          || (changed().hasOnly(['memberUids'])
+            && (addsMe(resource.data.memberUids, request.resource.data.memberUids)
+              || removesMe(resource.data.memberUids, request.resource.data.memberUids)))
+          // Another device typed the DM code: adds own uid to dmUids, in the same batch as
+          // its dmClaims/{uid} document holding the right code.
+          || (changed().hasOnly(['dmUids'])
+            && addsMe(resource.data.dmUids, request.resource.data.dmUids)
+            && getAfter(claimPath(partyId, me())).data.code == get(dmSecretPath(partyId)).data.dmCode)
+          // Player ends their own turn.
+          || endsOwnTurn(partyId)
+        );
+
+      // Members, codes and secrets are deleted by the client first (or in the same batch).
+      allow delete: if signedIn() && me() in resource.data.dmUids;
+
+      // The DM code: only DMs can read it. Written once, with the party.
+      match /private/{docId} {
+        allow read: if isDm(partyId);
+        allow create: if docId == 'dm' && isDmAfter(partyId)
+          && exactKeys(request.resource.data, ['dmCode'])
+          && isDmCode(request.resource.data.dmCode)
+          && getAfter(dmCodePath(request.resource.data.dmCode)).data.partyId == partyId;
+        allow update: if false;
+        allow delete: if isDm(partyId);
+      }
+
+      // Proof of the DM code, written by the claiming device (see party update above).
+      match /dmClaims/{claimUid} {
+        allow read, delete: if signedIn() && (claimUid == me() || isDm(partyId));
+        allow create, update: if signedIn() && claimUid == me()
+          && exactKeys(request.resource.data, ['code', 'createdAt'])
+          && request.resource.data.createdAt == request.time
+          && isDmCode(request.resource.data.code)
+          && request.resource.data.code == get(dmSecretPath(partyId)).data.dmCode;
+      }
+
+      // ---- members (F4–F7) -----------------------------------------------------------------
+
+      match /members/{characterId} {
+        function conditionIds() {
+          return ['blinded', 'charmed', 'deafened', 'frightened', 'grappled', 'incapacitated',
+            'invisible', 'paralyzed', 'petrified', 'poisoned', 'prone', 'restrained', 'stunned',
+            'unconscious'];
+        }
+        function slotCount(m, k) { return intIn(m.get(k, 0), 0, 20); }
+        function validSlots(m) {
+          return m is map
+            && m.keys().hasOnly(['1', '2', '3', '4', '5', '6', '7', '8', '9', 'pact'])
+            && slotCount(m, '1') && slotCount(m, '2') && slotCount(m, '3')
+            && slotCount(m, '4') && slotCount(m, '5') && slotCount(m, '6')
+            && slotCount(m, '7') && slotCount(m, '8') && slotCount(m, '9')
+            && slotCount(m, 'pact');
+        }
+        function validHp(h) {
+          return h is map && exactKeys(h, ['current', 'max', 'temp'])
+            && intIn(h.current, 0, 999)
+            && (h.max == null || intIn(h.max, 1, 999))
+            && intIn(h.temp, 0, 999);
+        }
+        function validDeathSaves(d) {
+          return d is map && exactKeys(d, ['successes', 'failures'])
+            && intIn(d.successes, 0, 3) && intIn(d.failures, 0, 3);
+        }
+        function memberKeys() {
+          return ['ownerUid', 'name', 'speciesId', 'classId', 'subclassId', 'level', 'hp',
+            'deathSaves', 'conditions', 'exhaustion', 'slotsSpent', 'resourcesSpent',
+            'updatedAt', 'updatedBy'];
+        }
+        // The fields only the owner may change (their character's public summary).
+        function summaryKeys() {
+          return ['ownerUid', 'name', 'speciesId', 'classId', 'subclassId', 'level'];
+        }
+        function validMember(d) {
+          return exactKeys(d, memberKeys())
+            && text(d.ownerUid, 1, 128)
+            && text(d.name, 1, 40)
+            && text(d.speciesId, 1, 64)
+            && text(d.classId, 1, 32)
+            && (d.subclassId == null || text(d.subclassId, 1, 64))
+            && intIn(d.level, 1, 20)
+            && validHp(d.hp)
+            && validDeathSaves(d.deathSaves)
+            && d.conditions is list && d.conditions.size() <= 14
+            && d.conditions.hasOnly(conditionIds())
+            && intIn(d.exhaustion, 0, 6)
+            && validSlots(d.slotsSpent)
+            && d.resourcesSpent is map && d.resourcesSpent.size() <= 40
+            && d.updatedAt == request.time
+            && d.updatedBy == me();
+        }
+
+        allow read: if canSeeParty(partyId);
+
+        // Joining: the owner's uid is in memberUids (or dmUids) once the batch is committed.
+        allow create: if signedIn()
+          && validMember(request.resource.data)
+          && request.resource.data.ownerUid == me()
+          && (me() in partyAfter(partyId).memberUids || me() in partyAfter(partyId).dmUids);
+
+        // The owner changes anything but the owner; a DM changes only the live numbers.
+        allow update: if signedIn()
+          && validMember(request.resource.data)
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && (resource.data.ownerUid == me()
+            || (!changed().hasAny(summaryKeys()) && isDm(partyId)));
+
+        // Leaving (owner) or being removed by the DM.
+        allow delete: if signedIn() && (resource.data.ownerUid == me() || isDm(partyId));
+      }
+    }
+
+    // ---- code lookups (get by exact code only; listing would leak every code) --------------
+
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && isJoinCode(code)
+        && exactKeys(request.resource.data, ['partyId'])
+        && isDmAfter(request.resource.data.partyId)
+        && partyAfter(request.resource.data.partyId).joinCode == code;
+      allow update: if false;
+      allow delete: if signedIn()
+        && (!exists(partyPath(resource.data.partyId)) || isDm(resource.data.partyId));
+    }
+
+    match /dmCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && isDmCode(code)
+        && exactKeys(request.resource.data, ['partyId'])
+        && isDmAfter(request.resource.data.partyId)
+        && getAfter(dmSecretPath(request.resource.data.partyId)).data.dmCode == code;
+      allow update: if false;
+      allow delete: if signedIn()
+        && (!exists(partyPath(resource.data.partyId)) || isDm(resource.data.partyId));
+    }
+  }
+}

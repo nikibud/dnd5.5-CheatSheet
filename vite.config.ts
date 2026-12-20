@@ -12,6 +12,8 @@ const base = process.env.BASE_PATH ?? '/dnd5.5-CheatSheet/';
 export default defineConfig({
   base,
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  // The Firebase SDK chunk (~575 kB, party play #31) is loaded only with import() on first use.
+  build: { chunkSizeWarningLimit: 700 },
   plugins: [
     preact(),
     VitePWA({
