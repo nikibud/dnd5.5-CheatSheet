@@ -175,6 +175,8 @@ Parties (create, list, join code, DM code, delete) on two emulated devices:
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-parties.mjs"`.
 Live sync between a player's phone and the DM (incl. no signal, app closed, signal back):
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party-sync.mjs"`.
+The party table (2, 4 and 8 cards at 360px, 390px and landscape, 0 HP, details for DM and player):
+`npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party-table.mjs"`.
 
 ## Tech
 

@@ -11,6 +11,8 @@ vi.mock('./index', () => ({
   loadParty: state.load,
 }));
 
+vi.mock('../character/useRulesData', () => ({ useRulesData: () => ({ status: 'loading' }) }));
+
 import { PartyScreen, PartyView } from './PartyScreen';
 import { setFlash, takeFlash } from './links';
 
@@ -92,7 +94,7 @@ describe('PartyView (DM)', () => {
     expect(await screen.findByText('ABCDE-23456')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Copy join code' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Copy dm code' })).toBeTruthy();
-    expect(screen.getByText('1 of 8 characters')).toBeTruthy();
+    expect(screen.getByText(/^1 of 8 characters/)).toBeTruthy();
     expect(screen.getByText('Boris')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Back to Parties' }).getAttribute('href')).toBe('#/parties');
   });
@@ -203,5 +205,48 @@ describe('PartyView (player)', () => {
     expect(screen.queryByRole('button', { name: 'Delete party' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Rename' })).toBeNull();
     expect(api.readDmCode).not.toHaveBeenCalled();
+  });
+
+  it("sees the others' cards on the table, with no DM tools in their details", () => {
+    const { api } = fakeApi();
+    render(<PartyView partyId="p1" client={client('player-2', api)} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Boris, Fighter level 3/ }));
+    expect(screen.getByRole('dialog', { name: /Boris/ })).toBeTruthy();
+    expect(screen.queryByText('DM tools')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Open my character' })).toBeNull();
+  });
+
+  it("their own card links to their character page", () => {
+    const { api } = fakeApi();
+    render(<PartyView partyId="p1" client={client('player-1', api)} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Boris \(you\)/ }));
+    expect(screen.getByRole('link', { name: 'Open my character' }).getAttribute('href')).toBe('#/character/c1');
+    expect(screen.queryByText('DM tools')).toBeNull();
+  });
+});
+
+describe('PartyView (the table)', () => {
+  it('the DM sees the DM tools in a card\'s details', () => {
+    const { api } = fakeApi();
+    render(<PartyView partyId="p1" client={client('dm-1', api)} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Boris/ }));
+    expect(screen.getByRole('region', { name: 'DM tools' })).toBeTruthy();
+  });
+
+  it('a metadata-only snapshot (same content) keeps the same list', () => {
+    let emit: (v: unknown) => void = () => {};
+    const { api } = fakeApi({
+      watchMembers: vi.fn((_db, _id, onChange: (m: unknown) => void) => {
+        emit = (v) => onChange({ value: v });
+        emit([{ id: 'c1', member: boris }]);
+        return () => {};
+      }),
+    });
+    render(<PartyView partyId="p1" client={client('dm-1', api)} />);
+    const card = screen.getByRole('button', { name: /^Boris/ });
+    act(() => emit([{ id: 'c1', member: { ...boris } }]));
+    expect(screen.getByRole('button', { name: /^Boris/ })).toBe(card);
+    act(() => emit([{ id: 'c1', member: { ...boris, hp: { current: 0, max: 30, temp: 0 } } }]));
+    expect(screen.getByRole('button', { name: /^Boris.*Dying/ })).toBeTruthy();
   });
 });
