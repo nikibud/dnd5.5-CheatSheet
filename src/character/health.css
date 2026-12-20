@@ -8,7 +8,7 @@
 .hp-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 10px;
 }
@@ -60,35 +60,99 @@
   border-radius: 999px;
 }
 
-.hp-bar {
-  height: 12px;
-  margin: 8px 0 4px;
-  border-radius: 6px;
-  background: var(--parchment-dark);
-  border: 1px solid var(--ink-soft);
-  overflow: hidden;
+.hp-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: none;
 }
 
-.hp-bar-fill {
+.hp-ring-svg {
   display: block;
+  width: 100%;
   height: 100%;
-  background: #3d7a3a;
-  transition: width 200ms ease-out;
 }
 
-.hp-bar--bloodied .hp-bar-fill {
-  background: #b5651d;
+.hp-ring-track {
+  fill: var(--parchment-light);
+  stroke: var(--parchment-dark);
+  stroke-width: 12;
 }
 
-.hp-bar--dying .hp-bar-fill,
-.hp-bar--stable .hp-bar-fill,
-.hp-bar--dead .hp-bar-fill {
-  background: #8b1a1a;
+.hp-ring-fill {
+  fill: none;
+  stroke: #3d7a3a;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 250ms ease-out;
+}
+
+.hp-ring--bloodied .hp-ring-fill {
+  stroke: #b5651d;
+}
+
+.hp-ring--dying .hp-ring-fill,
+.hp-ring--stable .hp-ring-fill,
+.hp-ring--dead .hp-ring-fill {
+  stroke: #8b1a1a;
+}
+
+.hp-ring .hp-numbers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hp-ring .hp-max {
+  margin-left: 0;
+  font-size: 1.05rem;
+}
+
+/* 8 HP or less: the ring flickers red, about once a second (well under 3 flashes a second). */
+.hp-ring--low .hp-ring-fill {
+  stroke: #c0201e;
+}
+
+.hp-ring--low .hp-ring-track {
+  stroke: #f0c2bd;
+}
+
+.hp-ring--low .hp-ring-svg {
+  animation: hp-flicker 1.2s steps(1, end) infinite;
+}
+
+.hp-ring--low .hp-current {
+  color: #c0201e;
+}
+
+@keyframes hp-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  55% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  78% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-bar-fill {
+  .hp-ring-fill {
     transition: none;
+  }
+  .hp-ring--low .hp-ring-svg {
+    animation: none;
   }
 }
 

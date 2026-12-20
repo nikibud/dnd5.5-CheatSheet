@@ -289,3 +289,11 @@ export function hpLabel(h: Health): string {
   if (h.maxHp === null) return 'Max HP not set';
   return `${h.hp} of ${h.maxHp} HP${h.tempHp ? `, ${h.tempHp} temporary` : ''}`;
 }
+
+/** At this many HP or fewer the HP ring flickers red (user request on PR 39). */
+export const LOW_HP = 8;
+
+/** True when max HP is set and current HP is LOW_HP or less (0 included). */
+export function isLowHp(h: Health): boolean {
+  return h.maxHp !== null && h.hp <= LOW_HP;
+}

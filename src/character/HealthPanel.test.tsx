@@ -102,7 +102,7 @@ describe('HP block on the character page', () => {
 
     type('Amount of HP', '40');
     press('Damage');
-    expect(hpText()).toBe('0 of 31 HP');
+    expect(hpText()).toBe('0 of 31 HP, low');
     expect(inPanel().getByText(/Unconscious, make Death Saving Throws/)).toBeTruthy();
     const saves = inPanel().getByRole('group', { name: 'Death Saving Throws' });
     fireEvent.click(within(saves).getByRole('button', { name: 'Failure 1' }));
@@ -118,7 +118,7 @@ describe('HP block on the character page', () => {
 
     type('Amount of HP', '4');
     press('Heal');
-    expect(hpText()).toBe('4 of 31 HP');
+    expect(hpText()).toBe('4 of 31 HP, low');
     expect(inPanel().queryByRole('group', { name: 'Death Saving Throws' })).toBeNull();
     await waitFor(async () => expect(await saved(record.id)).toMatchObject({ hp: 4, tempHp: 0, deathSaves: { successes: 0, failures: 0 } }));
   });
@@ -154,5 +154,20 @@ describe('HP block on the character page', () => {
 
     fireEvent.click(poisoned);
     expect(list.textContent).not.toMatch(/Poisoned/);
+  });
+});
+
+describe('HP ring', () => {
+  it('shows HP in a ring that turns low (flickering red) at 8 HP or less', async () => {
+    const health = { maxHp: 30, hp: 9, tempHp: 0, deathSaves: { successes: 0, failures: 0 }, conditions: [], exhaustion: 0 };
+    const view = await open({ ...druid5(data), health });
+    const ring = () => view.container.querySelector('.hp-ring')!;
+    expect(ring()).toBeTruthy();
+    expect(ring().classList.contains('hp-ring--low')).toBe(false);
+    expect(within(panel()).getByText('9 of 30 HP')).toBeTruthy();
+    fireEvent.input(within(panel()).getByRole('textbox', { name: 'Amount of HP' }), { target: { value: '1' } });
+    fireEvent.click(within(panel()).getByRole('button', { name: /Damage/ }));
+    await waitFor(() => expect(ring().classList.contains('hp-ring--low')).toBe(true));
+    expect(within(panel()).getByText('8 of 30 HP, low')).toBeTruthy();
   });
 });

@@ -139,9 +139,17 @@ try {
   await noSideScroll(page, 'damaged');
   await save(page, 'hp-damaged');
 
+  await amount(page, '15'); // 5 temp HP left from earlier, then 17 → 7
+  await btn(page, 'Damage').click();
+  check((await hpText(page)) === '7 of 38 HP, low', 'low at 7/38 (8 HP or less)');
+  check(await hpPanel(page).locator('.hp-ring--low').count() === 1, 'HP ring is in its flickering red low state');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await save(page, 'hp-low');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
   await amount(page, '30');
   await btn(page, 'Damage').click();
-  check((await hpText(page)) === '0 of 38 HP', 'down to 0 HP');
+  check((await hpText(page)) === '0 of 38 HP, low', 'down to 0 HP');
   const ds = hpPanel(page).getByRole('group', { name: 'Death Saving Throws' });
   check(await ds.isVisible(), 'death saves shown at 0 HP');
   await ds.getByRole('button', { name: 'Success 1' }).click();

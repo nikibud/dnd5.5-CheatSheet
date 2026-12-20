@@ -18,6 +18,7 @@ import {
   conditionInfo,
   exhaustionEffects,
   healthState,
+  isLowHp,
   showsDeathSaves,
   type DeathSaves,
   type Health,
@@ -107,13 +108,41 @@ const STATE_TEXT: Record<string, string> = {
   dead: 'Dead',
 };
 
-function HpBar({ health }: { health: Health }) {
+const RING_R = 52;
+const RING_C = 2 * Math.PI * RING_R;
+
+/**
+ * HP as a ring (user request on PR 39): the arc shows HP / max, the numbers sit in the middle.
+ * At LOW_HP or less the ring flickers red (steady red with reduced motion).
+ */
+function HpRing({ health }: { health: Health }) {
   const max = health.maxHp ?? 1;
-  const pct = Math.round((health.hp / max) * 100);
+  const frac = Math.max(0, Math.min(1, health.hp / max));
   const state = healthState(health);
+  const low = isLowHp(health);
   return (
-    <div class={`hp-bar hp-bar--${state}`} aria-hidden="true">
-      <span class="hp-bar-fill" style={{ width: `${pct}%` }} />
+    <div class={`hp-ring hp-ring--${state}${low ? ' hp-ring--low' : ''}`}>
+      <svg class="hp-ring-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle class="hp-ring-track" cx="60" cy="60" r={RING_R} />
+        <circle
+          class="hp-ring-fill"
+          cx="60"
+          cy="60"
+          r={RING_R}
+          stroke-dasharray={RING_C}
+          stroke-dashoffset={RING_C * (1 - frac)}
+          transform="rotate(-90 60 60)"
+        />
+      </svg>
+      <p class="hp-numbers">
+        <span class="visually-hidden">{`${health.hp} of ${health.maxHp} HP${low ? ', low' : ''}`}</span>
+        <span class="hp-current" aria-hidden="true">
+          {health.hp}
+        </span>
+        <span class="hp-max" aria-hidden="true">
+          / {health.maxHp}
+        </span>
+      </p>
     </div>
   );
 }
@@ -189,15 +218,7 @@ export function HealthPanel({ controls }: { controls: HealthControls }) {
       ) : (
         <>
           <div class="hp-top">
-            <p class="hp-numbers">
-              <span class="visually-hidden">{`${health.hp} of ${health.maxHp} HP`}</span>
-              <span class="hp-current" aria-hidden="true">
-                {health.hp}
-              </span>
-              <span class="hp-max" aria-hidden="true">
-                / {health.maxHp}
-              </span>
-            </p>
+            <HpRing health={health} />
             {health.tempHp > 0 && (
               <span class="hp-temp">
                 <span aria-hidden="true">🛡️ </span>+{health.tempHp} temp
@@ -207,7 +228,6 @@ export function HealthPanel({ controls }: { controls: HealthControls }) {
               </span>
             )}
           </div>
-          <HpBar health={health} />
           {STATE_TEXT[state] && <p class={`hp-state hp-state--${state}`}>{STATE_TEXT[state]}</p>}
 
           <label for="hp-amount" class="hp-entry-label">

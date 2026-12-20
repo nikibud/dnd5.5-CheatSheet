@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isLowHp,
   CONDITIONS,
   CONDITION_IDS,
   EMPTY_HEALTH,
@@ -162,5 +163,15 @@ describe('Long Rest', () => {
   it('sameHealth tells when nothing changed', () => {
     expect(sameHealth(at(31), longRestHealth(at(31)))).toBe(true);
     expect(sameHealth(at(30), longRestHealth(at(30)))).toBe(false);
+  });
+});
+
+describe('isLowHp (ring flickers red at 8 HP or less)', () => {
+  it('is true from 8 HP down to 0, false above 8 or with no max HP', () => {
+    const at = (hp: number) => ({ ...EMPTY_HEALTH, maxHp: 30, hp });
+    expect(isLowHp(at(9))).toBe(false);
+    expect(isLowHp(at(8))).toBe(true);
+    expect(isLowHp(at(0))).toBe(true);
+    expect(isLowHp({ ...EMPTY_HEALTH, maxHp: null, hp: 0 })).toBe(false);
   });
 });
