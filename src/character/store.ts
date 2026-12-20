@@ -238,3 +238,16 @@ export async function updateLevel(id: string, fields: LevelFields): Promise<void
   await tx.store.put({ ...record, ...fields });
   await tx.done;
 }
+
+/**
+ * #30: save the character's HP, death saves, conditions and Exhaustion. Only this field is
+ * written, read-modify-write in one transaction, like updateResources.
+ */
+export async function updateHealth(id: string, health: NonNullable<CharacterRecord['health']>): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  await tx.store.put({ ...record, health, updatedAt: new Date().toISOString() });
+  await tx.done;
+}

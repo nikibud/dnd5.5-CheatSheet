@@ -106,10 +106,11 @@ function shortRestText(pools: Pool[]): string {
   return parts.length ? `Short Rest (1 hour) gives back: ${[...new Set(parts)].join(', ')}.` : 'A Short Rest gives back none of your uses.';
 }
 
-export function ResourcePanel({ tracker }: { tracker: Tracker }) {
+/** `showRests` (#30): show the rest buttons even with no uses to track (a Long Rest also restores HP). */
+export function ResourcePanel({ tracker, showRests = false }: { tracker: Tracker; showRests?: boolean }) {
   const [confirm, setConfirm] = useState(false);
   const cardPools = tracker.pools.filter((p) => p.kind === 'card');
-  if (!tracker.pools.length) return <UseToast tracker={tracker} />;
+  if (!tracker.pools.length && !showRests) return <UseToast tracker={tracker} />;
   return (
     <section class="panel res-panel" aria-labelledby="res-heading">
       <h2 id="res-heading" class="res-heading">
@@ -134,7 +135,7 @@ export function ResourcePanel({ tracker }: { tracker: Tracker }) {
       {confirm && (
         <div class="res-confirm" role="group" aria-labelledby="res-confirm-q">
           <p id="res-confirm-q">
-            <strong>Take a Long Rest?</strong> 8 hours: every use and spell slot comes back.
+            <strong>Take a Long Rest?</strong> 8 hours: every use and spell slot comes back{showRests && ', HP back to max, temporary HP and death saves cleared, Exhaustion −1'}.
           </p>
           <div class="res-rests">
             <button
@@ -153,7 +154,7 @@ export function ResourcePanel({ tracker }: { tracker: Tracker }) {
           </div>
         </div>
       )}
-      <p class="muted res-note">{shortRestText(tracker.pools)} A Long Rest (8 hours) gives back everything.</p>
+      <p class="muted res-note">{shortRestText(tracker.pools)} A Long Rest (8 hours) gives back everything{showRests && ', including HP'}.</p>
       {tracker.saveError && (
         <p class="res-error" role="alert">
           {tracker.saveError}
