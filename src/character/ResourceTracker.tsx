@@ -1,14 +1,28 @@
 // Use tracking on the character page (#9): the "Uses" panel (one row per limited-use pool, Short
-// and Long Rest buttons), the Use / Cast buttons on cards, and the toast with Undo.
+// and Long Rest buttons), the Use / Cast buttons on cards, and the toast with Undo. Spell cards
+// (#48): one Use that spends the lowest free slot, a "Higher" upcast row, Cast for cantrips.
 //
 // Counter UI: pips + a stepper. Tappable pips (one button per pip, D&D Beyond style) need a
 // 44×44px target each, so 5+ pips no longer fit a 360px phone row and a tap on "the third pip"
 // is ambiguous (spend? give back?). So the pips only *show* the count (filled = left), and two
 // big buttons do the work: "Use" spends one, "+" gives one back. Pools over 12 (Lay On Hands
 // up to 100 HP, Focus Points 13–20) show the number instead of pips.
-import { useState } from 'preact/hooks';
+import { useId, useRef, useState } from 'preact/hooks';
 import type { Card } from '../data/cardSchema.ts';
-import { abilityName, cardUse, poolLabel, rechargeText, type Pool } from './resources.ts';
+import {
+  abilityName,
+  cantripMessage,
+  cardUse,
+  castMessage,
+  noSlotsText,
+  poolLabel,
+  rechargeText,
+  slotName,
+  spellUse,
+  type Pool,
+  type SlotChoice,
+  type SpellUse,
+} from './resources.ts';
 import type { Tracker } from './useTracker.ts';
 import './resources.css';
 
@@ -165,33 +179,155 @@ export function ResourcePanel({ tracker, showRests = false }: { tracker: Tracker
   );
 }
 
-/** The Use / Cast buttons at the bottom of a card on the character page. */
-export function CardUseButtons({ card, tracker }: { card: Card; tracker: Tracker }) {
-  const use = cardUse(card, tracker.pools);
-  if (!use) return null;
-  if (card.category === 'spell') {
-    if (!use.slots.length) return null;
+/**
+ * #48 → #50 hook: every successful Use / Cast on a card fires this DOM event from the button. It
+ * bubbles, so the card (`event.target.closest('article')`) or the page can play feedback without
+ * new props. Not fired when a tap is refused.
+ */
+export const CARD_USED_EVENT = 'dnd55:card-used';
+export interface CardUsedDetail {
+  card: Card;
+  kind: 'spell' | 'cantrip' | 'feature';
+  /** The pool that was spent ("slots:2", "pact-slots", a card id); none for a cantrip. */
+  poolKey?: string;
+  /** Slot level spent by a spell. */
+  slotLevel?: number;
+}
+declare global {
+  interface HTMLElementEventMap {
+    [CARD_USED_EVENT]: CustomEvent<CardUsedDetail>;
+  }
+}
+
+function announceUse(el: EventTarget | null, detail: CardUsedDetail, onUsed?: (d: CardUsedDetail) => void) {
+  el?.dispatchEvent(new CustomEvent<CardUsedDetail>(CARD_USED_EVENT, { bubbles: true, detail }));
+  onUsed?.(detail);
+}
+
+const slotShort = (s: SlotChoice) => (s.pool.kind === 'pact' ? 'Pact' : `Lv ${s.level}`);
+
+/**
+ * Spell card buttons (#48): one Use that spends the lowest free slot at or above the spell's level,
+ * and a "Higher" disclosure that shows a row of the free levels (upcast); it stays while any slot
+ * above the spell's level is free, also when the spell's own level is used up. A disclosure
+ * (button + aria-expanded + a row of ordinary buttons) rather than an ARIA menu or a <select>:
+ * ordinary buttons need no roving focus, every level is a 48px target, the row wraps inside a
+ * 360px card, and nothing is spent by moving through a list (a <select> that acts on change can
+ * spend a slot on an arrow key: WCAG F36).
+ */
+function SpellButtons({ card, tracker, use, onUsed }: { card: Card; tracker: Tracker; use: SpellUse; onUsed?: (d: CardUsedDetail) => void }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  if (use.cantrip)
     return (
-      <div class="card-use" role="group" aria-label={`Cast ${card.name}`}>
-        <span class="card-use-label">Cast with a slot:</span>
-        <span class="card-use-buttons">
-          {use.slots.map(({ pool, level }) => (
-            <button
-              key={pool.key}
-              type="button"
-              class="res-btn card-use-btn"
-              aria-disabled={pool.left <= 0}
-              aria-label={`Cast ${card.name} with a ${pool.kind === 'pact' ? 'Pact Magic' : `level ${level}`} slot (${pool.left} of ${pool.max} left)`}
-              onClick={() => tracker.spend(pool.key)}
-            >
-              {pool.kind === 'pact' ? 'Pact' : `Lv ${level}`} <span class="card-use-left">({pool.left})</span>
-            </button>
-          ))}
-        </span>
-        {use.ritual && <span class="muted card-use-note">or as a Ritual (+10 minutes): no slot</span>}
+      <div class="card-use">
+        <button
+          type="button"
+          class="res-btn card-use-btn card-use-main"
+          aria-label={`Cast ${card.name} (cantrip, no slot used)`}
+          onClick={(e) => {
+            tracker.notify('done', cantripMessage(card.name));
+            announceUse(e.currentTarget, { card, kind: 'cantrip' }, onUsed);
+          }}
+        >
+          Cast
+        </button>
       </div>
     );
-  }
+
+  const cast = (s: SlotChoice, el: EventTarget | null) => {
+    if (tracker.cast(s.pool.key, castMessage(card.name, s))) announceUse(el, { card, kind: 'spell', poolKey: s.pool.key, slotLevel: s.level }, onUsed);
+  };
+  const auto = use.auto;
+  const canPick = use.upcast;
+  const shown = open && canPick;
+  const close = () => {
+    setOpen(false);
+    toggle.current?.focus();
+  };
+  return (
+    <div class="card-use card-use--spell" role="group" aria-label={`Cast ${card.name}`}>
+      <span class="card-use-buttons">
+        <button
+          type="button"
+          class="res-btn card-use-btn card-use-main"
+          disabled={!auto}
+          aria-describedby={auto ? undefined : `${id}-none`}
+          aria-label={auto ? `Use ${card.name} with a ${slotName(auto)} (${auto.pool.left} of ${auto.pool.max} left)` : `Use ${card.name}`}
+          onClick={(e) => auto && cast(auto, e.currentTarget)}
+        >
+          Use{' '}
+          {auto && (
+            <span class="card-use-left">
+              ({slotShort(auto)} · {auto.pool.left} left)
+            </span>
+          )}
+        </button>
+        {canPick && (
+          <button
+            ref={toggle}
+            type="button"
+            class="res-btn card-use-btn card-use-more"
+            aria-expanded={shown}
+            aria-controls={`${id}-levels`}
+            aria-label={`Cast ${card.name} at a higher level`}
+            onClick={() => setOpen((o) => !o)}
+          >
+            Higher <span aria-hidden="true">{shown ? '▴' : '▾'}</span>
+          </button>
+        )}
+      </span>
+      {shown && (
+        <div
+          class="card-use-levels"
+          id={`${id}-levels`}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation();
+              close();
+            }
+          }}
+        >
+          <span class="card-use-label">Cast with a slot of level:</span>
+          <span class="card-use-buttons">
+            {use.free.map((s) => (
+              <button
+                key={s.pool.key}
+                type="button"
+                class="res-btn card-use-btn"
+                aria-label={`Cast ${card.name} with a ${slotName(s)} (${s.pool.left} of ${s.pool.max} left)`}
+                onClick={(e) => {
+                  cast(s, e.currentTarget);
+                  close();
+                }}
+              >
+                {slotShort(s)} <span class="card-use-left">({s.pool.left})</span>
+              </button>
+            ))}
+          </span>
+        </div>
+      )}
+      {!auto && (
+        <p class="card-use-none" id={`${id}-none`}>
+          {noSlotsText(use.pact)}
+        </p>
+      )}
+      {use.ritual && <span class="muted card-use-note">or as a Ritual (+10 minutes): no slot</span>}
+    </div>
+  );
+}
+
+/**
+ * The Use / Cast buttons at the bottom of a card on the character page. `onUsed` (and the bubbling
+ * CARD_USED_EVENT) runs after every successful Use / Cast, for feedback (#50).
+ */
+export function CardUseButtons({ card, tracker, onUsed }: { card: Card; tracker: Tracker; onUsed?: (d: CardUsedDetail) => void }) {
+  const spell = spellUse(card, tracker.pools);
+  if (spell) return <SpellButtons card={card} tracker={tracker} use={spell} onUsed={onUsed} />;
+  if (card.category === 'spell') return null;
+  const use = cardUse(card, tracker.pools);
+  if (!use) return null;
   return (
     <div class="card-use">
       {use.spends.map(({ pool, amount }) => {
@@ -205,7 +341,9 @@ export function CardUseButtons({ card, tracker }: { card: Card; tracker: Tracker
             aria-disabled={pool.left < amount}
             aria-label={`Use ${card.name} (${own ? cost : `costs ${amount} ${amount === 1 ? pool.unitOne : pool.unit}, ${pool.left} left`})`}
             title={pool.left < amount ? rechargeText(pool) : undefined}
-            onClick={() => tracker.spend(pool.key, amount)}
+            onClick={(e) => {
+              if (tracker.spend(pool.key, amount)) announceUse(e.currentTarget, { card, kind: 'feature', poolKey: pool.key }, onUsed);
+            }}
           >
             Use <span class="card-use-left">({cost})</span>
           </button>

@@ -3,7 +3,7 @@ import { featuresUpTo } from '../data/rules.ts';
 import { data } from './testData.ts';
 import { druid5, monk5 } from './testCharacters.ts';
 import type { CharacterRecord } from './schema.ts';
-import { cardUse, derivePools, findPool, longRest, poolLabel, restore, setMax, shortRest, singular, spend, type Counters } from './resources.ts';
+import { cantripMessage, cardUse, castMessage, derivePools, findPool, longRest, noSlotsText, poolLabel, restore, setMax, shortRest, singular, spellUse, spend, type Counters } from './resources.ts';
 
 const pools = (r: CharacterRecord, c: Counters = r.resources) => derivePools(r, data, c);
 const get = (r: CharacterRecord, key: string, c?: Counters) => {
@@ -171,5 +171,76 @@ describe('cardUse', () => {
     expect(cardUse(card('spell-druidcraft'), p)).toBeUndefined();
     const warlock = pools(asClass('warlock', 5));
     expect(cardUse(card('spell-hex'), warlock)!.slots.map((s) => [s.pool.key, s.level])).toEqual([['pact-slots', 3]]);
+  });
+});
+
+describe('spellUse (#48)', () => {
+  const free = (u: ReturnType<typeof spellUse>) => u!.free.map((s) => s.level);
+
+  it('Use spends the lowest free slot at or above the spell level', () => {
+    const d = druid5(data);
+    const u = spellUse(card('spell-entangle'), pools(d))!;
+    expect(u).toMatchObject({ cantrip: false, upcast: true, pact: false, ritual: false });
+    expect(u.auto?.pool.key).toBe('slots:1');
+    expect(free(u)).toEqual([1, 2, 3]);
+    expect(castMessage('Entangle', u.auto!)).toBe('Cast Entangle · level 1 slot · 3 left');
+  });
+
+  it('no level 1 slots left: Use takes the lowest free higher slot; the upcast list holds only free levels', () => {
+    const d = druid5(data);
+    const u = spellUse(card('spell-entangle'), pools(d, { 'slots:1': { spent: 4 }, 'slots:2': { spent: 3 } }))!;
+    expect(u.auto?.pool.key).toBe('slots:3');
+    expect(free(u)).toEqual([3]);
+    // PR 54 review: the higher option stays when the spell's own level is used up, even with one level left.
+    expect(u.upcast).toBe(true);
+    expect(castMessage('Entangle', u.auto!)).toBe('Cast Entangle · level 3 slot · 1 left');
+  });
+
+  it('only the spell level free: no upcast; one higher level free (own level spent): upcast', () => {
+    const d = druid5(data);
+    const own = spellUse(card('spell-entangle'), pools(d, { 'slots:2': { spent: 3 }, 'slots:3': { spent: 2 } }))!;
+    expect(free(own)).toEqual([1]);
+    expect(own.upcast).toBe(false);
+    const higher = spellUse(card('spell-moonbeam'), pools(d, { 'slots:2': { spent: 3 } }))!;
+    expect(free(higher)).toEqual([3]);
+    expect(higher.upcast).toBe(true);
+  });
+
+  it('no free eligible slot: no auto, and the Long Rest text', () => {
+    const d = druid5(data);
+    const u = spellUse(card('spell-moonbeam'), pools(d, { 'slots:2': { spent: 3 }, 'slots:3': { spent: 2 } }))!;
+    expect(u.auto).toBeUndefined();
+    expect(u.free).toEqual([]);
+    expect(u.upcast).toBe(false);
+    expect(noSlotsText(u.pact)).toBe('No slots left: they come back on a Long Rest');
+    // A free level 1 slot does not help a level 2 spell.
+    expect(spellUse(card('spell-entangle'), pools(d, { 'slots:2': { spent: 3 }, 'slots:3': { spent: 2 } }))!.auto?.level).toBe(1);
+  });
+
+  it('cantrips cast with nothing counted; ritual spells keep the ritual flag', () => {
+    const p = pools(druid5(data));
+    expect(spellUse(card('spell-druidcraft'), p)).toEqual({ cantrip: true, free: [], upcast: false, pact: false, ritual: false });
+    expect(cantripMessage('Druidcraft')).toBe('Cast Druidcraft · cantrip, no slot used');
+    expect(spellUse(card('spell-detect-magic'), p)?.ritual).toBe(true);
+  });
+
+  it('Warlock spends Pact slots', () => {
+    const w = asClass('warlock', 5);
+    const u = spellUse(card('spell-hex'), pools(w))!;
+    expect(u.pact).toBe(true);
+    expect(u.auto?.pool.key).toBe('pact-slots');
+    expect(free(u)).toEqual([3]);
+    expect(u.upcast).toBe(false);
+    expect(castMessage('Hex', u.auto!)).toBe('Cast Hex · Pact slot (level 3) · 1 left');
+    const out = spellUse(card('spell-hex'), pools(w, { 'pact-slots': { spent: 2 } }))!;
+    expect(out.auto).toBeUndefined();
+    expect(noSlotsText(out.pact)).toBe('No slots left: they come back on a Short or Long Rest');
+  });
+
+  it('features are not spells; a spell above every slot the character has shows no button', () => {
+    const p = pools(druid5(data));
+    expect(spellUse(card('feature-druid-wild-shape'), p)).toBeUndefined();
+    expect(spellUse(card('spell-cone-of-cold'), p)).toBeUndefined();
+    expect(spellUse(card('spell-entangle'), pools(monk5(data)))).toBeUndefined();
   });
 });

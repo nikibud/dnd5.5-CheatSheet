@@ -172,7 +172,9 @@ try {
   await slots.getByRole('button', { name: /Use a level 1 slot/ }).click();
   await slots.getByRole('button', { name: /Use a level 1 slot/ }).click();
   const moon = page.locator('article', { has: page.getByRole('heading', { name: 'Moonbeam' }) });
-  await moon.getByRole('button', { name: /level 3 slot/ }).click();
+  // #48: the card's "Higher" control opens the upcast row.
+  await moon.getByRole('button', { name: 'Cast Moonbeam at a higher level' }).click();
+  await moon.getByRole('button', { name: /^Cast Moonbeam with a level 3 slot/ }).click();
   check((await label(slots.getByRole('button', { name: /Use a level 3 slot/ }))).includes('1 of 2 left'), 'Moonbeam cast from its card with a level 3 slot');
   const slotSizes = await slots.locator('.res-btn').evaluateAll((els) => els.map((e) => Math.round(Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height))));
   check(slotSizes.every((s) => s >= 44), `slot buttons at least 44px (${slotSizes.join(',')})`);

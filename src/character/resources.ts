@@ -272,3 +272,51 @@ export const slotRows = (pools: Pool[]) =>
 
 /** Counter key of a slot level: "pact-slots" for a Warlock, else "slots:<level>". */
 export const slotKey = (cast: { kind: string } | undefined, level: number) => (cast?.kind === 'pact' ? 'pact-slots' : `slots:${level}`);
+
+/**
+ * #48: what a spell card's buttons do. A cantrip gets "Cast" (nothing counted). A level 1+ spell
+ * gets one "Use" that spends `auto`, the lowest free slot at or above the spell's level (a Pact
+ * slot for a Warlock), and an upcast list of every free eligible level, shown whenever a free slot
+ * above the spell's level exists (also when the spell's own level is used up). Undefined when the card
+ * is not a spell, or the character has no slot of the spell's level or higher at all (a spell from
+ * a feat on a non-caster): then the card shows no button, as before.
+ */
+export interface SpellUse {
+  cantrip: boolean;
+  /** Free slots at or above the spell's level, lowest first. */
+  free: SlotChoice[];
+  /** What one tap on Use spends: the lowest free slot. Undefined when every eligible slot is spent. */
+  auto?: SlotChoice;
+  /**
+   * Show "Higher ▾": some free slot is above the spell's level (PR 54 review: it stays there when
+   * the spell's own level is used up, even with just one higher level left), or more than one
+   * level is free. Never for Pact slots alone: they are all one level.
+   */
+  upcast: boolean;
+  /** Spent with Pact Magic slots (Warlock). */
+  pact: boolean;
+  ritual: boolean;
+}
+
+export function spellUse(card: Card, pools: Pool[]): SpellUse | undefined {
+  if (card.category !== 'spell') return undefined;
+  const ritual = !!card.spell?.ritual;
+  if (card.level < 1) return { cantrip: true, free: [], upcast: false, pact: false, ritual };
+  const all = cardUse(card, pools)?.slots ?? [];
+  if (!all.length) return undefined;
+  const free = all.filter((s) => s.pool.left > 0).sort((a, b) => a.level - b.level);
+  const upcast = free.length > 1 || free.some((s) => s.pool.kind !== 'pact' && s.level > card.level);
+  return { cantrip: false, free, auto: free[0], upcast, pact: all.some((s) => s.pool.kind === 'pact'), ritual };
+}
+
+/** A slot in a few words: "level 2 slot" or "Pact slot (level 3)". */
+export const slotName = (s: SlotChoice) => (s.pool.kind === 'pact' ? `Pact slot (level ${s.level})` : `level ${s.level} slot`);
+
+/** Toast after a cast: "Cast Entangle · level 1 slot · 2 left" (`s` as it was before the cast). */
+export const castMessage = (spell: string, s: SlotChoice) => `Cast ${spell} · ${slotName(s)} · ${s.pool.left - 1} left`;
+
+/** Toast after a cantrip: nothing is counted. */
+export const cantripMessage = (spell: string) => `Cast ${spell} · cantrip, no slot used`;
+
+/** Card text when every eligible slot is spent. Pact slots also come back on a Short Rest. */
+export const noSlotsText = (pact: boolean) => `No slots left: they come back on a ${pact ? 'Short or Long Rest' : 'Long Rest'}`;
