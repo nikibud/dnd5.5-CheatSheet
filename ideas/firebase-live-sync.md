@@ -143,9 +143,11 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 ### F9. Fight mode and turn order
 - **Priority:** must
 - **Complexity:** medium
-- **Description:** On the party table the DM has a **Start fight** button. It opens a list of everyone at the table plus a **DM** spot (for monsters and NPCs). The DM types a number for each to set the order of play: 1 goes first, then 2, and so on. When the fight starts, every phone in the party shows the turn order, and the card whose turn it is gets a small highlight (a glow) on the table. The DM taps **Next turn** to move on; after the last one it goes back to 1 and the round number goes up. The DM's spot appears as its own card on the table during a fight. **End fight** clears the order and highlight for everyone.
+- **Description:** On the party table the DM has a **Start fight** button. It opens a list of everyone at the table plus a **DM** spot (for monsters and NPCs). The DM types a number for each to set the order of play: 1 goes first, then 2, and so on. When the fight starts, every phone in the party shows the turn order, and the card whose turn it is gets a small highlight (a glow) on the table. The DM taps **Next turn** to move on, and the player whose turn it is can tap **End my turn** on their phone (only on their own turn); after the last one it goes back to 1 and the round number goes up. The DM's spot appears as its own card on the table during a fight. **End fight** clears the order and highlight for everyone.
 - **Acceptance criteria:**
   - [ ] Only the DM sees Start fight, Next turn and End fight (and the rules refuse these writes from players).
+  - [ ] The player whose turn it is sees **End my turn**; tapping it moves to the next one exactly like Next turn. Other players don't see it, and the rules refuse it when it isn't their turn.
+  - [ ] If the DM and the player both end the same turn at once, the turn moves on only once.
   - [ ] The DM can't start until every participant, the DM spot included, has a number; two with the same number show an error.
   - [ ] During a fight, every phone shows the order (1, 2, 3…) and the round, and the current card is highlighted within 2 seconds of Next turn.
   - [ ] The highlight is not colour-only: the current card also says "Your turn" / "<name>'s turn" for screen readers.
@@ -195,8 +197,6 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 ## Open questions
 - Card art for the table: reuse the card-type medallions, or a class icon per character?
 - Max members per party (proposed 8, to fit the table layout).
-- Fight: should the current player also be able to tap "End my turn", or only the DM moves turns? (Spec says only the DM for now.)
-- Fight: should the numbers be initiative rolls (highest goes first) instead of positions 1, 2, 3? (Spec uses positions, as asked.)
 
 ## Q&A log
 1. What should update live? → "1D" (DM sees everyone live, own devices, DM changes characters — all of the above).
@@ -219,6 +219,7 @@ Connect the D&D 5.5 Cheat Sheet app to the user's Firebase project (Cloud Firest
 18. Anything I didn't ask? → "once there is a party connected i want the player to be able to see the table icons like the dm but cant change things only view the other party members".
 19. "i just want to make sure that players are still able to change their hp and spell usage" → yes: players change their own numbers from their character page (added to F5); only other members are read-only.
 20. "add a button for the dm to start fight and be able to choose by numbers the order of playing , so that every one can see who turn it is by the one it his turn a small highlight to indicate his turn , the dm also gets a spot in the turn rotation" → F9.
+21. Can the player end their turn too? → "the player can end aturn too". Numbers as positions or initiative rolls? → "number position" (1 goes first).
 
 ## Suggestions from Claude
 <!-- Claude keeps adding here. Never delete; mark handled items with ✅ or ❌. -->
