@@ -251,3 +251,19 @@ export async function updateHealth(id: string, health: NonNullable<CharacterReco
   await tx.store.put({ ...record, health, updatedAt: new Date().toISOString() });
   await tx.done;
 }
+
+/**
+ * #33: set (join) or clear (leave, removed by the DM) the character's party link. Only this
+ * field is written, read-modify-write in one transaction, like updateHealth.
+ */
+export async function updatePartyLink(id: string, party: CharacterRecord['party'] | null): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  const next: CharacterRecord = { ...record };
+  if (party) next.party = party;
+  else delete next.party;
+  await tx.store.put(next);
+  await tx.done;
+}

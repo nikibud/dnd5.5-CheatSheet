@@ -39,6 +39,7 @@ import { useLevelUp } from './LevelUp.tsx';
 import { useHealth } from './useHealth.ts';
 import { HealthPanel } from './HealthPanel.tsx';
 import type { Tracker } from './useTracker.ts';
+import { PartyJoinPanel } from '../party/PartyJoinPanel.tsx';
 import './character.css';
 
 export function CharacterView() {
@@ -207,6 +208,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
       </div>
       <HealthPanel controls={health} />
       <ResourcePanel tracker={tracker} showRests />
+      <PartyJoinPanel record={record} onChange={update} />
 
       <CharacterTabBar tabs={shown} active={active} counts={counts} onSelect={select} />
 

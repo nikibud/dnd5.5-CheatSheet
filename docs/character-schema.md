@@ -74,6 +74,11 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
     "deathSaves": { "successes": 1, "failures": 0 },  // 0–3 each
     "conditions": ["poisoned", "prone"],              // 2024 conditions except Exhaustion, rules order
     "exhaustion": 2        // 0–6
+  },
+  "party": {               // #33, optional: only while the character is in a party (one at a time)
+    "partyId": "Xk3…",     // parties/{partyId}; this character's card is parties/{partyId}/members/{id}
+    "name": "Friday group",// party name when last seen, for "Removed from …" even offline
+    "joinedAt": "2026-12-20T19:00:00.000Z"
   }
 }
 ```
@@ -162,3 +167,12 @@ Code: [`src/character/hp.ts`](../src/character/hp.ts) (shape, 2024 rules, pure: 
 - Rules (2024, SRD 5.2.1): damage takes `tempHp` first, then `hp`, never below 0. Damage at 0 HP adds a death save failure (`damage(h, n, { critical: true })`: two). Massive damage (what is left after 0 HP ≥ `maxHp`) sets 3 failures. Healing is capped at `maxHp`; healing at 0 HP resets the death saves. Temporary HP don't stack: the higher amount is kept. Three successes = Stable, three failures or Exhaustion 6 = dead (`healthState()`).
 - **Long Rest** (the existing button in "Uses & rests", `useTracker` → `onLongRest`): `hp` = `maxHp`, `tempHp` 0, death saves cleared, `exhaustion` −1. Conditions are kept (they end by their own rules). One Undo puts back both the use counters and HP.
 - Export/import: `health` is checked when present (`maxHp` null or 1–999, `hp` 0–`maxHp`, `tempHp` 0–999, death saves 0–3, `exhaustion` 0–6, `conditions` a list); condition ids this app doesn't know are dropped (a newer app may have more). Round trip tested in `exportImport.test.ts`.
+
+## Party link (#33)
+
+Code: [`src/party/PartyJoinPanel.tsx`](../src/party/PartyJoinPanel.tsx) (the Party block on the character page), `joinWithCode()` / `leaveWithCharacter()` / `whyGone()` in [`src/party/api.ts`](../src/party/api.ts), `updatePartyLink()` in `store.ts`, [`src/party/fromRecord.ts`](../src/party/fromRecord.ts) (what goes online).
+
+- **No `schemaVersion` bump.** `party` is optional and only present while the character is in a party. Joining sets it, Leave party clears it, and so does the DM removing the character or closing the party (the page notices while it is open, or the next time it opens with a connection). `updatePartyLink()` writes only this field and doesn't change `updatedAt` (no character data changed).
+- Only one party at a time: while `party` is set the page shows the party instead of Join party.
+- What goes online on join: the public summary (`name`, `speciesId`, `classId`, `subclassId`, `level`) and the live numbers from `health` and the spent counts in `resources` (`numbersFromRecord()`). Never the PIN, spells, features, inventory or custom cards.
+- Export/import: the export file contains `party` as it is, but **import drops it** (the importer copies only known fields). An imported copy lives on another device, which has no seat at that table and can't write that card; it joins again with the code if needed (after the DM removes the old card).

@@ -1,0 +1,77 @@
+/* The "Party" block on the character page (#33). Own file so it never conflicts with character.css. */
+.party-join {
+  margin-bottom: 12px;
+}
+
+.party-join-intro,
+.party-join-name {
+  margin: 0 0 10px;
+}
+
+.party-join-name strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--oxblood);
+  overflow-wrap: anywhere;
+}
+
+.party-join-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.party-join-actions .btn {
+  min-width: 0;
+  text-decoration: none;
+}
+
+.party-join-open {
+  width: 100%;
+}
+
+.party-join-field {
+  margin-bottom: 12px;
+}
+
+.party-join-input {
+  font-size: 1.3rem;
+}
+
+.party-join-error {
+  margin: 0 0 12px;
+}
+
+.party-join-actions + .party-join-error,
+.party-join-confirm + .party-join-error {
+  margin: 12px 0 0;
+}
+
+.party-join-confirm {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gold);
+}
+
+.party-join-confirm p {
+  margin: 0 0 10px;
+}
+
+.party-join-help {
+  margin: 10px 0 0;
+}
+
+.party-join-notice {
+  margin: 0 0 12px;
+}
+
+.party-join-notice--warn {
+  padding: 10px 12px;
+  border-left: 4px solid var(--oxblood);
+  background: var(--parchment-dark);
+  font-weight: bold;
+}
+
+.party-join-notice-rest {
+  font-weight: normal;
+}
