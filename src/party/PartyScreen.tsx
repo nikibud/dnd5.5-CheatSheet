@@ -10,6 +10,7 @@ import { PARTIES_HREF, partyIdFromHash, setFlash, takeFlash, type Flash } from '
 import { offlineMessage, partyErrorMessage, withTimeout } from './errors';
 import { usePartyClient } from './usePartyClient';
 import { CopyCode } from './CopyCode';
+import { numbersLine } from './numbersText';
 import type { PartyClient } from './index';
 import { SERVER_TIMEOUT_MS } from './PartiesScreen';
 import '../character/character.css';
@@ -145,6 +146,8 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
             {members.map(({ id, member }) => (
               <li key={id}>
                 <strong>{member.name}</strong> <span class="muted">· level {member.level}</span>
+                <br />
+                <span class="party-member-numbers">{numbersLine(member)}</span>
               </li>
             ))}
           </ul>

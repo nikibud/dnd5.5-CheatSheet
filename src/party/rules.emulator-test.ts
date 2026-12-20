@@ -29,6 +29,9 @@ import {
 import * as api from './api';
 import { DM_SPOT, EMPTY_NUMBERS, advanceFight, newFight, type Fight, type MemberNumbers, type MemberSummary } from './model';
 import { isDmCode, isJoinCode } from './codes';
+import { numbersPatch, type PatchOp } from './sync';
+import { memberFromRecord } from './fromRecord';
+import { fullRecord } from '../character/testRecord';
 import rules from '../../firestore.rules?raw';
 
 let env: RulesTestEnvironment;
@@ -566,6 +569,69 @@ describe('F6/F7 the DM and the other players', () => {
     await api.createParty(as('dm2'), 'dm2', 'Other');
     await assertFails(api.updateNumbers(as('dm2'), 'dm2', partyId, 'c1', numbers()));
     await assertFails(api.removeMember(as('dm2'), partyId, 'c1'));
+  });
+});
+
+// ---- F5 (#34): live sync writes only the changed fields -------------------------------------
+
+describe('F5 live sync patches (#34)', () => {
+  it('the owner patches every kind of field: HP, slot set/delete, odd resource keys, conditions', async () => {
+    const { partyId } = await table();
+    const ops: PatchOp[] = [
+      { path: ['hp'], set: { current: 12, max: 31, temp: 3 } },
+      { path: ['deathSaves'], set: { successes: 1, failures: 0 } },
+      { path: ['exhaustion'], set: 2 },
+      { path: ['slotsSpent', '1'], delete: true },
+      { path: ['slotsSpent', 'pact'], set: 1 },
+      { path: ['resourcesSpent', 'feature-x:odd.key'], set: 2 },
+      { path: ['conditions'], add: ['poisoned', 'prone'] },
+    ];
+    await assertSucceeds(api.patchNumbers(as('p1'), 'p1', partyId, 'c1', ops));
+    await assertSucceeds(api.patchNumbers(as('p1'), 'p1', partyId, 'c1', [{ path: ['conditions'], remove: ['prone'] }]));
+    const d = (await getDoc(memberDoc('dm', partyId, 'c1'))).data()!;
+    expect(d).toMatchObject({ hp: { current: 12, max: 31, temp: 3 }, exhaustion: 2, conditions: ['poisoned'], slotsSpent: { pact: 1 }, updatedBy: 'p1' });
+    expect(d.slotsSpent['1']).toBeUndefined();
+    expect(d.resourcesSpent['feature-x:odd.key']).toBe(2);
+  });
+  it('a player and the DM changing different fields at once both stick', async () => {
+    const { partyId } = await table();
+    await Promise.all([
+      api.patchNumbers(as('p1'), 'p1', partyId, 'c1', [{ path: ['slotsSpent', '2'], set: 1 }]),
+      api.patchNumbers(as('dm'), 'dm', partyId, 'c1', numbersPatch(numbers(), numbers({ conditions: ['poisoned'], hp: { current: 24, max: 31, temp: 0 } }))),
+    ]);
+    const d = (await getDoc(memberDoc('p1', partyId, 'c1'))).data()!;
+    expect(d).toMatchObject({ slotsSpent: { '1': 1, '2': 1 }, conditions: ['poisoned'], hp: { current: 24 } });
+  });
+  it("the DM may patch; another player may not; nobody patches outside the numbers", async () => {
+    const { partyId } = await table();
+    await assertSucceeds(api.patchNumbers(as('dm'), 'dm', partyId, 'c1', [{ path: ['exhaustion'], set: 1 }]));
+    await assertFails(api.patchNumbers(as('p2'), 'p2', partyId, 'c1', [{ path: ['exhaustion'], set: 1 }]));
+    for (const path of [['pin'], ['inventory'], ['spells'], ['notes'], ['features'], ['hp', 'x']]) {
+      await assertFails(api.patchNumbers(as('p1'), 'p1', partyId, 'c1', [{ path, set: 1 } as unknown as PatchOp]));
+    }
+    await assertFails(api.patchNumbers(as('p1'), 'p1', partyId, 'c1', [{ path: ['slotsSpent', '10'], set: 1 }]));
+    await assertFails(api.patchNumbers(as('p1'), 'p1', partyId, 'c1', [{ path: ['hp'], set: { current: -1, max: 31, temp: 0 } }]));
+  });
+  it('a patch never brings back a removed character', async () => {
+    const { partyId } = await table();
+    await api.removeMember(as('dm'), partyId, 'c1');
+    await assertFails(api.patchNumbers(as('p1'), 'p1', partyId, 'c1', [{ path: ['exhaustion'], set: 1 }]));
+    expect((await getDoc(memberDoc('dm', partyId, 'c1'))).exists()).toBe(false);
+  });
+  it('the online data of a real character holds no PIN hash, inventory, notes or spell lists', async () => {
+    const { partyId } = await table();
+    const r = { ...fullRecord(), health: { maxHp: 31, hp: 24, tempHp: 5, deathSaves: { successes: 0, failures: 0 }, conditions: ['poisoned' as const], exhaustion: 1 } };
+    const { summary, numbers: n } = memberFromRecord(r);
+    await assertSucceeds(api.joinParty(as('p3'), 'p3', partyId, r.id, summary, n));
+    await assertSucceeds(api.patchNumbers(as('p3'), 'p3', partyId, r.id, numbersPatch(n, { ...n, exhaustion: 2 })));
+    const d = (await getDoc(memberDoc('dm', partyId, r.id))).data()!;
+    expect(Object.keys(d).sort()).toEqual(
+      ['ownerUid', 'name', 'speciesId', 'classId', 'subclassId', 'level', 'hp', 'deathSaves', 'conditions', 'exhaustion', 'slotsSpent', 'resourcesSpent', 'updatedAt', 'updatedBy'].sort(),
+    );
+    const online = JSON.stringify(d);
+    for (const secret of [r.pin!.hash, r.pin!.salt, 'Rope (50 ft)', 'hemp', 'Healing potion', 'spell-cure-wounds', 'spell-druidcraft', 'Moon Blessing']) {
+      expect(online).not.toContain(secret);
+    }
   });
 });
 

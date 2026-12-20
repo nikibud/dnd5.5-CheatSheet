@@ -78,7 +78,8 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
   "party": {               // #33, optional: only while the character is in a party (one at a time)
     "partyId": "Xk3…",     // parties/{partyId}; this character's card is parties/{partyId}/members/{id}
     "name": "Friday group",// party name when last seen, for "Removed from …" even offline
-    "joinedAt": "2026-12-20T19:00:00.000Z"
+    "joinedAt": "2026-12-20T19:00:00.000Z",
+    "synced": { "hp": { "current": 24, "max": 31, "temp": 0 }, "…": "…" }  // #34, optional: numbers last confirmed by the server
   }
 }
 ```
@@ -174,5 +175,6 @@ Code: [`src/party/PartyJoinPanel.tsx`](../src/party/PartyJoinPanel.tsx) (the Par
 
 - **No `schemaVersion` bump.** `party` is optional and only present while the character is in a party. Joining sets it, Leave party clears it, and so does the DM removing the character or closing the party (the page notices while it is open, or the next time it opens with a connection). `updatePartyLink()` writes only this field and doesn't change `updatedAt` (no character data changed).
 - Only one party at a time: while `party` is set the page shows the party instead of Join party.
+- `party.synced` (#34): the live numbers (same shape as the member document's `hp`, `deathSaves`, `conditions`, `exhaustion`, `slotsSpent`, `resourcesSpent`) as the server last confirmed them. When the page opens, what differs from this on the phone was changed with no signal and is written to the party again. Absent for links saved before #34 (the first server reply then becomes the base and the phone wins). Code: [`src/party/sync.ts`](../src/party/sync.ts), [`src/party/useNumbersSync.ts`](../src/party/useNumbersSync.ts), [`src/party/syncStore.ts`](../src/party/syncStore.ts).
 - What goes online on join: the public summary (`name`, `speciesId`, `classId`, `subclassId`, `level`) and the live numbers from `health` and the spent counts in `resources` (`numbersFromRecord()`). Never the PIN, spells, features, inventory or custom cards.
 - Export/import: the export file contains `party` as it is, but **import drops it** (the importer copies only known fields). An imported copy lives on another device, which has no seat at that table and can't write that card; it joins again with the code if needed (after the DM removes the old card).
