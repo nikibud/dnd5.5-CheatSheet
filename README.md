@@ -179,6 +179,8 @@ The party table (2, 4 and 8 cards at 360px, 390px and landscape, 0 HP, details f
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party-table.mjs"`.
 The DM tools (damage, conditions, Exhaustion, slots, uses, remove a player) seen on the player's phone:
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-dm-controls.mjs"`.
+Fight mode (Start fight, turn order, Next turn / End my turn, round 2, late joiner, End fight) on two phones:
+`npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-fight.mjs"`.
 
 ## Tech
 

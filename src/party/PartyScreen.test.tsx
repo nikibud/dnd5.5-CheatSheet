@@ -249,4 +249,26 @@ describe('PartyView (the table)', () => {
     act(() => emit([{ id: 'c1', member: { ...boris, hp: { current: 0, max: 30, temp: 0 } } }]));
     expect(screen.getByRole('button', { name: /^Boris.*Dying/ })).toBeTruthy();
   });
+
+  it('#38: the DM’s phone drops a character who left from the fight order; a player sees the fight but no DM buttons', () => {
+    const fight = { round: 1, order: [{ id: 'gone', position: 1 }, { id: 'c1', position: 2 }, { id: 'dm', position: 3 }], currentIndex: 0, turn: 2 };
+    const syncRoster = vi.fn().mockResolvedValue(undefined);
+    const { api } = fakeApi({
+      syncRoster,
+      watchParty: vi.fn((_db, _id, onChange: (p: { value: PartyDoc | null }) => void) => {
+        onChange({ value: { ...friday, fight } });
+        return () => {};
+      }),
+    });
+    render(<PartyView partyId="p1" client={client('dm-1', api)} />);
+    expect(syncRoster).toHaveBeenCalledWith({}, 'p1', fight, ['c1']);
+    expect(screen.getByRole('button', { name: 'Next turn' })).toBeTruthy();
+    cleanup();
+    syncRoster.mockClear();
+    render(<PartyView partyId="p1" client={client('player-1', api)} />);
+    expect(syncRoster).not.toHaveBeenCalled();
+    expect(screen.getByText('Round 1')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Next turn' })).toBeNull();
+    expect(screen.getByRole('group', { name: /^DM, monsters and NPCs/ })).toBeTruthy();
+  });
 });
