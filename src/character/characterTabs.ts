@@ -14,10 +14,10 @@ import type { Card } from '../data/cardSchema.ts';
 import type { RulesData } from './rules.ts';
 import type { CharacterRecord } from './schema.ts';
 
-export const TAB_IDS = ['actions', 'bonus', 'reactions', 'spells', 'features', 'inventory'] as const;
+export const TAB_IDS = ['actions', 'bonus', 'reactions', 'spells', 'features', 'tactics', 'inventory'] as const;
 export type TabId = (typeof TAB_IDS)[number];
-/** Tabs that hold cards (Inventory holds items, #11). */
-export type CardTabId = Exclude<TabId, 'inventory'>;
+/** Tabs that hold cards (Inventory holds items, #11; Tactics holds tips, #49). */
+export type CardTabId = Exclude<TabId, 'inventory' | 'tactics'>;
 
 export const TAB_LABELS: Record<TabId, string> = {
   actions: 'Actions',
@@ -25,6 +25,7 @@ export const TAB_LABELS: Record<TabId, string> = {
   reactions: 'Reactions',
   spells: 'Spells',
   features: 'Features',
+  tactics: 'Tactics',
   inventory: 'Inventory',
 };
 

@@ -40,6 +40,8 @@ import { useHealth } from './useHealth.ts';
 import { HealthPanel } from './HealthPanel.tsx';
 import type { Tracker } from './useTracker.ts';
 import { PartyJoinPanel } from '../party/PartyJoinPanel.tsx';
+import { TacticsTab } from '../tactics/TacticsTab.tsx';
+import { hasTactics } from '../tactics/loadTactics.ts';
 import './character.css';
 
 export function CharacterView() {
@@ -114,7 +116,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const tabs = useMemo(() => cardsByTab(characterCards(record, data)), [record, data]);
   const groups = useMemo(() => spellsByLevel(tabs.spells), [tabs.spells]);
   // A Monk or Fighter has no spells: no empty Spells tab in the way.
-  const shown: TabId[] = TAB_IDS.filter((t) => t !== 'spells' || !!cast || tabs.spells.length > 0);
+  const shown: TabId[] = TAB_IDS.filter((t) => t !== 'spells' || !!cast || tabs.spells.length > 0).filter((t) => t !== 'tactics' || hasTactics(record.classId));
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
@@ -242,6 +244,11 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         <CharacterTabPanel tab="features" active={active}>
           {tabs.features.length ? cardList(tabs.features) : <p class="panel empty-tab">{EMPTY.features}</p>}
         </CharacterTabPanel>
+        {shown.includes('tactics') && (
+          <CharacterTabPanel tab="tactics" active={active}>
+            <TacticsTab record={record} data={data} stats={stats} cardAction={(c) => <CardUseButtons card={c} tracker={tracker} />} />
+          </CharacterTabPanel>
+        )}
         <CharacterTabPanel tab="inventory" active={active}>
           <Inventory characterId={record.id} items={record.inventory} onChange={setInventory} />
         </CharacterTabPanel>

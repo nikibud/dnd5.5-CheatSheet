@@ -2,8 +2,11 @@
 // rules catalogue (rules.json) against src/data/rulesSchema.ts. Ids that one file points to in
 // another (replacedBy, spends, optionOf, the cards a class level or species grants) must exist.
 //
-//   npm run data:validate                  # checks public/data/*.json
+//   npm run data:validate                  # checks public/data/*.json and data/tactics/*.json
 //   node scripts/validate-data.ts a.json   # checks the given files (plus public/data for links)
+//
+// Combat tips files (data/tactics/<classId>.json, #49) are checked with src/tactics/validateTactics.ts:
+// every card a tip names must exist and be one the class can have at the tip's level.
 //
 // Exits with code 1 and lists every problem when anything is missing or invalid.
 
@@ -14,13 +17,19 @@ import { validateCardFile } from '../src/data/validateCards.ts';
 import { isRulesFile, validateRulesFile } from '../src/data/validateRules.ts';
 import type { Card, CardFile } from '../src/data/cardSchema.ts';
 import type { RulesFile } from '../src/data/rulesSchema.ts';
+import { validateTacticsFile } from '../src/tactics/validateTactics.ts';
+import type { TacticsFile } from '../src/tactics/tacticsSchema.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'public', 'data');
 
 const bundled = (await readdir(dataDir)).filter((f) => f.endsWith('.json')).map((f) => join(dataDir, f));
 const args = process.argv.slice(2).map((f) => resolve(f));
-const files = args.length ? args : bundled;
+const tacticsDir = join(root, 'data', 'tactics');
+const tacticsBundled = (await readdir(tacticsDir).catch(() => [] as string[])).filter((f) => f.endsWith('.json')).map((f) => join(tacticsDir, f));
+const files = args.length ? args : [...bundled, ...tacticsBundled];
+const isTacticsFile = (d: unknown) => !!d && typeof d === 'object' && Array.isArray((d as TacticsFile).tips);
+const tacticsIds = new Set<string>();
 
 async function readJson(file: string): Promise<{ data?: unknown; error?: string }> {
   try {
@@ -48,6 +57,23 @@ for (const file of files) {
     continue;
   }
   const otherCards = [...cardsByFile].filter(([f]) => f !== file).flatMap(([, cards]) => cards);
+
+  if (isTacticsFile(data)) {
+    const rulesFile = files.find((f) => basename(f) === 'rules.json') ?? join(dataDir, 'rules.json');
+    const rules = (await readJson(rulesFile)).data as RulesFile;
+    const cards = new Map(otherCards.map((c) => [c.id, c]));
+    const errors = validateTacticsFile(data, { rules, cards }, tacticsIds);
+    if (errors.length) {
+      failed = true;
+      console.error(`✗ ${basename(file)}: ${errors.length} problem(s)`);
+      for (const e of errors) console.error(`    ${e}`);
+      continue;
+    }
+    const t = data as TacticsFile;
+    const subs = new Set(t.tips.map((x) => x.subclass).filter(Boolean));
+    console.log(`✓ ${basename(file)}: ${t.tips.length} ${t.classId} tips valid (${t.tips.filter((x) => !x.subclass).length} class, ${t.tips.length - t.tips.filter((x) => !x.subclass).length} for ${[...subs].join(', ') || 'no subclass'})`);
+    continue;
+  }
 
   if (isRulesFile(data)) {
     const errors = validateRulesFile(data, otherCards);

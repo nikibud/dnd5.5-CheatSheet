@@ -1,0 +1,197 @@
+/* Tactics tab (#49). Card links use the card type colours of Card.css (--type-*). */
+.tactics-intro {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+}
+
+.tactics-group {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+}
+
+.tactics-group-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--oxblood);
+}
+
+.tactics-tips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tactics-tip {
+  margin: 0;
+  padding: 0;
+  overflow-wrap: break-word;
+}
+
+.tactics-tip + .tactics-tip {
+  border-top: 1px solid rgb(184 137 47 / 0.35);
+}
+
+/* The tappable row: diamond, summary phrase, chevron. At least 44px tall for a thumb. */
+.tactics-tip-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 28px 6px 18px;
+  box-sizing: border-box;
+  font-weight: bold;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactics-tip-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tactics-tip-summary::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+/* Chevron: points down when closed, up when open. */
+.tactics-tip-summary::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+details[open] > .tactics-tip-summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+@media (hover: hover) {
+  .tactics-tip-summary:hover .tactics-tip-phrase {
+    text-decoration: underline;
+    text-decoration-color: rgb(184 137 47 / 0.6);
+    text-underline-offset: 3px;
+  }
+}
+
+.tactics-tip-summary:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.tactics-tip-text {
+  margin: 0;
+  padding: 0 4px 12px 18px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactics-tip-summary::after {
+    transition: none;
+  }
+}
+
+/* An inline link that is a button: the padding makes a taller tap area without moving the line. */
+.tactics-card-link {
+  --type: var(--type-spell);
+  display: inline;
+  padding: 10px 0;
+  margin: -10px 0;
+  font: inherit;
+  font-weight: bold;
+  color: var(--type);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactics-card-link--action { --type: var(--type-action); }
+.tactics-card-link--bonus-action { --type: var(--type-bonus-action); }
+.tactics-card-link--reaction { --type: var(--type-reaction); }
+.tactics-card-link--passive { --type: var(--type-passive); }
+
+.tactics-card-link:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.tactics-badge {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--parchment-light);
+  background: var(--ink-soft);
+  vertical-align: 1px;
+}
+
+/* The card sheet: a modal <dialog> that fills a phone screen, centred on wider screens. */
+.tactics-sheet {
+  width: min(100vw, 560px);
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--parchment);
+  box-shadow: 0 -6px 24px rgb(40 20 5 / 0.35);
+  color: var(--ink);
+}
+
+.tactics-sheet::backdrop {
+  background: rgb(30 15 5 / 0.55);
+}
+
+.tactics-sheet-body {
+  box-sizing: border-box;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 10px 12px calc(env(safe-area-inset-bottom) + 12px);
+}
+
+.tactics-sheet-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 10px;
+}
+
+.tactics-sheet-close {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+.tactics-sheet .card {
+  margin-bottom: 4px;
+}
+
+/* Seven tabs (#49 adds Tactics) on a narrow phone: a slightly smaller label so "Reactions" and
+ * "Inventory" still fit a 50px tab at 360px. Only applies when the Tactics tab is in the bar. */
+@media (max-width: 400px) {
+  .char-tabs:has(> .char-tab--tactics) .char-tab {
+    padding-inline: 0;
+    font-size: 0.64rem;
+    letter-spacing: -0.01em;
+  }
+}

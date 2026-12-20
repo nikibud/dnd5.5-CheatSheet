@@ -11,6 +11,7 @@ import { useRef } from 'preact/hooks';
 import { TypeIcon } from '../components/cardIcons.tsx';
 import type { CardType } from '../data/cardSchema.ts';
 import { TAB_LABELS, type TabId } from './characterTabs.ts';
+import { TacticsIcon } from '../tactics/TacticsIcon.tsx';
 
 /** Short visible labels so six tabs fit a 360px phone; the rest is read out by screen readers. */
 const SHORT: Record<TabId, [string, string]> = {
@@ -19,10 +20,11 @@ const SHORT: Record<TabId, [string, string]> = {
   reactions: ['Reactions', ''],
   spells: ['Spells', ''],
   features: ['Features', ''],
+  tactics: ['Tactics', ''],
   inventory: ['Inventory', ''],
 };
 
-const ICON: Record<Exclude<TabId, 'inventory'>, CardType> = {
+const ICON: Record<Exclude<TabId, 'inventory' | 'tactics'>, CardType> = {
   actions: 'action',
   bonus: 'bonus-action',
   reactions: 'reaction',
@@ -83,7 +85,7 @@ export function CharacterTabBar(props: {
               onClick={() => go(t)}
             >
               <span class="char-tab-icon">
-                {t === 'inventory' ? <BagIcon /> : <TypeIcon type={ICON[t]} size={22} />}
+                {t === 'inventory' ? <BagIcon /> : t === 'tactics' ? <TacticsIcon /> : <TypeIcon type={ICON[t]} size={22} />}
                 {count !== undefined && <span class="char-tab-count">{count}</span>}
               </span>
               <span class="char-tab-label">

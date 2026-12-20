@@ -64,4 +64,18 @@ describe('npm run data:validate', () => {
     expect(code).toBe(1);
     expect(out).toContain('bad.json: cannot read JSON');
   });
+
+  it('#49: checks the combat tips files and fails on a tip naming a card that does not exist', () => {
+    expect(run().out).toMatch(/✓ druid\.json: \d+ druid tips valid/);
+    const tipsPath = fileURLToPath(new URL('../data/tactics/druid.json', import.meta.url));
+    const data = JSON.parse(readFileSync(tipsPath, 'utf8'));
+    data.tips[0].text = 'Open with {spell-nope}.';
+    const dir = mkdtempSync(join(tmpdir(), 'tips-'));
+    const broken = join(dir, 'druid.json');
+    writeFileSync(broken, JSON.stringify(data));
+    const { code, out } = run(broken);
+    expect(code).toBe(1);
+    expect(out).toContain('✗ druid.json: 1 problem(s)');
+    expect(out).toContain(`${data.tips[0].id}: unknown card "spell-nope"`);
+  });
 });
