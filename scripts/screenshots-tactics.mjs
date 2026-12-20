@@ -2,8 +2,10 @@
 // Usage: npm run build && node scripts/screenshots-tactics.mjs
 //   - stores Boris (Moon Druid 5, the user's character) with and without Entangle prepared and a
 //     level 1 Druid, opens each with its PIN and shows the Tactics tab at 390px and 360px
-//   - checks: the Entangle + Wild Shape tip shows only with Entangle, no Wild Shape tips at level 1,
-//     the empty Opening move group shows a general tip, a tip link opens the card in a sheet,
+//   - checks: tips start collapsed to their summary phrase (rows ≥ 44px tall), a tap on a summary
+//     opens the full text without opening a card, the Entangle + Wild Shape tip shows only with
+//     Entangle, no Wild Shape tips at level 1, the empty Opening move group shows a general tip,
+//     a tip link opens the card in a sheet,
 //     the 7-tab bar keeps 44px targets and unclipped labels, no sideways scroll at 360px
 //   - saves compressed PNGs to docs/screenshots/issue-49/
 // Set CHROME_PATH to use a specific Chromium/Chrome binary.
@@ -60,7 +62,12 @@ async function width360(page, label) {
   check(w <= 360, `${label}: no sideways scroll at 360px (scrollWidth ${w})`);
 }
 
-const tipTexts = (page) => page.locator('#char-panel-tactics .tactics-tip').allTextContents();
+const tipTexts = (page) => page.locator('#char-panel-tactics li.tactics-tip').allTextContents();
+const toTop = (page) =>
+  page.evaluate(() => {
+    const top = document.getElementById('char-panel-tactics').getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo(0, top);
+  });
 
 async function openTactics(page, record) {
   await page.goto(`${base}#/character/${record.id}?tab=tactics`);
@@ -115,26 +122,41 @@ try {
   // ---------- Boris with Entangle ----------
   await openTactics(page, withEntangle);
   let tips = await tipTexts(page);
-  check(/^Open with Entangle, then use Wild Shape/.test(tips[0] ?? ''), `Boris + Entangle: first tip is "${(tips[0] ?? '').slice(0, 60)}…"`);
+  check(/^Entangle, then Wild ShapeOpen with Entangle, then use Wild Shape/.test(tips[0] ?? ''), `Boris + Entangle: first tip is "${(tips[0] ?? '').slice(0, 60)}…"`);
   // The tab bar with 7 tabs.
   const sizes = await page.getByRole('tab').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [Math.round(r.width), Math.round(r.height)]));
   check(sizes.length === 7 && sizes.every(([w, h]) => w >= 44 && h >= 44), `7 tabs, each at least 44×44px at 390px (${JSON.stringify(sizes)})`);
   const groupsTitles = await page.locator('#char-panel-tactics .tactics-group-title').allTextContents();
   check(groupsTitles.join('|') === 'Opening move|Every turn|When things go wrong|Out of combat', `groups: ${groupsTitles.join(' · ')}`);
-  await save(page, 'boris-entangle-390');
+  // Collapsed by default: only summary rows, no card links visible.
+  const openCount = await page.locator('#char-panel-tactics details[open]').count();
+  const linksVisible = await page.locator('#char-panel-tactics .tactics-card-link').evaluateAll((els) => els.filter((e) => e.checkVisibility()).length);
+  check(openCount === 0 && linksVisible === 0, `all tips start collapsed (${openCount} open, ${linksVisible} card links visible)`);
+  const rows = await page.locator('#char-panel-tactics .tactics-tip-summary').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+  check(rows.length > 8 && rows.every((h) => h >= 44), `${rows.length} summary rows, each ≥ 44px tall (${Math.min(...rows)}–${Math.max(...rows)}px)`);
+  await save(page, 'boris-collapsed-390');
   await page.evaluate(() => window.scrollBy(0, 640));
   await page.waitForTimeout(100);
-  await save(page, 'boris-entangle-390-more');
-  await page.evaluate(() => window.scrollBy(0, 640));
+  await save(page, 'boris-collapsed-390-more');
+
+  // Tap the first summary: it opens, and no card sheet opens.
+  await toTop(page);
+  const first = page.locator('#char-panel-tactics li.tactics-tip').first();
+  await first.locator('summary').tap();
+  await page.waitForTimeout(250);
+  check(await first.locator('details').evaluate((d) => d.open), 'tapping the summary opens the full tip');
+  check((await page.getByRole('dialog').count()) === 0, 'tapping the summary does not open a card');
+  check(await first.locator('.tactics-card-link', { hasText: 'Entangle' }).isVisible(), 'the opened tip shows its card links');
+  await save(page, 'boris-expanded-390');
+  await width360(page, 'Boris tactics, one tip open');
+  await toTop(page);
   await page.waitForTimeout(100);
-  await save(page, 'boris-entangle-390-end');
+  await save(page, 'boris-expanded-360');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await toTop(page);
 
   // A card opened from a tip link.
-  await page.evaluate(() => {
-    const top = document.getElementById('char-panel-tactics').getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo(0, top);
-  });
-  await page.locator('#char-panel-tactics .tactics-card-link', { hasText: 'Entangle' }).first().click();
+  await first.locator('.tactics-card-link', { hasText: 'Entangle' }).click();
   const sheet = page.getByRole('dialog', { name: 'Entangle' });
   await sheet.waitFor();
   await page.waitForTimeout(250);
@@ -153,6 +175,9 @@ try {
   await page.waitForTimeout(150);
   check((await page.getByRole('dialog').count()) === 0, 'Esc closes the sheet');
   check(await page.evaluate(() => document.activeElement?.classList.contains('tactics-card-link')), 'focus goes back to the tapped card name');
+  check(await first.locator('details').evaluate((d) => d.open), 'the tip stays open after the card sheet closes');
+  await first.locator('summary').tap();
+  await page.waitForTimeout(150);
 
   // 360px: the panel and the 7-tab bar.
   await width360(page, 'Boris tactics');
@@ -160,12 +185,9 @@ try {
   const clipped = await page.locator('.char-tab-label').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent));
   check(sizes360.every((w) => w >= 44), `tabs at 360px are ≥44px wide (${sizes360.join(', ')})`);
   check(clipped.length === 0, `no tab label cut off at 360px (${clipped.join(', ') || 'none'})`);
-  await page.evaluate(() => {
-    const top = document.getElementById('char-panel-tactics').getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo(0, top);
-  });
+  await toTop(page);
   await page.waitForTimeout(100);
-  await save(page, 'boris-entangle-360');
+  await save(page, 'boris-collapsed-360');
   await page.setViewportSize({ width: 390, height: 844 });
 
   // ---------- Boris without Entangle ----------
@@ -183,6 +205,9 @@ try {
   check(tips.length > 0 && !tips.some((t) => t.includes('Wild Shape')), `level 1 Druid: ${tips.length} tips, none about Wild Shape`);
   const opening = page.locator('.tactics-group--opening');
   check((await opening.locator('.tactics-fallback').count()) === 1, 'level 1 Druid: Opening move shows a general tip');
+  await opening.locator('.tactics-fallback summary').tap();
+  await page.waitForTimeout(200);
+  check(await opening.locator('.tactics-fallback').evaluate((d) => d.open), 'the general tip opens like a tip');
   await save(page, 'druid1-fallback-390');
   await width360(page, 'level 1 Druid');
   await save(page, 'druid1-fallback-360');

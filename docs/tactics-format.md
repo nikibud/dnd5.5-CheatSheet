@@ -24,7 +24,9 @@ It only shows tips that use cards the character has. This page is for whoever wr
       "group": "opening",
       "subclass": "circle-of-the-moon",
       "minLevel": 3,
+      "summary": "Entangle, then Wild Shape",
       "text": "Open with {spell-entangle}, then use {feature-druid-wild-shape} as a Bonus Action in the same turn. Changing shape doesn't end the spell, and Restrained enemies are easy prey for your beast.",
+      "fallbackSummary": "Hold them, then change shape",
       "fallback": "Open with a spell that holds enemies in place, then change shape with your Bonus Action."
     }
   ]
@@ -38,9 +40,26 @@ It only shows tips that use cards the character has. This page is for whoever wr
 | `subclass` | no | A subclass id from `rules.json` that belongs to this class. Leave it out for a tip for every subclass. |
 | `minLevel` | yes | First character level the tip shows at (1–20). A subclass tip can't be lower than the class's subclass level (3). |
 | `maxLevel` | no | Last level it shows at, for advice that a later feature replaces. |
-| `text` | yes | One or two sentences in our own words. Write card ids as `{card-id}`. |
+| `summary` | yes | The short phrase the player sees first (see [Summaries](#summaries)), for example "Entangle, then Wild Shape". |
+| `text` | yes | One or two sentences in our own words. Write card ids as `{card-id}`. Shown when the player taps the summary. |
+| `fallbackSummary` | yes | The short phrase for `fallback`. Same rules as `summary`, and it must not name the tip's cards. |
 | `fallback` | yes | The same idea with a *type* of card instead of a card, for example "a spell that holds enemies in place". It must not contain `{…}` tokens. |
 | `requires` | no | Card ids the tip needs but doesn't name in its text (rare). |
+
+### Summaries
+
+Every tip shows collapsed, as a single row with its `summary`. A tap on the row opens the full
+`text`, with its card links; a second tap closes it. A General idea shows the same way, with
+`fallbackSummary` as its row and `fallback` as its text.
+
+- At most **40 characters and 6 words**: it must fit one line on a 360px phone.
+- A phrase, not a sentence: no final full stop. A question mark is fine ("Ally down? Healing Word").
+- Plain words only, no `{card-id}` tokens: the row is a button that opens the tip, so it can't hold
+  card links. Card names written as plain words are fine and help scanning ("Entangle, then Wild
+  Shape"), because a tip only shows to characters who have its cards.
+- `fallbackSummary` is shown to characters who **don't** have those cards, so it must not name
+  any of the tip's cards. Describe the move instead ("Hold them, then change shape").
+- Lead with the action or the situation, so a player can pick a tip mid-fight from the row alone.
 
 ### Card tokens
 
@@ -72,8 +91,10 @@ missing.
 
 The validation reports an error when any of these is true:
 
-- The format is wrong: an unknown field, a bad group, a bad level, a missing text or fallback, or
-  the same id used twice.
+- The format is wrong: an unknown field, a bad group, a bad level, a missing summary, text,
+  fallback summary or fallback, or the same id used twice.
+- A summary is longer than 40 characters or 6 words, ends with a full stop, has a `{…}` token, or
+  (for `fallbackSummary`) names one of the tip's cards.
 - A tip is longer than 240 characters or than 2 sentences, a token is broken, or the fallback
   names a card.
 - A card id doesn't exist, or it is a 2014 card (name the 2024 one).

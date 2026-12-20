@@ -23,10 +23,8 @@
 }
 
 .tactics-tip {
-  position: relative;
   margin: 0;
-  padding: 8px 0 8px 18px;
-  line-height: 1.6;
+  padding: 0;
   overflow-wrap: break-word;
 }
 
@@ -34,13 +32,77 @@
   border-top: 1px solid rgb(184 137 47 / 0.35);
 }
 
-.tactics-tip::before {
+/* The tappable row: diamond, summary phrase, chevron. At least 44px tall for a thumb. */
+.tactics-tip-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 28px 6px 18px;
+  box-sizing: border-box;
+  font-weight: bold;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactics-tip-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tactics-tip-summary::before {
   content: '◆';
   position: absolute;
   left: 0;
-  top: 10px;
+  top: 50%;
+  transform: translateY(-50%);
   font-size: 0.75rem;
   color: var(--gold);
+}
+
+/* Chevron: points down when closed, up when open. */
+.tactics-tip-summary::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+details[open] > .tactics-tip-summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+@media (hover: hover) {
+  .tactics-tip-summary:hover .tactics-tip-phrase {
+    text-decoration: underline;
+    text-decoration-color: rgb(184 137 47 / 0.6);
+    text-underline-offset: 3px;
+  }
+}
+
+.tactics-tip-summary:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.tactics-tip-text {
+  margin: 0;
+  padding: 0 4px 12px 18px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactics-tip-summary::after {
+    transition: none;
+  }
 }
 
 /* An inline link that is a button: the padding makes a taller tap area without moving the line. */
@@ -70,11 +132,6 @@
   outline: 3px solid var(--oxblood);
   outline-offset: 1px;
   border-radius: 3px;
-}
-
-.tactics-fallback {
-  margin: 0;
-  line-height: 1.6;
 }
 
 .tactics-badge {

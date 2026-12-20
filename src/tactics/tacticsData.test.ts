@@ -59,7 +59,7 @@ describe('tips data', () => {
 describe('tips validation', () => {
   const base = { schemaVersion: 1, classId: 'druid' } as const;
   const one = (tip: Record<string, unknown>) =>
-    validateTacticsFile({ ...base, tips: [{ id: 't', group: 'opening', minLevel: 5, text: 'Ok.', fallback: 'A spell that does things.', ...tip }] }, ctx);
+    validateTacticsFile({ ...base, tips: [{ id: 't', group: 'opening', minLevel: 5, summary: 'Do a thing', text: 'Ok.', fallbackSummary: 'Do a thing', fallback: 'A spell that does things.', ...tip }] }, ctx);
 
   it('accepts a good tip', () => {
     expect(one({ text: 'Open with {spell-entangle}.' })).toEqual([]);
@@ -99,9 +99,26 @@ describe('tips validation', () => {
     expect(one({ text: 'Broken {spell-entangle.' })).toEqual(['t: "text" has a broken {card-id} token']);
   });
 
+  it('needs a short summary phrase for the tip and for its fallback', () => {
+    expect(one({ summary: undefined })).toEqual(['t: missing "summary"']);
+    expect(one({ fallbackSummary: '  ' })).toEqual(['t: missing "fallbackSummary"']);
+    expect(one({ summary: 'Entangle the whole group, then Wild Shape' })).toEqual([
+      't: "summary" is 41 characters; keep it to 40',
+      't: "summary" is 7 words; keep it to 6',
+    ]);
+    expect(one({ summary: 'Use {spell-entangle}' })[0]).toMatch(/"summary" must not use \{card-id\} tokens/);
+    expect(one({ summary: 'Hold them.' })).toEqual(['t: "summary" is a short phrase: drop the final full stop']);
+    // Plain card names are fine in the tip's summary (the tip only shows when the character has them)…
+    expect(one({ summary: 'Entangle, then Wild Shape', text: 'Open with {spell-entangle}.' })).toEqual([]);
+    // …but not in the fallback's, which is shown to characters without those cards.
+    expect(one({ text: 'Open with {spell-entangle}.', fallbackSummary: 'Something like entangle' })).toEqual([
+      't: "fallbackSummary" names "Entangle": name a type of card instead',
+    ]);
+  });
+
   it('rejects duplicate ids across files and unknown fields', () => {
     const seen = new Set(['t']);
-    expect(validateTacticsFile({ ...base, tips: [{ id: 't', group: 'opening', minLevel: 1, text: 'a', fallback: 'b' }] }, ctx, seen)).toEqual(['t: duplicate id']);
+    expect(validateTacticsFile({ ...base, tips: [{ id: 't', group: 'opening', minLevel: 1, summary: 'a', text: 'a', fallbackSummary: 'b', fallback: 'b' }] }, ctx, seen)).toEqual(['t: duplicate id']);
     expect(one({ cards: ['spell-entangle'] })).toEqual(['t: unknown field "cards"']);
   });
 });

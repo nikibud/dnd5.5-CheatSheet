@@ -6,6 +6,8 @@
 import { CLASS_IDS, type Card, type ClassId } from '../data/cardSchema.ts';
 import type { RulesFile } from '../data/rulesSchema.ts';
 import {
+  MAX_SUMMARY_LENGTH,
+  MAX_SUMMARY_WORDS,
   MAX_TIP_LENGTH,
   MAX_TIP_SENTENCES,
   TACTICS_SCHEMA_VERSION,
@@ -23,7 +25,7 @@ export interface TacticsContext {
 }
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const TIP_KEYS = new Set(['id', 'group', 'subclass', 'minLevel', 'maxLevel', 'text', 'fallback', 'requires']);
+const TIP_KEYS = new Set(['id', 'group', 'subclass', 'minLevel', 'maxLevel', 'summary', 'text', 'fallbackSummary', 'fallback', 'requires']);
 const isLevel = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 20;
 
 /** Sentences in a plain text: runs ending in . ! or ? (or the end). */
@@ -87,6 +89,22 @@ export function earliestLevel(cardId: string, classId: ClassId, subclass: string
   return 1;
 }
 
+/** Words in a phrase (runs of non-space characters). */
+export const wordCount = (text: string): number => text.trim().split(/\s+/).filter(Boolean).length;
+
+/** Problems with a summary phrase: short, one line, plain words, no closing full stop. */
+export function summaryProblems(field: string, value: unknown): string[] {
+  if (typeof value !== 'string' || !value.trim()) return [`missing "${field}"`];
+  const out: string[] = [];
+  if (value !== value.trim() || /\s{2,}|\n/.test(value)) out.push(`"${field}" has extra spaces or a line break`);
+  if (value.length > MAX_SUMMARY_LENGTH) out.push(`"${field}" is ${value.length} characters; keep it to ${MAX_SUMMARY_LENGTH}`);
+  const words = wordCount(value);
+  if (words > MAX_SUMMARY_WORDS) out.push(`"${field}" is ${words} words; keep it to ${MAX_SUMMARY_WORDS}`);
+  if (/[{}]/.test(value)) out.push(`"${field}" must not use {card-id} tokens: write the card name as plain words`);
+  if (/\.$/.test(value)) out.push(`"${field}" is a short phrase: drop the final full stop`);
+  return out;
+}
+
 /** Problems in one tips file; `seenIds` collects tip ids across files (they must be unique overall). */
 export function validateTacticsFile(data: unknown, ctx: TacticsContext, seenIds = new Set<string>()): string[] {
   const errors: string[] = [];
@@ -134,7 +152,17 @@ export function validateTacticsFile(data: unknown, ctx: TacticsContext, seenIds 
       if (field === 'fallback' && new RegExp(TOKEN.source).test(value)) err('"fallback" must not name cards: name a type of card instead');
     }
 
+    for (const field of ['summary', 'fallbackSummary'] as const) for (const m of summaryProblems(field, t[field])) err(m);
+
     if (typeof t.text !== 'string' || !Array.isArray(t.requires ?? [])) return;
+    // The fallback is shown to characters who lack the tip's cards, so its summary can't name them.
+    if (typeof t.fallbackSummary === 'string') {
+      const lower = t.fallbackSummary.toLowerCase();
+      for (const id of tipCards(t as Tip)) {
+        const name = ctx.cards.get(id)?.name;
+        if (name && lower.includes(name.toLowerCase())) err(`"fallbackSummary" names "${name}": name a type of card instead`);
+      }
+    }
     for (const id of tipCards(t as Tip)) {
       const lvl = earliestLevel(id, classId, t.subclass, ctx);
       if (typeof lvl === 'string') err(lvl);

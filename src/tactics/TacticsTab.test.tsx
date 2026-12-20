@@ -43,7 +43,15 @@ async function openTactics(record: CharacterRecord) {
   return panel;
 }
 
-const tipTexts = (panel: HTMLElement) => [...panel.querySelectorAll('.tactics-tip')].map((li) => li.textContent);
+const tipTexts = (panel: HTMLElement) => [...panel.querySelectorAll('.tactics-tip .tactics-tip-text')].map((p) => p.textContent);
+const summaries = (panel: HTMLElement) => [...panel.querySelectorAll('.tactics-tip-summary')].map((s) => s.textContent);
+
+/** Opens a tip by tapping its summary row; returns its <details>. */
+function expand(panel: HTMLElement, summary: string) {
+  const row = within(panel).getByText(summary, { selector: '.tactics-tip-phrase' }).closest('summary')!;
+  fireEvent.click(row);
+  return row.closest('details')!;
+}
 
 describe('Tactics tab', () => {
   it('Boris with Entangle: four groups, the Entangle + Wild Shape tip first, card names as links', async () => {
@@ -55,9 +63,26 @@ describe('Tactics tab', () => {
       'Out of combat',
     ]);
     expect(within(panel).getByText(/level 5 Druid \(Circle of the Moon\)/)).toBeTruthy();
+    expect(summaries(panel)[0]).toBe('Entangle, then Wild Shape');
     expect(tipTexts(panel)[0]).toMatch(/^Open with Entangle, then use Wild Shape as a Bonus Action/);
     const links = within(panel).getAllByRole('button', { name: 'Entangle' });
     expect(links[0].getAttribute('aria-haspopup')).toBe('dialog');
+  });
+
+  it('tips start collapsed to a summary phrase; tapping it opens the full text, tapping again closes it', async () => {
+    const panel = await openTactics(borisWithEntangle());
+    const all = [...panel.querySelectorAll('details')];
+    expect(all.length).toBeGreaterThan(8);
+    expect(all.every((d) => !d.open)).toBe(true);
+    // The summary row is plain words: no card links in it, so a tap there never opens a card.
+    for (const s of panel.querySelectorAll('summary')) expect(s.querySelector('button')).toBeNull();
+    const details = expand(panel, 'Entangle, then Wild Shape');
+    expect(details.open).toBe(true);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(within(details).getByRole('button', { name: 'Entangle' })).toBeTruthy();
+    expect([...panel.querySelectorAll('details')].filter((d) => d.open)).toEqual([details]);
+    fireEvent.click(details.querySelector('summary')!);
+    expect(details.open).toBe(false);
   });
 
   it('Boris without Entangle: that tip is hidden', async () => {
@@ -72,13 +97,16 @@ describe('Tactics tab', () => {
     expect(tipTexts(panel).some((t) => t?.includes('Wild Shape'))).toBe(false);
     const opening = within(panel).getByRole('heading', { name: 'Opening move' }).closest('section')!;
     expect(opening.querySelector('.tactics-tip')).toBeNull();
-    expect(opening.textContent).toContain('General idea');
-    expect(opening.textContent).toContain('a spell that makes enemies easier for your party to hit');
+    const general = opening.querySelector<HTMLDetailsElement>('details.tactics-fallback')!;
+    expect(general.querySelector('summary')!.textContent).toBe('General idea Make enemies easy to hit');
+    expect(general.open).toBe(false);
+    expect(general.querySelector('.tactics-tip-text')!.textContent).toContain('a spell that makes enemies easier for your party to hit');
   });
 
   it('tapping a card name opens that card; Close (or Esc) returns to the tip', async () => {
     const panel = await openTactics(borisWithEntangle());
-    const link = within(panel).getAllByRole('button', { name: 'Wild Shape' })[0];
+    const tip = expand(panel, 'Entangle, then Wild Shape');
+    const link = within(tip).getByRole('button', { name: 'Wild Shape' });
     fireEvent.click(link);
     const sheet = await screen.findByRole('dialog', { name: 'Wild Shape' });
     // The real card, with its name button (tap to flip) and the same Use button as the other tabs.
@@ -88,6 +116,7 @@ describe('Tactics tab', () => {
     fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(document.activeElement).toBe(link);
+    expect(tip.open).toBe(true);
 
     fireEvent.click(within(panel).getAllByRole('button', { name: 'Entangle' })[0]);
     const again = await screen.findByRole('dialog', { name: 'Entangle' });

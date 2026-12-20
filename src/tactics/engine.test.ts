@@ -57,10 +57,12 @@ describe('tactics engine', () => {
     const opening = groupsFor(druid1(data)).find((g) => g.group === 'opening')!;
     expect(opening.tips).toEqual([]);
     expect(opening.fallback).toBe('Open with a spell that makes enemies easier for your party to hit.');
+    expect(opening.fallbackSummary).toBe('Make enemies easy to hit');
     // Groups with tips have no fallback.
     const trouble = groupsFor(druid1(data)).find((g) => g.group === 'trouble')!;
     expect(trouble.tips.length).toBeGreaterThan(0);
     expect(trouble.fallback).toBeUndefined();
+    expect(trouble.fallbackSummary).toBeUndefined();
   });
 
   it('the fallback comes from a subclass tip first', () => {
@@ -68,6 +70,7 @@ describe('tactics engine', () => {
     const opening = groupsFor(boris(), noCards).find((g) => g.group === 'opening')!;
     expect(opening.tips).toEqual([]);
     expect(opening.fallback).toBe('Open with a spell that holds enemies in place, then change shape with your Bonus Action.');
+    expect(opening.fallbackSummary).toBe('Hold them, then change shape');
   });
 
   it('another subclass’s tips never show (Circle of the Land Druid 5)', () => {
@@ -93,8 +96,8 @@ describe('tactics engine', () => {
       schemaVersion: 1,
       classId: 'druid',
       tips: [
-        { id: 'a', group: 'opening', minLevel: 1, maxLevel: 4, text: 'Early {spell-entangle|vines}.', fallback: 'x' },
-        { id: 'b', group: 'opening', minLevel: 1, text: 'Always.', fallback: 'y' },
+        { id: 'a', group: 'opening', minLevel: 1, maxLevel: 4, summary: 'Early', text: 'Early {spell-entangle|vines}.', fallbackSummary: 'x', fallback: 'x' },
+        { id: 'b', group: 'opening', minLevel: 1, summary: 'Always', text: 'Always.', fallbackSummary: 'y', fallback: 'y' },
       ],
     };
     const g = groupsFor(borisWithEntangle(), mini)[0];

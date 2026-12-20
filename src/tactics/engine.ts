@@ -56,6 +56,8 @@ export interface TacticsGroup {
   tips: ShownTip[];
   /** Set only when `tips` is empty. */
   fallback?: string;
+  /** The fallback's summary phrase (the tappable row); set with `fallback`. */
+  fallbackSummary?: string;
 }
 
 /** Class, subclass and level match (cards not checked). */
@@ -92,6 +94,7 @@ export function tacticsFor(file: TacticsFile | undefined, who: TacticsCharacter,
       const parts = tipParts(tip, owned, catalogue);
       if (parts) tips.push({ tip, parts });
     }
-    return { group, label: TIP_GROUP_LABELS[group], tips, fallback: tips.length ? undefined : inGroup[0]?.fallback };
+    const source = tips.length ? undefined : inGroup[0];
+    return { group, label: TIP_GROUP_LABELS[group], tips, fallback: source?.fallback, fallbackSummary: source?.fallbackSummary };
   });
 }

@@ -3,6 +3,12 @@
 // buttons that open that card in a sheet: the same Card component (tap to flip to the full rules)
 // and the same Use buttons as in the other tabs, so the player never leaves the tab.
 //
+// Each tip is a native <details> disclosure, collapsed by default: the row shows the tip's short
+// summary phrase and a tap opens the full text with its card links. <details> was picked over a
+// button with aria-expanded: the browser gives the expanded/collapsed state to screen readers,
+// Enter/Space and find-in-page for free, with no state to keep. The <summary> holds only plain
+// words (never a card link), so a tap on it can only open or close the tip, never a card.
+//
 // The sheet is a native modal <dialog> (showModal: focus stays inside, Esc closes, the page below
 // is inert), like the confirm dialog of the DM controls; focus goes back to the tapped name.
 import type { ComponentChildren } from 'preact';
@@ -51,7 +57,7 @@ export function TacticsTab(props: TacticsTabProps) {
     <div class="tactics">
       <p class="tactics-intro">
         Ideas for a level {record.level} {cls.name}
-        {sub ? ` (${sub.name})` : ''}, built from your own cards. Tap a card name to open it.
+        {sub ? ` (${sub.name})` : ''}, built from your own cards. Tap a tip to read it, and a card name to open the card.
       </p>
       {groups.map((g) => {
         const headingId = `tactics-${g.group}`;
@@ -68,9 +74,14 @@ export function TacticsTab(props: TacticsTabProps) {
                 ))}
               </ul>
             ) : (
-              <p class="tactics-fallback">
-                <span class="tactics-badge">General idea</span> {g.fallback}
-              </p>
+              <details class="tactics-fallback">
+                <summary class="tactics-tip-summary">
+                  <span class="tactics-tip-phrase">
+                    <span class="tactics-badge">General idea</span> {g.fallbackSummary ?? g.fallback}
+                  </span>
+                </summary>
+                <p class="tactics-tip-text">{g.fallback}</p>
+              </details>
             )}
           </section>
         );
@@ -95,21 +106,28 @@ export function TacticsTab(props: TacticsTabProps) {
 function TipItem({ tip, onOpen }: { tip: ShownTip; onOpen: (card: CardData, from: HTMLElement) => void }) {
   return (
     <li class="tactics-tip" data-tip={tip.tip.id}>
-      {tip.parts.map((p, i) =>
-        p.kind === 'text' ? (
-          p.text
-        ) : (
-          <button
-            key={i}
-            type="button"
-            class={`tactics-card-link tactics-card-link--${p.card.type}`}
-            aria-haspopup="dialog"
-            onClick={(e) => onOpen(p.card, e.currentTarget as HTMLElement)}
-          >
-            {p.label}
-          </button>
-        ),
-      )}
+      <details class="tactics-tip-details">
+        <summary class="tactics-tip-summary">
+          <span class="tactics-tip-phrase">{tip.tip.summary}</span>
+        </summary>
+        <p class="tactics-tip-text">
+          {tip.parts.map((p, i) =>
+            p.kind === 'text' ? (
+              p.text
+            ) : (
+              <button
+                key={i}
+                type="button"
+                class={`tactics-card-link tactics-card-link--${p.card.type}`}
+                aria-haspopup="dialog"
+                onClick={(e) => onOpen(p.card, e.currentTarget as HTMLElement)}
+              >
+                {p.label}
+              </button>
+            ),
+          )}
+        </p>
+      </details>
     </li>
   );
 }

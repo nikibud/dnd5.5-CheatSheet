@@ -23,6 +23,10 @@ export const TIP_GROUP_LABELS: Record<TipGroup, string> = {
 export const MAX_TIP_LENGTH = 240;
 export const MAX_TIP_SENTENCES = 2;
 
+/** A tip's summary phrase (the tappable row): at most this many characters and words. */
+export const MAX_SUMMARY_LENGTH = 40;
+export const MAX_SUMMARY_WORDS = 6;
+
 /**
  * One tip. Card ids are written straight into `text` as `{card-id}` (or `{card-id|label}` to show
  * other words than the card's name); each becomes a link that opens the card. The tip is shown
@@ -38,8 +42,16 @@ export interface Tip {
   minLevel: number;
   /** Last level the tip shows at, for advice a later feature replaces. Absent: up to 20. */
   maxLevel?: number;
+  /**
+   * A short phrase shown collapsed as the tip's tappable row, e.g. "Entangle, then Wild Shape".
+   * Plain words (card names allowed, no `{card-id}` tokens), ≤ 40 characters and ≤ 6 words.
+   * Tapping it opens `text`.
+   */
+  summary: string;
   /** One or two sentences in our own words, with `{card-id}` tokens. */
   text: string;
+  /** The summary phrase of `fallback`: same limits as `summary`, and it must not name the tip's cards. */
+  fallbackSummary: string;
   /**
    * General advice that names a type of card instead ("a spell that holds enemies in place").
    * Shown when every tip of the group is hidden. No tokens.
