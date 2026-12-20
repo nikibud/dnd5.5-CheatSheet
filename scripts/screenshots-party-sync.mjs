@@ -49,7 +49,12 @@ const check = (ok, msg) => {
 const hpPanel = (page) => page.getByRole('region', { name: 'Hit Points' });
 const hpText = (page) => hpPanel(page).locator('.hp-numbers .visually-hidden').textContent();
 const partyPanel = (page) => page.getByRole('region', { name: 'Party' });
-const dmLine = (page) => page.locator('.party-member-numbers').first();
+// #35: the DM's screen is a card table now; a card's accessible name says its HP and conditions.
+const dmCard = (page) => page.locator('.ptable-card').first();
+const dmLine = (page) => ({
+  waitFor: (o) => dmCard(page).waitFor(o),
+  textContent: async () => (await dmCard(page).getAttribute('aria-label')).replace(/^.*? level \d+, /, ''),
+});
 
 async function shot(page, file, locator) {
   await page.waitForTimeout(200);
@@ -194,26 +199,27 @@ try {
   check((await savedRecord(page, record.id))?.party?.synced?.hp?.current === 31, 'joined: the synced base is saved on the phone');
 
   await dmLine(dm.page).waitFor({ timeout: 10000 });
-  check((await dmLine(dm.page).textContent()) === '31/31 HP', 'DM sees 31/31 HP');
-  await shot(dm.page, 'dm-before', dm.page.getByRole('heading', { name: 'At the table' }));
+  check((await dmLine(dm.page).textContent()) === '31 of 31 HP', 'DM sees 31 of 31 HP');
+  await shot(dm.page, 'dm-before', dm.page.locator('.ptable'));
   await shot(page, 'player-before', hpPanel(page));
 
   // 1. Player → DM
   await hpPanel(page).getByRole('textbox', { name: 'Amount of HP' }).fill('7');
   await hpPanel(page).getByRole('button', { name: 'Damage', exact: true }).click();
-  const tDamage = await timeUntil(async () => (await dmLine(dm.page).textContent()).startsWith('24/31 HP'));
+  const tDamage = await timeUntil(async () => (await dmLine(dm.page).textContent()).startsWith('24 of 31 HP'));
   check(tDamage < 2000, `player's 7 damage shows on the DM's screen in ${tDamage} ms (< 2 s)`);
   await hpPanel(page).locator('.cond-toggle').click();
   await hpPanel(page).locator('.cond-chip', { hasText: 'Poisoned' }).click();
   await hpPanel(page).locator('.cond-toggle').click();
   await page.locator(`.res-panel [data-pool="${WS}"]`).getByRole('button', { name: /^Use / }).click();
-  const tMore = await timeUntil(async () => (await dmLine(dm.page).textContent()) === '24/31 HP · Poisoned · 1 use spent');
-  check(tMore < 2000, `Poisoned and a Wild Shape use show on the DM's screen in ${tMore} ms`);
+  const tMore = await timeUntil(async () => (await dmLine(dm.page).textContent()) === '24 of 31 HP, Poisoned');
+  check(tMore < 2000, `Poisoned shows on the DM's table in ${tMore} ms`);
+  check((await timeUntil(async () => (await adminGet(memberPath))?.fields?.resourcesSpent?.mapValue?.fields?.[WS]?.integerValue === '1')) < 2000, 'the Wild Shape use reached the party');
   const online = await adminGet(memberPath);
   check(!/pin|inventory|notes|spells|features|salt|hash/i.test(JSON.stringify(Object.keys(online.fields))), 'online card holds only the listed fields');
   check(Object.keys(online.fields).length === 14, `online card has exactly the 14 member fields (${Object.keys(online.fields).length})`);
   await shot(page, 'player-changed', hpPanel(page));
-  await shot(dm.page, 'dm-sees-player-change', dm.page.getByRole('heading', { name: 'At the table' }));
+  await shot(dm.page, 'dm-sees-player-change', dm.page.locator('.ptable'));
   await noSideScroll(page, 'player page in a party');
   await noSideScroll(dm.page, 'DM party screen');
 
@@ -233,7 +239,7 @@ try {
   check(saved?.resources?.[WS]?.spent === 1, 'the Wild Shape use is still there (only changed fields applied)');
   check((await serverHp(memberPath)) === 17, 'no echo: the server still has the DM value');
   await shot(page, 'player-sees-dm-change', hpPanel(page));
-  await shot(dm.page, 'dm-after-dm-change', dm.page.getByRole('heading', { name: 'At the table' }));
+  await shot(dm.page, 'dm-after-dm-change', dm.page.locator('.ptable'));
 
   // 3. No signal → change → app closed → opened again with no signal → signal back
   await player.context.setOffline(true);
@@ -252,9 +258,9 @@ try {
   await player.context.setOffline(false);
   const tBack = await timeUntil(async () => (await serverHp(memberPath)) === 12, 20000);
   check(tBack < 20000, `signal back: the offline change reached the party in ${tBack} ms`);
-  const tDmBack = await timeUntil(async () => (await dmLine(dm.page).textContent()).startsWith('12/31 HP'));
+  const tDmBack = await timeUntil(async () => (await dmLine(dm.page).textContent()).startsWith('12 of 31 HP'));
   check(tDmBack < 5000, "the DM's screen shows 12/31 after the signal returns");
-  await shot(dm.page, 'dm-after-reconnect', dm.page.getByRole('heading', { name: 'At the table' }));
+  await shot(dm.page, 'dm-after-reconnect', dm.page.locator('.ptable'));
 
   // Side by side (player left, DM right), for the PR.
   for (const [file, left, right] of [

@@ -572,6 +572,33 @@ describe('F6/F7 the DM and the other players', () => {
   });
 });
 
+describe('F6 the party table (#35)', () => {
+  it('everyone at the table reads every card (watchMembers): the DM and each player', async () => {
+    const { partyId } = await table();
+    for (const who of ['dm', 'p1', 'p2']) {
+      const snap = await getDocs(collection(as(who), 'parties', partyId, 'members'));
+      expect(snap.docs.map((d) => d.id).sort(), who).toEqual(['c1', 'c2']);
+    }
+  });
+  it("a player's details of another card are read-only: every kind of write is refused", async () => {
+    const { partyId } = await table();
+    const stamp = { updatedAt: serverTimestamp(), updatedBy: 'p2' };
+    await assertFails(api.patchNumbers(as('p2'), 'p2', partyId, 'c1', [{ path: ['hp'], set: { current: 1, max: 31, temp: 0 } }]));
+    await assertFails(api.patchNumbers(as('p2'), 'p2', partyId, 'c1', [{ path: ['conditions'], add: ['prone'] }]));
+    await assertFails(updateDoc(memberDoc('p2', partyId, 'c1'), { exhaustion: 2, ...stamp }));
+    await assertFails(updateDoc(memberDoc('p2', partyId, 'c1'), { 'deathSaves.failures': 3, ...stamp }));
+    await assertFails(updateDoc(memberDoc('p2', partyId, 'c1'), { 'slotsSpent.1': 2, ...stamp }));
+    await assertFails(api.removeMember(as('p2'), partyId, 'c1'));
+    const d = (await getDoc(memberDoc('p1', partyId, 'c1'))).data()!;
+    expect(d).toMatchObject({ hp: { current: 31 }, exhaustion: 0, conditions: [] });
+  });
+  it('the DM may write the same numbers (the DM tools in the details, #36)', async () => {
+    const { partyId } = await table();
+    await assertSucceeds(api.patchNumbers(as('dm'), 'dm', partyId, 'c1', [{ path: ['hp'], set: { current: 1, max: 31, temp: 0 } }]));
+    await assertSucceeds(updateDoc(memberDoc('dm', partyId, 'c1'), { 'deathSaves.failures': 1, updatedAt: serverTimestamp(), updatedBy: 'dm' }));
+  });
+});
+
 // ---- F5 (#34): live sync writes only the changed fields -------------------------------------
 
 describe('F5 live sync patches (#34)', () => {

@@ -1,17 +1,20 @@
 // #/party/<partyId> — one party (F3, #32): name, join code, DM code (DMs only), who has joined,
-// rename and delete. #35 turns the middle of this screen into the real card table; DMs and
-// players (#33's "Party table" button) both come here.
+// rename and delete, and (#35) the card table itself. DMs and players (#33's "Party table"
+// button) both come here.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Screen } from '../components/Screen';
 import { href } from '../router';
 import { partyEnabled } from './index';
-import { MAX_PARTY_CHARACTERS, MAX_PARTY_NAME, cleanPartyName, type MemberDoc, type PartyDoc } from './model';
+import { MAX_PARTY_CHARACTERS, MAX_PARTY_NAME, cleanPartyName, type PartyDoc } from './model';
 import { PARTIES_HREF, partyIdFromHash, setFlash, takeFlash, type Flash } from './links';
 import { offlineMessage, partyErrorMessage, withTimeout } from './errors';
 import { usePartyClient } from './usePartyClient';
 import { CopyCode } from './CopyCode';
 import { PartySignal } from './SignalBanner';
-import { numbersLine } from './numbersText';
+import { PartyTable } from './PartyTable';
+import { DmControls } from './DmControls';
+import { OwnHpPanel } from './OwnHpPanel';
+import { sameSeats, type Seat } from './tableModel';
 import type { PartyClient } from './index';
 import { SERVER_TIMEOUT_MS } from './PartiesScreen';
 import '../character/character.css';
@@ -74,7 +77,7 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
     return f && f.kind !== 'deleted' && f.partyId === partyId ? f : null;
   });
   const [state, setState] = useState<PartyState>({ status: 'loading' });
-  const [members, setMembers] = useState<{ id: string; member: MemberDoc }[] | null>(null);
+  const [members, setMembers] = useState<Seat[] | null>(null);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(
@@ -90,7 +93,9 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
   const canSee = state.status === 'ok';
   useEffect(() => {
     if (!canSee) return;
-    return api.watchMembers(db, partyId, ({ value }) => setMembers(value), () => setMembers(null));
+    // The listener also fires on metadata-only changes (pending → synced): keep the same list then,
+    // so the table doesn't re-render for nothing.
+    return api.watchMembers(db, partyId, ({ value }) => setMembers((old) => (sameSeats(old, value) ? old : value)), () => setMembers(null));
   }, [partyId, canSee]);
 
   const back = { href: PARTIES_HREF, label: 'Parties' };
@@ -131,29 +136,27 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
       )}
       {isDm && <span class="badge party-dm-badge">👑 You&rsquo;re the DM</span>}
 
+      <section class="party-table-section" aria-labelledby="party-table-heading">
+        <h2 id="party-table-heading">At the table</h2>
+        <p class="muted">
+          {members === null ? 'Loading…' : `${members.length} of ${MAX_PARTY_CHARACTERS} characters`}
+          {members && members.length > 0 && ' · tap a card for details'}
+        </p>
+        {members && (
+          <PartyTable
+            seats={members}
+            uid={uid}
+            fight={party.fight}
+            renderDm={isDm ? (seat) => <DmControls partyId={partyId} characterId={seat.id} member={seat.member} client={client} /> : undefined}
+            renderMine={(seat) => <OwnHpPanel seat={seat} partyId={partyId} client={client} />}
+          />
+        )}
+      </section>
+
       <section class="panel" aria-labelledby="party-codes-heading">
         <h2 id="party-codes-heading">Codes</h2>
         <CopyCode label="Join code" code={party.joinCode} hint="Players type it on their character page › Join party." />
         {isDm && <DmCode partyId={partyId} client={client} known={flash?.kind === 'created' ? flash.dmCode : null} />}
-      </section>
-
-      <section class="panel" aria-labelledby="party-table-heading">
-        <h2 id="party-table-heading">At the table</h2>
-        <p class="muted">
-          {members === null ? 'Loading…' : `${members.length} of ${MAX_PARTY_CHARACTERS} characters`}
-        </p>
-        {members?.length === 0 && <p>Nobody has joined yet.</p>}
-        {members && members.length > 0 && (
-          <ul class="party-members">
-            {members.map(({ id, member }) => (
-              <li key={id}>
-                <strong>{member.name}</strong> <span class="muted">· level {member.level}</span>
-                <br />
-                <span class="party-member-numbers">{numbersLine(member)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
 
       {isDm && (
