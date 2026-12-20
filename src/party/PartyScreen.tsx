@@ -147,7 +147,7 @@ export function PartyView({ partyId, client }: { partyId: string; client: PartyC
             seats={members}
             uid={uid}
             fight={party.fight}
-            renderDm={isDm ? (seat) => <DmControls partyId={partyId} characterId={seat.id} member={seat.member} client={client} /> : undefined}
+            renderDm={isDm ? (seat) => <DmControls partyId={partyId} characterId={seat.id} member={seat.member} client={client} seats={members} /> : undefined}
             renderMine={(seat) => <OwnHpPanel seat={seat} partyId={partyId} client={client} />}
           />
         )}

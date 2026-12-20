@@ -177,6 +177,8 @@ Live sync between a player's phone and the DM (incl. no signal, app closed, sign
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party-sync.mjs"`.
 The party table (2, 4 and 8 cards at 360px, 390px and landscape, 0 HP, details for DM and player):
 `npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-party-table.mjs"`.
+The DM tools (damage, conditions, Exhaustion, slots, uses, remove a player) seen on the player's phone:
+`npx firebase emulators:exec --only firestore,auth --project demo-dnd55 "node scripts/screenshots-dm-controls.mjs"`.
 
 ## Tech
 

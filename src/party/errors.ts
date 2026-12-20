@@ -2,7 +2,7 @@
 import { connectionProblem } from './PartyConnection';
 
 /** What the person was doing: decides the wording. */
-export type PartyAction = 'connect' | 'create' | 'claim' | 'rename' | 'delete' | 'open' | 'join' | 'leave';
+export type PartyAction = 'connect' | 'create' | 'claim' | 'rename' | 'delete' | 'open' | 'join' | 'leave' | 'remove';
 
 const NEEDS_SIGNAL: Record<PartyAction, string> = {
   connect: 'Party play needs a connection the first time.',
@@ -13,6 +13,7 @@ const NEEDS_SIGNAL: Record<PartyAction, string> = {
   open: 'Opening this party needs a connection the first time.',
   join: 'Joining a party needs a connection.',
   leave: 'Leaving a party needs a connection.',
+  remove: 'Removing a player needs a connection.',
 };
 
 /** Thrown by withTimeout() when the server doesn't answer in time. */
@@ -52,7 +53,7 @@ export function partyErrorMessage(e: unknown, action: PartyAction): string {
   if (code === 'permission-denied') {
     if (action === 'claim') return 'This phone could not be added as a DM. A party can have at most 10 DM devices.';
     if (action === 'open') return "You're not in this party. Players join from their character page with the join code; a DM types the DM code under Parties › I'm the DM.";
-    if (action === 'rename' || action === 'delete') return 'Only a DM of this party can do that.';
+    if (action === 'rename' || action === 'delete' || action === 'remove') return 'Only a DM of this party can do that.';
   }
   if (e instanceof Error && !code && e.message && action === 'create') return e.message;
   return connectionProblem(e);

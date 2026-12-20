@@ -31,6 +31,7 @@ import { DM_SPOT, EMPTY_NUMBERS, advanceFight, newFight, type Fight, type Member
 import { isDmCode, isJoinCode } from './codes';
 import { numbersPatch, type PatchOp } from './sync';
 import { memberFromRecord } from './fromRecord';
+import * as dm from './dmActions';
 import { fullRecord } from '../character/testRecord';
 import rules from '../../firestore.rules?raw';
 
@@ -596,6 +597,57 @@ describe('F6 the party table (#35)', () => {
     const { partyId } = await table();
     await assertSucceeds(api.patchNumbers(as('dm'), 'dm', partyId, 'c1', [{ path: ['hp'], set: { current: 1, max: 31, temp: 0 } }]));
     await assertSucceeds(updateDoc(memberDoc('dm', partyId, 'c1'), { 'deathSaves.failures': 1, updatedAt: serverTimestamp(), updatedBy: 'dm' }));
+  });
+});
+
+// ---- F7 (#36): the DM tools write exactly these patches --------------------------------------
+
+describe('F7 DM tools (#36)', () => {
+  it("the DM's tools: damage, a condition, Exhaustion, a slot and a use, as the tools write them", async () => {
+    const { partyId } = await table();
+    let now = numbers({ hp: { current: 31, max: 31, temp: 5 } });
+    await api.patchNumbers(as('p1'), 'p1', partyId, 'c1', numbersPatch(numbers(), now));
+    const steps = [
+      (n: MemberNumbers) => ({ ...n, hp: { current: 28, max: 31, temp: 0 } }),
+      (n: MemberNumbers) => dm.withCondition(n, 'poisoned', true),
+      (n: MemberNumbers) => dm.withExhaustion(n, 6),
+      (n: MemberNumbers) => dm.withSlotSpent(n, '1', 0, 4),
+      (n: MemberNumbers) => dm.withSlotSpent(n, '2', 3, 3),
+      (n: MemberNumbers) => dm.withUseSpent(n, 'feature-fighter-second-wind', 2, 2),
+      (n: MemberNumbers) => dm.withUseSpent(n, 'species-x', 0, null),
+    ];
+    for (const step of steps) {
+      const next = step(now);
+      await assertSucceeds(api.patchNumbers(as('dm'), 'dm', partyId, 'c1', numbersPatch(now, next)));
+      now = next;
+    }
+    const d = (await getDoc(memberDoc('p1', partyId, 'c1'))).data()!;
+    expect(d).toMatchObject({
+      hp: { current: 28, max: 31, temp: 0 },
+      conditions: ['poisoned'],
+      exhaustion: 6,
+      slotsSpent: { '2': 3 },
+      resourcesSpent: { 'feature-fighter-second-wind': 2 },
+      updatedBy: 'dm',
+    });
+    expect(d.slotsSpent['1']).toBeUndefined();
+  });
+  it('a player sees none of it: the same patches on another card are refused', async () => {
+    const { partyId } = await table();
+    await assertFails(api.patchNumbers(as('p2'), 'p2', partyId, 'c1', numbersPatch(numbers(), dm.withCondition(numbers(), 'prone', true))));
+    await assertFails(api.removeMember(as('p2'), partyId, 'c1', dm.removeDeviceFor([], 'c1')));
+  });
+  it("remove: the phone loses access too, unless it has another character at the table", async () => {
+    const { partyId } = await table();
+    await api.joinParty(as('p1'), 'p1', partyId, 'c1b', elara, numbers());
+    const seats = (await getDocs(collection(as('dm'), 'parties', partyId, 'members'))).docs.map((x) => ({ id: x.id, member: x.data() as never }));
+    expect(dm.removeDeviceFor(seats, 'c1')).toBeUndefined();
+    await assertSucceeds(api.removeMember(as('dm'), partyId, 'c1', dm.removeDeviceFor(seats, 'c1')));
+    await assertSucceeds(getDoc(memberDoc('p1', partyId, 'c1b')));
+    expect(dm.removeDeviceFor(seats, 'c2')).toBe('p2');
+    await assertSucceeds(api.removeMember(as('dm'), partyId, 'c2', dm.removeDeviceFor(seats, 'c2')));
+    await assertFails(getDoc(partyDoc('p2', partyId)));
+    expect((await getDoc(partyDoc('dm', partyId))).data()!.memberUids).toEqual(['p1']);
   });
 });
 

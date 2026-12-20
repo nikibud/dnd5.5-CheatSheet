@@ -1,0 +1,164 @@
+/* #36 (F7) The DM's tools in a card's details (DmControls.tsx). Phone first: fits 360 px with no
+   sideways scroll; every button is at least 44 × 44 px. */
+
+.dmc > h3 {
+  margin: 0 0 2px;
+}
+
+.dmc-note {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+.dmc .ptable-hpctl,
+.dmc-group {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--parchment-dark);
+}
+
+.dmc .ptable-hpctl-h,
+.dmc-group h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+/* The HP number box and its three buttons share one line: let them shrink at 360 px. */
+.dmc .hp-entry {
+  flex-wrap: wrap;
+}
+
+.dmc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name btns'
+    'count btns';
+  align-items: center;
+  column-gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--parchment-dark);
+}
+
+.dmc-row:last-of-type {
+  border-bottom: none;
+}
+
+.dmc-row-name {
+  grid-area: name;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.dmc-row-count {
+  grid-area: count;
+  font-size: 0.85rem;
+}
+
+.dmc-row-btns {
+  grid-area: btns;
+  display: inline-flex;
+  gap: 8px;
+}
+
+.dmc-row-btns .res-btn {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.dmc-row-btns .res-btn.res-use {
+  min-width: 64px;
+}
+
+.dmc-row-btns .res-btn:disabled {
+  opacity: 0.35;
+}
+
+.dmc .cond-grid {
+  margin-bottom: 6px;
+}
+
+.dmc-help {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+}
+
+.dmc-status {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+/* What just changed stays in view at the bottom of the sheet while the DM scrolls the tools. */
+.dmc-status--done,
+.dmc-status--error {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--parchment-light);
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 0.12);
+}
+
+.dmc-status--none {
+  margin: 0;
+}
+
+.dmc-status--done {
+  color: #2f6b2c;
+}
+
+.dmc-status--error {
+  color: #8b1a1a;
+  font-weight: bold;
+}
+
+.dmc-remove {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 48px;
+}
+
+/* "Remove <name>?" on top of the details sheet. */
+.dmc-confirm {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 420px);
+  max-width: calc(100% - 24px);
+  padding: 16px 16px 4px;
+  border: 2px solid #8b1a1a;
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--parchment-light);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.45);
+}
+
+.dmc-confirm::backdrop {
+  background: rgb(20 12 6 / 0.6);
+}
+
+/* jsdom/old browsers without showModal(). */
+.dmc-confirm[open]:not(:modal) {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  margin: auto;
+  height: fit-content;
+}
+
+.dmc-confirm-title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.dmc-confirm .wizard-nav {
+  position: static;
+  margin: 8px 0 0;
+  padding: 8px 0 12px;
+  background: none;
+}
+
+/* The crown marks the "DM tools" heading only, not the HP group inside it. */
+.dmc .ptable-hpctl-h::before {
+  content: none;
+}
