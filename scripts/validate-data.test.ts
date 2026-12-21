@@ -24,7 +24,7 @@ describe('npm run data:validate', () => {
   it('passes on the committed data', () => {
     const { code, out } = run();
     expect(code).toBe(0);
-    expect(out).toContain('✓ spells.json: 341 cards valid (339 SRD 5.2, 2 PHB 2024)');
+    expect(out).toContain('✓ spells.json: 391 cards valid (339 SRD 5.2, 52 PHB 2024)');
     expect(out).toContain('✓ class-features.json: 293 cards valid (276 SRD 5.2, 12 SRD 5.1 (2014), 5 PHB 2024)');
     expect(out).toContain('✓ feats.json: 75 cards valid (17 SRD 5.2, 58 PHB 2024)');
     expect(out).toContain('✓ 2014 vs 2024: no 2014 card has a 2024 version');
