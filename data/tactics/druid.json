@@ -454,6 +454,146 @@
    "text": "Before sneaking up on enemies, cast {spell-pass-without-trace}: the whole party gets +10 to Stealth checks, which sets up a surprise opening.",
    "fallbackSummary": "Help the whole party sneak",
    "fallback": "Use a spell that helps the whole party sneak."
+  },
+  {
+   "id": "land-open-lands-aid",
+   "group": "opening",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Land's Aid on the cluster",
+   "text": "Spend a Wild Shape use on {feature-circle-of-the-land-lands-aid}: it hurts the enemies you choose in a 10-foot-radius sphere and heals one creature there.",
+   "fallbackSummary": "Hurt a group, heal a friend",
+   "fallback": "Open with a feature that damages a group of enemies and heals an ally at the same time."
+  },
+  {
+   "id": "land-open-circle-control",
+   "group": "opening",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Open with your land's control spell",
+   "text": "Open with the control spell your {feature-circle-of-the-land-spells} gave you today: Hold Person (polar), Sleep (temperate) or Web (tropical).",
+   "fallbackSummary": "Open with a control spell",
+   "fallback": "Open with a spell that holds or disables enemies before they reach you."
+  },
+  {
+   "id": "land-open-circle-blast",
+   "group": "opening",
+   "subclass": "circle-of-the-land",
+   "minLevel": 5,
+   "summary": "Big blast from your land",
+   "text": "From level 5 your {feature-circle-of-the-land-spells} add a big area spell, such as Fireball (arid) or Lightning Bolt (temperate). Use it while enemies are bunched up.",
+   "fallbackSummary": "Big area blast early",
+   "fallback": "Open with a big area damage spell while the enemies are still bunched up."
+  },
+  {
+   "id": "land-turn-circle-cantrip",
+   "group": "every-turn",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Use your land's cantrip",
+   "text": "Your {feature-circle-of-the-land-spells} add a damage cantrip: Fire Bolt (arid), Ray of Frost (polar), Shocking Grasp (temperate) or Acid Splash (tropical).",
+   "fallbackSummary": "Use your extra damage cantrip",
+   "fallback": "Use the extra damage cantrip your subclass gives you on turns without a slot spell."
+  },
+  {
+   "id": "land-turn-shape-for-aid",
+   "group": "every-turn",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Wild Shape uses fuel Land's Aid",
+   "text": "Treat your {feature-druid-wild-shape} uses as fuel for {feature-circle-of-the-land-lands-aid}, which hurts and heals at range, rather than for beast forms.",
+   "fallbackSummary": "Spend shape-changes on magic",
+   "fallback": "Spend your shape-change uses on your subclass's magic, which is usually worth more than a beast form."
+  },
+  {
+   "id": "land-turn-sanctuary",
+   "group": "every-turn",
+   "subclass": "circle-of-the-land",
+   "minLevel": 14,
+   "summary": "Move Nature's Sanctuary with the fight",
+   "text": "Keep {feature-circle-of-the-land-natures-sanctuary} under your allies: it gives Half Cover, and a Bonus Action moves it up to 60 feet.",
+   "fallbackSummary": "Keep cover under your allies",
+   "fallback": "Keep your movable cover area where your allies are fighting."
+  },
+  {
+   "id": "land-trouble-aid-heal",
+   "group": "trouble",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Ally down near foes? Land's Aid",
+   "text": "Ally down with enemies around them? {feature-circle-of-the-land-lands-aid} hurts those enemies and gets your ally back up in one action.",
+   "fallbackSummary": "Ally down? Hurt and heal",
+   "fallback": "When an ally is down among enemies, use a feature that hurts the enemies and heals the ally."
+  },
+  {
+   "id": "land-trouble-escape",
+   "group": "trouble",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Temperate land for an escape",
+   "text": "Expecting a dangerous day? Choose temperate land for {feature-circle-of-the-land-spells}: Misty Step teleports you out of a grab as a Bonus Action.",
+   "fallbackSummary": "Keep an escape spell ready",
+   "fallback": "Prepare a teleport spell for days when you might get grabbed or cornered."
+  },
+  {
+   "id": "land-trouble-free-cast",
+   "group": "trouble",
+   "subclass": "circle-of-the-land",
+   "minLevel": 6,
+   "summary": "Out of slots? Free Circle spell",
+   "text": "Out of slots in a bad moment? {feature-circle-of-the-land-natural-recovery} casts one of your Circle spells without a slot, once per Long Rest.",
+   "fallbackSummary": "Out of slots? Free spell",
+   "fallback": "When you are out of slots, use a feature that casts one spell for free."
+  },
+  {
+   "id": "land-trouble-poison",
+   "group": "trouble",
+   "subclass": "circle-of-the-land",
+   "minLevel": 10,
+   "summary": "Can't be Poisoned? Face the venom",
+   "text": "{feature-circle-of-the-land-natures-ward} means you can't be Poisoned, so you can face venomous monsters or check a suspected poison trap for the party.",
+   "fallbackSummary": "Immune? Go first",
+   "fallback": "If you are immune to a condition, take the lead where that condition is the danger."
+  },
+  {
+   "id": "land-ooc-pick-land",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Pick the land for tomorrow's fight",
+   "text": "After each Long Rest, choose the land for {feature-circle-of-the-land-spells} by what you expect: polar or temperate for control, arid for fire damage.",
+   "fallbackSummary": "Plan spells for the day ahead",
+   "fallback": "Choose your daily spell options to suit the dangers you expect."
+  },
+  {
+   "id": "land-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-land",
+   "minLevel": 3,
+   "summary": "Short Rest for Wild Shape",
+   "text": "A Short Rest gives back one {feature-druid-wild-shape} use, which means one more {feature-circle-of-the-land-lands-aid} in the next fight.",
+   "fallbackSummary": "Short Rest to refill uses",
+   "fallback": "Ask for a Short Rest when your feature uses run low."
+  },
+  {
+   "id": "land-ooc-natural-recovery",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-land",
+   "minLevel": 6,
+   "summary": "Short Rest for spell slots",
+   "text": "Once per Long Rest, a Short Rest gives back spell slots through {feature-circle-of-the-land-natural-recovery}, up to half your Druid level in total.",
+   "fallbackSummary": "Short Rest to get slots back",
+   "fallback": "Ask for a Short Rest so your class feature can give back some spell slots."
+  },
+  {
+   "id": "land-ooc-ward-type",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-land",
+   "minLevel": 10,
+   "summary": "Land choice sets your resistance",
+   "text": "{feature-circle-of-the-land-natures-ward} gives the resistance of your current land, so heading to a red dragon means choosing arid for Fire.",
+   "fallbackSummary": "Pick the right resistance",
+   "fallback": "Choose your daily options so your resistance matches the enemies you expect."
   }
  ]
 }

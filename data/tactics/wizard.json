@@ -1,0 +1,343 @@
+{
+ "schemaVersion": 1,
+ "classId": "wizard",
+ "tips": [
+  {
+   "id": "evoker-open-big-first",
+   "group": "opening",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "Big spell first, cantrips after",
+   "text": "Spend turn one on your best slot spell. Your cantrips are reliable later, because {feature-evoker-potent-cantrip} still deals half damage on a miss or a passed save.",
+   "fallbackSummary": "Big spell first, cantrips after",
+   "fallback": "Open with your strongest slot spell and fall back on dependable cantrips afterwards."
+  },
+  {
+   "id": "evoker-open-shatter",
+   "group": "opening",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "Shatter the cluster",
+   "text": "Drop {spell-shatter} on enemies bunched together, especially Constructs and objects. Until level 6 you can't spare allies inside, so aim around them.",
+   "fallbackSummary": "Blast the group, miss your friends",
+   "fallback": "Open with an area damage spell on a group of enemies, away from your friends."
+  },
+  {
+   "id": "evoker-open-sculpt-fireball",
+   "group": "opening",
+   "subclass": "evoker",
+   "minLevel": 6,
+   "summary": "Fireball right next to friends",
+   "text": "{feature-evoker-sculpt-spells} lets you drop {spell-fireball} right on top of a melee fight: up to 4 chosen allies pass the save and take no damage.",
+   "fallbackSummary": "Blast the melee, spare friends",
+   "fallback": "Use a feature that protects allies inside your area spells, and aim it at the melee."
+  },
+  {
+   "id": "evoker-turn-potent",
+   "group": "every-turn",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "High AC? Cantrip anyway",
+   "text": "Against a high-AC foe, {spell-fire-bolt} still pays off: {feature-evoker-potent-cantrip} deals half damage even on a miss.",
+   "fallbackSummary": "High AC? Cantrip anyway",
+   "fallback": "Your cantrips still deal some damage when they miss, so keep using them on hard targets."
+  },
+  {
+   "id": "evoker-turn-acid-splash",
+   "group": "every-turn",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "Acid Splash on a pair",
+   "text": "Two enemies side by side? {spell-acid-splash} hits both, and {feature-evoker-potent-cantrip} means even those who pass take half.",
+   "fallbackSummary": "Hit two foes with a cantrip",
+   "fallback": "Use an area cantrip on enemies standing together; your feature makes passed saves still hurt."
+  },
+  {
+   "id": "evoker-turn-empowered",
+   "group": "every-turn",
+   "subclass": "evoker",
+   "minLevel": 10,
+   "summary": "Evocations add your Intelligence",
+   "text": "Prefer Evocation spells: {feature-evoker-empowered-evocation} adds your Intelligence modifier to one damage roll of each, {spell-fire-bolt} included.",
+   "fallbackSummary": "Favour your boosted spells",
+   "fallback": "Favour the school of spells your features add damage to."
+  },
+  {
+   "id": "evoker-trouble-thunderwave",
+   "group": "trouble",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "Mobbed? Thunderwave, then step away",
+   "text": "Enemies on top of you? {spell-thunderwave} hurts and pushes them 10 feet, but check where your friends stand first, since you can't protect them until level 6.",
+   "fallbackSummary": "Mobbed? Push them away",
+   "fallback": "When enemies crowd you, use a spell that pushes them away, minding where your friends are."
+  },
+  {
+   "id": "evoker-trouble-finish",
+   "group": "trouble",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "Nearly dead foe? Cantrip it",
+   "text": "Save slots for enemies at full health: {feature-evoker-potent-cantrip} makes a cantrip nearly sure to finish a foe with a few Hit Points left.",
+   "fallbackSummary": "Finish weak foes with cantrips",
+   "fallback": "Finish off nearly dead enemies with cantrips and keep your slots."
+  },
+  {
+   "id": "evoker-trouble-sculpt",
+   "group": "trouble",
+   "subclass": "evoker",
+   "minLevel": 6,
+   "summary": "Friends in the blast? Sculpt them",
+   "text": "Friends caught in the area? {feature-evoker-sculpt-spells} protects 1 + the spell's level chosen creatures from your Evocation spells.",
+   "fallbackSummary": "Friends in the blast? Protect them",
+   "fallback": "Use a feature that keeps chosen allies safe inside your area spells."
+  },
+  {
+   "id": "evoker-trouble-overchannel",
+   "group": "trouble",
+   "subclass": "evoker",
+   "minLevel": 14,
+   "summary": "Must end it now? Overchannel",
+   "text": "Need a fight over now? {feature-evoker-overchannel} gives a level 1–5 spell maximum damage, free the first time each day but painful after.",
+   "fallbackSummary": "Must end it now? Max damage",
+   "fallback": "When a fight must end now, use a feature that makes one spell deal maximum damage."
+  },
+  {
+   "id": "evoker-ooc-savant",
+   "group": "out-of-combat",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "Pick free Evocations wisely",
+   "text": "Choose {feature-evoker-evocation-savant} spells you'll cast often, like Magic Missile and Shatter, and spend gold on the rest of your book.",
+   "fallbackSummary": "Fill your spellbook for free",
+   "fallback": "Use your free spellbook additions on spells you'll cast often."
+  },
+  {
+   "id": "evoker-ooc-cantrips",
+   "group": "out-of-combat",
+   "subclass": "evoker",
+   "minLevel": 3,
+   "summary": "One attack cantrip, one save cantrip",
+   "text": "Know one attack cantrip and one save cantrip, so {feature-evoker-potent-cantrip} always has a good option against high AC or weak saves.",
+   "fallbackSummary": "Mix attack and save cantrips",
+   "fallback": "Know cantrips that use attack rolls and cantrips that use saves, so one always fits."
+  },
+  {
+   "id": "evoker-ooc-overchannel-rest",
+   "group": "out-of-combat",
+   "subclass": "evoker",
+   "minLevel": 14,
+   "summary": "Overchannel is free once a day",
+   "text": "Only the first {feature-evoker-overchannel} after a Long Rest is free, so plan it for the biggest fight of the day.",
+   "fallbackSummary": "Save max damage for the boss",
+   "fallback": "Your free maximum-damage spell comes once a day, so save it for the biggest fight."
+  },
+  {
+   "id": "wizard-open-sleep",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Sleep the front of the pack",
+   "text": "Drop {spell-sleep} on enemies bunched together. Those who fail twice fall Unconscious, but any damage wakes them up.",
+   "fallbackSummary": "Put enemies out of the fight",
+   "fallback": "Open with a spell that takes several enemies out of the fight for a while."
+  },
+  {
+   "id": "wizard-open-grease",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Grease the chokepoint",
+   "text": "Cover a doorway or bridge with {spell-grease}: enemies there may fall Prone, and anyone walking in has to save again.",
+   "fallbackSummary": "Trip enemies at a chokepoint",
+   "fallback": "Open with a spell that knocks enemies down where they must pass."
+  },
+  {
+   "id": "wizard-open-web",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Web the corridor",
+   "text": "Fill a corridor or a gap between trees with {spell-web}: enemies who fail are Restrained, and attacks against them have Advantage.",
+   "fallbackSummary": "Hold them in place",
+   "fallback": "Open with a spell that holds enemies in place."
+  },
+  {
+   "id": "wizard-open-fireball",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Fireball the group",
+   "text": "{spell-fireball} fills a 20-foot-radius sphere, and even enemies who pass take half. Aim it before the enemy spreads out.",
+   "fallbackSummary": "Big area blast early",
+   "fallback": "Open with a big area damage spell while the enemies are still bunched up."
+  },
+  {
+   "id": "wizard-open-haste",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Haste your best fighter",
+   "text": "{spell-haste} gives a friend +2 AC, double Speed and an extra attack or Dash each turn. If your Concentration breaks they lose a turn, so stay safe.",
+   "fallbackSummary": "Speed up your best fighter",
+   "fallback": "Open with a spell that makes your best fighter faster and harder to hit."
+  },
+  {
+   "id": "wizard-open-tentacles",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Black Tentacles on the pack",
+   "text": "{spell-black-tentacles} Restrains enemies in a 20-foot square and can hurt them again each turn they stay in it.",
+   "fallbackSummary": "Hold and hurt a whole group",
+   "fallback": "Open with a spell that holds a group of enemies and hurts them every turn."
+  },
+  {
+   "id": "wizard-open-wall-of-force",
+   "group": "opening",
+   "minLevel": 9,
+   "summary": "Wall of Force splits the fight",
+   "text": "Use {spell-wall-of-force} to wall off half the enemies, or trap the boss in a dome, and beat the rest first.",
+   "fallbackSummary": "Split the enemy with a wall",
+   "fallback": "Open with a wall spell that splits the enemy group."
+  },
+  {
+   "id": "wizard-turn-fire-bolt",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Fire Bolt at long range",
+   "text": "{spell-fire-bolt} reaches 120 feet and hits hard for a cantrip (1d10), so use it on turns you save your slots.",
+   "fallbackSummary": "Long-range cantrip, no slot",
+   "fallback": "Use a long-range damage cantrip when you don't want to spend a slot."
+  },
+  {
+   "id": "wizard-turn-ray-of-frost",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Ray of Frost slows the runner",
+   "text": "Hit a fast melee enemy with {spell-ray-of-frost}: its Speed drops by 10 feet, which can keep it away from you.",
+   "fallbackSummary": "Slow down a fast enemy",
+   "fallback": "Use a cantrip that slows an enemy who is coming for you."
+  },
+  {
+   "id": "wizard-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "You can hold only one Concentration spell at a time, and casting another ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "Keep your best Concentration spell going and fill the other turns with cantrips."
+  },
+  {
+   "id": "wizard-turn-magic-missile",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Magic Missile never misses",
+   "text": "{spell-magic-missile} always hits, and each dart can pick its own target, so one action can finish off two or three nearly dead foes.",
+   "fallbackSummary": "A spell that always hits",
+   "fallback": "Use a spell that can't miss to finish off weak or fleeing foes."
+  },
+  {
+   "id": "wizard-trouble-shield",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "About to be hit? Shield",
+   "text": "When an attack hits you, {spell-shield} adds 5 to your AC until your next turn, often turning that hit and the next ones into misses.",
+   "fallbackSummary": "About to be hit? Raise AC",
+   "fallback": "Use a Reaction spell that raises your AC when an attack hits you."
+  },
+  {
+   "id": "wizard-trouble-shocking-grasp",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Enemy next to you? Shocking Grasp",
+   "text": "Enemy in your face? Hit it with {spell-shocking-grasp}, then walk away, since it can't make Opportunity Attacks until its next turn.",
+   "fallbackSummary": "Zap, then step away",
+   "fallback": "Use a melee cantrip that stops Opportunity Attacks, then move away."
+  },
+  {
+   "id": "wizard-trouble-misty-step",
+   "group": "trouble",
+   "minLevel": 3,
+   "summary": "Grabbed or cornered? Misty Step",
+   "text": "Grabbed or cornered? {spell-misty-step} teleports you 30 feet with a Bonus Action, and teleporting doesn't provoke Opportunity Attacks.",
+   "fallbackSummary": "Cornered? Teleport out",
+   "fallback": "When you're grabbed or cornered, teleport out instead of walking away."
+  },
+  {
+   "id": "wizard-trouble-counterspell",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Big enemy spell? Counterspell",
+   "text": "When an enemy casts something dangerous within 60 feet, {spell-counterspell} can stop it. If the caster fails a Constitution save, the spell fails.",
+   "fallbackSummary": "Big enemy spell? Stop it",
+   "fallback": "Keep a Reaction spell that can stop an enemy's spell."
+  },
+  {
+   "id": "wizard-trouble-dimension-door",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Escape with Dimension Door",
+   "text": "When it goes badly, {spell-dimension-door} takes you and one willing friend up to 500 feet away.",
+   "fallbackSummary": "Teleport out with a friend",
+   "fallback": "When a fight turns against you, teleport away and take an ally with you."
+  },
+  {
+   "id": "wizard-ooc-ritual-adept",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Rituals straight from your book",
+   "text": "{feature-wizard-ritual-adept} lets you cast any Ritual in your spellbook without preparing it, so keep Detect Magic and Identify in the book, not in your prepared list.",
+   "fallbackSummary": "Cast Rituals to save slots",
+   "fallback": "Cast spells as Rituals when you have the time, to save slots."
+  },
+  {
+   "id": "wizard-ooc-arcane-recovery",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Short Rest for Arcane Recovery",
+   "text": "Once a day, {feature-wizard-arcane-recovery} gives back some spell slots on a Short Rest, so ask for one after a hard fight.",
+   "fallbackSummary": "Short Rest to get slots back",
+   "fallback": "Ask for a Short Rest so your class feature can give back some spell slots."
+  },
+  {
+   "id": "wizard-ooc-mage-armor",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Mage Armor before you set out",
+   "text": "Cast {spell-mage-armor} in the morning: it lasts 8 hours and makes your AC 13 + Dexterity, as long as you wear no armor.",
+   "fallbackSummary": "Armor spell in the morning",
+   "fallback": "Cast a long-lasting armor spell before you set out."
+  },
+  {
+   "id": "wizard-ooc-familiar",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Find Familiar scouts ahead",
+   "text": "Cast {spell-find-familiar} as a Ritual, then send the familiar ahead and see through its eyes with a Bonus Action.",
+   "fallbackSummary": "Send an animal to scout",
+   "fallback": "Send a summoned animal ahead to scout."
+  },
+  {
+   "id": "wizard-ooc-memorize",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Short Rest: swap a spell",
+   "text": "Learned what you're facing? {feature-wizard-memorize-spell} swaps one prepared spell for another from your book after a Short Rest.",
+   "fallbackSummary": "Swap a spell before fighting",
+   "fallback": "Change one prepared spell during a rest to suit the next fight."
+  },
+  {
+   "id": "wizard-ooc-tiny-hut",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Tiny Hut for a safe rest",
+   "text": "Cast {spell-tiny-hut} as a Ritual before resting in the wild: nothing gets in, and spells of level 3 or lower can't reach inside.",
+   "fallbackSummary": "Make a safe place to rest",
+   "fallback": "Use a spell that keeps enemies out while your party rests."
+  },
+  {
+   "id": "wizard-ooc-spell-mastery",
+   "group": "out-of-combat",
+   "minLevel": 18,
+   "summary": "Spell Mastery: pick your free spells",
+   "text": "Pick {feature-wizard-spell-mastery} spells you'd cast every fight, like Magic Missile and Mirror Image, since they cost no slot.",
+   "fallbackSummary": "Pick spells you cast every fight",
+   "fallback": "Choose your free unlimited spells from the ones you use in every fight."
+  }
+ ]
+}

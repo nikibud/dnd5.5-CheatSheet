@@ -29,6 +29,20 @@ REQUIRED.push(
   { classId: 'ranger' },
   { classId: 'ranger', subclass: 'hunter' },
 );
+// #53: the caster classes and their subclasses, plus Circle of the Land.
+REQUIRED.push(
+  { classId: 'druid', subclass: 'circle-of-the-land' },
+  { classId: 'bard' },
+  { classId: 'bard', subclass: 'college-of-lore' },
+  { classId: 'cleric' },
+  { classId: 'cleric', subclass: 'life-domain' },
+  { classId: 'sorcerer' },
+  { classId: 'sorcerer', subclass: 'draconic-sorcery' },
+  { classId: 'warlock' },
+  { classId: 'warlock', subclass: 'fiend-patron' },
+  { classId: 'wizard' },
+  { classId: 'wizard', subclass: 'evoker' },
+);
 const MIN_PER_GROUP = 2;
 
 describe('tips data', () => {
@@ -104,6 +118,14 @@ describe('tips validation', () => {
     expect(earliestLevel('spell-moonbeam', 'druid', 'circle-of-the-moon', ctx)).toBe(3);
     expect(earliestLevel('spell-fount-of-moonlight', 'druid', 'circle-of-the-moon', ctx)).toBe(7);
     expect(earliestLevel('spell-fount-of-moonlight', 'druid', undefined, ctx)).toBe(7);
+  });
+
+  it('picked options (Invocations, Metamagic) count from the later of their feature and their own level', () => {
+    expect(earliestLevel('feature-warlock-invocation-pact-of-the-blade', 'warlock', undefined, ctx)).toBe(1);
+    expect(earliestLevel('feature-warlock-invocation-agonizing-blast', 'warlock', undefined, ctx)).toBe(2);
+    expect(earliestLevel('feature-warlock-invocation-thirsting-blade', 'warlock', undefined, ctx)).toBe(5);
+    expect(earliestLevel('feature-sorcerer-metamagic-quickened-spell', 'sorcerer', undefined, ctx)).toBe(2);
+    expect(earliestLevel('feature-sorcerer-metamagic-quickened-spell', 'wizard', undefined, ctx)).toMatch(/not a Wizard feature/);
   });
 
   it('keeps tips short: at most two sentences and no cards in the fallback', () => {
