@@ -54,6 +54,19 @@ REQUIRED.push(
   { classId: 'monk', subclass: 'warrior-of-shadow' },
   { classId: 'monk', subclass: 'warrior-of-the-elements' },
 );
+// #72: the PHB 2024 Barbarian, Bard and Cleric subclasses (#65).
+REQUIRED.push(
+  { classId: 'barbarian', subclass: 'path-of-the-wild-heart' },
+  { classId: 'barbarian', subclass: 'path-of-the-world-tree' },
+  { classId: 'barbarian', subclass: 'path-of-the-zealot' },
+  { classId: 'bard', subclass: 'college-of-dance' },
+  { classId: 'bard', subclass: 'college-of-glamour' },
+  { classId: 'bard', subclass: 'college-of-valor' },
+  { classId: 'cleric', subclass: 'light-domain' },
+  { classId: 'cleric', subclass: 'trickery-domain' },
+  { classId: 'cleric', subclass: 'war-domain' },
+);
+
 // #75: the PHB 2024 Sorcerer, Warlock and Wizard subclasses (#68), and the playtest Psion (#69).
 REQUIRED.push(
   { classId: 'sorcerer', subclass: 'aberrant-sorcery' },

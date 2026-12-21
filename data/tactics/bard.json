@@ -114,6 +114,557 @@
    "fallback": "When you can borrow spells from other lists, pick what your party is missing."
   },
   {
+   "id": "dance-open-close-in",
+   "group": "opening",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Start next to a foe",
+   "text": "Begin the fight next to an enemy: when you give {feature-bard-bardic-inspiration} to an ally, {feature-college-of-dance-dazzling-footwork} adds an Unarmed Strike, and it needs a target within reach.",
+   "fallbackSummary": "Start within reach of a foe",
+   "fallback": "If your support also gives you a free strike, stand next to an enemy so the strike has a target."
+  },
+  {
+   "id": "dance-open-faerie-fire",
+   "group": "opening",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Faerie Fire, then dance in",
+   "text": "Open with {spell-faerie-fire} for Advantage on the lit-up foes, then step into melee: your Unarmed Strikes from {feature-college-of-dance-dazzling-footwork} land more often.",
+   "fallbackSummary": "Light them up, then close in",
+   "fallback": "Open with a spell that gives Advantage against foes, then move in to strike."
+  },
+  {
+   "id": "dance-open-tandem",
+   "group": "opening",
+   "subclass": "college-of-dance",
+   "minLevel": 6,
+   "summary": "Spend a die on Initiative",
+   "text": "When Initiative is rolled, {feature-college-of-dance-tandem-footwork} adds a roll of your {feature-bard-bardic-inspiration} die to yours and every ally's within 30 feet: the party likely acts before the enemy.",
+   "fallbackSummary": "Help the party act first",
+   "fallback": "Use a feature that boosts the party's Initiative so you act before the enemy."
+  },
+  {
+   "id": "dance-turn-cantrip-kick",
+   "group": "every-turn",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Cantrip, then inspire and kick",
+   "text": "Cast {spell-vicious-mockery} with your action, then give {feature-bard-bardic-inspiration} with your Bonus Action: {feature-college-of-dance-dazzling-footwork} adds a free Unarmed Strike to it.",
+   "fallbackSummary": "Cast, inspire, and strike",
+   "fallback": "Use your action for a cantrip and your Bonus Action for support that also lets you strike."
+  },
+  {
+   "id": "dance-turn-dex-strike",
+   "group": "every-turn",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Punch with Dex, not a dagger",
+   "text": "Your Unarmed Strikes from {feature-college-of-dance-dazzling-footwork} use Dexterity and deal your {feature-bard-bardic-inspiration} die + Dex without spending a use: better than a dagger, and it grows with your die.",
+   "fallbackSummary": "Use your best weapon",
+   "fallback": "Attack with whatever uses your best ability and deals the most damage."
+  },
+  {
+   "id": "dance-turn-no-extra-attack",
+   "group": "every-turn",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Use your action for magic",
+   "text": "You don't get Extra Attack, so use your action for a spell and let {feature-college-of-dance-dazzling-footwork} give you the punch whenever you spend {feature-bard-bardic-inspiration}.",
+   "fallbackSummary": "Cast with your action",
+   "fallback": "Without Extra Attack, a spell or cantrip is usually the best use of your action."
+  },
+  {
+   "id": "dance-turn-movement-kick",
+   "group": "every-turn",
+   "subclass": "college-of-dance",
+   "minLevel": 6,
+   "summary": "Inspired Movement: kick, then slip",
+   "text": "When a foe ends its turn next to you, {feature-college-of-dance-inspired-movement} spends a die: {feature-college-of-dance-dazzling-footwork} adds an Unarmed Strike, then you and an ally move half Speed with no Opportunity Attacks.",
+   "fallbackSummary": "Strike and slip away",
+   "fallback": "Use a Reaction that lets you strike and then move away safely when a foe comes close."
+  },
+  {
+   "id": "dance-turn-huddle",
+   "group": "every-turn",
+   "subclass": "college-of-dance",
+   "minLevel": 14,
+   "summary": "Stand with allies for Evasion",
+   "text": "{feature-college-of-dance-leading-evasion} shares with creatures within 5 feet: when a dragon or caster may blast an area, stand next to the allies with weak Dexterity saves.",
+   "fallbackSummary": "Huddle with the weak savers",
+   "fallback": "If you can share a save benefit with nearby allies, stand next to the ones with weak saves."
+  },
+  {
+   "id": "dance-trouble-no-dice",
+   "group": "trouble",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Out of dice? Still punch hard",
+   "text": "Your Unarmed Strikes still deal your {feature-bard-bardic-inspiration} die + Dex with no uses left, thanks to {feature-college-of-dance-dazzling-footwork}: take the Attack action and punch.",
+   "fallbackSummary": "Out of uses? Attack anyway",
+   "fallback": "When your support resource runs out, fall back on your strongest attack."
+  },
+  {
+   "id": "dance-trouble-step-back",
+   "group": "trouble",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Hit too often? Step back",
+   "text": "Your AC from {feature-college-of-dance-dazzling-footwork} needs good Dexterity and Charisma. If it's lower than the fighter's, step back behind them and cast from the second line.",
+   "fallbackSummary": "Hit too often? Fall back",
+   "fallback": "If you are hit too often up front, move behind sturdier allies and help from there."
+  },
+  {
+   "id": "dance-trouble-slip",
+   "group": "trouble",
+   "subclass": "college-of-dance",
+   "minLevel": 6,
+   "summary": "Foe next to you? Slip away",
+   "text": "A foe ends its turn beside you? Use {feature-college-of-dance-inspired-movement} to move half your Speed away without Opportunity Attacks.",
+   "fallbackSummary": "Foe close? Slip away",
+   "fallback": "Use a Reaction move that doesn't provoke Opportunity Attacks to get away from a foe."
+  },
+  {
+   "id": "dance-trouble-ally-pinned",
+   "group": "trouble",
+   "subclass": "college-of-dance",
+   "minLevel": 6,
+   "summary": "Ally cornered? Move them free",
+   "text": "{feature-college-of-dance-inspired-movement} also lets one ally within 30 feet use its Reaction to move half its Speed without Opportunity Attacks: get the Wizard out of melee.",
+   "fallbackSummary": "Get a pinned ally out",
+   "fallback": "Use a feature that lets an ally move without Opportunity Attacks to free them from melee."
+  },
+  {
+   "id": "dance-trouble-blast",
+   "group": "trouble",
+   "subclass": "college-of-dance",
+   "minLevel": 14,
+   "summary": "Area blast? Share your Evasion",
+   "text": "With {feature-college-of-dance-leading-evasion} you take no damage on a successful Dexterity save and half on a failure, and allies within 5 feet making the same save do too.",
+   "fallbackSummary": "Area blast? Huddle up",
+   "fallback": "Stand next to allies when an area blast is coming if you can share your save benefit."
+  },
+  {
+   "id": "dance-ooc-no-armor",
+   "group": "out-of-combat",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Take off armor, drop the shield",
+   "text": "{feature-college-of-dance-dazzling-footwork} works only without armor or a Shield: your AC becomes 10 + Dex + Cha, so raise those two and leave the leather at camp.",
+   "fallbackSummary": "Dress for your defense",
+   "fallback": "If your best AC comes from a feature that needs no armor, fight without armor and raise the abilities it uses."
+  },
+  {
+   "id": "dance-ooc-performance",
+   "group": "out-of-combat",
+   "subclass": "college-of-dance",
+   "minLevel": 3,
+   "summary": "Dance for the crowd",
+   "text": "{feature-college-of-dance-dazzling-footwork} gives Advantage on Performance checks that involve dancing: earn coin, distract guards, or win a noble's favor at a ball.",
+   "fallbackSummary": "Perform to open doors",
+   "fallback": "Use your best performance skill to earn coin, distract guards or win over important people."
+  },
+  {
+   "id": "dance-ooc-keep-die",
+   "group": "out-of-combat",
+   "subclass": "college-of-dance",
+   "minLevel": 6,
+   "summary": "Keep a die for Initiative",
+   "text": "Go into likely fights with one {feature-bard-bardic-inspiration} use spare for {feature-college-of-dance-tandem-footwork}: acting first as a party often decides the fight.",
+   "fallbackSummary": "Keep a use for the fight",
+   "fallback": "Go into likely fights with at least one support use spare, so you can help at the start."
+  },
+  {
+   "id": "dance-ooc-rest",
+   "group": "out-of-combat",
+   "subclass": "college-of-dance",
+   "minLevel": 5,
+   "summary": "Rest often: dice fuel your kicks",
+   "text": "With {feature-bard-font-of-inspiration}, a Short Rest refills {feature-bard-bardic-inspiration}, and every use you spend is also a free strike for you: ask for rests between fights.",
+   "fallbackSummary": "Ask for Short Rests",
+   "fallback": "If a Short Rest refills your main resource, ask for one between fights."
+  },
+  {
+   "id": "glamour-open-mirror",
+   "group": "opening",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Mirror Image, then frighten",
+   "text": "Cast {spell-mirror-image} first: it needs no Concentration, and as an Illusion cast with a slot it lets {feature-college-of-glamour-beguiling-magic} Frighten or Charm the biggest foe.",
+   "fallbackSummary": "Protect yourself, then frighten",
+   "fallback": "Open with a defensive spell that needs no Concentration, then use any follow-up effect on the biggest foe."
+  },
+  {
+   "id": "glamour-open-hold",
+   "group": "opening",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Hold Person, then beguile another",
+   "text": "Cast {spell-hold-person} on the brute, then use {feature-college-of-glamour-beguiling-magic} on a second foe: one Paralyzed and one Charmed or Frightened from a single slot.",
+   "fallbackSummary": "Lock down two foes at once",
+   "fallback": "Use a spell that holds one foe and any follow-up effect on a second one."
+  },
+  {
+   "id": "glamour-open-mantle",
+   "group": "opening",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Mantle: shield and reposition",
+   "text": "On turn one, spend {feature-bard-bardic-inspiration} on {feature-college-of-glamour-mantle-of-inspiration}: allies gain Temporary Hit Points and can use their Reactions to move into position without Opportunity Attacks.",
+   "fallbackSummary": "Shield allies and move them up",
+   "fallback": "Use a support feature that shields allies and lets them move into position safely."
+  },
+  {
+   "id": "glamour-open-hypnotic",
+   "group": "opening",
+   "subclass": "college-of-glamour",
+   "minLevel": 5,
+   "summary": "Hypnotic Pattern, then one more",
+   "text": "{spell-hypnotic-pattern} is an Illusion, so {feature-college-of-glamour-beguiling-magic} follows it: Charm or Frighten a foe outside the pattern or one that made its save.",
+   "fallbackSummary": "Catch the one that got away",
+   "fallback": "After a crowd spell, use a follow-up effect on the foe it missed."
+  },
+  {
+   "id": "glamour-open-majesty",
+   "group": "opening",
+   "subclass": "college-of-glamour",
+   "minLevel": 6,
+   "summary": "Mantle of Majesty on the crew",
+   "text": "Open with {feature-college-of-glamour-mantle-of-majesty}: cast {spell-command} as a Bonus Action every turn for a minute. Order Drop, Flee or Grovel while your action does more.",
+   "fallbackSummary": "Give orders every turn",
+   "fallback": "Use a feature that lets you cast a control spell every turn as a Bonus Action."
+  },
+  {
+   "id": "glamour-turn-charmed-attacker",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Charm the foe hitting you",
+   "text": "A creature Charmed by {feature-college-of-glamour-beguiling-magic} can't attack you or target you with harmful magic: charm the foe that is hitting you, not a random one.",
+   "fallbackSummary": "Charm whoever attacks you",
+   "fallback": "A Charmed foe can't attack the one who charmed it, so charm the enemy that's attacking you."
+  },
+  {
+   "id": "glamour-turn-frighten-brute",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Frighten the charging brute",
+   "text": "Frightened by {feature-college-of-glamour-beguiling-magic}, a foe has Disadvantage on attacks while it can see you and can't move closer to you: use it on a brute coming your way.",
+   "fallbackSummary": "Frighten the charging brute",
+   "fallback": "A Frightened foe attacks with Disadvantage and can't come closer to you: use fear on a charging brute."
+  },
+  {
+   "id": "glamour-turn-recharge",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Spend a die to beguile again",
+   "text": "After {feature-college-of-glamour-beguiling-magic} is used, spend one {feature-bard-bardic-inspiration} to get it back: your next Enchantment or Illusion spell with a slot can Charm or Frighten another foe.",
+   "fallbackSummary": "Buy back your follow-up",
+   "fallback": "If you can spend a resource to reuse a strong effect, do it when the next spell can use it."
+  },
+  {
+   "id": "glamour-turn-mantle-timing",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Temp HP before the hits land",
+   "text": "Use {feature-college-of-glamour-mantle-of-inspiration} before the enemies' turns, and on allies with no Temporary Hit Points left: they don't stack.",
+   "fallbackSummary": "Shield allies before the hits",
+   "fallback": "Give Temporary Hit Points before the enemies act, and to allies who have none: they don't add up."
+  },
+  {
+   "id": "glamour-turn-command-charmed",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 6,
+   "summary": "Command the Charmed: they fail",
+   "text": "Charm a foe with {feature-college-of-glamour-beguiling-magic}, then use {feature-college-of-glamour-mantle-of-majesty}: a creature you have Charmed automatically fails its save against your {spell-command}.",
+   "fallbackSummary": "Charm first, then give orders",
+   "fallback": "If charmed foes can't resist your commands, charm them first."
+  },
+  {
+   "id": "glamour-turn-command-word",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 6,
+   "summary": "Pick the right Command word",
+   "text": "With {feature-college-of-glamour-mantle-of-majesty} up, cast {spell-command} each turn: Grovel knocks the brute Prone, Drop disarms the champion, Flee breaks up a gang.",
+   "fallbackSummary": "Pick the right order",
+   "fallback": "Choose your control effect by the threat: knock down the brute, disarm the duelist, send away the mob."
+  },
+  {
+   "id": "glamour-turn-concentration",
+   "group": "every-turn",
+   "subclass": "college-of-glamour",
+   "minLevel": 6,
+   "summary": "Majesty takes your Concentration",
+   "text": "{feature-college-of-glamour-mantle-of-majesty} needs Concentration, so it can't run with Hypnotic Pattern or Hold Person: pick one and stay out of reach to keep it.",
+   "fallbackSummary": "One Concentration effect only",
+   "fallback": "You can keep only one Concentration effect going, so pick the best and stay safe to protect it."
+  },
+  {
+   "id": "glamour-trouble-mantle-escape",
+   "group": "trouble",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Allies trapped? Mantle them out",
+   "text": "When allies are stuck in melee, {feature-college-of-glamour-mantle-of-inspiration} lets them move their full Speed with a Reaction, without Opportunity Attacks, and with Temporary Hit Points.",
+   "fallbackSummary": "Get trapped allies out",
+   "fallback": "Use a feature that lets allies move without Opportunity Attacks to pull them out of melee."
+  },
+  {
+   "id": "glamour-trouble-charm-person",
+   "group": "trouble",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Humanoid on you? Charm it",
+   "text": "Cast {spell-charm-person} on the humanoid hitting you; it has Advantage on the save in a fight, but the slot also lets {feature-college-of-glamour-beguiling-magic} Charm or Frighten it.",
+   "fallbackSummary": "Charm the foe on you",
+   "fallback": "Use a charm effect on the foe attacking you, and any follow-up effect if the first one fails."
+  },
+  {
+   "id": "glamour-trouble-relight",
+   "group": "trouble",
+   "subclass": "college-of-glamour",
+   "minLevel": 6,
+   "summary": "Majesty used? Spend a big slot",
+   "text": "Used {feature-college-of-glamour-mantle-of-majesty} already today? Spending a level 3 or higher spell slot gets it back, no action needed: worth it in the fight that matters.",
+   "fallbackSummary": "Buy back your big feature",
+   "fallback": "If a spell slot can refresh your big feature, spend one in the fight that matters."
+  },
+  {
+   "id": "glamour-trouble-ally-mobbed",
+   "group": "trouble",
+   "subclass": "college-of-glamour",
+   "minLevel": 6,
+   "summary": "Ally mobbed? Command: Flee",
+   "text": "{spell-command} with Flee sends a foe away from your ally on its turn; with {feature-college-of-glamour-mantle-of-majesty} up you can do it each turn as a Bonus Action.",
+   "fallbackSummary": "Order the foe away",
+   "fallback": "Use a control spell that makes the enemy move away from your ally."
+  },
+  {
+   "id": "glamour-trouble-unbreakable",
+   "group": "trouble",
+   "subclass": "college-of-glamour",
+   "minLevel": 14,
+   "summary": "Swarmed? Unbreakable Majesty",
+   "text": "{feature-college-of-glamour-unbreakable-majesty} turns the first hit on you each turn into a miss if the attacker fails a Charisma save: use it when you are the target and can't get away.",
+   "fallbackSummary": "Swarmed? Make them miss",
+   "fallback": "When foes focus you, use a defensive feature that turns hits into misses."
+  },
+  {
+   "id": "glamour-ooc-charm-talk",
+   "group": "out-of-combat",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Charm Person before you talk",
+   "text": "Out of combat, {spell-charm-person} makes a guard or merchant friendly for an hour, but it knows afterwards: use it on people you won't meet again.",
+   "fallbackSummary": "Charm strangers, not friends",
+   "fallback": "Use charm magic on people you won't meet again: they know afterwards that you charmed them."
+  },
+  {
+   "id": "glamour-ooc-frighten-bully",
+   "group": "out-of-combat",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Scare off a bully",
+   "text": "Cast an Enchantment or Illusion with a slot, like {spell-charm-person}, and {feature-college-of-glamour-beguiling-magic} can Frighten a bully into backing off, or Charm a second listener.",
+   "fallbackSummary": "Scare off a bully",
+   "fallback": "Use fear or charm magic to end a tense standoff before it becomes a fight."
+  },
+  {
+   "id": "glamour-ooc-keep-die",
+   "group": "out-of-combat",
+   "subclass": "college-of-glamour",
+   "minLevel": 3,
+   "summary": "Keep a die to reset Beguiling",
+   "text": "Go into a fight with one {feature-bard-bardic-inspiration} use spare: it brings {feature-college-of-glamour-beguiling-magic} back if you already used it today.",
+   "fallbackSummary": "Keep a use spare",
+   "fallback": "Keep one use of your resource spare to refresh a strong once-a-day effect."
+  },
+  {
+   "id": "glamour-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "college-of-glamour",
+   "minLevel": 14,
+   "summary": "Short Rest brings Majesty back",
+   "text": "{feature-college-of-glamour-unbreakable-majesty} returns on a Short Rest: ask for one after a hard fight so it's ready for the next.",
+   "fallbackSummary": "Rest to refresh your defense",
+   "fallback": "If your best defense comes back on a Short Rest, ask for one after a hard fight."
+  },
+  {
+   "id": "valor-open-front",
+   "group": "opening",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Stand in the front line",
+   "text": "{feature-college-of-valor-martial-training} gives you Medium armor, a Shield and Martial weapons: stand beside the fighter, and cast through the weapon in your hand.",
+   "fallbackSummary": "Stand beside the fighter",
+   "fallback": "If you have armor and a shield, stand in the front line and help from there."
+  },
+  {
+   "id": "valor-open-inspire-tank",
+   "group": "opening",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Inspire the one who gets hit",
+   "text": "Give {feature-bard-bardic-inspiration} to the front-liner: with {feature-college-of-valor-combat-inspiration} they can add it to their AC with a Reaction and turn a hit into a miss, or to damage if they aren't targeted.",
+   "fallbackSummary": "Support the front-liner",
+   "fallback": "Give your support die to the ally who will be attacked most."
+  },
+  {
+   "id": "valor-open-hold-crit",
+   "group": "opening",
+   "subclass": "college-of-valor",
+   "minLevel": 6,
+   "summary": "Hold Person, then hit for crits",
+   "text": "{spell-hold-person} Paralyzes a humanoid, and melee hits from within 5 feet are Critical Hits: with {feature-college-of-valor-extra-attack} you can land two.",
+   "fallbackSummary": "Paralyze, then hit twice",
+   "fallback": "Melee hits on a Paralyzed foe are Critical Hits, so paralyze it and attack from next to it."
+  },
+  {
+   "id": "valor-open-battle-magic",
+   "group": "opening",
+   "subclass": "college-of-valor",
+   "minLevel": 14,
+   "summary": "Spell, then a free swing",
+   "text": "With {feature-college-of-valor-battle-magic}, cast an action spell like {spell-hypnotic-pattern} and still make a weapon attack with your Bonus Action.",
+   "fallbackSummary": "Cast and attack in one turn",
+   "fallback": "If a feature lets you attack after casting, open with your best action spell and then strike."
+  },
+  {
+   "id": "valor-turn-damage-die",
+   "group": "every-turn",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Inspire the heavy hitter",
+   "text": "Thanks to {feature-college-of-valor-combat-inspiration}, an ally can add your {feature-bard-bardic-inspiration} die to damage right after a hit: give it to the Rogue or Paladin whose hits already land hard.",
+   "fallbackSummary": "Boost the heavy hitter",
+   "fallback": "Give your support die to the ally whose hits matter most."
+  },
+  {
+   "id": "valor-turn-cantrip-early",
+   "group": "every-turn",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "maxLevel": 5,
+   "summary": "Before level 6, cast up front",
+   "text": "Until you get Extra Attack, {spell-vicious-mockery} usually beats one weapon swing, and the armor from {feature-college-of-valor-martial-training} lets you cast it from the front line.",
+   "fallbackSummary": "Cantrips beat one swing",
+   "fallback": "With only one attack, a strong cantrip is often better, even when you stand in melee."
+  },
+  {
+   "id": "valor-turn-mockery",
+   "group": "every-turn",
+   "subclass": "college-of-valor",
+   "minLevel": 6,
+   "summary": "Attack, then Vicious Mockery",
+   "text": "{feature-college-of-valor-extra-attack} lets you swap one attack for a cantrip: hit with your weapon, then cast {spell-vicious-mockery} so the foe has Disadvantage on its next attack.",
+   "fallbackSummary": "Hit, then weaken the foe",
+   "fallback": "Mix a weapon attack and a cantrip that weakens the foe in the same action."
+  },
+  {
+   "id": "valor-turn-true-strike",
+   "group": "every-turn",
+   "subclass": "college-of-valor",
+   "minLevel": 6,
+   "summary": "True Strike with Charisma",
+   "text": "With {feature-college-of-valor-extra-attack}, replace one attack with {spell-true-strike}: it attacks with Charisma and its damage can be Radiant.",
+   "fallbackSummary": "Attack with your best ability",
+   "fallback": "If a cantrip lets you attack with your casting ability, weave it into your attacks."
+  },
+  {
+   "id": "valor-turn-bonus-plan",
+   "group": "every-turn",
+   "subclass": "college-of-valor",
+   "minLevel": 14,
+   "summary": "Spell turn: swing. Attack turn: inspire",
+   "text": "{feature-college-of-valor-battle-magic} and {feature-bard-bardic-inspiration} both use your Bonus Action: on turns you cast an action spell, swing; on turns you attack, inspire.",
+   "fallbackSummary": "Plan your Bonus Action",
+   "fallback": "If two features share your Bonus Action, pick by what your action did this turn."
+  },
+  {
+   "id": "valor-trouble-caster",
+   "group": "trouble",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Caster in melee? Step in front",
+   "text": "Your armor and Shield from {feature-college-of-valor-martial-training} make you a better wall than the Wizard: step between the brute and the caster.",
+   "fallbackSummary": "Step in front of the caster",
+   "fallback": "If you are better armored than the caster, stand between them and the enemy."
+  },
+  {
+   "id": "valor-trouble-healing-word",
+   "group": "trouble",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Ally down? Heal, then still hit",
+   "text": "{spell-healing-word} is a Bonus Action, so lift a downed ally and still use your action to attack or cast {spell-vicious-mockery}.",
+   "fallbackSummary": "Heal with your Bonus Action",
+   "fallback": "Use a Bonus Action heal to lift a downed ally and keep your action for attacking."
+  },
+  {
+   "id": "valor-trouble-concentration",
+   "group": "trouble",
+   "subclass": "college-of-valor",
+   "minLevel": 6,
+   "summary": "Losing spells to hits? Shield up",
+   "text": "Medium armor and a Shield from {feature-college-of-valor-martial-training} keep your AC high, so you lose Concentration less often. Keep both on while you hold {spell-hold-person}.",
+   "fallbackSummary": "Keep your AC up",
+   "fallback": "High AC means fewer hits and fewer lost Concentration spells, so keep your armor and shield on."
+  },
+  {
+   "id": "valor-trouble-heal-hit",
+   "group": "trouble",
+   "subclass": "college-of-valor",
+   "minLevel": 14,
+   "summary": "Heal the ally, hit their foe",
+   "text": "{spell-cure-wounds} takes an action, and {feature-college-of-valor-battle-magic} still gives you a weapon attack: heal the ally next to you and hit the foe on them.",
+   "fallbackSummary": "Heal and attack together",
+   "fallback": "If a feature lets you attack after an action spell, heal the ally and strike their attacker."
+  },
+  {
+   "id": "valor-ooc-gear",
+   "group": "out-of-combat",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Buy armor, shield and weapon",
+   "text": "{feature-college-of-valor-martial-training} opens Medium armor, Shields and Martial weapons: a breastplate, a shield and a longsword or rapier beat light armor and a dagger.",
+   "fallbackSummary": "Gear up for the front line",
+   "fallback": "If you can use better armor, a shield and stronger weapons, buy them."
+  },
+  {
+   "id": "valor-ooc-focus",
+   "group": "out-of-combat",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Your weapon is your focus",
+   "text": "With {feature-college-of-valor-martial-training}, cast through your weapon, so you can hold a Shield in the other hand and still cast spells.",
+   "fallbackSummary": "Keep a hand free to cast",
+   "fallback": "Plan what your hands hold so you can still cast spells that need a focus."
+  },
+  {
+   "id": "valor-ooc-early-inspire",
+   "group": "out-of-combat",
+   "subclass": "college-of-valor",
+   "minLevel": 3,
+   "summary": "Inspire before the door opens",
+   "text": "{feature-bard-bardic-inspiration} lasts an hour, so hand it to the front-liner before you kick the door: with {feature-college-of-valor-combat-inspiration} they can use it on AC from the first hit.",
+   "fallbackSummary": "Give support before the fight",
+   "fallback": "Hand out long-lasting support before the fight, so allies have it from the first round."
+  },
+  {
+   "id": "valor-ooc-cantrips",
+   "group": "out-of-combat",
+   "subclass": "college-of-valor",
+   "minLevel": 6,
+   "summary": "Pick cantrips for Extra Attack",
+   "text": "Pick action cantrips that hit hard or weaken, like {spell-vicious-mockery} and {spell-true-strike}: {feature-college-of-valor-extra-attack} lets you weave one into each Attack.",
+   "fallbackSummary": "Pick cantrips you can weave in",
+   "fallback": "If you can swap an attack for a cantrip, learn cantrips that hit hard or weaken the foe."
+  },
+  {
    "id": "bard-open-inspire",
    "group": "opening",
    "minLevel": 1,

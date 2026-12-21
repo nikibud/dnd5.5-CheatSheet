@@ -292,6 +292,616 @@
    "text": "Pack a few handaxes or javelins: they keep {feature-path-of-the-berserker-frenzy} and your Rage going on turns when you cannot reach a foe.",
    "fallbackSummary": "Carry a few throwing weapons",
    "fallback": "Carry a few throwing weapons for turns when you cannot reach a foe."
+  },
+  {
+   "id": "wild-heart-open-pick-beast",
+   "group": "opening",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Pick your beast as you Rage",
+   "text": "Choose your {feature-path-of-the-wild-heart-rage-of-the-wilds} option the moment you enter {feature-barbarian-rage}: Bear when you will take the hits, Wolf when allies fight beside you, Eagle when the target is far away.",
+   "fallbackSummary": "Pick the boost for this fight",
+   "fallback": "If your power-up offers options, pick by the fight: toughness to take hits, team support next to allies, speed to reach a far target."
+  },
+  {
+   "id": "wild-heart-open-eagle-caster",
+   "group": "opening",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Eagle: reach the back-line caster",
+   "text": "Pick Eagle from {feature-path-of-the-wild-heart-rage-of-the-wilds} and the same Bonus Action that starts {feature-barbarian-rage} also lets you Dash and Disengage: run past the front line to the caster without Opportunity Attacks.",
+   "fallbackSummary": "Run past the front line",
+   "fallback": "Use a feature that moves you fast without Opportunity Attacks to reach the enemy caster or archer at the back."
+  },
+  {
+   "id": "wild-heart-open-wolf-flank",
+   "group": "opening",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Wolf: engage the Rogue's target",
+   "text": "With Wolf from {feature-path-of-the-wild-heart-rage-of-the-wilds}, allies have Advantage on attacks against foes within 5 feet of you. Engage the foe your Rogue wants: Advantage means Sneak Attack.",
+   "fallbackSummary": "Engage the foe allies want",
+   "fallback": "If a feature helps allies hit foes next to you, open on the enemy your strongest attacker wants to hit."
+  },
+  {
+   "id": "wild-heart-open-bear-brute",
+   "group": "opening",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Bear against the big hitter",
+   "text": "Facing a dragon, a giant or fire breath? Bear from {feature-path-of-the-wild-heart-rage-of-the-wilds} gives Resistance to every damage type except Force, Necrotic, Psychic and Radiant, so step up and take the hits.",
+   "fallbackSummary": "Toughen up for the big hitter",
+   "fallback": "Against a foe that hits hard, use the option that halves most damage and stand in front of your allies."
+  },
+  {
+   "id": "wild-heart-open-eagle-pounce",
+   "group": "opening",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 7,
+   "summary": "Eagle plus Pounce: cross the field",
+   "text": "As you {feature-barbarian-rage|Rage} with Eagle from {feature-path-of-the-wild-heart-rage-of-the-wilds}, {feature-barbarian-instinctive-pounce} adds half your Speed on top of the Dash: you cross most battlefields in one Bonus Action and still attack.",
+   "fallbackSummary": "Cover the whole field at once",
+   "fallback": "Stack your movement features on the turn you power up so you reach a far foe and still attack."
+  },
+  {
+   "id": "wild-heart-open-falcon",
+   "group": "opening",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 14,
+   "summary": "Falcon: fly to the flyer",
+   "text": "Fighting a flyer or a foe on a ledge? Take Falcon from {feature-path-of-the-wild-heart-power-of-the-wilds} as you Rage and fly at your Speed, as long as you wear no armor.",
+   "fallbackSummary": "Take to the air",
+   "fallback": "Against flying foes or enemies up high, use a feature that lets you fly so they can't stay out of reach."
+  },
+  {
+   "id": "wild-heart-turn-wolf-stay",
+   "group": "every-turn",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Wolf: stay beside the target",
+   "text": "Wolf from {feature-path-of-the-wild-heart-rage-of-the-wilds} only helps against foes within 5 feet of you, so stay beside the enemy your allies are hitting and follow it if it steps back.",
+   "fallbackSummary": "Stick to the shared target",
+   "fallback": "If your support only works next to you, stay beside the enemy your allies are attacking and follow it."
+  },
+  {
+   "id": "wild-heart-turn-eagle-hit-run",
+   "group": "every-turn",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Eagle: hit, then get clear",
+   "text": "While raging with Eagle, attack first, then use your Bonus Action from {feature-path-of-the-wild-heart-rage-of-the-wilds} to Dash and Disengage: strike the caster and get back to cover with no Opportunity Attacks.",
+   "fallbackSummary": "Strike, then slip away",
+   "fallback": "Attack first, then use a Bonus Action escape so you can hit a dangerous foe and get clear safely."
+  },
+  {
+   "id": "wild-heart-turn-bear-reckless",
+   "group": "every-turn",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Bear: go reckless freely",
+   "text": "Raging with Bear from {feature-path-of-the-wild-heart-rage-of-the-wilds}, {feature-barbarian-reckless-attack} costs you little: most hits against you are halved anyway, so take Advantage on every attack.",
+   "fallbackSummary": "Go all out while tough",
+   "fallback": "While a feature halves most damage, attack all out: the extra hits you invite hurt much less."
+  },
+  {
+   "id": "wild-heart-turn-ram",
+   "group": "every-turn",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 14,
+   "summary": "Ram: knock them Prone first",
+   "text": "With Ram from {feature-path-of-the-wild-heart-power-of-the-wilds}, your first melee hit can knock a Large or smaller foe Prone, so your next attacks and your allies' melee attacks have Advantage.",
+   "fallbackSummary": "Knock them down, then hit",
+   "fallback": "Knock the foe Prone with your first hit so the rest of your melee attacks, and your allies', have Advantage."
+  },
+  {
+   "id": "wild-heart-turn-lion",
+   "group": "every-turn",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 14,
+   "summary": "Lion: make them swing at you",
+   "text": "With Lion from {feature-path-of-the-wild-heart-power-of-the-wilds}, foes next to you have Disadvantage on attacks against anyone else. Stand between enemies and your casters: they hit you or likely miss.",
+   "fallbackSummary": "Stand guard over your casters",
+   "fallback": "Use an effect that punishes foes for attacking others and stand between the enemies and your casters."
+  },
+  {
+   "id": "wild-heart-trouble-bear-late",
+   "group": "trouble",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Hit hard? Rage with Bear",
+   "text": "If you haven't raged yet and the hits are piling up, enter {feature-barbarian-rage} now and pick Bear from {feature-path-of-the-wild-heart-rage-of-the-wilds}: Resistance to almost all damage halves the rest of the fight.",
+   "fallbackSummary": "Getting hurt? Toughen up now",
+   "fallback": "If you are taking heavy damage and still have your toughness boost, turn it on right away."
+  },
+  {
+   "id": "wild-heart-trouble-not-bear",
+   "group": "trouble",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Mind or soul damage? Not Bear",
+   "text": "Bear from {feature-path-of-the-wild-heart-rage-of-the-wilds} doesn't cover Force, Necrotic, Psychic or Radiant. Against a ghost, a mind flayer or an angel, pick Wolf so the party finishes it fast.",
+   "fallbackSummary": "Pick help, not armor",
+   "fallback": "When your toughness boost doesn't cover the enemy's damage type, pick the option that helps the party kill it faster."
+  },
+  {
+   "id": "wild-heart-trouble-eagle-escape",
+   "group": "trouble",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Surrounded? Eagle out",
+   "text": "Caught by several foes while raging with Eagle? Your Bonus Action from {feature-path-of-the-wild-heart-rage-of-the-wilds} lets you Dash and Disengage: get out without Opportunity Attacks and keep your action to attack.",
+   "fallbackSummary": "Surrounded? Slip out",
+   "fallback": "Use a Bonus Action escape to leave a crowd without Opportunity Attacks, then attack with your action."
+  },
+  {
+   "id": "wild-heart-trouble-panther",
+   "group": "trouble",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 6,
+   "summary": "Foe up a wall? Panther climbs",
+   "text": "With Panther from {feature-path-of-the-wild-heart-aspect-of-the-wilds} you climb at full Speed, so archers on rooftops, cliffs or ledges are never out of your reach.",
+   "fallbackSummary": "Foe up high? Climb to it",
+   "fallback": "If enemies shoot from a height, use a climb or fly speed to go up after them."
+  },
+  {
+   "id": "wild-heart-trouble-lion-guard",
+   "group": "trouble",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 14,
+   "summary": "Healer targeted? Lion guards",
+   "text": "When foes go for your healer, move next to them and pick Lion from {feature-path-of-the-wild-heart-power-of-the-wilds} at your next Rage: attacking anyone but you means Disadvantage.",
+   "fallbackSummary": "Protect the healer",
+   "fallback": "Stand next to the enemies who chase your healer and use a feature that makes attacking others harder."
+  },
+  {
+   "id": "wild-heart-ooc-speak-animals",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Ask the local animals",
+   "text": "{feature-path-of-the-wild-heart-animal-speaker} lets you cast {spell-speak-with-animals} as a Ritual, no slot needed: ask birds, dogs and horses what they saw before you head in.",
+   "fallbackSummary": "Ask the local wildlife",
+   "fallback": "Use a way to talk to animals to learn what they saw: who passed by, where the camp is, what lurks inside."
+  },
+  {
+   "id": "wild-heart-ooc-beast-sense",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Scout through a beast's eyes",
+   "text": "Cast {spell-beast-sense} as a Ritual on a willing beast (befriend it with Speak with Animals first) and see through its eyes as it scouts ahead.",
+   "fallbackSummary": "Send a beast to scout",
+   "fallback": "Use a spell or trick that lets you see through an animal's senses, and send it ahead to scout."
+  },
+  {
+   "id": "wild-heart-ooc-cast-before-rage",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 3,
+   "summary": "Cast rituals before you Rage",
+   "text": "You can't cast spells while in a {feature-barbarian-rage}, and rituals take 10 minutes, so finish {spell-speak-with-animals} before trouble starts, not during it.",
+   "fallbackSummary": "Cast before the fight starts",
+   "fallback": "Your rituals take time and your power-up blocks spells, so cast them before a fight, never during one."
+  },
+  {
+   "id": "wild-heart-ooc-aspect",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 6,
+   "summary": "Pick tomorrow's aspect",
+   "text": "After each Long Rest, choose {feature-path-of-the-wild-heart-aspect-of-the-wilds} for the day ahead: Owl for caves and night raids, Panther for cliffs and cities, Salmon for rivers and ships.",
+   "fallbackSummary": "Pick a daily sense or speed",
+   "fallback": "If you choose a daily feature, pick for the trip ahead: sight in the dark, climbing or swimming."
+  },
+  {
+   "id": "wild-heart-ooc-commune",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-wild-heart",
+   "minLevel": 10,
+   "summary": "Ask nature about the land",
+   "text": "{feature-path-of-the-wild-heart-nature-speaker} gives you {spell-commune-with-nature} as a Ritual: learn the terrain, creatures and buildings for miles around before you choose a route.",
+   "fallbackSummary": "Learn the land first",
+   "fallback": "Use a divination that tells you about the surrounding land and its creatures before you choose your route."
+  },
+  {
+   "id": "world-tree-open-rage-early",
+   "group": "opening",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Rage early for Temp HP",
+   "text": "{feature-path-of-the-world-tree-vitality-of-the-tree} gives you Temporary Hit Points equal to your Barbarian level as soon as you enter {feature-barbarian-rage}, so rage before you charge in, not after the first hits.",
+   "fallbackSummary": "Power up before you charge",
+   "fallback": "If powering up gives you a shield of Temporary Hit Points, do it before the hits land, not after."
+  },
+  {
+   "id": "world-tree-open-ally-front",
+   "group": "opening",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Shield the ally going in first",
+   "text": "While raging, {feature-path-of-the-world-tree-vitality-of-the-tree} gives another creature within 10 feet Temporary Hit Points at the start of each of your turns. Move up beside the ally who will take the next hits.",
+   "fallbackSummary": "Stay by the ally in front",
+   "fallback": "If you can shield an ally each turn, stay close to whoever will be hit first."
+  },
+  {
+   "id": "world-tree-open-branches-caster",
+   "group": "opening",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 6,
+   "summary": "Pull the caster to you",
+   "text": "With {feature-path-of-the-world-tree-branches-of-the-tree}, a caster or archer that starts its turn within 30 feet must make a Strength save or be teleported next to you with its Speed at 0 for that turn.",
+   "fallbackSummary": "Drag the back line forward",
+   "fallback": "Use a pull or grab on the enemy caster or archer, so it has to fight next to you instead of from safety."
+  },
+  {
+   "id": "world-tree-open-reach",
+   "group": "opening",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 10,
+   "summary": "Strike from 20 feet away",
+   "text": "On your turn {feature-path-of-the-world-tree-battering-roots} adds 10 feet to the reach of Heavy and Versatile weapons: a glaive or halberd hits foes 20 feet away, so you rarely need to move.",
+   "fallbackSummary": "Use a long-reach weapon",
+   "fallback": "A weapon with Reach lets you hit foes from farther away, so you can attack without walking into danger."
+  },
+  {
+   "id": "world-tree-open-travel",
+   "group": "opening",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 14,
+   "summary": "Teleport into the fight",
+   "text": "As you {feature-barbarian-rage|Rage}, {feature-path-of-the-world-tree-travel-along-the-tree} teleports you up to 60 feet: skip walls, chasms and the front line and land right next to your target.",
+   "fallbackSummary": "Teleport to your target",
+   "fallback": "Use a teleport to skip obstacles and the enemy front line and start the fight next to your target."
+  },
+  {
+   "id": "world-tree-turn-pick-ally",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Temp HP don't stack: pick well",
+   "text": "Temporary Hit Points don't stack, so give each turn's boost from {feature-path-of-the-world-tree-vitality-of-the-tree} to an ally whose shield ran out, not to one who still has some.",
+   "fallbackSummary": "Shield the ally with none left",
+   "fallback": "Temporary Hit Points don't add up, so give your shield to an ally who has none left."
+  },
+  {
+   "id": "world-tree-turn-stay-close",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Fight within 10 feet of allies",
+   "text": "{feature-path-of-the-world-tree-vitality-of-the-tree} reaches only 10 feet. Fight beside your friends instead of running off alone, or half of your subclass does nothing.",
+   "fallbackSummary": "Fight close to your friends",
+   "fallback": "If your support only reaches nearby allies, fight beside them instead of running off alone."
+  },
+  {
+   "id": "world-tree-turn-reckless",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Reckless with a Temp HP cushion",
+   "text": "The Temporary Hit Points from {feature-path-of-the-world-tree-vitality-of-the-tree} soak the extra hits that {feature-barbarian-reckless-attack} invites, so attack recklessly in the first rounds of a fight.",
+   "fallbackSummary": "Go all out while shielded",
+   "fallback": "While Temporary Hit Points absorb the damage, attack all out: the extra hits you invite cost you less."
+  },
+  {
+   "id": "world-tree-turn-save-reaction",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 6,
+   "summary": "Keep your Reaction for Branches",
+   "text": "Skip Opportunity Attacks you don't need: {feature-path-of-the-world-tree-branches-of-the-tree} uses your Reaction, and dragging a foe off your healer is usually worth more.",
+   "fallbackSummary": "Save your Reaction",
+   "fallback": "If your best trick uses your Reaction, don't spend it on a small Opportunity Attack."
+  },
+  {
+   "id": "world-tree-turn-topple",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 10,
+   "summary": "Battering Roots: add Topple",
+   "text": "Hits with a Heavy or Versatile weapon can also Topple or Push thanks to {feature-path-of-the-world-tree-battering-roots}, on top of the weapon's own mastery: knock the foe Prone, then attack with Advantage.",
+   "fallbackSummary": "Knock them down, then hit",
+   "fallback": "Knock the foe Prone with your first hit so the rest of your melee attacks have Advantage."
+  },
+  {
+   "id": "world-tree-turn-push",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 10,
+   "summary": "Push foes into danger",
+   "text": "With {feature-path-of-the-world-tree-battering-roots}, Push a foe 10 feet into fire, off a ledge or away from your caster after a hit, and still use your weapon's own mastery.",
+   "fallbackSummary": "Shove foes into hazards",
+   "fallback": "Use a push to drive enemies into hazards, off ledges or away from your fragile allies."
+  },
+  {
+   "id": "world-tree-turn-travel",
+   "group": "every-turn",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 14,
+   "summary": "Teleport to the next target",
+   "text": "While raging, {feature-path-of-the-world-tree-travel-along-the-tree} teleports you 60 feet as a Bonus Action: when your foe falls, jump straight to the next one and attack.",
+   "fallbackSummary": "Jump to the next foe",
+   "fallback": "Use a Bonus Action teleport to reach the next enemy as soon as the last one falls."
+  },
+  {
+   "id": "world-tree-trouble-ally-low",
+   "group": "trouble",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Ally Bloodied? Temp HP them",
+   "text": "An ally near you is Bloodied? At the start of your turn give them the Temporary Hit Points from {feature-path-of-the-world-tree-vitality-of-the-tree} first: it buys time until the healer arrives.",
+   "fallbackSummary": "Shield the hurt ally",
+   "fallback": "Give your shield of Temporary Hit Points to the most hurt ally, to buy time until the healer arrives."
+  },
+  {
+   "id": "world-tree-trouble-downed",
+   "group": "trouble",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Temp HP can't wake the downed",
+   "text": "Temporary Hit Points don't bring a creature at 0 back up. Get a healer to them first, then shield them with {feature-path-of-the-world-tree-vitality-of-the-tree} so the next hit doesn't drop them again.",
+   "fallbackSummary": "Heal first, then shield",
+   "fallback": "Temporary Hit Points can't wake an ally at 0: heal them first, then shield them."
+  },
+  {
+   "id": "world-tree-trouble-runner",
+   "group": "trouble",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 6,
+   "summary": "Foe running? Pull it back",
+   "text": "When a fleeing enemy starts its turn within 30 feet, use {feature-path-of-the-world-tree-branches-of-the-tree}: on a failed save it's back beside you with Speed 0.",
+   "fallbackSummary": "Stop the runner",
+   "fallback": "Use a pull, grab or slow on a fleeing enemy so it can't escape to warn others."
+  },
+  {
+   "id": "world-tree-trouble-healer",
+   "group": "trouble",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 6,
+   "summary": "Foe on your healer? Drag it",
+   "text": "If an enemy is mauling your caster, use {feature-path-of-the-world-tree-branches-of-the-tree} when it starts its turn: it's pulled next to you and can't walk back this turn.",
+   "fallbackSummary": "Pull foes off your healer",
+   "fallback": "Pull, push or block the enemy attacking your caster so it has to deal with you instead."
+  },
+  {
+   "id": "world-tree-trouble-retreat",
+   "group": "trouble",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 14,
+   "summary": "Losing? Teleport the party out",
+   "text": "Once per Rage, {feature-path-of-the-world-tree-travel-along-the-tree} takes you and up to six willing allies within 10 feet 150 feet away: a full retreat in one Bonus Action.",
+   "fallbackSummary": "Losing? Get everyone out",
+   "fallback": "If the fight is lost, use a group teleport or escape spell to pull the whole party out at once."
+  },
+  {
+   "id": "world-tree-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Rest to keep Rages coming",
+   "text": "Every fight you rage in, the party takes less damage thanks to {feature-path-of-the-world-tree-vitality-of-the-tree}. A Short Rest gives one {feature-barbarian-rage} back, so ask for one between fights.",
+   "fallbackSummary": "Rest to refill your power-up",
+   "fallback": "Your power-up protects the whole party, so ask for Short Rests that give a use back."
+  },
+  {
+   "id": "world-tree-ooc-fade",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 3,
+   "summary": "Temp HP fade when Rage ends",
+   "text": "The Temporary Hit Points from {feature-path-of-the-world-tree-vitality-of-the-tree} vanish when your Rage ends, so don't count on them after the fight: heal up normally.",
+   "fallbackSummary": "Shields fade after the fight",
+   "fallback": "Temporary Hit Points from a power-up vanish when it ends, so heal real damage after the fight."
+  },
+  {
+   "id": "world-tree-ooc-weapon",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 10,
+   "summary": "Carry a Heavy or Versatile weapon",
+   "text": "{feature-path-of-the-world-tree-battering-roots} works only with Heavy or Versatile melee weapons: a greataxe, maul, glaive or a longsword in two hands all qualify.",
+   "fallbackSummary": "Carry a big two-handed weapon",
+   "fallback": "If a feature boosts Heavy or Versatile weapons, make one of those your main weapon."
+  },
+  {
+   "id": "world-tree-ooc-shortcut",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-world-tree",
+   "minLevel": 14,
+   "summary": "Teleport the party past a gap",
+   "text": "Need to cross a chasm or river? {feature-barbarian-rage|Rage} and use {feature-path-of-the-world-tree-travel-along-the-tree} to bring up to six willing allies 150 feet in one go, at the cost of one Rage.",
+   "fallbackSummary": "Teleport the party across",
+   "fallback": "Use a group teleport to get the party across a chasm, river or wall instead of climbing."
+  },
+  {
+   "id": "zealot-open-fury",
+   "group": "opening",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Rage, then hit the key target",
+   "text": "Enter {feature-barbarian-rage}, then hit the foe you most need down: {feature-path-of-the-zealot-divine-fury} adds 1d6 + half your Barbarian level to the first creature you hit each turn.",
+   "fallbackSummary": "Power up, hit the key target",
+   "fallback": "Turn on your damage boost, then hit the enemy you most need to take down."
+  },
+  {
+   "id": "zealot-open-radiant",
+   "group": "opening",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Radiant against Undead and fiends",
+   "text": "Pick Radiant for {feature-path-of-the-zealot-divine-fury} against Undead and fiends, which often resist Necrotic. Pick Necrotic when the foe resists Radiant.",
+   "fallbackSummary": "Pick the damage they don't resist",
+   "fallback": "If you can choose your damage type, pick the one the enemy doesn't resist."
+  },
+  {
+   "id": "zealot-open-reckless",
+   "group": "opening",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Go reckless: you can heal",
+   "text": "{feature-path-of-the-zealot-warrior-of-the-gods} heals you with a Bonus Action, so open with {feature-barbarian-reckless-attack} and let the extra hits come: you can patch yourself up later.",
+   "fallbackSummary": "Go all out, heal later",
+   "fallback": "If you can heal yourself, attack all out early and patch up the damage later."
+  },
+  {
+   "id": "zealot-open-presence",
+   "group": "opening",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 10,
+   "summary": "Battle cry before the big round",
+   "text": "Once you are raging, use {feature-path-of-the-zealot-zealous-presence} as a Bonus Action when your allies act right after you: up to ten of them get Advantage on attacks and saves until your next turn.",
+   "fallbackSummary": "Rally the party before they act",
+   "fallback": "Use your party buff just before your allies' turns so every one of them gets the benefit."
+  },
+  {
+   "id": "zealot-open-divine-form",
+   "group": "opening",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 14,
+   "summary": "Divine form for the boss",
+   "text": "Save {feature-path-of-the-zealot-rage-of-the-gods} for the boss: as you Rage you fly, resist Necrotic, Psychic and Radiant, and can keep allies from dropping to 0.",
+   "fallbackSummary": "Save your big form",
+   "fallback": "Keep your once-a-day transformation for the hardest fight of the day."
+  },
+  {
+   "id": "zealot-turn-keep-raging",
+   "group": "every-turn",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Hit something every turn",
+   "text": "{feature-path-of-the-zealot-divine-fury} only works while in a {feature-barbarian-rage}, and the Rage needs an attack each turn to last: even a thrown handaxe keeps both going.",
+   "fallbackSummary": "Attack every turn",
+   "fallback": "Your power-up lasts only while you keep attacking, so make an attack every turn, even a thrown one."
+  },
+  {
+   "id": "zealot-turn-throw",
+   "group": "every-turn",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Out of reach? Throw for Fury",
+   "text": "Can't reach anyone? A thrown handaxe or javelin is still a weapon hit, so {feature-path-of-the-zealot-divine-fury} adds its damage to it.",
+   "fallbackSummary": "Out of reach? Throw something",
+   "fallback": "If you can't reach a foe, throw a weapon: your bonus damage still applies."
+  },
+  {
+   "id": "zealot-turn-heal",
+   "group": "every-turn",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Heal with a spare Bonus Action",
+   "text": "Once raging, your Bonus Action is often free: spend a few {feature-path-of-the-zealot-warrior-of-the-gods} dice to heal before you get low, instead of waiting.",
+   "fallbackSummary": "Spare Bonus Action? Heal",
+   "fallback": "If your Bonus Action is free, use it to heal yourself before you get low."
+  },
+  {
+   "id": "zealot-turn-presence-again",
+   "group": "every-turn",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 10,
+   "summary": "Spend a Rage for another cry",
+   "text": "Used {feature-path-of-the-zealot-zealous-presence} already? Spend one Rage use to get it back: in a long fight, Advantage for the whole party is worth more than a later Rage.",
+   "fallbackSummary": "Buy back your party buff",
+   "fallback": "If you can trade a resource to use your party buff again, do it in a long, hard fight."
+  },
+  {
+   "id": "zealot-turn-fly",
+   "group": "every-turn",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 14,
+   "summary": "Fly over the front line",
+   "text": "Your divine form from {feature-path-of-the-zealot-rage-of-the-gods} flies and hovers: go over the enemy front line to the casters, or stay above foes that can't reach you.",
+   "fallbackSummary": "Fly to the back line",
+   "fallback": "If you can fly, go over the front line to the casters and archers behind it."
+  },
+  {
+   "id": "zealot-trouble-heal",
+   "group": "trouble",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Bloodied? Heal now, not later",
+   "text": "{feature-path-of-the-zealot-warrior-of-the-gods} needs your Bonus Action: heal when you are Bloodied, not when the next hit could drop you. Four d12s heal 26 on average.",
+   "fallbackSummary": "Bloodied? Heal yourself now",
+   "fallback": "Heal yourself when you drop to half, not when the next hit could knock you out."
+  },
+  {
+   "id": "zealot-trouble-resist",
+   "group": "trouble",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Foe resists weapons? Fury doesn't",
+   "text": "Against foes that resist Bludgeoning, Piercing and Slashing, the Radiant or Necrotic damage of {feature-path-of-the-zealot-divine-fury} still hits in full.",
+   "fallbackSummary": "Lean on your magic damage",
+   "fallback": "Against foes that resist weapon damage, your extra Radiant or Necrotic damage still counts in full."
+  },
+  {
+   "id": "zealot-trouble-save",
+   "group": "trouble",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 6,
+   "summary": "Failed a big save? Reroll it",
+   "text": "Failed a save while raging? {feature-path-of-the-zealot-fanatical-focus} rerolls it with your Rage Damage added, once per Rage: keep it for Hold Person, fear and other fight-ending effects.",
+   "fallbackSummary": "Reroll the save that matters",
+   "fallback": "Keep your save reroll for effects that would take you out of the fight, like paralysis or fear."
+  },
+  {
+   "id": "zealot-trouble-party-saves",
+   "group": "trouble",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 10,
+   "summary": "Big spell coming? Battle cry",
+   "text": "Expecting a dragon's breath or a big spell? {feature-path-of-the-zealot-zealous-presence} also gives allies Advantage on saving throws until the start of your next turn.",
+   "fallbackSummary": "Boost the party's saves",
+   "fallback": "Before a dangerous area effect, use a feature that gives allies Advantage on saving throws."
+  },
+  {
+   "id": "zealot-trouble-revive",
+   "group": "trouble",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 14,
+   "summary": "Ally dropping? Spend a Rage",
+   "text": "In {feature-path-of-the-zealot-rage-of-the-gods}, use your Reaction and a Rage use when an ally within 30 feet would drop to 0: they stay up with HP equal to your Barbarian level.",
+   "fallbackSummary": "Keep allies on their feet",
+   "fallback": "Use a Reaction that stops an ally from dropping to 0 when they are about to fall."
+  },
+  {
+   "id": "zealot-ooc-budget",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Budget your healing dice",
+   "text": "The {feature-path-of-the-zealot-warrior-of-the-gods} pool only refills on a Long Rest: spend a die or two per fight and keep a few for emergencies.",
+   "fallbackSummary": "Budget your self-healing",
+   "fallback": "Your healing pool refills only on a Long Rest, so spend a little each fight and keep some for emergencies."
+  },
+  {
+   "id": "zealot-ooc-heal-after",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Heal yourself after the fight",
+   "text": "Between fights, spend {feature-path-of-the-zealot-warrior-of-the-gods} dice with a Bonus Action instead of asking the Cleric for slots: it saves the party's magic.",
+   "fallbackSummary": "Heal yourself, save their slots",
+   "fallback": "Use your own healing after a fight so the party's casters keep their spell slots."
+  },
+  {
+   "id": "zealot-ooc-hit-dice",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 3,
+   "summary": "Short Rest: Hit Dice first",
+   "text": "On a Short Rest, spend Hit Dice first and keep {feature-path-of-the-zealot-warrior-of-the-gods} dice for the next fight: the pool doesn't refill until a Long Rest.",
+   "fallbackSummary": "Spend Hit Dice first",
+   "fallback": "On a Short Rest, heal with Hit Dice and keep your other healing for the next fight."
+  },
+  {
+   "id": "zealot-ooc-divine-form",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-zealot",
+   "minLevel": 14,
+   "summary": "Plan your divine form",
+   "text": "{feature-path-of-the-zealot-rage-of-the-gods} works once per Long Rest: tell the party you will save it for the boss, and keep Rage uses spare to pull allies back from 0.",
+   "fallbackSummary": "Plan your big form",
+   "fallback": "Tell the party when you plan to use your once-a-day transformation, and save resources for it."
   }
  ]
 }
