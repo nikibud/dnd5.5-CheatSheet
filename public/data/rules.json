@@ -5387,6 +5387,78 @@
    "choices": [],
    "hiddenByDefault": true,
    "notes": "SRD 5.1 (2014) species, not in SRD 5.2.1. With the 2024 rules your background gives your ability score increases and every character knows Common plus two languages, so skip the 2014 increase (Your Strength score increases by 2, and your Constitution score increases by 1.) and the 2014 language list."
+  },
+  {
+   "id": "githzerai",
+   "name": "Githzerai",
+   "source": "MotM 2022",
+   "tags": [],
+   "creatureType": "Humanoid",
+   "size": "Medium (about 5–6 feet tall)",
+   "speed": 30,
+   "traits": [
+    "species-githzerai-githzerai-psionics",
+    "species-githzerai-mental-discipline",
+    "species-githzerai-psychic-resilience"
+   ],
+   "choices": [
+    {
+     "card": "species-githzerai-githzerai-psionics",
+     "name": "Spellcasting ability for Githzerai Psionics",
+     "options": [
+      "Intelligence",
+      "Wisdom",
+      "Charisma"
+     ],
+     "detail": true
+    }
+   ],
+   "spells": [
+    {
+     "spell": "spell-mage-hand",
+     "level": 1
+    },
+    {
+     "spell": "spell-shield",
+     "level": 3,
+     "freeCast": "long-rest"
+    },
+    {
+     "spell": "spell-detect-thoughts",
+     "level": 5,
+     "freeCast": "long-rest"
+    }
+   ],
+   "spellsFrom": "species-githzerai-githzerai-psionics",
+   "notes": "Monsters of the Multiverse (2022) species, played with the 2024 rules: your background gives your ability score increases, and you know Common plus two languages."
+  },
+  {
+   "id": "tabaxi",
+   "name": "Tabaxi",
+   "source": "MotM 2022",
+   "tags": [],
+   "creatureType": "Humanoid",
+   "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
+   "speed": 30,
+   "traits": [
+    "species-tabaxi-size",
+    "species-tabaxi-cats-claws",
+    "species-tabaxi-cats-talent",
+    "species-tabaxi-darkvision",
+    "species-tabaxi-feline-agility"
+   ],
+   "choices": [
+    {
+     "card": "species-tabaxi-size",
+     "name": "Size",
+     "options": [
+      "Medium",
+      "Small"
+     ],
+     "detail": true
+    }
+   ],
+   "notes": "Monsters of the Multiverse (2022) species, played with the 2024 rules: your background gives your ability score increases, and you know Common plus two languages."
   }
  ],
  "backgrounds": [

@@ -1,0 +1,172 @@
+{
+ "about": "Tabaxi and Githzerai from Mordenkainen Presents: Monsters of the Multiverse (2022), played with the 2024 rules: no species ability score increases (the background gives them). They are not in any SRD, so every text here is our own short summary of the rule, not the book's wording (#64). Merged into public/data/rules.json (species) and public/data/species.json (trait cards) by scripts/build-rules.ts.",
+ "species": [
+  {
+   "id": "githzerai",
+   "name": "Githzerai",
+   "source": "MotM 2022",
+   "tags": [],
+   "creatureType": "Humanoid",
+   "size": "Medium (about 5–6 feet tall)",
+   "speed": 30,
+   "traits": ["species-githzerai-githzerai-psionics", "species-githzerai-mental-discipline", "species-githzerai-psychic-resilience"],
+   "choices": [
+    {
+     "card": "species-githzerai-githzerai-psionics",
+     "name": "Spellcasting ability for Githzerai Psionics",
+     "options": ["Intelligence", "Wisdom", "Charisma"],
+     "detail": true
+    }
+   ],
+   "spells": [
+    { "spell": "spell-mage-hand", "level": 1 },
+    { "spell": "spell-shield", "level": 3, "freeCast": "long-rest" },
+    { "spell": "spell-detect-thoughts", "level": 5, "freeCast": "long-rest" }
+   ],
+   "spellsFrom": "species-githzerai-githzerai-psionics",
+   "notes": "Monsters of the Multiverse (2022) species, played with the 2024 rules: your background gives your ability score increases, and you know Common plus two languages."
+  },
+  {
+   "id": "tabaxi",
+   "name": "Tabaxi",
+   "source": "MotM 2022",
+   "tags": [],
+   "creatureType": "Humanoid",
+   "size": "Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species",
+   "speed": 30,
+   "traits": ["species-tabaxi-size", "species-tabaxi-cats-claws", "species-tabaxi-cats-talent", "species-tabaxi-darkvision", "species-tabaxi-feline-agility"],
+   "choices": [
+    {
+     "card": "species-tabaxi-size",
+     "name": "Size",
+     "options": ["Medium", "Small"],
+     "detail": true
+    }
+   ],
+   "notes": "Monsters of the Multiverse (2022) species, played with the 2024 rules: your background gives your ability score increases, and you know Common plus two languages."
+  }
+ ],
+ "speciesTraits": [
+  {
+   "id": "species-githzerai-githzerai-psionics",
+   "category": "species-trait",
+   "name": "Githzerai Psionics",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You know Mage Hand (its hand is invisible). Level 3: Shield. Level 5: Detect Thoughts. Each of those two has one free cast per Long Rest, or cast it with a spell slot.",
+   "fullText": "You know the **Mage Hand** cantrip, and the spectral hand it makes is invisible.\n\nAt character level 3 you learn **Shield**, and at character level 5 **Detect Thoughts**. You can cast each of them once without a spell slot, and you get that cast back when you finish a Long Rest. You can also cast them with any spell slots you have of the right level.\n\nThese spells need no components. When you pick this species, choose Intelligence, Wisdom or Charisma as the spellcasting ability for them.",
+   "source": "MotM 2022",
+   "tags": ["githzerai"],
+   "grantedBy": [{ "kind": "species", "id": "githzerai" }]
+  },
+  {
+   "id": "species-githzerai-mental-discipline",
+   "category": "species-trait",
+   "name": "Mental Discipline",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Advantage on saving throws to avoid or end the Charmed or Frightened condition.",
+   "fullText": "Your mind is hard to sway: you have Advantage on saving throws you make to avoid or end the Charmed or Frightened condition on yourself.",
+   "source": "MotM 2022",
+   "tags": ["githzerai"],
+   "grantedBy": [{ "kind": "species", "id": "githzerai" }]
+  },
+  {
+   "id": "species-githzerai-psychic-resilience",
+   "category": "species-trait",
+   "name": "Psychic Resilience",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You have Resistance to Psychic damage (you take half).",
+   "fullText": "You have Resistance to Psychic damage.",
+   "source": "MotM 2022",
+   "tags": ["githzerai"],
+   "grantedBy": [{ "kind": "species", "id": "githzerai" }]
+  },
+  {
+   "id": "species-tabaxi-size",
+   "category": "species-trait",
+   "name": "Size",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You are Medium or Small: you chose which when you made the character.",
+   "fullText": "Tabaxi come in a wide range of builds. When you pick this species, choose whether you are Medium (about 4–7 feet tall) or Small (about 3–4 feet tall).",
+   "source": "MotM 2022",
+   "tags": ["tabaxi"],
+   "grantedBy": [{ "kind": "species", "id": "tabaxi" }]
+  },
+  {
+   "id": "species-tabaxi-cats-claws",
+   "category": "species-trait",
+   "name": "Cat's Claws",
+   "type": "action",
+   "actionCost": "action",
+   "range": "Reach 5 feet",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Unarmed Strike with your claws: 1d6 + Strength modifier Slashing damage. You also have a Climb Speed equal to your Speed.",
+   "fullText": "Your Unarmed Strikes can be made with your claws. On a hit, a claw deals **1d6 + your Strength modifier** Slashing damage instead of the usual Bludgeoning damage of an Unarmed Strike.\n\nYour claws also let you climb: you have a Climb Speed equal to your walking Speed.",
+   "source": "MotM 2022",
+   "tags": ["tabaxi"],
+   "grantedBy": [{ "kind": "species", "id": "tabaxi" }]
+  },
+  {
+   "id": "species-tabaxi-cats-talent",
+   "category": "species-trait",
+   "name": "Cat's Talent",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You are proficient in the Perception and Stealth skills.",
+   "fullText": "You have proficiency in the Perception and Stealth skills.",
+   "source": "MotM 2022",
+   "tags": ["tabaxi"],
+   "grantedBy": [{ "kind": "species", "id": "tabaxi" }]
+  },
+  {
+   "id": "species-tabaxi-darkvision",
+   "category": "species-trait",
+   "name": "Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You can see in darkness out to 60 feet as if it were Dim Light (in shades of gray).",
+   "fullText": "You can see in Dim Light within 60 feet of you as if it were Bright Light, and in Darkness as if it were Dim Light. You can't make out colors in Darkness, only shades of gray.",
+   "source": "MotM 2022",
+   "tags": ["tabaxi"],
+   "grantedBy": [{ "kind": "species", "id": "tabaxi" }]
+  },
+  {
+   "id": "species-tabaxi-feline-agility",
+   "category": "species-trait",
+   "name": "Feline Agility",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "When you move on your turn, you can double your Speed until the turn ends. Recharge: move 0 feet on one of your later turns, then you can use it again.",
+   "fullText": "When you move on your turn in combat, you can double your Speed until the end of that turn. It costs no action.\n\n**Recharge:** once you have used it, you can't use it again until you move 0 feet on one of your turns.",
+   "source": "MotM 2022",
+   "tags": ["tabaxi"],
+   "grantedBy": [{ "kind": "species", "id": "tabaxi" }]
+  }
+ ]
+}

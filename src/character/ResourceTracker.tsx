@@ -14,6 +14,8 @@ import {
   cantripMessage,
   cardUse,
   castMessage,
+  findPool,
+  freeCastKey,
   noSlotsText,
   poolLabel,
   rechargeText,
@@ -336,6 +338,15 @@ function SpellButtons({ card, tracker, use, onUsed }: { card: Card; tracker: Tra
  */
 export function CardUseButtons({ card, tracker, onUsed }: { card: Card; tracker: Tracker; onUsed?: (d: CardUsedDetail) => void }) {
   const spell = spellUse(card, tracker.pools);
+  // #64: a species spell's free cast (Githzerai Psionics) is its own button, above the slot one.
+  const free = card.category === 'spell' ? findPool(tracker.pools, freeCastKey(card.id)) : undefined;
+  if (free)
+    return (
+      <>
+        <FreeCastButton card={card} pool={free} tracker={tracker} onUsed={onUsed} />
+        {spell && <SpellButtons card={card} tracker={tracker} use={spell} onUsed={onUsed} />}
+      </>
+    );
   if (spell) return <SpellButtons card={card} tracker={tracker} use={spell} onUsed={onUsed} />;
   if (card.category === 'spell') return null;
   const use = cardUse(card, tracker.pools);
@@ -361,6 +372,26 @@ export function CardUseButtons({ card, tracker, onUsed }: { card: Card; tracker:
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/** #64: "Free cast (1 of 1 left)": spends the spell's free-cast counter, no slot. */
+function FreeCastButton({ card, pool, tracker, onUsed }: { card: Card; pool: Pool; tracker: Tracker; onUsed?: (d: CardUsedDetail) => void }) {
+  return (
+    <div class="card-use">
+      <button
+        type="button"
+        class="res-btn card-use-btn card-use-main"
+        aria-disabled={pool.left < 1}
+        aria-label={`Cast ${card.name} for free, no slot (${pool.left} of ${pool.max} left)`}
+        title={pool.left < 1 ? rechargeText(pool) : undefined}
+        onClick={(e) => {
+          if (tracker.spend(pool.key)) announceUse(e.currentTarget, { card, kind: 'feature', poolKey: pool.key, usedBefore: pool.used, usedAfter: pool.used + 1 }, onUsed);
+        }}
+      >
+        Free cast <span class="card-use-left">({pool.left} of {pool.max} left)</span>
+      </button>
     </div>
   );
 }
