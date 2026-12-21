@@ -50,7 +50,7 @@ export function useEditCharacter(opts: { record: CharacterRecord; data: RulesDat
 
   const button =
     sections.length > 0 ? (
-      <button ref={buttonRef} type="button" class="btn btn-secondary" onClick={() => { setSaved(null); setOpen(true); }}>
+      <button ref={buttonRef} type="button" class="btn btn-secondary edit-open" onClick={() => { setSaved(null); setOpen(true); }}>
         <span aria-hidden="true">✎ </span>Edit
       </button>
     ) : null;
