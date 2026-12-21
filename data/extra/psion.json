@@ -1,0 +1,1732 @@
+{
+ "about": "Psion class from the Unearthed Arcana playtest (Psion update, October 2025), issue #69. Not in the SRD, so every text here is our own short summary of the playtest rules, never its wording. Source \"UA 2025\" (\"Playtest\" tag). Merged into public/data by scripts/build-rules.ts (class, class features, disciplines) and scripts/build-spells.ts (the playtest spells; spellList adds \"psion\" to every spell on the Psion list). The Psykinetic subclass is in psykinetic.json.",
+ "class": {
+  "id": "psion",
+  "name": "Psion",
+  "source": "UA 2025",
+  "hitDie": 6,
+  "primaryAbility": "Intelligence",
+  "savingThrows": [
+   "int",
+   "wis"
+  ],
+  "skillChoices": {
+   "choose": 2,
+   "from": [
+    "Arcana",
+    "Insight",
+    "Intimidation",
+    "Investigation",
+    "Medicine",
+    "Perception",
+    "Persuasion"
+   ]
+  },
+  "armorTraining": "None",
+  "weaponProficiencies": "Simple weapons",
+  "startingEquipment": "Choose A or B: (A) Spear, 2 Daggers, Light Crossbow, 20 Bolts, Bolt Case, Dungeoneer's Pack, and 6 GP; or (B) 50 GP",
+  "spellcasting": {
+   "ability": "int",
+   "kind": "full"
+  },
+  "subclassLevel": 3,
+  "resources": [
+   {
+    "id": "psionicEnergyDice",
+    "label": "Psionic Energy Dice",
+    "card": "feature-psion-psionic-power"
+   },
+   {
+    "id": "psionicDie",
+    "label": "Psionic Die"
+   }
+  ],
+  "alwaysPrepared": {
+   "1": [
+    "spell-mage-hand"
+   ]
+  },
+  "alwaysPreparedFrom": "feature-psion-subtle-telekinesis",
+  "levels": [
+   {
+    "level": 1,
+    "proficiencyBonus": 2,
+    "features": [
+     "feature-psion-psionic-power",
+     "feature-psion-telekinetic-propel",
+     "feature-psion-telepathic-connection",
+     "feature-psion-spellcasting",
+     "feature-psion-subtle-telekinesis"
+    ],
+    "cantripsKnown": 2,
+    "preparedSpells": 4,
+    "spellSlots": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 4,
+     "psionicDie": "d6"
+    }
+   },
+   {
+    "level": 2,
+    "proficiencyBonus": 2,
+    "features": [
+     "feature-psion-psionic-discipline"
+    ],
+    "cantripsKnown": 2,
+    "preparedSpells": 5,
+    "spellSlots": [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 4,
+     "psionicDie": "d6"
+    }
+   },
+   {
+    "level": 3,
+    "proficiencyBonus": 2,
+    "features": [
+     "feature-psion-subclass"
+    ],
+    "subclassFeature": true,
+    "cantripsKnown": 2,
+    "preparedSpells": 6,
+    "spellSlots": [
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 4,
+     "psionicDie": "d6"
+    }
+   },
+   {
+    "level": 4,
+    "proficiencyBonus": 2,
+    "features": [
+     "feature-psion-ability-score-improvement"
+    ],
+    "cantripsKnown": 3,
+    "preparedSpells": 7,
+    "spellSlots": [
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 4,
+     "psionicDie": "d6"
+    }
+   },
+   {
+    "level": 5,
+    "proficiencyBonus": 3,
+    "features": [
+     "feature-psion-psionic-discipline",
+     "feature-psion-psionic-restoration"
+    ],
+    "cantripsKnown": 3,
+    "preparedSpells": 9,
+    "spellSlots": [
+     4,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 6,
+     "psionicDie": "d8"
+    }
+   },
+   {
+    "level": 6,
+    "proficiencyBonus": 3,
+    "features": [],
+    "subclassFeature": true,
+    "cantripsKnown": 3,
+    "preparedSpells": 10,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 6,
+     "psionicDie": "d8"
+    }
+   },
+   {
+    "level": 7,
+    "proficiencyBonus": 3,
+    "features": [
+     "feature-psion-psionic-surge"
+    ],
+    "cantripsKnown": 3,
+    "preparedSpells": 11,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 6,
+     "psionicDie": "d8"
+    }
+   },
+   {
+    "level": 8,
+    "proficiencyBonus": 3,
+    "features": [
+     "feature-psion-ability-score-improvement"
+    ],
+    "cantripsKnown": 3,
+    "preparedSpells": 12,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 6,
+     "psionicDie": "d8"
+    }
+   },
+   {
+    "level": 9,
+    "proficiencyBonus": 4,
+    "features": [],
+    "cantripsKnown": 3,
+    "preparedSpells": 14,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 8,
+     "psionicDie": "d8"
+    }
+   },
+   {
+    "level": 10,
+    "proficiencyBonus": 4,
+    "features": [
+     "feature-psion-psionic-discipline"
+    ],
+    "subclassFeature": true,
+    "cantripsKnown": 4,
+    "preparedSpells": 15,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 8,
+     "psionicDie": "d8"
+    }
+   },
+   {
+    "level": 11,
+    "proficiencyBonus": 4,
+    "features": [],
+    "cantripsKnown": 4,
+    "preparedSpells": 16,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 8,
+     "psionicDie": "d10"
+    }
+   },
+   {
+    "level": 12,
+    "proficiencyBonus": 4,
+    "features": [
+     "feature-psion-ability-score-improvement"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 16,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 8,
+     "psionicDie": "d10"
+    }
+   },
+   {
+    "level": 13,
+    "proficiencyBonus": 5,
+    "features": [
+     "feature-psion-psionic-discipline"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 17,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 10,
+     "psionicDie": "d10"
+    }
+   },
+   {
+    "level": 14,
+    "proficiencyBonus": 5,
+    "features": [],
+    "subclassFeature": true,
+    "cantripsKnown": 4,
+    "preparedSpells": 17,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     0,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 10,
+     "psionicDie": "d10"
+    }
+   },
+   {
+    "level": 15,
+    "proficiencyBonus": 5,
+    "features": [],
+    "cantripsKnown": 4,
+    "preparedSpells": 18,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 10,
+     "psionicDie": "d10"
+    }
+   },
+   {
+    "level": 16,
+    "proficiencyBonus": 5,
+    "features": [
+     "feature-psion-ability-score-improvement"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 18,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     0
+    ],
+    "resources": {
+     "psionicEnergyDice": 10,
+     "psionicDie": "d10"
+    }
+   },
+   {
+    "level": 17,
+    "proficiencyBonus": 6,
+    "features": [
+     "feature-psion-psionic-discipline"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 19,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "resources": {
+     "psionicEnergyDice": 12,
+     "psionicDie": "d12"
+    }
+   },
+   {
+    "level": 18,
+    "proficiencyBonus": 6,
+    "features": [
+     "feature-psion-psionic-reserves"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 20,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    "resources": {
+     "psionicEnergyDice": 12,
+     "psionicDie": "d12"
+    }
+   },
+   {
+    "level": 19,
+    "proficiencyBonus": 6,
+    "features": [
+     "feature-psion-epic-boon"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 21,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     1,
+     1,
+     1
+    ],
+    "resources": {
+     "psionicEnergyDice": 12,
+     "psionicDie": "d12"
+    }
+   },
+   {
+    "level": 20,
+    "proficiencyBonus": 6,
+    "features": [
+     "feature-psion-enkindled-life-force"
+    ],
+    "cantripsKnown": 4,
+    "preparedSpells": 22,
+    "spellSlots": [
+     4,
+     3,
+     3,
+     3,
+     3,
+     2,
+     2,
+     1,
+     1
+    ],
+    "resources": {
+     "psionicEnergyDice": 12,
+     "psionicDie": "d12"
+    }
+   }
+  ]
+ },
+ "classFeatures": [
+  {
+   "id": "feature-psion-psionic-power",
+   "name": "Psionic Power",
+   "level": 1,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "1": 4,
+      "5": 6,
+      "9": 8,
+      "13": 10,
+      "17": 12
+     }
+    },
+    "recharge": "long-rest",
+    "regainOnShortRest": 1,
+    "label": "Psionic Energy Dice"
+   },
+   "summary": "Your Psionic Energy Dice pay for psionic features and disciplines: 4 × d6 at level 1 (6 × d8 at 5, 8 × d8 at 9, 8 × d10 at 11, 10 × d10 at 13, 12 × d12 at 17). A Short Rest gives back 1, a Long Rest all.",
+   "fullText": "You have a pool of **Psionic Energy Dice** that fuels Telekinetic Propel, Telepathic Connection, your Psionic Disciplines and your subclass features. The number and size of the dice go up with your Psion level (table below).\n\nYou regain **one** spent die when you finish a Short Rest and all of them when you finish a Long Rest. A feature that needs a die can't be used when none are left.\n\nWhen a psionic feature asks for a saving throw, use your **spell save DC** (8 + Intelligence modifier + Proficiency Bonus).\n\n| Psion Level | Dice | Die |\n| --- | --- | --- |\n| 1 | 4 | d6 |\n| 5 | 6 | d8 |\n| 9 | 8 | d8 |\n| 11 | 8 | d10 |\n| 13 | 10 | d10 |\n| 17 | 12 | d12 |"
+  },
+  {
+   "id": "feature-psion-telekinetic-propel",
+   "name": "Telekinetic Propel",
+   "level": 1,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action: a Large or smaller creature you can see within 30 ft makes a Strength save or is pushed or pulled 5 ft. Roll a Psionic Energy Die to move it 5 × the roll instead; the die is spent only if the save fails.",
+   "fullText": "_Part of Psionic Power._\n\nAs a **Bonus Action**, pick one Large or smaller creature other than you that you can see within **30 feet**. It makes a **Strength saving throw** against your spell save DC. On a failure, you move it **5 feet** straight toward or away from you.\n\n**Stronger push.** As part of the same Bonus Action you can roll one Psionic Energy Die: the creature moves up to 5 feet × the number rolled instead. The die is spent only if the creature fails its save."
+  },
+  {
+   "id": "feature-psion-telepathic-connection",
+   "name": "Telepathic Connection",
+   "level": 1,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "You can speak telepathically to a creature within 30 ft. Bonus Action: roll a Psionic Energy Die to add 10 × the roll feet of range for 1 hour. The first time after each Long Rest the die isn't spent.",
+   "fullText": "_Part of Psionic Power._\n\nYou have **telepathy** out to **30 feet**: you can speak mind to mind with a creature you can see that understands a language.\n\n**Reach further.** As a **Bonus Action**, roll one Psionic Energy Die. For the next hour your telepathy range grows by **10 feet × the number rolled**. The first time you do this after each Long Rest the die isn't spent; after that, each use spends it."
+  },
+  {
+   "id": "feature-psion-spellcasting",
+   "name": "Spellcasting",
+   "level": 1,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You cast Psion spells with Intelligence: 2 cantrips (3 at 4, 4 at 10) and 4 prepared spells, growing with your level. Your spells need no Verbal or Material components, except costly or consumed materials.",
+   "fullText": "You cast spells from the **Psion spell list** using **Intelligence** (spell save DC = 8 + Intelligence modifier + Proficiency Bonus; spell attack = Intelligence modifier + Proficiency Bonus).\n\n**Cantrips.** You know two Psion cantrips, three at Psion level 4 and four at level 10. When you gain a Psion level, you can replace one with another Psion cantrip.\n\n**Prepared spells.** You prepare four level 1 spells at level 1; the number grows with the Prepared Spells column. When you gain a Psion level, you can replace one prepared spell with another Psion spell of a level you have slots for.\n\n**Spell slots.** Same as other full casters (two level 1 slots at Psion level 1, up to level 9 slots at 17). All come back on a Long Rest.\n\n**Psionic Spellcasting.** Your Psion spells need **no Verbal or Material components**, even when listed, except a Material component with a cost or one the spell consumes. Somatic components still apply.\n\n**Rituals.** You can cast a prepared Psion spell that has the Ritual tag as a ritual."
+  },
+  {
+   "id": "feature-psion-subtle-telekinesis",
+   "name": "Subtle Telekinesis",
+   "level": 1,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You always know Mage Hand (it doesn't count as one of your cantrips). You can cast it without Somatic components and make the hand invisible.",
+   "fullText": "You know the **Mage Hand** cantrip; it doesn't count against your cantrips known. When you cast it, you can skip its Somatic component, and you can make the spectral hand **Invisible**."
+  },
+  {
+   "id": "feature-psion-psionic-discipline",
+   "name": "Psionic Discipline",
+   "level": 2,
+   "type": "passive",
+   "actionCost": "none",
+   "optionCount": {
+    "2": 2,
+    "5": 3,
+    "10": 4,
+    "13": 5,
+    "17": 6
+   },
+   "summary": "Pick 2 Psionic Disciplines (3 at 5, 4 at 10, 5 at 13, 6 at 17). Use at most one discipline once per turn. Each Psion level you can swap one.",
+   "fullText": "You learn two **Psionic Disciplines** of your choice (pick them in Class choices). You learn one more at Psion levels 5, 10, 13 and 17.\n\nYou can use only one discipline per turn, and only once that turn, unless a discipline says otherwise. Each time you gain a Psion level, you can replace one discipline you know with another.\n\n| Psion Level | Disciplines |\n| --- | --- |\n| 2 | 2 |\n| 5 | 3 |\n| 10 | 4 |\n| 13 | 5 |\n| 17 | 6 |"
+  },
+  {
+   "id": "feature-psion-subclass",
+   "name": "Psion Subclass",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Choose your Psion subclass (in this app: Psykinetic). It gives you extra features at levels 3, 6, 10 and 14.",
+   "fullText": "You gain a Psion subclass of your choice. The October 2025 playtest describes several; this app has the **Psykinetic**. You gain each of your subclass's features at Psion levels 3, 6, 10 and 14."
+  },
+  {
+   "id": "feature-psion-ability-score-improvement",
+   "name": "Ability Score Improvement",
+   "level": 4,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Take the Ability Score Improvement feat (+2 to one score or +1 to two) or another feat you qualify for. You get this again at levels 8, 12 and 16.",
+   "fullText": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Psion levels 8, 12 and 16."
+  },
+  {
+   "id": "feature-psion-psionic-restoration",
+   "name": "Psionic Restoration",
+   "level": 5,
+   "type": "passive",
+   "actionCost": "longer",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Once per Long Rest, meditate for 1 minute to get back all your spent Psionic Energy Dice.",
+   "fullText": "You can spend **1 minute** in meditation to regain **all** of your spent Psionic Energy Dice.\n\nOnce you use this feature, you can't do so again until you finish a Long Rest."
+  },
+  {
+   "id": "feature-psion-psionic-surge",
+   "name": "Psionic Surge",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "After you roll Psionic Energy Dice, you can spend one Hit Point Die to turn every 1, 2 or 3 on those dice into a 4.",
+   "fullText": "Right after you roll one or more Psionic Energy Dice for a Psion feature, you can spend one of your **Hit Point Dice**. Each of those dice that shows **1, 2 or 3** counts as a **4** instead."
+  },
+  {
+   "id": "feature-psion-psionic-reserves",
+   "name": "Psionic Reserves",
+   "level": 18,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you roll Initiative with fewer than 4 Psionic Energy Dice left, you regain dice until you have 4.",
+   "fullText": "When you roll **Initiative** and have fewer than **four** Psionic Energy Dice left, you regain spent dice until you have four. This never raises your maximum."
+  },
+  {
+   "id": "feature-psion-epic-boon",
+   "name": "Epic Boon",
+   "level": 19,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Take an Epic Boon feat (or another feat you qualify for). Boon of Energy Resistance is suggested.",
+   "fullText": "You gain an Epic Boon feat or another feat of your choice for which you qualify. The playtest suggests Boon of Energy Resistance."
+  },
+  {
+   "id": "feature-psion-enkindled-life-force",
+   "name": "Enkindled Life Force",
+   "level": 20,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Once per turn, when you roll Psionic Energy Dice for a Psion feature, spend 1 or 2 Hit Point Dice to roll that many extra Psionic Energy Dice, which aren't spent.",
+   "fullText": "Once per turn, when you roll one or more Psionic Energy Dice for a Psion feature or discipline, you can spend **one or two Hit Point Dice**. For each one, roll one extra Psionic Energy Die and add it to the roll. The extra dice don't come out of your pool."
+  }
+ ],
+ "options": [
+  {
+   "id": "feature-psion-discipline-biofeedback",
+   "category": "class-feature",
+   "name": "Biofeedback",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you cast a Necromancy or Transmutation Psion spell with a slot, spend up to Int-modifier Psionic Energy Dice: gain Temporary HP = their total + your Int modifier.",
+   "fullText": "_Cost: 1 to Intelligence-modifier Psionic Energy Dice_\n\nWhen you cast a **Necromancy** or **Transmutation** Psion spell using a spell slot, you can spend Psionic Energy Dice, up to your Intelligence modifier (minimum 1), and roll them. You gain **Temporary Hit Points** equal to the total plus your Intelligence modifier (minimum 1).",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-bolstering-precognition",
+   "category": "class-feature",
+   "name": "Bolstering Precognition",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you cast an Abjuration or Divination Psion spell with a slot, spend 1 die: a creature within 60 ft (you included) adds it to its next D20 Test before the end of your next turn.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast an **Abjuration** or **Divination** Psion spell using a spell slot, you can spend one Psionic Energy Die and pick a creature you can see within **60 feet** (you can pick yourself). The next time it makes a **D20 Test** before the end of your next turn, it rolls the die and adds the number.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-destructive-thoughts",
+   "category": "class-feature",
+   "name": "Destructive Thoughts",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When a Conjuration or Evocation Psion spell of yours forces a save, spend up to Int-modifier dice: one target takes Psychic damage = their total + your Int modifier, save or not.",
+   "fullText": "_Cost: 1 to Intelligence-modifier Psionic Energy Dice_\n\nWhen you cast a **Conjuration** or **Evocation** Psion spell using a spell slot that makes a creature you can see make a saving throw, you can spend Psionic Energy Dice, up to your Intelligence modifier (minimum 1), and roll them. That creature takes **Psychic damage** equal to the total plus your Intelligence modifier (minimum 1), whatever the result of its save.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-devilish-tongue",
+   "category": "class-feature",
+   "name": "Devilish Tongue",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you make a Charisma check to Influence someone, roll a die and add it. It's spent only if the bonus turns a failure into a success.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an ability check as part of the **Influence** action, you can roll one Psionic Energy Die and add the number to the check. The die is spent only if adding it turns a failure into a success.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-expanded-awareness",
+   "category": "class-feature",
+   "name": "Expanded Awareness",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you make a check to Search, roll a die and add it. It's spent only if the bonus turns a failure into a success.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an ability check as part of the **Search** action, you can roll one Psionic Energy Die and add the number to the check. The die is spent only if adding it turns a failure into a success.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-id-insinuation",
+   "category": "class-feature",
+   "name": "Id Insinuation",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When an Enchantment or Illusion Psion spell of yours forces a save, spend 1 die: one target you can see subtracts half the roll (rounded up) from its save.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast an **Enchantment** or **Illusion** Psion spell using a spell slot that makes a creature you can see make a saving throw, you can spend one Psionic Energy Die and roll it. That creature subtracts **half the number rolled (round up)** from its save.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-inerrant-aim",
+   "category": "class-feature",
+   "name": "Inerrant Aim",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you miss with an attack roll, roll a die and add it to the roll. It's spent only if that turns the miss into a hit.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an attack roll and miss, you can roll one Psionic Energy Die and add the number to the attack roll, possibly turning the miss into a hit. The die is spent only if the attack then hits.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-observant-mind",
+   "category": "class-feature",
+   "name": "Observant Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you make a check to Study, roll a die and add it. It's spent only if the bonus turns a failure into a success.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an ability check as part of the **Study** action, you can roll one Psionic Energy Die and add the number to the check. The die is spent only if adding it turns a failure into a success.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-psionic-backlash",
+   "category": "class-feature",
+   "name": "Psionic Backlash",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Reaction when a creature you can see hits you: spend 1 die and cut the damage by 2 × roll + Int modifier (min 2). The attacker can be made to save (Wisdom) or take that much Psychic damage.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nRight after a creature you can see hits you with an attack, you can take a **Reaction** to spend one Psionic Energy Die and roll it. The damage you take is reduced by **twice the number rolled plus your Intelligence modifier** (minimum 2).\n\nYou can also make the attacker make a **Wisdom saving throw** against your spell save DC. On a failure, it takes **Psychic damage** equal to the amount you prevented.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-psionic-guards",
+   "category": "class-feature",
+   "name": "Psionic Guards",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "At the start of your turn, spend 1 die: until your next turn you can't be Charmed or Frightened (those end on you) and you have Advantage on Intelligence saves. You can still use another discipline this turn.",
+   "fullText": "_Cost: 1 Psionic Energy Die, at the start of your turn_\n\nAt the start of your turn, you can spend one Psionic Energy Die. Until the start of your next turn you are **immune to the Charmed and Frightened** conditions and have **Advantage on Intelligence saving throws**. If you are Charmed or Frightened when you do this, the condition ends.\n\nUsing this discipline doesn't stop you from using a different discipline this turn.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-sharpened-mind",
+   "category": "class-feature",
+   "name": "Sharpened Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "At the start of your turn, spend 1 die and note the roll: for 1 minute your attacks, Psion spells and features ignore Psychic Resistance, and once per turn one Psychic damage die can use the noted number.",
+   "fullText": "_Cost: 1 Psionic Energy Die, at the start of your turn_\n\nAt the start of your turn, you can spend one Psionic Energy Die, roll it and **write down the number**. For **1 minute**, or until you have the Incapacitated condition:\n\n**Bypass.** Your weapon attacks, Psion spells and Psion features ignore **Resistance to Psychic damage**.\n\n**Focused damage.** Once per turn, when you deal Psychic damage, you can swap the number on one of the damage dice for the number you wrote down.\n\nUsing this discipline doesn't stop you from using a different discipline this turn.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  }
+ ],
+ "spellList": {
+  "0": [
+   "Blade Ward",
+   "Dancing Lights",
+   "Friends",
+   "Light",
+   "Mage Hand",
+   "Mending",
+   "Message",
+   "Mind Sliver",
+   "Minor Illusion",
+   "Prestidigitation",
+   "Telekinetic Fling",
+   "True Strike"
+  ],
+  "1": [
+   "Animal Friendship",
+   "Charm Person",
+   "Command",
+   "Comprehend Languages",
+   "Detect Magic",
+   "Dissonant Whispers",
+   "Feather Fall",
+   "Floating Disk",
+   "Hideous Laughter",
+   "Identify",
+   "Jump",
+   "Life Siphon",
+   "Longstrider",
+   "Mage Armor",
+   "Sanctuary",
+   "Shield",
+   "Silent Image",
+   "Sleep",
+   "Speak with Animals",
+   "Thunderwave"
+  ],
+  "2": [
+   "Animal Messenger",
+   "Blindness/Deafness",
+   "Calm Emotions",
+   "Crown of Madness",
+   "Detect Thoughts",
+   "Ectoplasmic Trail",
+   "Ego Whip",
+   "Enhance Ability",
+   "Enlarge/Reduce",
+   "Enthrall",
+   "Heat Metal",
+   "Hold Person",
+   "Invisibility",
+   "Knock",
+   "Levitate",
+   "Locate Animals or Plants",
+   "Locate Object",
+   "Magic Mouth",
+   "Mind Spike",
+   "Mirror Image",
+   "Phantasmal Force",
+   "See Invisibility",
+   "Shatter",
+   "Silence",
+   "Suggestion",
+   "Tasha's Mind Whip",
+   "Zone of Truth"
+  ],
+  "3": [
+   "Bestow Curse",
+   "Bleeding Darkness",
+   "Clairvoyance",
+   "Dispel Magic",
+   "Enemies Abound",
+   "Fear",
+   "Fly",
+   "Hypnotic Pattern",
+   "Intellect Fortress",
+   "Major Image",
+   "Nondetection",
+   "Sending",
+   "Summon Astral Entity",
+   "Telekinetic Crush",
+   "Tongues"
+  ],
+  "4": [
+   "Arcane Eye",
+   "Banishment",
+   "Charm Monster",
+   "Compulsion",
+   "Confusion",
+   "Dimension Door",
+   "Freedom of Movement",
+   "Greater Invisibility",
+   "Hallucinatory Terrain",
+   "Life Inversion Field",
+   "Locate Creature",
+   "Phantasmal Killer",
+   "Polymorph",
+   "Raulothim's Psychic Lance",
+   "Summon Aberration"
+  ],
+  "5": [
+   "Animate Objects",
+   "Awaken",
+   "Contact Other Plane",
+   "Dominate Person",
+   "Dream",
+   "Geas",
+   "Hold Monster",
+   "Legend Lore",
+   "Mislead",
+   "Modify Memory",
+   "Scrying",
+   "Seeming",
+   "Synaptic Static",
+   "Telekinesis",
+   "Telepathic Bond",
+   "Teleportation Circle"
+  ],
+  "6": [
+   "Blade Barrier",
+   "Disintegrate",
+   "Eyebite",
+   "Find the Path",
+   "Irresistible Dance",
+   "Mass Suggestion",
+   "Mental Prison",
+   "Move Earth",
+   "Programmed Illusion",
+   "Psionic Blast",
+   "Thought Form",
+   "True Seeing"
+  ],
+  "7": [
+   "Etherealness",
+   "Forcecage",
+   "Mirage Arcane",
+   "Plane Shift",
+   "Power Word Fortify",
+   "Project Image",
+   "Reverse Gravity",
+   "Teleport"
+  ],
+  "8": [
+   "Abi-Dalzim's Horrid Wilting",
+   "Antimagic Field",
+   "Antipathy/Sympathy",
+   "Befuddlement",
+   "Dominate Monster",
+   "Glibness",
+   "Maze",
+   "Mind Blank",
+   "Power Word Stun",
+   "Telepathy"
+  ],
+  "9": [
+   "Astral Projection",
+   "Foresight",
+   "Power Word Heal",
+   "Power Word Kill",
+   "Psychic Scream",
+   "Shapechange",
+   "Time Stop",
+   "Weird"
+  ]
+ },
+ "spells": [
+  {
+   "id": "spell-abi-dalzims-horrid-wilting",
+   "category": "spell",
+   "name": "Abi-Dalzim's Horrid Wilting",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "150 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 8,
+   "summary": "Draw the moisture out of every creature in a 30-ft Cube: Constitution save or take 12d8 Necrotic damage, half on a success. Constructs are unaffected; Plants always fail.",
+   "fullText": "Each creature in a **30-foot Cube** within range makes a **Constitution saving throw**, taking **12d8 Necrotic damage** on a failure or half as much on a success. Constructs automatically succeed and take no damage; Plants automatically fail. Nonmagical plants in the area that aren't creatures wither and die.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a bit of sponge"
+   }
+  },
+  {
+   "id": "spell-bleeding-darkness",
+   "category": "spell",
+   "name": "Bleeding Darkness",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "A 10-ft-radius, 40-ft-tall column of icy darkness: Difficult Terrain, blocks light; creatures in it make Constitution saves or take 3d8 Cold and are Blinded. You can move it 20 ft.",
+   "fullText": "Living darkness fills a **10-foot-radius, 40-foot-high Cylinder** centred on a point within range. It is Difficult Terrain and no light can shine in it.\n\nA creature makes a **Constitution saving throw** when the area appears on it, when it enters the area for the first time on a turn or ends its turn there. On a failure, it takes **3d8 Cold damage** and has the **Blinded** condition while inside. A creature makes this save only once per turn.\n\nAs a **Magic action**, you can move the area up to 20 feet.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each slot level above 3.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "rare ink worth 50+ GP"
+   }
+  },
+  {
+   "id": "spell-ectoplasmic-trail",
+   "category": "spell",
+   "name": "Ectoplasmic Trail",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Until the end of your turn you pass through creatures without Opportunity Attacks; each one you pass through is slowed 10 ft and takes 2d8 Necrotic at the start of its turn.",
+   "fullText": "Until the end of your turn you are wrapped in ectoplasm. You can move through other creatures' spaces (as Difficult Terrain) without provoking **Opportunity Attacks**. If you end your turn in an occupied space, you go back to the last unoccupied space you left.\n\nA creature whose space you enter is coated until the end of your next turn: its **Speed drops by 10 feet**, and it takes **2d8 Necrotic damage** at the start of each of its turns. A creature can be coated only once per turn.\n\n**Using a Higher-Level Spell Slot.** Your Speed increases by 10 feet while the spell lasts for each slot level above 2.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-ego-whip",
+   "category": "spell",
+   "name": "Ego Whip",
+   "type": "spell",
+   "actionCost": "reaction",
+   "castingTime": "Reaction, which you take when a creature you can see within 30 feet makes a Charisma check or saving throw",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Reaction when a creature makes a Charisma check or save: it makes a Charisma save or subtracts 1d8 from that roll.",
+   "fullText": "When a creature you can see makes a Charisma ability check or Charisma saving throw, you shake its confidence. It makes a **Charisma saving throw**. On a failure, it rolls **1d8** and subtracts the number from the check or save that triggered the spell.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-enemies-abound",
+   "category": "spell",
+   "name": "Enemies Abound",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Intelligence save or the target is Frightened and sees everyone as an enemy: it picks targets at random and must make Opportunity Attacks. It saves again when it takes damage.",
+   "fullText": "One creature you can see within range makes an **Intelligence saving throw**. On a failure, it has the **Frightened** condition for the duration and can't tell friend from foe: it treats every creature it can see as an enemy, chooses the targets of its attacks and harmful spells at random among the creatures it can see, and must make an Opportunity Attack whenever one is provoked.\n\nEach time the target takes damage, it repeats the save, ending the spell on a success.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-intellect-fortress",
+   "category": "spell",
+   "name": "Intellect Fortress",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "30 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "One willing creature gets Resistance to Psychic damage and Advantage on Intelligence, Wisdom and Charisma saves.",
+   "fullText": "For the duration, one willing creature you can see within range has **Resistance to Psychic damage** and **Advantage on Intelligence, Wisdom and Charisma saving throws**.\n\n**Using a Higher-Level Spell Slot.** You can target one more creature for each slot level above 3.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-life-inversion-field",
+   "category": "spell",
+   "name": "Life Inversion Field",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 4,
+   "summary": "You regain 4d8 HP. For the duration, whenever you regain HP, one creature in your 30-ft aura makes a Constitution save or takes Necrotic damage equal to half the HP you regained.",
+   "fullText": "When you cast the spell, you regain **4d8 Hit Points**. Until it ends, a **30-foot Emanation** surrounds you. Whenever you regain Hit Points, you can pick one creature in the Emanation: it makes a **Constitution saving throw** or takes **Necrotic damage** equal to half the Hit Points you regained (round up).\n\n**Using a Higher-Level Spell Slot.** The healing increases by 1d8 for each slot level above 4.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-life-siphon",
+   "category": "spell",
+   "name": "Life Siphon",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "Ranged spell attack for 1d10 Psychic damage; spend a Hit Point Die to add another 1d10.",
+   "fullText": "Make a **ranged spell attack** against a creature you can see within range. On a hit, it takes **1d10 Psychic damage**. When you hit, you can also spend one of your **Hit Point Dice** to deal an extra **1d10** Psychic damage.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d10, and you can spend one more Hit Point Die for the extra damage, for each slot level above 1.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-mental-prison",
+   "category": "spell",
+   "name": "Mental Prison",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "Intelligence save or take 8d10 Psychic damage and be trapped in an illusion (Charmed, Restrained). Leaving it or striking through it deals 5d10 Psychic and ends the spell. Half damage on a success.",
+   "fullText": "One creature you can see within range makes an **Intelligence saving throw**. On a success, it takes half of **8d10 Psychic damage** and the spell ends. On a failure, it takes the full damage and an illusion of deadly danger surrounds it: for the duration it has the **Charmed** and **Restrained** conditions and can't see or hear past the illusion.\n\nIf the target is moved out of the illusion, makes a melee attack through it, or reaches through it, it takes **5d10 Psychic damage** and the spell ends.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "illusion",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-psionic-blast",
+   "category": "spell",
+   "name": "Psionic Blast",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "A 60-ft Cone of mental force: Intelligence save or take 6d8 Psychic damage and be Stunned until your next turn; half damage on a success.",
+   "fullText": "Each creature in a **60-foot Cone** makes an **Intelligence saving throw**. On a failure, it takes **6d8 Psychic damage** and has the **Stunned** condition until the start of your next turn. On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each slot level above 6.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a small crystal"
+   }
+  },
+  {
+   "id": "spell-psychic-scream",
+   "category": "spell",
+   "name": "Psychic Scream",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 9,
+   "summary": "Up to ten creatures make Intelligence saves: 14d6 Psychic damage and Stunned on a failure (they save again each turn), half damage on a success.",
+   "fullText": "Pick up to **ten creatures** you can see within range; creatures with an Intelligence of 2 or lower are unaffected. Each makes an **Intelligence saving throw**. On a failure, it takes **14d6 Psychic damage** and has the **Stunned** condition. On a success, it takes half damage only.\n\nA Stunned target repeats the save at the end of each of its turns, ending the effect on a success. A creature killed by this damage has its head explode, if it has one.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-raulothims-psychic-lance",
+   "category": "spell",
+   "name": "Raulothim's Psychic Lance",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 4,
+   "summary": "Intelligence save or take 7d6 Psychic damage and be Incapacitated until your next turn; half damage on a success. You can aim it at a creature you name, even unseen.",
+   "fullText": "Pick a creature within range that you can see, or name a creature you know is within range. It makes an **Intelligence saving throw**. On a failure, it takes **7d6 Psychic damage** and has the **Incapacitated** condition until the start of your next turn. On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each slot level above 4.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-summon-astral-entity",
+   "category": "spell",
+   "name": "Summon Astral Entity",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Summon a psionic spirit (Crystal, Ectoplasmic or Ghostly) that fights for you. It acts right after you; its HP and attacks grow with the slot level.",
+   "fullText": "You call a **Psionic Spirit** into an unoccupied space within range; choose its form: **Crystal**, **Ectoplasmic** or **Ghostly**. It is friendly to you and your allies, shares your Initiative and takes its turn right after yours. It obeys your spoken or mental commands (no action needed); without a command it takes the Dodge action and moves to avoid danger.\n\n**Psionic Spirit (summary).** Medium Aberration. **HP** 40 + 10 for each slot level above 3. **AC** 11 + the spell's level (+2 for Crystal). **Speed** 30 ft. (Ghostly also flies 30 ft.). Immune to Psychic damage; Darkvision 60 ft.; Telepathy 60 ft. Str 16, Dex 12, Con 11, Int 16, Wis 12, Cha 10.\n\n**Multiattack.** It makes a number of attacks equal to half the spell's level (round down), using your spell attack modifier:\n\n- **Crystal Strike** (Crystal): melee, reach 5 ft., 1d10 + 3 + spell level Piercing. **Shard Swarm** (Reaction): when hit by a melee attack, halve the damage and teleport up to 30 ft.\n- **Ectoplasmic Splash** (Ectoplasmic): ranged 30 ft., 1d6 + 3 + spell level Psychic; hit or miss, creatures within 5 ft. of the target lose 5 ft. of Speed until the end of their next turn.\n- **Ephemeral Ray** (Ghostly): ranged 120 ft., 1d8 + 3 + spell level Psychic.\n- **Incorporeal Passage** (Ectoplasmic, Ghostly): moves through creatures and objects as Difficult Terrain; ending a turn inside one shunts it out with 1d10 Force damage per 5 ft. moved.\n\n**Using a Higher-Level Spell Slot.** Use the slot's level for the spell's level in the stat block.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a gem or crystal worth 300+ GP"
+   }
+  },
+  {
+   "id": "spell-tashas-mind-whip",
+   "category": "spell",
+   "name": "Tasha's Mind Whip",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Intelligence save or take 3d6 Psychic damage, lose Opportunity Attacks, and get only one of move, action or Bonus Action next turn. Half damage on a success.",
+   "fullText": "One creature you can see within range makes an **Intelligence saving throw**. On a failure, it takes **3d6 Psychic damage**, can't take Reactions such as Opportunity Attacks until the end of this turn, and on its next turn can only move, take an action or take a Bonus Action (one of the three). On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** You can target one more creature for each slot level above 2.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-telekinetic-crush",
+   "category": "spell",
+   "name": "Telekinetic Crush",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Crushing force fills a 30-ft Cube: Strength save or take 5d6 Force damage and fall Prone; half damage on a success.",
+   "fullText": "Each creature in a **30-foot Cube** within range makes a **Strength saving throw**. On a failure, it takes **5d6 Force damage** and has the **Prone** condition. On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each slot level above 3.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-telekinetic-fling",
+   "category": "spell",
+   "name": "Telekinetic Fling",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 0,
+   "summary": "Hurl a small loose object at a creature within 60 ft: ranged spell attack, 1d10 Force damage.",
+   "fullText": "Pick a loose, unworn object weighing 1 to 5 pounds within 10 feet of you and launch it at a creature or object you can see within range. Make a **ranged spell attack**. On a hit, the target takes **1d10 Force damage**.\n\n**Cantrip Upgrade.** The damage increases by one d10 when you reach levels 5, 11 and 17 (2d10, 3d10, 4d10).",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-telepathy",
+   "category": "spell",
+   "name": "Telepathy",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Unlimited",
+   "duration": "24 hours",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 8,
+   "summary": "Link your mind with a willing creature you know well, anywhere on the same plane, so you can talk mind to mind for 24 hours.",
+   "fullText": "Pick a willing creature you are familiar with; it can be anywhere on the same plane of existence as you. For the duration, the two of you share a **telepathic link**: you can send each other words, images, sounds and other sensory messages instantly, and it understands you even without a shared language (it needs an Intelligence of at least 1). The spell ends early if one of you leaves that plane.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a pair of linked silver rings"
+   }
+  },
+  {
+   "id": "spell-thought-form",
+   "category": "spell",
+   "name": "Thought Form",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "Become pure thought: immune to Poison, Psychic damage and Exhaustion, Fly 60 ft with hover. Magic action: touch a creature so it regains a spell slot (1d6 roll, up to half that level).",
+   "fullText": "You turn into a being of thought for the duration. You have **Immunity to Poison and Psychic damage** and to the **Exhaustion** condition, and a **Fly Speed of 60 feet** with hover.\n\n**Restore magic.** As a **Magic action**, touch a creature and roll **1d6**: it regains one spent spell slot of a level up to half the number rolled (round up). A creature can benefit from this only once per Long Rest.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "M"
+    ],
+    "material": "preserved brain matter in a vessel worth 500+ GP"
+   }
+  }
+ ]
+}

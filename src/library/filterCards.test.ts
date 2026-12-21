@@ -38,7 +38,7 @@ describe('Library filtering', () => {
     expect(ids(run({ query: 'Bigby' }))).toEqual(['spell-arcane-hand']);
     expect(ids(run({ query: "bigby's hand" }))).toEqual(['spell-arcane-hand']);
     expect(ids(run({ query: 'leomund' }))).toEqual(['spell-secret-chest', 'spell-tiny-hut']);
-    expect(ids(run({ query: 'Tasha’s' }))).toEqual(['spell-hideous-laughter', 'spell-tashas-bubbling-cauldron']);
+    expect(ids(run({ query: 'Tasha’s' }))).toEqual(['spell-hideous-laughter', 'spell-tashas-bubbling-cauldron', 'spell-tashas-mind-whip']);
     // An alias that starts with the search ranks with names that start with it.
     expect(ids(run({ query: 'otiluke' }))).toEqual(['spell-freezing-sphere', 'spell-resilient-sphere']);
     expect(cardMatches({ name: 'Arcane Hand', aliases: ["Bigby's Hand"] }, 'bigby')).toBe(true);

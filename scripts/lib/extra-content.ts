@@ -4,8 +4,8 @@
 // Every text in those files is our own short summary, never a book's wording.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Card, CardType, ActionCost, Source, Spend, Uses } from '../../src/data/cardSchema.ts';
-import type { BackgroundInfo, RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
+import type { Card, CardType, ActionCost, ClassId, Source, Spend, Uses } from '../../src/data/cardSchema.ts';
+import type { BackgroundInfo, ClassInfo, RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
 import type { Beast } from '../../src/data/beastSchema.ts';
 
 export interface ExtraFeature {
@@ -27,6 +27,18 @@ export interface ExtraFeature {
 export interface ExtraFile {
   /** What the file holds and that its texts are our own summaries (not merged anywhere). */
   about?: string;
+  /**
+   * #69: a whole class that is not in the SRD (the Psion playtest), as rules.json holds it; its
+   * subclass list is filled from the extra subclasses that name it.
+   */
+  class?: ExtraClass;
+  /** #69: the class's feature cards (category "class-feature", granted by the class). */
+  classFeatures?: ExtraFeature[];
+  /**
+   * #69: the class's spell list, spell names by level ("0" = cantrips), as the app names them (or
+   * a card alias). build-spells.ts adds the class to every listed spell's `classes`.
+   */
+  spellList?: Record<string, string[]>;
   subclass?: SubclassInfo;
   features?: ExtraFeature[];
   /**
@@ -46,6 +58,9 @@ export interface ExtraFile {
   backgrounds?: ExtraBackground[];
 }
 
+/** #69: a class as rules.json holds it, minus the subclass list (filled from the extra subclasses). */
+export type ExtraClass = Omit<ClassInfo, 'subclasses'>;
+
 /** A background as rules.json holds it, minus the card id, plus the card's one-line summary. */
 export interface ExtraBackground extends Omit<BackgroundInfo, 'card'> {
   summary: string;
@@ -61,6 +76,16 @@ export function validateExtraFile(file: ExtraFile): string[] {
     if (!EXTRA_SOURCES.includes(source)) errors.push(`data/extra ${what}: source must be one of ${EXTRA_SOURCES.join(', ')}, not "${source}"`);
   };
   if (file.subclass) check(file.subclass.id, file.subclass.source);
+  if (file.class) {
+    check(file.class.id, file.class.source);
+    const ids = new Set((file.classFeatures ?? []).map((f) => f.id));
+    for (const row of file.class.levels)
+      for (const id of row.features) if (!ids.has(id)) errors.push(`data/extra ${file.class.id}: level ${row.level} feature ${id} is not in classFeatures`);
+    for (const f of file.classFeatures ?? [])
+      if (!file.class.levels.some((r) => r.level === f.level && r.features.includes(f.id)))
+        errors.push(`data/extra ${f.id}: not in the ${file.class.id} table at level ${f.level}`);
+  }
+  if (file.spellList && !file.class) errors.push('data/extra: "spellList" needs "class"');
   for (const sp of file.species ?? []) {
     check(sp.id, sp.source);
     for (const t of sp.traits)
@@ -73,7 +98,7 @@ export function validateExtraFile(file: ExtraFile): string[] {
   }
   for (const c of file.speciesTraits ?? []) if (c.category !== 'species-trait') errors.push(`data/extra ${c.id}: speciesTraits need category "species-trait"`);
   for (const c of file.options ?? [])
-    if (!c.optionOf?.length || !file.features?.some((f) => c.optionOf!.includes(f.id)))
+    if (!c.optionOf?.length || ![...(file.features ?? []), ...(file.classFeatures ?? [])].some((f) => c.optionOf!.includes(f.id)))
       errors.push(`data/extra ${c.id}: options need optionOf naming a feature of this file`);
   for (const c of [...(file.spells ?? []), ...(file.feats ?? []), ...(file.speciesTraits ?? []), ...(file.options ?? [])]) {
     check(c.id, c.source);
@@ -90,13 +115,11 @@ export function loadExtraFiles(root: string): ExtraFile[] {
     .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as ExtraFile);
 }
 
-/** Feature cards for an extra subclass, in the same shape the SRD subclass cards have, then its option cards (#66). */
-export function extraFeatureCards(file: ExtraFile): Card[] {
-  const sub = file.subclass;
-  if (!sub) return [];
-  const features: Card[] = (file.features ?? []).map((f) => ({
+/** One feature card in the same shape the SRD class/subclass feature cards have. */
+function featureCard(f: ExtraFeature, by: { kind: 'class' | 'subclass'; classId: ClassId; id: string; source: Source }): Card {
+  return {
     id: f.id,
-    category: 'subclass-feature',
+    category: by.kind === 'class' ? 'class-feature' : 'subclass-feature',
     name: f.name,
     type: f.type,
     actionCost: f.actionCost,
@@ -105,15 +128,54 @@ export function extraFeatureCards(file: ExtraFile): Card[] {
     ...(f.uses ? { uses: f.uses } : {}),
     ...(f.spends ? { spends: f.spends } : {}),
     ...(f.optionCount ? { optionCount: f.optionCount } : {}),
-    classes: [sub.classId],
+    classes: [by.classId],
     level: f.level,
     summary: f.summary,
     fullText: f.fullText,
-    source: sub.source,
-    tags: [sub.id],
-    grantedBy: [{ kind: 'subclass', id: sub.id, level: f.level }],
-  }));
+    source: by.source,
+    tags: by.kind === 'class' ? [] : [by.id],
+    grantedBy: [{ kind: by.kind, id: by.id, level: f.level }],
+  };
+}
+
+/**
+ * Feature cards for an extra class (#69) or subclass, in the same shape the SRD class/subclass
+ * cards have, then its option cards (#66: maneuvers, #69: Psionic Disciplines).
+ */
+export function extraFeatureCards(file: ExtraFile): Card[] {
+  const cls = file.class;
+  if (cls) {
+    const by = { kind: 'class', classId: cls.id, id: cls.id, source: cls.source } as const;
+    return [...(file.classFeatures ?? []).map((f) => featureCard(f, by)), ...(file.options ?? [])];
+  }
+  const sub = file.subclass;
+  if (!sub) return [];
+  const features: Card[] = (file.features ?? []).map((f) => featureCard(f, { kind: 'subclass', classId: sub.classId, id: sub.id, source: sub.source }));
   return [...features, ...(file.options ?? [])];
+}
+
+/**
+ * #69: add the extra classes (the Psion playtest) to the rules catalogue, after the SRD ones,
+ * with an empty subclass list (addExtraSubclasses fills it). Call before addExtraSubclasses.
+ * Feats offered at every class's Ability Score Improvement and Epic Boon levels (their
+ * `optionOf` lists the Wizard's feature) also get the new class's feature.
+ */
+export function addExtraClasses(rules: RulesFile, files: ExtraFile[], featCards: Card[]): string[] {
+  const errors: string[] = [];
+  for (const cls of files.flatMap((f) => (f.class ? [f.class] : []))) {
+    if (rules.classes.some((c) => c.id === cls.id)) {
+      errors.push(`${cls.id}: class already exists`);
+      continue;
+    }
+    rules.classes.push({ ...cls, subclasses: [] });
+    for (const suffix of ['ability-score-improvement', 'epic-boon']) {
+      const own = `feature-${cls.id}-${suffix}`;
+      if (!cls.levels.some((r) => r.features.includes(own))) continue;
+      for (const feat of featCards)
+        if (feat.optionOf?.includes(`feature-wizard-${suffix}`) && !feat.optionOf.includes(own)) feat.optionOf.push(own);
+    }
+  }
+  return errors;
 }
 
 /** Add the extra subclasses to the rules catalogue and their class's subclass list. */
@@ -200,4 +262,31 @@ export function addExtraSpells(cards: Card[], files: ExtraFile[]): void {
     const at = cards.findIndex((c) => c.id.localeCompare(spell.id) > 0);
     cards.splice(at === -1 ? cards.length : at, 0, spell);
   }
+}
+
+/** Lowercase name without punctuation, so "Blindness/Deafness" and "Tasha's Mind Whip" match reliably. */
+const nameKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * #69: add each extra class to the `classes` of every spell on its `spellList` (matched by name
+ * or alias, at the listed level). Returns the names that match no spell card.
+ */
+export function addExtraSpellLists(cards: Card[], files: ExtraFile[]): string[] {
+  const errors: string[] = [];
+  for (const f of files) {
+    if (!f.class || !f.spellList) continue;
+    const classId = f.class.id;
+    for (const [level, names] of Object.entries(f.spellList))
+      for (const name of names) {
+        const card = cards.find(
+          (c) => c.category === 'spell' && c.level === Number(level) && !c.tags.includes('2014') && [c.name, ...(c.aliases ?? [])].some((n) => nameKey(n) === nameKey(name)),
+        );
+        if (!card) {
+          errors.push(`${classId} spell list: no level ${level} spell "${name}"`);
+          continue;
+        }
+        if (!card.classes.includes(classId)) card.classes = [...card.classes, classId].sort();
+      }
+  }
+  return errors;
 }

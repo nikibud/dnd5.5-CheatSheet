@@ -12,6 +12,7 @@ import { usePartyClient } from './usePartyClient';
 import { CopyCode } from './CopyCode';
 import { PartySignal } from './SignalBanner';
 import { PartyTable } from './PartyTable';
+import { characterHref } from '../character/links';
 import { DmControls } from './DmControls';
 import { OwnHpPanel } from './OwnHpPanel';
 import { FightBar } from './FightBar';
@@ -173,7 +174,7 @@ function PartyBody({
   // #38: the DM's phone keeps the turn order in step with who is at the table.
   useFightRoster(client, partyId, isDm ? party.fight : null, membersConfirmed ? members : null);
   return (
-    <Screen title={party.name} backTo={isDm ? back : { href: href('home'), label: 'Home' }}>
+    <Screen title={party.name} backTo={isDm ? back : playerBack(members, uid)}>
       <PartySignal client={client} partyId={partyId} />
       {flash?.kind === 'created' && (
         <p class="pin-done party-flash" role="status">
@@ -221,6 +222,15 @@ function PartyBody({
       )}
     </Screen>
   );
+}
+
+/**
+ * A player's back link: their own character's page when one of this device's characters sits at
+ * the table (they came from there via Join party), otherwise Home.
+ */
+export function playerBack(members: Seat[] | null, uid: string): { href: string; label: string } {
+  const mine = members?.find((s) => s.member.ownerUid === uid);
+  return mine ? { href: characterHref(mine.id), label: mine.member.name } : { href: href('home'), label: 'Home' };
 }
 
 function DmCode({ partyId, client, known }: { partyId: string; client: PartyClient; known: string | null }) {

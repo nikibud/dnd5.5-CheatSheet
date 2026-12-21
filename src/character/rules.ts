@@ -507,6 +507,24 @@ export function alwaysPreparedSpells(data: RulesData, draft: Draft): ExtraSpells
   return [{ source, list: sub.classId, cantrips: ids.filter(isCantrip), spells: ids.filter((id) => !isCantrip(id)) }];
 }
 
+/**
+ * #69: the spells the class always has prepared up to the draft's level (the Psion's Mage Hand
+ * from Subtle Telekinesis), as one extra spell group whose source is the granting feature.
+ * Like alwaysPreparedSpells, buildRecord adds it, so a Level Up refreshes it.
+ */
+export function classSpells(data: RulesData, draft: Pick<Draft, 'classId' | 'level'>): ExtraSpells[] {
+  if (!draft.classId) return [];
+  const cls = findClass(data.rules, draft.classId);
+  if (!cls.alwaysPrepared || !cls.alwaysPreparedFrom) return [];
+  const ids = Object.entries(cls.alwaysPrepared)
+    .filter(([level]) => Number(level) <= draft.level)
+    .flatMap(([, list]) => list)
+    .filter((id) => data.cards.has(id));
+  if (ids.length === 0) return [];
+  const isCantrip = (id: string) => data.cards.get(id)?.level === 0;
+  return [{ source: cls.alwaysPreparedFrom, list: cls.id, cantrips: ids.filter(isCantrip), spells: ids.filter((id) => !isCantrip(id)) }];
+}
+
 /** #64: spell list recorded for a species spell group, by the spellcasting ability picked for it. */
 const LIST_BY_ABILITY: Record<string, ClassId> = { Intelligence: 'wizard', Wisdom: 'cleric', Charisma: 'sorcerer' };
 
@@ -749,6 +767,7 @@ export function buildRecord(
         ...draft.spells.extra
           .filter((e) => extraSources.has(e.source))
           .map((e) => ({ ...e, list: extraSources.get(e.source)!.list ?? e.list })),
+        ...classSpells(data, draft),
         ...alwaysPreparedSpells(data, draft),
         ...featSpellGroups(slots, draft.choices.featChoices, cls.id, data.cards),
         ...speciesSpells(data, draft),
