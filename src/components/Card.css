@@ -7,6 +7,8 @@
   --type-bonus-action: #9a4a00;
   --type-reaction: #1d5c8c;
   --type-passive: #2e6b3c;
+  /* #71: beast stat blocks (Library → Beasts). Hide brown: 7.3:1 on parchment-light. */
+  --type-beast: #74431c;
   --tag-2014: #5c4631;
   --tag-custom: #2b5d5d;
   /* #60: filled tags for the other books, so they never look like the dashed 2014 tag. */
@@ -45,6 +47,7 @@
 .card--bonus-action { --type: var(--type-bonus-action); }
 .card--reaction { --type: var(--type-reaction); }
 .card--passive { --type: var(--type-passive); }
+.card--beast { --type: var(--type-beast); }
 
 /* Four corner flourishes on one pseudo-element (one mask, four layers). */
 .card::before {
@@ -398,5 +401,128 @@
   .card-art .art-gold {
     fill: Canvas;
     stroke: CanvasText;
+  }
+}
+
+/* ---------- Beast stat block (#71) ---------- */
+/* AC / HP / CR: three framed numbers, the first thing a player looks for. */
+.beast-vitals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.beast-vitals div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 4px 4px 6px;
+  background: var(--parchment-light);
+  border: 2px solid var(--type);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px var(--parchment-light), inset 0 0 0 3px var(--gold);
+}
+
+.beast-vitals dt {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--type);
+}
+
+.beast-vitals dd {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+/* Wild Shape temp HP in place of the beast's HP: the same blue as the temp HP pill (health.css). */
+.beast-vitals .beast-vitals-temp {
+  background: #dde8f0;
+  border-color: #4a7396;
+  box-shadow: inset 0 0 0 2px #dde8f0, inset 0 0 0 3px #4a7396;
+}
+
+.beast-vitals .beast-vitals-temp dt,
+.beast-vitals .beast-vitals-temp dd {
+  color: #1f3f5e;
+}
+
+.beast-vitals .beast-vitals-temp small {
+  color: #1f3f5e;
+}
+
+.beast-vitals small,
+.beast-abilities small {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: normal;
+  color: var(--ink-soft);
+}
+
+/* Six ability scores in one row (two rows of three on very narrow screens). */
+.beast-abilities {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--gold);
+  text-align: center;
+}
+
+@media (max-width: 340px) {
+  .beast-abilities {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.beast-abilities dt {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--type);
+}
+
+.beast-abilities dd {
+  display: grid;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.beast-section + .beast-section {
+  margin-top: 10px;
+}
+
+.beast-section-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--type);
+  border-bottom: 1px solid var(--gold);
+}
+
+.beast-entry {
+  margin: 0 0 0.55em;
+  line-height: 1.45;
+}
+
+.beast-entry strong {
+  color: var(--oxblood);
+  font-style: italic;
+}
+
+@media (forced-colors: active) {
+  .beast-vitals div {
+    border-color: CanvasText;
   }
 }

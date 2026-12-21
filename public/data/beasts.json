@@ -1,0 +1,4000 @@
+{
+ "schemaVersion": 1,
+ "attribution": [
+  "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "Changes: stat blocks reformatted into cards. Beasts tagged \"extra\" are not in the SRD: their text is our own short summary, not a book's wording.",
+  "Beast data prepared from 5e-bits/5e-srd-api (MIT License, Copyright (c) 2018-2020 Adrian Padua, Christopher Ward)."
+ ],
+ "beasts": [
+  {
+   "id": "beast-allosaurus",
+   "name": "Allosaurus",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 13,
+   "hp": 51,
+   "hitDice": "6d10 + 18",
+   "speed": {
+    "walk": 60
+   },
+   "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 17,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) Piercing damage."
+    },
+    {
+     "name": "Claws",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Slashing damage. If the target is a Large or smaller creature and the allosaurus moved 30+ feet straight toward it immediately before the hit, the target has the Prone condition, and the allosaurus can make one Bite attack against it."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-ankylosaurus",
+   "name": "Ankylosaurus",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 3,
+   "ac": 15,
+   "hp": 68,
+   "hitDice": "8d12 + 16",
+   "speed": {
+    "walk": 30
+   },
+   "abilities": {
+    "str": 19,
+    "dex": 11,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 11
+   },
+   "savingThrows": [
+    "Str +6"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The ankylosaurus makes two Tail attacks."
+    },
+    {
+     "name": "Tail",
+     "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-ape",
+   "name": "Ape",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 12,
+   "hp": 19,
+   "hitDice": "3d8 + 6",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 6,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 13
+   },
+   "skills": [
+    "Athletics +5",
+    "Perception +3"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The ape makes two Fist attacks."
+    },
+    {
+     "name": "Fist",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage."
+    },
+    {
+     "name": "Rock (Recharge 6)",
+     "text": "Ranged Attack Roll: +5, range 25/50 ft. Hit: 10 (2d6 + 3) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-archelon",
+   "name": "Archelon",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 4,
+   "ac": 17,
+   "hp": 90,
+   "hitDice": "12d12 + 12",
+   "speed": {
+    "walk": 20,
+    "swim": 80
+   },
+   "abilities": {
+    "str": 18,
+    "dex": 16,
+    "con": 13,
+    "int": 4,
+    "wis": 14,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 12
+   },
+   "skills": [
+    "Stealth +5"
+   ],
+   "traits": [
+    {
+     "name": "Amphibious",
+     "text": "The archelon can breathe air and water."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The archelon makes two Bite attacks."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 14 (3d6 + 4) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-baboon",
+   "name": "Baboon",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 3,
+   "hitDice": "1d6",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 11,
+    "int": 4,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 11
+   },
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The baboon has Advantage on an attack roll against a creature if at least one of the baboon’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 − 1) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-badger",
+   "name": "Badger",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 11,
+   "hp": 5,
+   "hitDice": "1d4 + 3",
+   "speed": {
+    "walk": 20,
+    "burrow": 5
+   },
+   "abilities": {
+    "str": 10,
+    "dex": 11,
+    "con": 16,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "resistances": [
+    "Poison"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-bat",
+   "name": "Bat",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 5,
+    "fly": 30
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 15,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   },
+   "senses": {
+    "blindsight": 60,
+    "passivePerception": 11
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-black-bear",
+   "name": "Black Bear",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 11,
+   "hp": 19,
+   "hitDice": "3d8 + 6",
+   "speed": {
+    "walk": 30,
+    "climb": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 12,
+    "con": 14,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The bear makes two Rend attacks."
+    },
+    {
+     "name": "Rend",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-blood-hawk",
+   "name": "Blood Hawk",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 12,
+   "hp": 7,
+   "hitDice": "2d6",
+   "speed": {
+    "walk": 10,
+    "fly": 60
+   },
+   "abilities": {
+    "str": 6,
+    "dex": 14,
+    "con": 10,
+    "int": 3,
+    "wis": 14,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 16
+   },
+   "skills": [
+    "Perception +6"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The hawk has Advantage on an attack roll against a creature if at least one of the hawk’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Beak",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage, or 6 (1d8 + 2) Piercing damage if the target is Bloodied."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-boar",
+   "name": "Boar",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 11,
+   "hp": 13,
+   "hitDice": "2d8 + 4",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 13,
+    "dex": 11,
+    "con": 14,
+    "int": 2,
+    "wis": 9,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 9
+   },
+   "traits": [
+    {
+     "name": "Bloodied Fury",
+     "text": "While Bloodied, the boar has Advantage on attack rolls."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Gore",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-brown-bear",
+   "name": "Brown Bear",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 11,
+   "hp": 22,
+   "hitDice": "3d10 + 6",
+   "speed": {
+    "walk": 40,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 12,
+    "con": 15,
+    "int": 2,
+    "wis": 13,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The bear makes one Bite attack and one Claw attack."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage."
+    },
+    {
+     "name": "Claw",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-camel",
+   "name": "Camel",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 10,
+   "hp": 17,
+   "hitDice": "2d10 + 6",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 8,
+    "con": 17,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 10
+   },
+   "savingThrows": [
+    "Con +5"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-cat",
+   "name": "Cat",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 2,
+   "hitDice": "1d4",
+   "speed": {
+    "walk": 40,
+    "climb": 40
+   },
+   "abilities": {
+    "str": 3,
+    "dex": 15,
+    "con": 10,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3",
+    "Stealth +4"
+   ],
+   "savingThrows": [
+    "Dex +4"
+   ],
+   "traits": [
+    {
+     "name": "Jumper",
+     "text": "The cat’s jump distance is determined using its Dexterity rather than its Strength."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Scratch",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Slashing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-constrictor-snake",
+   "name": "Constrictor Snake",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 13,
+   "hp": 13,
+   "hitDice": "2d10 + 2",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 12,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 10,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2",
+    "Stealth +4"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage."
+    },
+    {
+     "name": "Constrict",
+     "text": "Strength Saving Throw: DC 12, one Medium or smaller creature the snake can see within 5 feet. Failure: 7 (3d4) Bludgeoning damage, and the target has the Grappled condition (escape DC 12)."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-crab",
+   "name": "Crab",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 11,
+   "hp": 3,
+   "hitDice": "1d4 + 1",
+   "speed": {
+    "walk": 20,
+    "swim": 20
+   },
+   "abilities": {
+    "str": 6,
+    "dex": 11,
+    "con": 12,
+    "int": 1,
+    "wis": 8,
+    "cha": 2
+   },
+   "senses": {
+    "blindsight": 30,
+    "passivePerception": 9
+   },
+   "skills": [
+    "Stealth +2"
+   ],
+   "traits": [
+    {
+     "name": "Amphibious",
+     "text": "The crab can breathe air and water."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-crocodile",
+   "name": "Crocodile",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 12,
+   "hp": 13,
+   "hitDice": "2d10 + 2",
+   "speed": {
+    "walk": 20,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "skills": [
+    "Stealth +2"
+   ],
+   "savingThrows": [
+    "Con +3"
+   ],
+   "traits": [
+    {
+     "name": "Hold Breath",
+     "text": "The crocodile can hold its breath for 1 hour."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). While Grappled, the target has the Restrained condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-deer",
+   "name": "Deer",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 13,
+   "hp": 4,
+   "hitDice": "1d8",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 11,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 14,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 14
+   },
+   "skills": [
+    "Perception +4"
+   ],
+   "traits": [
+    {
+     "name": "Agile",
+     "text": "The deer doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ram",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-dire-wolf",
+   "name": "Dire Wolf",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 14,
+   "hp": 22,
+   "hitDice": "3d10 + 6",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 15,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5",
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage. If the target is a Large or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-draft-horse",
+   "name": "Draft Horse",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 10,
+   "hp": 15,
+   "hitDice": "2d10 + 4",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 18,
+    "dex": 10,
+    "con": 15,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Hooves",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-eagle",
+   "name": "Eagle",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 4,
+   "hitDice": "1d6 + 1",
+   "speed": {
+    "walk": 10,
+    "fly": 60
+   },
+   "abilities": {
+    "str": 6,
+    "dex": 15,
+    "con": 12,
+    "int": 2,
+    "wis": 14,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 16
+   },
+   "skills": [
+    "Perception +6"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Talons",
+     "text": "Melee Attack Roll: +4, reach 5 feet. Hit: 4 (1d4 + 2) Slashing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-elephant",
+   "name": "Elephant",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 4,
+   "ac": 12,
+   "hp": 76,
+   "hitDice": "8d12 + 24",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 22,
+    "dex": 9,
+    "con": 17,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The elephant makes two Gore attacks."
+    },
+    {
+     "name": "Gore",
+     "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 15 (2d8 + 6) Piercing damage. If the target is a Huge or smaller creature and the elephant moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Trample",
+     "text": "Dexterity Saving Throw: DC 16, one creature within 5 feet that has the Prone condition. Failure: 17 (2d10 + 6) Bludgeoning damage. Success: Half damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-elk",
+   "name": "Elk",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 10,
+   "hp": 11,
+   "hitDice": "2d10",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 16,
+    "dex": 10,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 6
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Ram",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Bludgeoning damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-frog",
+   "name": "Frog",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 11,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 20,
+    "swim": 20
+   },
+   "abilities": {
+    "str": 1,
+    "dex": 13,
+    "con": 8,
+    "int": 1,
+    "wis": 8,
+    "cha": 3
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 11
+   },
+   "skills": [
+    "Perception +1",
+    "Stealth +3"
+   ],
+   "traits": [
+    {
+     "name": "Amphibious",
+     "text": "The frog can breathe air and water."
+    },
+    {
+     "name": "Standing Leap",
+     "text": "The frog’s Long Jump is up to 10 feet and its High Jump is up to 5 feet with or without a running start."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-ape",
+   "name": "Giant Ape",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 7,
+   "ac": 12,
+   "hp": 168,
+   "hitDice": "16d12 + 64",
+   "speed": {
+    "walk": 40,
+    "climb": 40
+   },
+   "abilities": {
+    "str": 23,
+    "dex": 14,
+    "con": 18,
+    "int": 5,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 14
+   },
+   "skills": [
+    "Athletics +9",
+    "Perception +4",
+    "Survival +4"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The ape makes two Fist attacks."
+    },
+    {
+     "name": "Fist",
+     "text": "Melee Attack Roll: +9, reach 10 ft. Hit: 22 (3d10 + 6) Bludgeoning damage."
+    },
+    {
+     "name": "Boulder Toss (Recharge 6)",
+     "text": "The ape hurls a boulder at a point it can see within 90 feet. Dexterity Saving Throw: DC 17, each creature in a 5-foot-radius Sphere centered on that point. Failure: 24 (7d6) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Success: Half damage only."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Leap",
+     "text": "The ape jumps up to 30 feet by spending 10 feet of movement."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-badger",
+   "name": "Giant Badger",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 13,
+   "hp": 15,
+   "hitDice": "2d8 + 6",
+   "speed": {
+    "walk": 30,
+    "burrow": 10
+   },
+   "abilities": {
+    "str": 13,
+    "dex": 10,
+    "con": 17,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "resistances": [
+    "Poison"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 6 (2d4 + 1) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-bat",
+   "name": "Giant Bat",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 13,
+   "hp": 22,
+   "hitDice": "4d10",
+   "speed": {
+    "walk": 10,
+    "fly": 60
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "blindsight": 120,
+    "passivePerception": 11
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-boar",
+   "name": "Giant Boar",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 13,
+   "hp": 42,
+   "hitDice": "5d10 + 15",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 10,
+    "con": 16,
+    "int": 2,
+    "wis": 7,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 8
+   },
+   "savingThrows": [
+    "Str +5"
+   ],
+   "traits": [
+    {
+     "name": "Bloodied Fury",
+     "text": "The boar has Advantage on melee attack rolls while it is Bloodied."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Gore",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. If the target is a Large or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-centipede",
+   "name": "Giant Centipede",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 14,
+   "hp": 9,
+   "hitDice": "2d6 + 2",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 5,
+    "dex": 14,
+    "con": 12,
+    "int": 1,
+    "wis": 7,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 30,
+    "passivePerception": 8
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage, and the target has the Poisoned condition until the start of the centipede’s next turn."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-constrictor-snake",
+   "name": "Giant Constrictor Snake",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 12,
+   "hp": 60,
+   "hitDice": "8d12 + 8",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 19,
+    "dex": 14,
+    "con": 12,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 10,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The snake makes one Bite attack and uses Constrict."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage."
+    },
+    {
+     "name": "Constrict",
+     "text": "Strength Saving Throw: DC 14, one Large or smaller creature the snake can see within 10 feet. Failure: 13 (2d8 + 4) Bludgeoning damage, and the target has the Grappled condition (escape DC 14)."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-crab",
+   "name": "Giant Crab",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 15,
+   "hp": 13,
+   "hitDice": "3d8",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 13,
+    "dex": 13,
+    "con": 11,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 30,
+    "passivePerception": 9
+   },
+   "skills": [
+    "Stealth +3"
+   ],
+   "traits": [
+    {
+     "name": "Amphibious",
+     "text": "The crab can breathe air and water."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-crocodile",
+   "name": "Giant Crocodile",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 5,
+   "ac": 14,
+   "hp": 85,
+   "hitDice": "9d12 + 27",
+   "speed": {
+    "walk": 30,
+    "swim": 50
+   },
+   "abilities": {
+    "str": 21,
+    "dex": 9,
+    "con": 17,
+    "int": 2,
+    "wis": 10,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "skills": [
+    "Stealth +5"
+   ],
+   "traits": [
+    {
+     "name": "Hold Breath",
+     "text": "The crocodile can hold its breath for 1 hour."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The crocodile makes one Bite attack and one Tail attack."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 21 (3d10 + 5) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 15). While Grappled, the target has the Restrained condition and can’t be targeted by the crocodile’s Tail."
+    },
+    {
+     "name": "Tail",
+     "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-fire-beetle",
+   "name": "Giant Fire Beetle",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 13,
+   "hp": 4,
+   "hitDice": "1d6 + 1",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 8,
+    "dex": 10,
+    "con": 12,
+    "int": 1,
+    "wis": 7,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 30,
+    "passivePerception": 8
+   },
+   "resistances": [
+    "Fire"
+   ],
+   "traits": [
+    {
+     "name": "Illumination",
+     "text": "The beetle sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +1, reach 5 ft. Hit: 1 Fire damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-frog",
+   "name": "Giant Frog",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 11,
+   "hp": 18,
+   "hitDice": "4d8",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2",
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Amphibious",
+     "text": "The frog can breathe air and water."
+    },
+    {
+     "name": "Standing Leap",
+     "text": "The frog’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11)."
+    },
+    {
+     "name": "Swallow",
+     "text": "The frog swallows a Small or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the frog. While swallowing the target, the frog can’t use Bite, and if the frog dies, the swallowed target is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition. At the end of the frog’s next turn, the swallowed target takes 5 (2d4) Acid damage. If that damage doesn’t kill it, the frog disgorges it, causing it to exit Prone."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-goat",
+   "name": "Giant Goat",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 11,
+   "hp": 19,
+   "hitDice": "3d10 + 3",
+   "speed": {
+    "walk": 40,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "savingThrows": [
+    "Str +5"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Ram",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the goat moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-hyena",
+   "name": "Giant Hyena",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 12,
+   "hp": 45,
+   "hitDice": "6d10 + 12",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 14,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Rampage (1/Day)",
+     "text": "Immediately after dealing damage to a creature that was already Bloodied, the hyena can move up to half its Speed, and it makes one Bite attack."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-lizard",
+   "name": "Giant Lizard",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 12,
+   "hp": 19,
+   "hitDice": "3d10 + 3",
+   "speed": {
+    "walk": 40,
+    "climb": 40
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 10
+   },
+   "savingThrows": [
+    "Dex +3"
+   ],
+   "traits": [
+    {
+     "name": "Spider Climb",
+     "text": "The lizard can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-octopus",
+   "name": "Giant Octopus",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 11,
+   "hp": 45,
+   "hitDice": "7d10 + 7",
+   "speed": {
+    "walk": 10,
+    "swim": 60
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 13,
+    "con": 13,
+    "int": 5,
+    "wis": 10,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 14
+   },
+   "skills": [
+    "Perception +4",
+    "Stealth +5"
+   ],
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "The octopus can breathe only underwater. It can hold its breath for 1 hour outside water."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tentacles",
+     "text": "Melee Attack Roll: +5, reach 10 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 13) from all eight tentacles. While Grappled, the target has the Restrained condition."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Ink Cloud (1/Day)",
+     "text": "Trigger: The octopus takes damage while underwater. Response: The octopus releases ink that fills a 10-foot Cube centered on itself, and the octopus moves up to its Swim Speed. The Cube is Heavily Obscured for 1 minute or until a strong current or similar effect disperses the ink."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-rat",
+   "name": "Giant Rat",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 13,
+   "hp": 7,
+   "hitDice": "2d6",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 7,
+    "dex": 16,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "savingThrows": [
+    "Dex +5"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The rat has Advantage on an attack roll against a creature if at least one of the rat’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 feet. Hit: 5 (1d4 + 3) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-scorpion",
+   "name": "Giant Scorpion",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 3,
+   "ac": 15,
+   "hp": 52,
+   "hitDice": "7d10 + 14",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 15,
+    "int": 1,
+    "wis": 9,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 60,
+    "passivePerception": 9
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The scorpion makes two Claw attacks and one Sting attack."
+    },
+    {
+     "name": "Claw",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 13) from one of two claws."
+    },
+    {
+     "name": "Sting",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 11 (2d10) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-seahorse",
+   "name": "Giant Seahorse",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 14,
+   "hp": 16,
+   "hitDice": "3d10",
+   "speed": {
+    "walk": 5,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 12,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 11
+   },
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "The seahorse can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ram",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 9 (2d6 + 2) Bludgeoning damage, or 11 (2d8 + 2) Bludgeoning damage if the seahorse moved 20+ feet straight toward the target immediately before the hit."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Bubble Dash",
+     "text": "While underwater, the seahorse moves up to half its Swim Speed without provoking Opportunity Attacks."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-shark",
+   "name": "Giant Shark",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 5,
+   "ac": 13,
+   "hp": 92,
+   "hitDice": "8d12 + 40",
+   "speed": {
+    "walk": 5,
+    "swim": 60
+   },
+   "abilities": {
+    "str": 23,
+    "dex": 11,
+    "con": 21,
+    "int": 1,
+    "wis": 10,
+    "cha": 5
+   },
+   "senses": {
+    "blindsight": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "The shark can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The shark makes two Bite attacks."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +9 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 22 (3d10 + 6) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-spider",
+   "name": "Giant Spider",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 14,
+   "hp": 26,
+   "hitDice": "4d10 + 4",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 14,
+    "dex": 16,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 14
+   },
+   "skills": [
+    "Perception +4",
+    "Stealth +7"
+   ],
+   "traits": [
+    {
+     "name": "Spider Climb",
+     "text": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+    },
+    {
+     "name": "Web Walker",
+     "text": "The spider ignores movement restrictions caused by webs, and it knows the location of any other creature in contact with the same web."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 7 (2d6) Poison damage."
+    },
+    {
+     "name": "Web (Recharge 5–6)",
+     "text": "Dexterity Saving Throw: DC 13, one creature the spider can see within 60 feet. Failure: The target has the Restrained condition until the web is destroyed (AC 10; HP 5; Vulnerability to Fire damage; Immunity to Poison and Psychic damage)."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-squid",
+   "name": "Giant Squid",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 6,
+   "ac": 12,
+   "hp": 120,
+   "hitDice": "16d12 + 16",
+   "speed": {
+    "walk": 5,
+    "swim": 80
+   },
+   "abilities": {
+    "str": 23,
+    "dex": 14,
+    "con": 12,
+    "int": 5,
+    "wis": 11,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 120,
+    "passivePerception": 16
+   },
+   "skills": [
+    "Perception +6"
+   ],
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "Breathes only underwater; it starts to suffocate on land."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "Makes one Bite attack and one Tentacle attack."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 28 (4d10 + 6) Piercing damage."
+    },
+    {
+     "name": "Tentacle",
+     "text": "Melee Attack Roll: +9, reach 15 ft. Hit: 19 (3d8 + 6) Bludgeoning damage, and the target is Grappled (escape DC 16). The squid can pull it up to 10 feet closer."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Ink Cloud (1/Day)",
+     "text": "When it takes damage underwater, it releases ink that makes a 15-foot cube around it Heavily Obscured for 1 minute (a strong current clears it sooner), then swims away up to its Swim Speed."
+    }
+   ],
+   "source": "MM 2025",
+   "tags": [
+    "extra"
+   ]
+  },
+  {
+   "id": "beast-giant-toad",
+   "name": "Giant Toad",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 11,
+   "hp": 39,
+   "hitDice": "6d10 + 6",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 13,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 10
+   },
+   "traits": [
+    {
+     "name": "Amphibious",
+     "text": "The toad can breathe air and water."
+    },
+    {
+     "name": "Standing Leap",
+     "text": "The toad’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12)."
+    },
+    {
+     "name": "Swallow",
+     "text": "The toad swallows a Medium or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the toad. In addition, the target takes 10 (3d6) Acid damage at the end of each of the toad’s turns. The toad can have only one target swallowed at a time, and it can’t use Bite while it has a swallowed target. If the toad dies, a swallowed creature is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-venomous-snake",
+   "name": "Giant Venomous Snake",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 14,
+   "hp": 11,
+   "hitDice": "2d8 + 2",
+   "speed": {
+    "walk": 40,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 10,
+    "dex": 18,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 10,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 6 (1d4 + 4) Piercing damage plus 4 (1d8) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-wasp",
+   "name": "Giant Wasp",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 13,
+   "hp": 22,
+   "hitDice": "5d8",
+   "speed": {
+    "walk": 10,
+    "fly": 50
+   },
+   "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 10,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "traits": [
+    {
+     "name": "Flyby",
+     "text": "The wasp doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Sting",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-weasel",
+   "name": "Giant Weasel",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 13,
+   "hp": 9,
+   "hitDice": "2d8",
+   "speed": {
+    "walk": 40,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 11,
+    "dex": 17,
+    "con": 10,
+    "int": 4,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Acrobatics +5",
+    "Perception +3",
+    "Stealth +5"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-giant-wolf-spider",
+   "name": "Giant Wolf Spider",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 13,
+   "hp": 11,
+   "hitDice": "2d8 + 2",
+   "speed": {
+    "walk": 40,
+    "climb": 40
+   },
+   "abilities": {
+    "str": 12,
+    "dex": 16,
+    "con": 13,
+    "int": 3,
+    "wis": 12,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 60,
+    "blindsight": 10,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3",
+    "Stealth +7"
+   ],
+   "traits": [
+    {
+     "name": "Spider Climb",
+     "text": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 5 (2d4) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-goat",
+   "name": "Goat",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 10,
+   "hp": 4,
+   "hitDice": "1d8",
+   "speed": {
+    "walk": 40,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 11,
+    "dex": 10,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "savingThrows": [
+    "Str +2"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Ram",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Bludgeoning damage, or 2 (1d4) Bludgeoning damage if the goat moved 20+ feet straight toward the target immediately before the hit."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-hawk",
+   "name": "Hawk",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 13,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 10,
+    "fly": 60
+   },
+   "abilities": {
+    "str": 5,
+    "dex": 16,
+    "con": 8,
+    "int": 2,
+    "wis": 14,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 16
+   },
+   "skills": [
+    "Perception +6"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Talons",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 1 Slashing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-hippopotamus",
+   "name": "Hippopotamus",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 4,
+   "ac": 14,
+   "hp": 82,
+   "hitDice": "11d10 + 22",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 21,
+    "dex": 7,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   },
+   "senses": {
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "savingThrows": [
+    "Str +7"
+   ],
+   "traits": [
+    {
+     "name": "Hold Breath",
+     "text": "The hippopotamus can hold its breath for 10 minutes."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The hippopotamus makes two Bite attacks."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 16 (2d10 + 5) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-hunter-shark",
+   "name": "Hunter Shark",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 12,
+   "hp": 45,
+   "hitDice": "6d10 + 12",
+   "speed": {
+    "walk": 5,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 15,
+    "int": 1,
+    "wis": 10,
+    "cha": 4
+   },
+   "senses": {
+    "blindsight": 60,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "The shark can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 14 (3d6 + 4) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-hyena",
+   "name": "Hyena",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 11,
+   "hp": 5,
+   "hitDice": "1d8 + 1",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 11,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The hyena has Advantage on an attack roll against a creature if at least one of the hyena’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 3 (1d6) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-jackal",
+   "name": "Jackal",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 3,
+   "hitDice": "1d6",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 8,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "darkvision": 90,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5",
+    "Stealth +4"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 – 1) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-killer-whale",
+   "name": "Killer Whale",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 3,
+   "ac": 12,
+   "hp": 90,
+   "hitDice": "12d12 + 12",
+   "speed": {
+    "walk": 5,
+    "swim": 60
+   },
+   "abilities": {
+    "str": 19,
+    "dex": 14,
+    "con": 13,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "blindsight": 120,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3",
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Hold Breath",
+     "text": "The whale can hold its breath for 30 minutes."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 21 (5d6 + 4) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-lion",
+   "name": "Lion",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 12,
+   "hp": 22,
+   "hitDice": "4d10",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3",
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The lion has Advantage on an attack roll against a creature if at least one of the lion’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    },
+    {
+     "name": "Running Leap",
+     "text": "With a 10-foot running start, the lion can Long Jump up to 25 feet."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The lion makes two Rend attacks. It can replace one attack with a use of Roar."
+    },
+    {
+     "name": "Rend",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage."
+    },
+    {
+     "name": "Roar",
+     "text": "Wisdom Saving Throw: DC 11, one creature within 15 feet. Failure: The target has the Frightened condition until the start of the lion’s next turn."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-lizard",
+   "name": "Lizard",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 10,
+   "hp": 2,
+   "hitDice": "1d4",
+   "speed": {
+    "walk": 20,
+    "climb": 20
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 11,
+    "con": 10,
+    "int": 1,
+    "wis": 8,
+    "cha": 3
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 9
+   },
+   "traits": [
+    {
+     "name": "Spider Climb",
+     "text": "The lizard can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-mammoth",
+   "name": "Mammoth",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 6,
+   "ac": 13,
+   "hp": 126,
+   "hitDice": "11d12 + 55",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 24,
+    "dex": 9,
+    "con": 21,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "savingThrows": [
+    "Str +10",
+    "Con +8"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The mammoth makes two Gore attacks."
+    },
+    {
+     "name": "Gore",
+     "text": "Melee Attack Roll: +10, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage. If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Trample",
+     "text": "Dexterity Saving Throw: DC 18, one creature within 5 feet that has the Prone condition. Failure: 29 (4d10 + 7) Bludgeoning damage. Success: Half damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-mastiff",
+   "name": "Mastiff",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 12,
+   "hp": 5,
+   "hitDice": "1d8 + 1",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 13,
+    "dex": 14,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5"
+   ],
+   "savingThrows": [
+    "Wis +3"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-mule",
+   "name": "Mule",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 10,
+   "hp": 11,
+   "hitDice": "2d8 + 2",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 14,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 10,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "savingThrows": [
+    "Str +4"
+   ],
+   "traits": [
+    {
+     "name": "Beast of Burden",
+     "text": "The mule counts as one size larger for the purpose of determining its carrying capacity."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Hooves",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-octopus",
+   "name": "Octopus",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 3,
+   "hitDice": "1d6",
+   "speed": {
+    "walk": 5,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 4,
+    "dex": 15,
+    "con": 11,
+    "int": 3,
+    "wis": 10,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2",
+    "Stealth +6"
+   ],
+   "traits": [
+    {
+     "name": "Compression",
+     "text": "Can squeeze through a gap as narrow as about an inch without slowing down."
+    },
+    {
+     "name": "Water Breathing",
+     "text": "Breathes only underwater; it starts to suffocate on land."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Tentacles",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Bludgeoning damage."
+    }
+   ],
+   "reactions": [
+    {
+     "name": "Ink Cloud (1/Day)",
+     "text": "When it takes damage underwater, it squirts ink that makes a 5-foot cube around it Heavily Obscured for 1 minute (a strong current clears it sooner), then swims away up to its Swim Speed."
+    }
+   ],
+   "source": "MM 2025",
+   "tags": [
+    "extra"
+   ]
+  },
+  {
+   "id": "beast-owl",
+   "name": "Owl",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 11,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 5,
+    "fly": 60
+   },
+   "abilities": {
+    "str": 3,
+    "dex": 13,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 120,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5",
+    "Stealth +5"
+   ],
+   "traits": [
+    {
+     "name": "Flyby",
+     "text": "The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Talons",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 1 Slashing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-panther",
+   "name": "Panther",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 13,
+   "hp": 13,
+   "hitDice": "3d8",
+   "speed": {
+    "walk": 50,
+    "climb": 40
+   },
+   "abilities": {
+    "str": 14,
+    "dex": 16,
+    "con": 10,
+    "int": 3,
+    "wis": 14,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 14
+   },
+   "skills": [
+    "Perception +4",
+    "Stealth +7"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Rend",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Nimble Escape",
+     "text": "The panther takes the Disengage or Hide action."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-piranha",
+   "name": "Piranha",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 13,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 5,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 16,
+    "con": 9,
+    "int": 1,
+    "wis": 7,
+    "cha": 2
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 8
+   },
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "The piranha can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-plesiosaurus",
+   "name": "Plesiosaurus",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 13,
+   "hp": 68,
+   "hitDice": "8d10 + 24",
+   "speed": {
+    "walk": 20,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 18,
+    "dex": 15,
+    "con": 16,
+    "int": 2,
+    "wis": 12,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3",
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Hold Breath",
+     "text": "The plesiosaurus can hold its breath for 1 hour."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-polar-bear",
+   "name": "Polar Bear",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 12,
+   "hp": 42,
+   "hitDice": "5d10 + 15",
+   "speed": {
+    "walk": 40,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 20,
+    "dex": 14,
+    "con": 16,
+    "int": 2,
+    "wis": 13,
+    "cha": 7
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5",
+    "Stealth +4"
+   ],
+   "resistances": [
+    "Cold"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The bear makes two Rend attacks."
+    },
+    {
+     "name": "Rend",
+     "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 9 (1d8 + 5) Slashing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-pony",
+   "name": "Pony",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 10,
+   "hp": 11,
+   "hitDice": "2d8 + 2",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 15,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "savingThrows": [
+    "Str +4"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Hooves",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-pteranodon",
+   "name": "Pteranodon",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 13,
+   "hp": 13,
+   "hitDice": "3d8",
+   "speed": {
+    "walk": 10,
+    "fly": 60
+   },
+   "abilities": {
+    "str": 12,
+    "dex": 15,
+    "con": 10,
+    "int": 2,
+    "wis": 9,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 11
+   },
+   "skills": [
+    "Perception +1"
+   ],
+   "traits": [
+    {
+     "name": "Flyby",
+     "text": "The pteranodon doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-rat",
+   "name": "Rat",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 10,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 20,
+    "climb": 20
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 11,
+    "con": 9,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "traits": [
+    {
+     "name": "Agile",
+     "text": "The rat doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-raven",
+   "name": "Raven",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 2,
+   "hitDice": "1d4",
+   "speed": {
+    "walk": 10,
+    "fly": 50
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 14,
+    "con": 10,
+    "int": 5,
+    "wis": 13,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "traits": [
+    {
+     "name": "Mimicry",
+     "text": "The raven can mimic simple sounds it has heard, such as a whisper or chitter. A hearer can discern the sounds are imitations with a successful DC 10 Wisdom (Insight) check."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Beak",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-reef-shark",
+   "name": "Reef Shark",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 12,
+   "hp": 22,
+   "hitDice": "4d8 + 4",
+   "speed": {
+    "walk": 5,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 14,
+    "dex": 15,
+    "con": 13,
+    "int": 1,
+    "wis": 10,
+    "cha": 4
+   },
+   "senses": {
+    "blindsight": 30,
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The shark has Advantage on an attack roll against a creature if at least one of the shark’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    },
+    {
+     "name": "Water Breathing",
+     "text": "The shark can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-rhinoceros",
+   "name": "Rhinoceros",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 13,
+   "hp": 45,
+   "hitDice": "6d10 + 12",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 21,
+    "dex": 8,
+    "con": 15,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 11
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Gore",
+     "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage. If target is a Large or smaller creature and the rhinoceros moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-riding-horse",
+   "name": "Riding Horse",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 11,
+   "hp": 13,
+   "hitDice": "2d10 + 2",
+   "speed": {
+    "walk": 60
+   },
+   "abilities": {
+    "str": 16,
+    "dex": 13,
+    "con": 12,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Hooves",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-saber-toothed-tiger",
+   "name": "Saber-Toothed Tiger",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 2,
+   "ac": 13,
+   "hp": 52,
+   "hitDice": "7d10 + 14",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 18,
+    "dex": 17,
+    "con": 15,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5",
+    "Stealth +7"
+   ],
+   "savingThrows": [
+    "Str +6",
+    "Dex +5"
+   ],
+   "traits": [
+    {
+     "name": "Running Leap",
+     "text": "With a 10-foot running start, the tiger can Long Jump up to 25 feet."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The tiger makes two Rend attacks."
+    },
+    {
+     "name": "Rend",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Nimble Escape",
+     "text": "The tiger takes the Disengage or Hide action."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-scorpion",
+   "name": "Scorpion",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 11,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 10
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 11,
+    "con": 8,
+    "int": 1,
+    "wis": 8,
+    "cha": 2
+   },
+   "senses": {
+    "blindsight": 10,
+    "passivePerception": 9
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Sting",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage plus 3 (1d6) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-seahorse",
+   "name": "Seahorse",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 5,
+    "swim": 20
+   },
+   "abilities": {
+    "str": 1,
+    "dex": 12,
+    "con": 8,
+    "int": 1,
+    "wis": 10,
+    "cha": 2
+   },
+   "senses": {
+    "passivePerception": 12
+   },
+   "skills": [
+    "Perception +2",
+    "Stealth +5"
+   ],
+   "traits": [
+    {
+     "name": "Water Breathing",
+     "text": "The seahorse can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bubble Dash",
+     "text": "While underwater, the seahorse moves up to its Swim Speed without provoking Opportunity Attacks."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-spider",
+   "name": "Spider",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 20,
+    "climb": 20
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 14,
+    "con": 8,
+    "int": 1,
+    "wis": 10,
+    "cha": 2
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 10
+   },
+   "skills": [
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Spider Climb",
+     "text": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+    },
+    {
+     "name": "Web Walker",
+     "text": "The spider ignores movement restrictions caused by webs, and the spider knows the location of any other creature in contact with the same web."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage plus 2 (1d4) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-swarm-of-bats",
+   "name": "Swarm of Bats",
+   "size": "Large",
+   "creatureType": "Swarm of Tiny Beasts",
+   "cr": 0.25,
+   "ac": 12,
+   "hp": 11,
+   "hitDice": "2d10",
+   "speed": {
+    "walk": 5,
+    "fly": 30
+   },
+   "abilities": {
+    "str": 5,
+    "dex": 15,
+    "con": 10,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   },
+   "senses": {
+    "blindsight": 60,
+    "passivePerception": 11
+   },
+   "resistances": [
+    "Bludgeoning",
+    "Piercing",
+    "Slashing"
+   ],
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ],
+   "traits": [
+    {
+     "name": "Swarm",
+     "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny bat. The swarm can’t regain Hit Points or gain Temporary Hit Points."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bites",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (2d4) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-swarm-of-insects",
+   "name": "Swarm of Insects",
+   "size": "Medium",
+   "creatureType": "Swarm of Tiny Beasts",
+   "cr": 0.5,
+   "ac": 11,
+   "hp": 19,
+   "hitDice": "3d8 + 6",
+   "speed": {
+    "walk": 20
+   },
+   "abilities": {
+    "str": 3,
+    "dex": 13,
+    "con": 14,
+    "int": 1,
+    "wis": 7,
+    "cha": 1
+   },
+   "senses": {
+    "blindsight": 30,
+    "passivePerception": 8
+   },
+   "resistances": [
+    "Bludgeoning",
+    "Piercing",
+    "Slashing"
+   ],
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ],
+   "traits": [
+    {
+     "name": "Spider Climb",
+     "text": "If the swarm has a Climb Speed, the swarm can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+    },
+    {
+     "name": "Swarm",
+     "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny insect. The swarm can’t regain Hit Points or gain Temporary Hit Points."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bites",
+     "text": "Melee Attack Roll: +3, reach 5 ft. Hit: 6 (2d4 + 1) Poison damage, or 3 (1d4 + 1) Poison damage if the swarm is Bloodied."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-swarm-of-piranhas",
+   "name": "Swarm of Piranhas",
+   "size": "Medium",
+   "creatureType": "Swarm of Tiny Beasts",
+   "cr": 1,
+   "ac": 13,
+   "hp": 28,
+   "hitDice": "8d8 - 8",
+   "speed": {
+    "walk": 5,
+    "swim": 40
+   },
+   "abilities": {
+    "str": 13,
+    "dex": 16,
+    "con": 9,
+    "int": 1,
+    "wis": 7,
+    "cha": 2
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 8
+   },
+   "resistances": [
+    "Bludgeoning",
+    "Piercing",
+    "Slashing"
+   ],
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ],
+   "traits": [
+    {
+     "name": "Swarm",
+     "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny piranha. The swarm can’t regain Hit Points or gain Temporary Hit Points."
+    },
+    {
+     "name": "Water Breathing",
+     "text": "The swarm can breathe only underwater."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bites",
+     "text": "Melee Attack Roll: +5 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 8 (2d4 + 3) Piercing damage, or 5 (1d4 + 3) Piercing damage if the swarm is Bloodied."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-swarm-of-rats",
+   "name": "Swarm of Rats",
+   "size": "Medium",
+   "creatureType": "Swarm of Tiny Beasts",
+   "cr": 0.25,
+   "ac": 10,
+   "hp": 14,
+   "hitDice": "4d8 - 4",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 9,
+    "dex": 11,
+    "con": 9,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "darkvision": 30,
+    "passivePerception": 10
+   },
+   "savingThrows": [
+    "Dex +2"
+   ],
+   "resistances": [
+    "Bludgeoning",
+    "Piercing",
+    "Slashing"
+   ],
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ],
+   "traits": [
+    {
+     "name": "Swarm",
+     "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny rat. The swarm can’t regain Hit Points or gain Temporary Hit Points."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bites",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 5 (2d4) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-swarm-of-ravens",
+   "name": "Swarm of Ravens",
+   "size": "Medium",
+   "creatureType": "Swarm of Tiny Beasts",
+   "cr": 0.25,
+   "ac": 12,
+   "hp": 11,
+   "hitDice": "2d8 + 2",
+   "speed": {
+    "walk": 10,
+    "fly": 50
+   },
+   "abilities": {
+    "str": 6,
+    "dex": 14,
+    "con": 12,
+    "int": 5,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5"
+   ],
+   "resistances": [
+    "Bludgeoning",
+    "Piercing",
+    "Slashing"
+   ],
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ],
+   "traits": [
+    {
+     "name": "Swarm",
+     "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny raven. The swarm can’t regain Hit Points or gain Temporary Hit Points."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Beaks",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied."
+    },
+    {
+     "name": "Cacophony (Recharge 6)",
+     "text": "Wisdom Saving Throw: DC 10, one creature in the swarm’s space. Failure: The target has the Deafened condition until the start of the swarm’s next turn. While Deafened, the target also has Disadvantage on ability checks and attack rolls."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-swarm-of-venomous-snakes",
+   "name": "Swarm of Venomous Snakes",
+   "size": "Medium",
+   "creatureType": "Swarm of Tiny Beasts",
+   "cr": 2,
+   "ac": 14,
+   "hp": 36,
+   "hitDice": "8d8",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 8,
+    "dex": 18,
+    "con": 11,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 10,
+    "passivePerception": 10
+   },
+   "resistances": [
+    "Bludgeoning",
+    "Piercing",
+    "Slashing"
+   ],
+   "conditionImmunities": [
+    "Charmed",
+    "Frightened",
+    "Grappled",
+    "Paralyzed",
+    "Petrified",
+    "Prone",
+    "Restrained",
+    "Stunned"
+   ],
+   "traits": [
+    {
+     "name": "Swarm",
+     "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny snake. The swarm can’t regain Hit Points or gain Temporary Hit Points."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bites",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Piercing damage—or 6 (1d4 + 4) Piercing damage if the swarm is Bloodied—plus 10 (3d6) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-tiger",
+   "name": "Tiger",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 1,
+   "ac": 13,
+   "hp": 30,
+   "hitDice": "4d10 + 8",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 17,
+    "dex": 16,
+    "con": 14,
+    "int": 3,
+    "wis": 12,
+    "cha": 8
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3",
+    "Stealth +7"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Rend",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition."
+    }
+   ],
+   "bonusActions": [
+    {
+     "name": "Nimble Escape",
+     "text": "The tiger takes the Disengage or Hide action."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-triceratops",
+   "name": "Triceratops",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 5,
+   "ac": 14,
+   "hp": 114,
+   "hitDice": "12d12 + 36",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 22,
+    "dex": 9,
+    "con": 17,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "senses": {
+    "passivePerception": 10
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The triceratops makes two Gore attacks."
+    },
+    {
+     "name": "Gore",
+     "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 19 (2d12 + 6) Piercing damage. If the target is Huge or smaller and the triceratops moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-tyrannosaurus-rex",
+   "name": "Tyrannosaurus Rex",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 8,
+   "ac": 13,
+   "hp": 136,
+   "hitDice": "13d12 + 52",
+   "speed": {
+    "walk": 50
+   },
+   "abilities": {
+    "str": 25,
+    "dex": 10,
+    "con": 19,
+    "int": 2,
+    "wis": 12,
+    "cha": 9
+   },
+   "senses": {
+    "passivePerception": 14
+   },
+   "skills": [
+    "Perception +4"
+   ],
+   "savingThrows": [
+    "Str +10",
+    "Wis +4"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Multiattack",
+     "text": "The tyrannosaurus makes one Bite attack and one Tail attack."
+    },
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +10, reach 10 ft. Hit: 33 (4d12 + 7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail."
+    },
+    {
+     "name": "Tail",
+     "text": "Melee Attack Roll: +10, reach 15 ft. Hit: 25 (4d8 + 7) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-venomous-snake",
+   "name": "Venomous Snake",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0.125,
+   "ac": 12,
+   "hp": 5,
+   "hitDice": "2d4",
+   "speed": {
+    "walk": 30,
+    "swim": 30
+   },
+   "abilities": {
+    "str": 2,
+    "dex": 15,
+    "con": 11,
+    "int": 1,
+    "wis": 10,
+    "cha": 3
+   },
+   "senses": {
+    "blindsight": 10,
+    "passivePerception": 10
+   },
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage plus 3 (1d6) Poison damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-vulture",
+   "name": "Vulture",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 10,
+   "hp": 5,
+   "hitDice": "1d8 + 1",
+   "speed": {
+    "walk": 10,
+    "fly": 50
+   },
+   "abilities": {
+    "str": 7,
+    "dex": 10,
+    "con": 13,
+    "int": 2,
+    "wis": 12,
+    "cha": 4
+   },
+   "senses": {
+    "passivePerception": 13
+   },
+   "skills": [
+    "Perception +3"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The vulture has Advantage on an attack roll against a creature if at least one of the vulture’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Beak",
+     "text": "Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-warhorse",
+   "name": "Warhorse",
+   "size": "Large",
+   "creatureType": "Beast",
+   "cr": 0.5,
+   "ac": 11,
+   "hp": 19,
+   "hitDice": "3d10 + 3",
+   "speed": {
+    "walk": 60
+   },
+   "abilities": {
+    "str": 18,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "senses": {
+    "passivePerception": 11
+   },
+   "savingThrows": [
+    "Wis +3"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Hooves",
+     "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Bludgeoning damage. If the target is a Large or smaller creature and the horse moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-weasel",
+   "name": "Weasel",
+   "size": "Tiny",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 13,
+   "hp": 1,
+   "hitDice": "1d4 - 1",
+   "speed": {
+    "walk": 30,
+    "climb": 30
+   },
+   "abilities": {
+    "str": 3,
+    "dex": 16,
+    "con": 8,
+    "int": 2,
+    "wis": 12,
+    "cha": 3
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 13
+   },
+   "skills": [
+    "Acrobatics +5",
+    "Perception +3",
+    "Stealth +5"
+   ],
+   "traits": [],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  },
+  {
+   "id": "beast-wolf",
+   "name": "Wolf",
+   "size": "Medium",
+   "creatureType": "Beast",
+   "cr": 0.25,
+   "ac": 12,
+   "hp": 11,
+   "hitDice": "2d8 + 2",
+   "speed": {
+    "walk": 40
+   },
+   "abilities": {
+    "str": 14,
+    "dex": 15,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 6
+   },
+   "senses": {
+    "darkvision": 60,
+    "passivePerception": 15
+   },
+   "skills": [
+    "Perception +5",
+    "Stealth +4"
+   ],
+   "traits": [
+    {
+     "name": "Pack Tactics",
+     "text": "The wolf has Advantage on attack rolls against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition."
+    }
+   ],
+   "actions": [
+    {
+     "name": "Bite",
+     "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition."
+    }
+   ],
+   "source": "SRD 5.2",
+   "tags": []
+  }
+ ]
+}

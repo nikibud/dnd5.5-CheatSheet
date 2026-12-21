@@ -5,6 +5,7 @@
 import type { Card, CardFile } from './cardSchema.ts';
 import { SCHEMA_VERSION } from './cardSchema.ts';
 import type { RulesFile } from './rulesSchema.ts';
+import type { Beast, BeastFile } from './beastSchema.ts';
 
 /** Card files (public/data/). rules.json is not a card file; load it with loadRules(). */
 export const DATA_FILES = {
@@ -18,6 +19,8 @@ export const DATA_FILES = {
 } as const;
 export type DataSet = keyof typeof DATA_FILES;
 export const RULES_FILE = 'data/rules.json';
+/** Beast stat blocks (#71): not a card file, load it with loadBeasts(). */
+export const BEASTS_FILE = 'data/beasts.json';
 
 const cache = new Map<DataSet, Promise<Card[]>>();
 
@@ -66,8 +69,28 @@ export function loadRules(fetchFn: typeof fetch = fetch, base: string = import.m
   return rulesCache;
 }
 
+let beastsCache: Promise<Beast[]> | undefined;
+
+/** Beast stat blocks for the Library's Beasts section; fetched once, only when that section opens. */
+export function loadBeasts(fetchFn: typeof fetch = fetch, base: string = import.meta.env.BASE_URL): Promise<Beast[]> {
+  if (!beastsCache) {
+    const url = `${base.endsWith('/') ? base : `${base}/`}${BEASTS_FILE}`;
+    const pending = fetchFn(url).then(async (res) => {
+      if (!res.ok) throw new Error(`Could not load ${BEASTS_FILE} (HTTP ${res.status})`);
+      const file = (await res.json()) as BeastFile;
+      if (file.schemaVersion !== SCHEMA_VERSION || !Array.isArray(file.beasts))
+        throw new Error(`${BEASTS_FILE} has an unsupported format`);
+      return file.beasts;
+    });
+    pending.catch(() => (beastsCache = undefined));
+    beastsCache = pending;
+  }
+  return beastsCache;
+}
+
 /** For tests. */
 export function clearCardCache() {
   cache.clear();
   rulesCache = undefined;
+  beastsCache = undefined;
 }

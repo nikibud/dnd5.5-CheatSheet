@@ -1,0 +1,58 @@
+{
+ "about": "Beasts from Boris's Wild Shape list that are not in SRD 5.2 (they come from the 2025 Monster Manual). Numbers are game statistics; every text here is our own short summary, not the book's wording. Merged into public/data/beasts.json by scripts/build-beasts.ts.",
+ "beasts": [
+  {
+   "id": "beast-octopus",
+   "name": "Octopus",
+   "size": "Small",
+   "creatureType": "Beast",
+   "cr": 0,
+   "ac": 12,
+   "hp": 3,
+   "hitDice": "1d6",
+   "speed": { "walk": 5, "swim": 30 },
+   "abilities": { "str": 4, "dex": 15, "con": 11, "int": 3, "wis": 10, "cha": 4 },
+   "senses": { "darkvision": 30, "passivePerception": 12 },
+   "skills": ["Perception +2", "Stealth +6"],
+   "traits": [
+    { "name": "Compression", "text": "Can squeeze through a gap as narrow as about an inch without slowing down." },
+    { "name": "Water Breathing", "text": "Breathes only underwater; it starts to suffocate on land." }
+   ],
+   "actions": [
+    { "name": "Tentacles", "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Bludgeoning damage." }
+   ],
+   "reactions": [
+    { "name": "Ink Cloud (1/Day)", "text": "When it takes damage underwater, it squirts ink that makes a 5-foot cube around it Heavily Obscured for 1 minute (a strong current clears it sooner), then swims away up to its Swim Speed." }
+   ],
+   "source": "MM 2025",
+   "tags": ["extra"]
+  },
+  {
+   "id": "beast-giant-squid",
+   "name": "Giant Squid",
+   "size": "Huge",
+   "creatureType": "Beast",
+   "cr": 6,
+   "ac": 12,
+   "hp": 120,
+   "hitDice": "16d12 + 16",
+   "speed": { "walk": 5, "swim": 80 },
+   "abilities": { "str": 23, "dex": 14, "con": 12, "int": 5, "wis": 11, "cha": 4 },
+   "senses": { "darkvision": 120, "passivePerception": 16 },
+   "skills": ["Perception +6"],
+   "traits": [
+    { "name": "Water Breathing", "text": "Breathes only underwater; it starts to suffocate on land." }
+   ],
+   "actions": [
+    { "name": "Multiattack", "text": "Makes one Bite attack and one Tentacle attack." },
+    { "name": "Bite", "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 28 (4d10 + 6) Piercing damage." },
+    { "name": "Tentacle", "text": "Melee Attack Roll: +9, reach 15 ft. Hit: 19 (3d8 + 6) Bludgeoning damage, and the target is Grappled (escape DC 16). The squid can pull it up to 10 feet closer." }
+   ],
+   "reactions": [
+    { "name": "Ink Cloud (1/Day)", "text": "When it takes damage underwater, it releases ink that makes a 15-foot cube around it Heavily Obscured for 1 minute (a strong current clears it sooner), then swims away up to its Swim Speed." }
+   ],
+   "source": "MM 2025",
+   "tags": ["extra"]
+  }
+ ]
+}

@@ -168,3 +168,79 @@
   margin: 0;
   font-size: 1rem;
 }
+
+/* ---------- Rules cards / Beasts switch (#71) ---------- */
+.library-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 4px;
+  background: var(--parchment-light);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+}
+
+.library-section {
+  min-height: 44px;
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.library-section[aria-pressed='true'] {
+  color: var(--parchment-light);
+  background: var(--oxblood);
+}
+
+.library-section:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* Beasts have only two selects: CR and Wild Shape level, side by side. */
+.library-selects--beasts > :first-child {
+  grid-column: auto;
+}
+
+@media (min-width: 480px) {
+  .library-selects--beasts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.library-switch.is-disabled {
+  cursor: default;
+}
+
+.library-switch.is-disabled > span {
+  opacity: 0.75;
+}
+
+.library-switch input:disabled {
+  opacity: 0.6;
+}
+
+/* The Wild Shape limit in words, under the filters. */
+.library-rule {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 1rem;
+  color: var(--ink);
+  background: rgb(116 67 28 / 0.1);
+  border-left: 4px solid var(--type-beast, #74431c);
+  border-radius: 6px;
+}
+
+@media (forced-colors: active) {
+  .library-section[aria-pressed='true'] {
+    border: 2px solid CanvasText;
+  }
+}
