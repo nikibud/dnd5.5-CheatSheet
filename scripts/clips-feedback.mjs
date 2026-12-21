@@ -11,7 +11,8 @@
 // navigator.vibrate are logged and shown in a caption under the frame (a GIF can't vibrate).
 // Timers of 1 s or more set while a clip is stepped (the page's ~2 s wait after a Use before it
 // scrolls up to the player stats) are held and run on release, after the stepped time they still
-// had left; a `live` tail then films that scroll at real speed.
+// had left; a `live` tail then films that scroll at real speed, and the spent point going down on
+// the counter once the scroll is over (the counter shows the old count until then).
 // Frames → GIF with ffmpeg (palettegen/paletteuse), 25 fps.
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
@@ -236,6 +237,14 @@ async function clip(page, { file, title, area, trigger, ms = 800, hold = 8, tail
   return vib;
 }
 
+/** What a counter shows on screen (not its screen-reader text): its number and its full pips. */
+const shownCounter = (page, selector) =>
+  page.locator(selector).first().evaluate((row) => {
+    const n = row.querySelector('.slot-left, .res-left, .res-big').cloneNode(true);
+    n.querySelectorAll('.visually-hidden').forEach((v) => v.remove());
+    return { text: n.textContent.trim(), full: row.querySelectorAll('.slot-pip.is-full, .res-pip.is-full').length };
+  });
+
 const card = (page, name) => page.locator('article', { has: page.getByRole('heading', { name, exact: true }) });
 async function centre(page, locator, offset = 0) {
   await locator.evaluate((el, off) => {
@@ -264,28 +273,42 @@ try {
   // 1. Spell Use: Moonbeam and Entangle (both glow in the spell border colour). The whole screen:
   // the stars fly out past the card; the whole ~2 s effect, then (live) the scroll up to the stats.
   await page.locator('#char-tab-spells').click();
-  for (const [name, file] of [
-    ['Moonbeam', 'spell-use-moonbeam'],
-    ['Entangle', 'spell-use-entangle'],
+  for (const [name, file, level] of [
+    ['Moonbeam', 'spell-use-moonbeam', 2],
+    ['Entangle', 'spell-use-entangle', 1],
   ]) {
     const c = card(page, name);
+    const row = `.slots .slot-row[data-level="${level}"]`;
+    const before = await shownCounter(page, row);
     await centre(page, c, 120);
     const vib = await clip(page, {
       file,
-      title: `Spell Use: ${name}: stars for 2 s, then up to HP`,
+      title: `Spell Use: ${name}: stars, up to HP, then the slot goes down`,
       area: 'screen',
       width: 360,
       ms: 2040,
-      live: 1400,
+      live: 2600,
       trigger: async () => {
         await c.getByRole('button', { name: new RegExp(`^Use ${name}`) }).click();
         const stars = await page.evaluate(() => [...document.querySelectorAll('.fx-stars .fx-star path')].map((p) => p.getAttribute('fill')));
         check(stars.length === 10 && stars.every((f) => f === '#5b3a8c'), `${name}: 10 purple stars (${stars.length})`);
+        const held = await shownCounter(page, row);
+        check(held.text === before.text && held.full === before.full, `${name}: during the wait the level ${level} slot row still shows ${held.text}`);
       },
     });
     check(JSON.stringify(vib) === '[35]', `${name}: vibrate(35) asked (${JSON.stringify(vib)})`);
-    const hpTop = await page.locator('.hp-panel').evaluate((el) => el.getBoundingClientRect().top);
-    check(Math.abs(hpTop - 8) <= 4, `${name}: after the effect the page is at the player stats (HP panel top ${Math.round(hpTop)})`);
+    // The HP panel at the top if the slot row then fits on screen too; else the row just above the toast.
+    const at = await page.locator(row).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const toast = document.querySelector('.use-toast')?.getBoundingClientRect().top ?? innerHeight;
+      const bar = document.querySelector('.char-tabbar')?.getBoundingClientRect().top ?? innerHeight;
+      // The scroll's lowest point (returnToPage.ts bottomLimit): 150 px over the screen's bottom, or higher for a tall toast.
+      return { hp: document.querySelector('.hp-panel').getBoundingClientRect().top, top: r.top, bottom: r.bottom, limit: Math.min(toast, bar), low: Math.min(innerHeight - 150, toast - 8) };
+    });
+    check(at.top >= 0 && at.bottom <= at.limit, `${name}: the whole slot row is on screen above the toast (${Math.round(at.top)}–${Math.round(at.bottom)} ≤ ${Math.round(at.limit)})`);
+    check(Math.abs(at.hp - 8) <= 4 || Math.abs(at.low - at.bottom) <= 12, `${name}: the page went up to the HP panel (top ${Math.round(at.hp)}) or only as far as the slot row needs (its bottom ${Math.round(at.bottom)} at the ${Math.round(at.low)} px line)`);
+    const end = await shownCounter(page, row);
+    check(end.full === before.full - 1, `${name}: after the scroll the slot went down (${before.text} → ${end.text})`);
   }
   // Cantrip Cast, at 360px (the sparks must not make the page scroll sideways).
   await page.setViewportSize({ width: 360, height: 780 });
@@ -302,9 +325,25 @@ try {
   await page.locator('#char-tab-bonus').click();
   {
     const c = card(page, 'Wild Shape');
+    const row = '.res-row[data-pool="feature-druid-wild-shape"]';
+    const before = await shownCounter(page, row);
     await centre(page, c);
-    const vib = await clip(page, { file: 'feature-use-wild-shape', title: 'Feature Use: Wild Shape (Bonus Action colour)', area: 'screen', width: 360, ms: 2040, live: 1400, trigger: () => c.getByRole('button', { name: /^Use Wild Shape/ }).click() });
+    const vib = await clip(page, {
+      file: 'feature-use-wild-shape',
+      title: 'Feature Use: Wild Shape, then its use goes down',
+      area: 'screen',
+      width: 360,
+      ms: 2040,
+      live: 2600,
+      trigger: async () => {
+        await c.getByRole('button', { name: /^Use Wild Shape/ }).click();
+        const held = await shownCounter(page, row);
+        check(held.text === before.text && held.full === before.full, `Wild Shape: during the wait its row still shows ${held.text}`);
+      },
+    });
     check(vib.length === 1, 'Wild Shape: vibrates');
+    const end = await shownCounter(page, row);
+    check(end.full === before.full - 1, `Wild Shape: after the scroll its use went down (${before.text} → ${end.text})`);
   }
 
   // 3. Damage and heal on the character page's HP ring.

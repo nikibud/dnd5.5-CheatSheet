@@ -26,6 +26,7 @@ import { ownedCards, tacticsFor, type ShownTip } from './engine.ts';
 import { useTactics } from './loadTactics.ts';
 import { CARD_USED_EVENT, type CardUsedDetail } from '../character/ResourceTracker.tsx';
 import { restartableWait, sheetOut } from '../feedback/returnToPage.ts';
+import { releaseHeld } from '../feedback/heldCounter.ts';
 import './tactics.css';
 
 export interface TacticsTabProps {
@@ -176,6 +177,8 @@ function CardSheet(props: { card: CardData; stats: CharacterStats; action?: Comp
     d.addEventListener(CARD_USED_EVENT, onUsed);
     return () => {
       wait.cancel();
+      // Closed by hand during the wait: no reveal comes, so the spent counter shows its real count now.
+      if (!leaving) releaseHeld();
       d.removeEventListener(CARD_USED_EVENT, onUsed);
     };
   }, []);

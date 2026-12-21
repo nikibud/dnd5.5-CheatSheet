@@ -1,6 +1,7 @@
 // #50 rework: after a Use the page waits ~2 s for the card effect (a new Use restarts the wait),
 // the Tactics card sheet closes, and the page scrolls up to the player stats while the counter
-// that changed glows (returnToPage.ts).
+// that changed glows (returnToPage.ts). Only then does the spent point go down on that counter
+// (heldCounter.ts: the spend is saved on the tap, the display is held until the reveal).
 import "fake-indexeddb/auto";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -179,14 +180,22 @@ describe("scrollToStats", () => {
 
 const scrollTo = vi.fn();
 const rects = new Map<string, number>(); // selector → top
+const glowed: Element[] = [];
 beforeEach(() => {
   vi.stubGlobal("fetch", dataFetch());
   localStorage.clear();
   sessionStorage.clear();
   scrollTo.mockClear();
+  // A smooth scroll "ends" right away (jsdom has no scrolling), so a reveal never lingers into the next test.
+  scrollTo.mockImplementation(() => {
+    setTimeout(() => window.dispatchEvent(new Event("scrollend")), 0);
+  });
   rects.clear();
   window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
-  (Element.prototype as unknown as { animate: unknown }).animate = function () {
+  glowed.length = 0;
+  (Element.prototype as unknown as { animate: unknown }).animate = function (this: Element) {
+    // The counter's gold ring: remember which counter it was on (it is removed when done).
+    if (this.classList.contains("fx-counter-glow") && this.parentElement) glowed.push(this.parentElement);
     return { finished: Promise.resolve(), cancel() {} };
   };
   // Visible = not inside a hidden tab panel; a slot row sits far below the screen unless told otherwise.
@@ -197,12 +206,15 @@ beforeEach(() => {
   });
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
     function (this: Element) {
-      // The page is scrolled down: the stats (HP panel) are above the screen.
+      // The page is scrolled down: the stats (HP panel) are above the screen, the slot row 300 px
+      // under them (it fits on screen once the stats are at the top).
       const top = this.matches(".slot-row")
-        ? (rects.get(".slot-row") ?? 1200)
+        ? (rects.get(".slot-row") ?? -600)
         : this.matches(".hp-panel")
           ? (rects.get(".hp-panel") ?? -900)
-          : 200;
+          : this.matches(".use-toast")
+            ? (rects.get(".use-toast") ?? 200)
+            : 200;
       return {
         top,
         bottom: top + 40,
@@ -257,6 +269,17 @@ const slotRow = (level: number) =>
     `.slots .slot-row[data-level="${level}"]`,
   )!;
 
+/** What the slot row shows (without its screen-reader text), and its full pips. */
+const shownSlots = (level: number) => {
+  const c = slotRow(level).querySelector(".slot-left")!.cloneNode(true) as Element;
+  c.querySelectorAll(".visually-hidden").forEach((v) => v.remove());
+  return {
+    text: c.textContent!.trim(),
+    full: slotRow(level).querySelectorAll(".slot-pip.is-full").length,
+    spoken: slotRow(level).querySelector(".slot-left .visually-hidden")!.textContent!.trim(),
+  };
+};
+
 const sleepMs = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Where the page scrolls to: the HP panel (-900 px above the screen at scrollY 2000) at the top. */
 const STATS_TOP = 2000 - 900 - VIEW_MARGIN.top;
@@ -299,10 +322,7 @@ describe("back to the page after a Use", () => {
     ).toBe("true");
     expect(slotRow(3).textContent).toContain("1 of 2");
     expect(scrollTo).toHaveBeenCalledWith({ top: STATS_TOP, behavior: "smooth" });
-    await waitFor(
-      () => expect(slotRow(3).querySelector(".fx-counter-glow")).toBeTruthy(),
-      { timeout: 2000 },
-    );
+    await waitFor(() => expect(glowed).toContain(slotRow(3)), { timeout: 2000 });
   }, 10000);
 
   it("Tactics sheet: a second Use during the wait starts it again (one close, one scroll)", async () => {
@@ -389,6 +409,8 @@ describe("back to the page after a Use", () => {
     fireEvent.click(within(sheet).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.activeElement).toBe(link);
+    // No reveal comes: the slot row shows the real count at once (cancel ends the hold).
+    await waitFor(() => expect(shownSlots(3).text).toBe("1 of 2"));
     await sleepMs(EFFECT_MS + 400);
     expect(document.activeElement).toBe(link);
     expect(scrollTo).not.toHaveBeenCalled();
@@ -413,10 +435,7 @@ describe("back to the page after a Use", () => {
       { timeout: 2000 },
     );
     expect(document.activeElement?.textContent).toMatch(/^Use/);
-    await waitFor(
-      () => expect(slotRow(3).querySelector(".fx-counter-glow")).toBeTruthy(),
-      { timeout: 2000 },
-    );
+    await waitFor(() => expect(glowed).toContain(slotRow(3)), { timeout: 2000 });
   }, 10000);
 
   it("Spells tab: quick Uses restart the wait; one scroll, ~2 s after the last", async () => {
@@ -455,6 +474,7 @@ describe("back to the page after a Use", () => {
 
   it("Spells tab: no scroll when the stats are already on screen; a cantrip Cast scrolls up too", async () => {
     rects.set(".hp-panel", 40);
+    rects.set(".slot-row", 340);
     setFeedbackPref("animations", false);
     await open(druid5(data), "spells");
     await useOnSpellsTab(/^Use Call Lightning with a/);
@@ -462,6 +482,7 @@ describe("back to the page after a Use", () => {
     expect(scrollTo).not.toHaveBeenCalled();
     expect(slotRow(3).textContent).toContain("1 of 2");
     rects.delete(".hp-panel");
+    rects.delete(".slot-row");
     const flame = screen
       .getByRole("heading", { name: "Produce Flame" })
       .closest("article")!;
@@ -470,4 +491,87 @@ describe("back to the page after a Use", () => {
       expect(scrollTo).toHaveBeenCalledWith({ top: STATS_TOP, behavior: "auto" }),
     );
   });
+
+  it("the spent point goes down only after the scroll: the old count during the wait (saved and announced at once), then the pip drains and the number ticks", async () => {
+    const animated: string[] = [];
+    (Element.prototype as unknown as { animate: unknown }).animate = function (this: Element) {
+      animated.push(this.className.toString());
+      return { finished: Promise.resolve(), cancel() {} };
+    };
+    await open(druid5(data), "spells");
+    expect(shownSlots(3)).toMatchObject({ text: "2 of 2", full: 2 });
+    const use = await useOnSpellsTab(/^Use Call Lightning with a/);
+    await sleepMs(50);
+    // Spent already: the button counts it, the screen reader hears the real count…
+    expect(use.textContent).toContain("1 left");
+    expect(shownSlots(3).spoken).toBe("1 of 2 level 3 slots left");
+    // …but the slot row still shows the old count while the stars fly.
+    expect(shownSlots(3)).toMatchObject({ text: "2 of 2", full: 2 });
+    await sleepMs(EFFECT_MS - 400);
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(shownSlots(3).text).toBe("2 of 2");
+    await waitFor(() => expect(scrollTo).toHaveBeenCalled(), { timeout: 2000 });
+    await waitFor(() => expect(shownSlots(3)).toMatchObject({ text: "1 of 2", full: 1 }));
+    await waitFor(() =>
+      expect(animated).toEqual(
+        expect.arrayContaining(["fx-counter-glow", "slot-pip fx-pip-drop", "fx-pip-ghost", "fx-num-ghost"]),
+      ),
+    );
+    // Only the spent pip drains.
+    expect(animated.filter((c) => c === "fx-pip-ghost")).toHaveLength(1);
+  }, 10000);
+
+  it("two quick Uses: both points stay up during the wait and drop together at the one reveal", async () => {
+    await open(druid5(data), "spells");
+    await useOnSpellsTab(/^Use Call Lightning with a/);
+    await sleepMs(800);
+    await useOnSpellsTab(/^Use Call Lightning with a/);
+    await sleepMs(EFFECT_MS - 400);
+    expect(shownSlots(3)).toMatchObject({ text: "2 of 2", full: 2, spoken: "0 of 2 level 3 slots left" });
+    await waitFor(() => expect(shownSlots(3)).toMatchObject({ text: "0 of 2", full: 0 }), { timeout: 2000 });
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  }, 10000);
+
+  it("reduce motion / Animations off: nothing is held, the new count shows on the tap", async () => {
+    vi.stubGlobal("matchMedia", (q: string) => ({
+      matches: q.includes("reduce"),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }));
+    await open(druid5(data), "spells");
+    await useOnSpellsTab(/^Use Call Lightning with a/);
+    await waitFor(() => expect(shownSlots(3)).toMatchObject({ text: "1 of 2", full: 1 }));
+    vi.unstubAllGlobals();
+    vi.stubGlobal("fetch", dataFetch());
+    setFeedbackPref("animations", false);
+    await useOnSpellsTab(/^Use Call Lightning with a/);
+    await waitFor(() => expect(shownSlots(3)).toMatchObject({ text: "0 of 2", full: 0 }));
+  });
+
+  it("a change from elsewhere during the wait (here the slot row's own Use) shows the real count at once", async () => {
+    await open(druid5(data), "spells");
+    await useOnSpellsTab(/^Use Call Lightning with a/);
+    await sleepMs(50);
+    expect(shownSlots(3).text).toBe("2 of 2");
+    fireEvent.click(within(slotRow(3)).getByRole("button", { name: /^Use a level 3 slot/ }));
+    await waitFor(() => expect(shownSlots(3)).toMatchObject({ text: "0 of 2", full: 0 }));
+    await sleepMs(50);
+    expect(shownSlots(3).text).toBe("0 of 2");
+  });
+
+  it("a slot row low on the page: scrolls only until the whole row sits above the toast, then the point goes down", async () => {
+    rects.set(".slot-row", 0); // 900 px under the stats: no room for both
+    rects.set(".use-toast", 560); // a toast on screen, high (two lines)
+    await open(druid5(data), "spells");
+    await useOnSpellsTab(/^Use Call Lightning with a/);
+    const limit = Math.min(window.innerHeight - VIEW_MARGIN.bottom, 560 - VIEW_MARGIN.top);
+    await waitFor(
+      () => expect(scrollTo).toHaveBeenCalledWith({ top: 2000 + 40 - limit, behavior: "smooth" }),
+      { timeout: 3000 },
+    );
+    await waitFor(() => expect(shownSlots(3).text).toBe("1 of 2"));
+  }, 10000);
 });

@@ -9,20 +9,29 @@
 //    (~300 ms); for a spell the page shows the Spells tab (its slot rows sit right under the stats).
 //  - On the page itself: nothing else first.
 // Then the page scrolls smoothly up to the player stats: the HP panel at the top of the character
-// page (HP ring, then "Uses & rests" under it). The counter that changed (the slot row of the
-// level spent, or the feature's "Uses & rests" row) glows twice, so the player sees what was
-// spent. From the sheet, focus goes to that counter (a screen reader reads "Level 3 … 1 of 2
+// page (HP ring, then "Uses & rests" under it), as long as the counter that changed (the slot row
+// of the level spent, or the feature's "Uses & rests" row) then also fits fully on screen above the
+// bottom tab bar and the toast. If it doesn't (a slot row low in the Spells tab), the page scrolls
+// only as far as needed to show that row whole, just above the toast; never past the row.
+// Only then does the spent point go down (PR 56 review: "first do the scroll and then take one
+// point off the spell slot so the user could see the point go down"): the spend itself happened on
+// the tap (record, storage and the Use buttons are right at once), but the counter kept showing
+// the old count (heldCounter.ts) until now; its pip drains and its number ticks down, while the
+// counter glows twice in gold, so the player sees what was spent. Several quick Uses: every held
+// point drops at that one reveal. From the sheet, focus goes to that counter (a screen reader reads "Level 3 … 1 of 2
 // left"); with no counter (a cantrip) the page still scrolls up to the stats and focus goes back to the
 // card name. On the page focus stays on the Use button. A cantrip glows no counter but still scrolls.
 //
-// Reduce motion or Animations off (feedback/prefs.ts): no stars, no 2 s wait, no slide, no fade-in
-// and no smooth scroll (an instant jump); with reduce motion the card's short colour fade (420 ms)
+// Reduce motion or Animations off (feedback/prefs.ts): no stars, no 2 s wait, no slide, no fade-in,
+// no held count (the counter shows the new value on the tap) and no smooth scroll (an instant
+// jump); with reduce motion the card's short colour fade (420 ms)
 // still shows before the sheet goes and the counter gets a short colour fade, with Animations off
 // nothing animates or waits at all. A refused Use fires no CARD_USED_EVENT, so nothing happens.
 import type { CardUsedDetail } from "../character/ResourceTracker.tsx";
 import { EFFECT_MS } from "./cardFeedback.ts";
 import { canAnimate, prefersReducedMotion } from "./motion.ts";
 import { getFeedbackPref } from "./prefs.ts";
+import { heldKeys, releaseHeld } from "./heldCounter.ts";
 import "./return.css";
 
 export interface ReturnTiming {
@@ -132,6 +141,67 @@ export function scrollTargetFor(
   );
 }
 
+/**
+ * The lowest point on screen a counter may reach: above the bottom tab bar and the toast (both
+ * measured when on screen, e.g. a two-line toast), and never lower than VIEW_MARGIN.bottom allows.
+ */
+export function bottomLimit(viewportH: number, root: ParentNode = document): number {
+  let limit = viewportH - VIEW_MARGIN.bottom;
+  for (const sel of [".char-tabbar", ".use-toast"]) {
+    const el = root.querySelector(sel);
+    if (!el || !el.getClientRects().length) continue;
+    const top = el.getBoundingClientRect().top;
+    // Only bars fixed at the bottom of the screen count.
+    if (top > viewportH / 2 && top < viewportH)
+      limit = Math.min(limit, top - VIEW_MARGIN.top);
+  }
+  return limit;
+}
+
+/**
+ * Where to scroll after a Use (#50): the stats (HP panel) at the top when the counter then still
+ * fits fully above `limit` (the tab bar / toast); else as high as possible with the counter's
+ * bottom at `limit`, never past the counter's top. Boxes are getBoundingClientRect() values.
+ */
+export function statsOrCounterTarget(
+  stats: Pick<DOMRect, "top">,
+  counter: Pick<DOMRect, "top" | "bottom">,
+  scrollY: number,
+  limit: number,
+  m = VIEW_MARGIN,
+): number {
+  const toStats = scrollY + stats.top - m.top;
+  if (counter.bottom - stats.top + m.top <= limit)
+    return Math.max(0, Math.round(toStats));
+  const toCounter = scrollY + counter.bottom - limit;
+  return Math.max(
+    0,
+    Math.round(Math.min(toCounter, scrollY + counter.top - m.top)),
+  );
+}
+
+/**
+ * Scrolls so the stats are at the top and the counter `el` is in view (statsOrCounterTarget); no
+ * move when both already are. Returns whether it scrolled.
+ */
+export async function scrollToStatsAndCounter(
+  stats: Element,
+  el: Element,
+  t: ReturnTiming,
+): Promise<boolean> {
+  const s = stats.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const limit = bottomLimit(window.innerHeight);
+  // Already fine: the stats at (or below) the top and the whole counter on screen.
+  if (s.top >= VIEW_MARGIN.top && r.top >= VIEW_MARGIN.top && r.bottom <= limit)
+    return false;
+  const top = statsOrCounterTarget(s, r, window.scrollY, limit);
+  if (Math.abs(top - window.scrollY) < 2) return false;
+  window.scrollTo({ top, behavior: t.scroll });
+  if (t.scroll === "smooth") await scrollEnd(1200);
+  return true;
+}
+
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const frame = () =>
   new Promise<void>((r) =>
@@ -202,6 +272,118 @@ export function highlightCounter(
   return anim;
 }
 
+/** The element of a held counter key ("slots:3", "pact-slots", a card id) on the page. */
+function heldCounterEl(root: ParentNode, key: string): HTMLElement | null {
+  const spell = key === "pact-slots" || key.startsWith("slots:");
+  const ref = counterFor({ kind: spell ? "spell" : "feature", poolKey: key });
+  return ref ? (root.querySelector(ref.selector) as HTMLElement | null) : null;
+}
+
+const PIPS = ".slot-pip.is-full, .res-pip.is-full";
+const NUMBER = ".slot-left, .res-left, .res-big";
+/** The number as seen (without the screen-reader text). */
+const shownNumber = (el: Element | null) => {
+  if (!el) return "";
+  const c = el.cloneNode(true) as Element;
+  c.querySelectorAll(".visually-hidden").forEach((v) => v.remove());
+  return (c.textContent ?? "").trim();
+};
+
+/** The pip that was just spent drains: its old fill shrinks and fades out of it. */
+function drainPip(pip: HTMLElement) {
+  if (!canAnimate(pip)) return;
+  const ghost = document.createElement("span");
+  ghost.className = "fx-pip-ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  pip.classList.add("fx-pip-drop");
+  pip.appendChild(ghost);
+  pip.animate(
+    [
+      { transform: "scale(1)" },
+      { transform: "scale(1.3)", offset: 0.3 },
+      { transform: "scale(1)" },
+    ],
+    { duration: 700, easing: "ease-in-out" },
+  );
+  const a = ghost.animate(
+    [
+      { transform: "scale(1)", opacity: 1 },
+      { transform: "scale(1.1)", opacity: 1, offset: 0.3 },
+      { transform: "scale(0.1)", opacity: 0 },
+    ],
+    { duration: 700, easing: "ease-in" },
+  );
+  const done = () => {
+    ghost.remove();
+    pip.classList.remove("fx-pip-drop");
+  };
+  a.finished.then(done, done);
+}
+
+/** The count ticks down: the old number slides up and out, the new one comes up from below. */
+function tickNumber(num: HTMLElement, old: string) {
+  if (!canAnimate(num) || !old) return;
+  const ghost = document.createElement("span");
+  ghost.className = "fx-num-ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.textContent = old;
+  num.classList.add("fx-num-tick");
+  num.appendChild(ghost);
+  const a = ghost.animate(
+    [
+      { transform: "translateY(0)", opacity: 1 },
+      { transform: "translateY(-90%)", opacity: 0 },
+    ],
+    { duration: 420, easing: "ease-in" },
+  );
+  num.animate(
+    [
+      { transform: "translateY(90%)", opacity: 0, offset: 0 },
+      { transform: "translateY(90%)", opacity: 0, offset: 0.35 },
+      { transform: "translateY(0)", opacity: 1 },
+    ],
+    { duration: 620, easing: "cubic-bezier(.2,.8,.3,1.2)" },
+  );
+  const done = () => {
+    ghost.remove();
+    num.classList.remove("fx-num-tick");
+  };
+  a.finished.then(done, done);
+}
+
+/**
+ * The reveal (#50): every counter held since the Use(s) shows its real value now; with full
+ * motion the spent pips drain and the number ticks down. With nothing held it does nothing.
+ */
+export async function dropHeld(
+  root: ParentNode,
+  t: ReturnTiming,
+): Promise<void> {
+  const keys = heldKeys();
+  if (!keys.length) return;
+  const before = keys
+    .map((k) => heldCounterEl(root, k))
+    .filter((el): el is HTMLElement => !!el)
+    .map((el) => ({
+      el,
+      full: [...el.querySelectorAll<HTMLElement>(PIPS)],
+      num: shownNumber(el.querySelector(NUMBER)),
+    }));
+  releaseHeld();
+  if (t.highlight !== "pulse") return;
+  const changed = (b: (typeof before)[number]) =>
+    shownNumber(b.el.querySelector(NUMBER)) !== b.num ||
+    b.full.some((p) => !p.classList.contains("is-full"));
+  // Wait for the render that shows the real counts.
+  for (let i = 0; i < 8 && !before.every(changed); i++) await frame();
+  for (const b of before) {
+    if (!changed(b)) continue;
+    b.full.filter((p) => !p.classList.contains("is-full")).forEach(drainPip);
+    const num = b.el.querySelector<HTMLElement>(NUMBER);
+    if (num && shownNumber(num) !== b.num) tickNumber(num, b.num);
+  }
+}
+
 /** Fades the newly shown tab panel in (only when the counter is in another tab). */
 function fadeIn(el: Element | null, t: ReturnTiming) {
   if (!t.tabFadeMs || !canAnimate(el)) return;
@@ -252,7 +434,9 @@ export async function revealCounter(
 ): Promise<HTMLElement | null> {
   const t = o.timing ?? currentReturnTiming();
   const ref = counterFor(d);
-  const giveBack = () => {
+  const giveBack = async () => {
+    // Whatever happens, no counter stays on its old value.
+    await dropHeld(root, t);
     if (o.focus) o.fallbackFocus?.focus();
     return null;
   };
@@ -279,9 +463,11 @@ export async function revealCounter(
   if (o.focus) focusCounter(el);
   const stats = root.querySelector(STATS_SELECTOR);
   // No stats panel (should not happen): bring the counter itself into view instead.
-  if (stats) await scrollToStats(stats, t);
+  if (stats) await scrollToStatsAndCounter(stats, el, t);
   else await scrollToCounter(el, t);
+  // The scroll is over: now the spent point goes down, with the gold glow around it.
   highlightCounter(el, t);
+  await dropHeld(root, t);
   return el;
 }
 

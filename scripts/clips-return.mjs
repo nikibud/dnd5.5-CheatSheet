@@ -1,5 +1,6 @@
 // GIF clips of "back to the page after a Use" (#50 reworks, src/feedback/returnToPage.ts): the card
-// effect with its stars plays ~2 s, then the page scrolls up to the player stats. Recorded
+// effect with its stars plays ~2 s, then the page scrolls up to the player stats, and only then
+// does the spent slot point go down (the pip drains, "2 of 2" ticks to "1 of 2"). Recorded
 // in real time from the built app in Chrome (the DevTools screencast: a frame each time the screen
 // changes, with its time), then resampled to 20 fps and turned into GIFs with ffmpeg. Unlike scripts/clips-feedback.mjs (which steps Web Animations frame by
 // frame) this one films the whole screen, because the transition also closes a dialog, switches a
@@ -130,6 +131,33 @@ async function tap(page, locator) {
 }
 
 const slotLeft = (page, level) => page.locator(`.slots .slot-row[data-level="${level}"] .slot-left`).first().textContent();
+/** What the slot row shows on screen (not its screen-reader text): "2 of 2" and its full pips. */
+const shownSlot = (page, level) =>
+  page.locator(`.slots .slot-row[data-level="${level}"]`).evaluate((row) => {
+    const c = row.querySelector('.slot-left').cloneNode(true);
+    c.querySelectorAll('.visually-hidden').forEach((v) => v.remove());
+    return { text: c.textContent.trim(), full: row.querySelectorAll('.slot-pip.is-full').length, spoken: row.querySelector('.slot-left .visually-hidden')?.textContent.trim() };
+  });
+/**
+ * Where the page went: the player stats (HP panel) at the top when the slot row then fits on
+ * screen too, else only as far as the slot row needs (its bottom on the lowest line: 150 px over
+ * the screen's bottom, or higher for a tall toast).
+ */
+const statsOrRow = (page, level) =>
+  page.locator(`.slots .slot-row[data-level="${level}"]`).evaluate((row) => {
+    const hp = document.querySelector('.hp-panel').getBoundingClientRect().top;
+    const toast = document.querySelector('.use-toast')?.getBoundingClientRect().top ?? innerHeight;
+    const low = Math.min(innerHeight - 150, toast - 8);
+    const b = row.getBoundingClientRect().bottom;
+    return Math.abs(hp - 8) <= 4 || Math.abs(low - b) <= 12;
+  });
+/** The whole slot row is on screen, above the toast and the tab bar. */
+const rowInView = (page, level) =>
+  page.locator(`.slots .slot-row[data-level="${level}"]`).evaluate((row) => {
+    const r = row.getBoundingClientRect();
+    const tops = ['.use-toast', '.char-tabbar'].map((s) => document.querySelector(s)?.getBoundingClientRect().top ?? innerHeight);
+    return r.top >= 0 && r.bottom <= Math.min(innerHeight, ...tops);
+  });
 /** The player stats (the HP panel) sit at the top of the screen. */
 const statsAtTop = (page) => page.locator('.hp-panel').evaluate((el) => Math.abs(el.getBoundingClientRect().top - 8) <= 4);
 const starsShown = (page) =>
@@ -148,6 +176,7 @@ async function fromSheet(name, title, opts = {}) {
   await tip.locator('summary').click();
   await tip.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 260));
   const before = (await slotLeft(page, 3))?.trim();
+  const shown0 = await shownSlot(page, 3);
   await page.waitForTimeout(400);
   await tap(page, tip.locator('.tactics-card-link', { hasText: 'Call Lightning' }));
   const sheet = page.getByRole('dialog', { name: 'Call Lightning' });
@@ -160,23 +189,30 @@ async function fromSheet(name, title, opts = {}) {
     await page.waitForTimeout(500);
     const s = await starsShown(page);
     check(s.n === 10 && s.fills.length === 1 && s.fills[0] === '#5b3a8c', `${title}: 10 purple stars fly (${s.n}, ${s.fills.join(',')})`);
+    const held = await shownSlot(page, 3);
+    check(held.text === shown0.text && held.full === shown0.full && held.spoken !== shown0.spoken, `${title}: during the wait the slot row still shows ${held.text} (spent already, read out as "${held.spoken}")`);
     await page.waitForTimeout(1600 - (p.now() - t0));
     check((await page.getByRole('dialog').count()) === 1, `${title}: the sheet is still open 1.6 s after the Use`);
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(2600);
   } else {
     await page.waitForTimeout(200);
     check((await starsShown(page)).n === 0, `${title}: no stars`);
+    const now = await shownSlot(page, 3);
+    check(now.full === shown0.full - 1, `${title}: nothing held, the slot row shows ${now.text} at once`);
     await page.waitForTimeout(1000);
   }
   check((await page.getByRole('dialog').count()) === 0, `${title}: the sheet closed`);
   check((await page.locator('#char-tab-spells').getAttribute('aria-selected')) === 'true', `${title}: the Spells tab is shown`);
-  check(await statsAtTop(page), `${title}: the page scrolled up to the player stats (HP panel at the top)`);
+  check(await statsOrRow(page, 3), `${title}: the page went up to the player stats, or only as far as the slot row needs`);
+  check(await rowInView(page, 3), `${title}: the whole level 3 slot row is on screen, above the toast`);
+  const end = await shownSlot(page, 3);
+  check(end.full === shown0.full - 1 && end.text !== shown0.text, `${title}: after the scroll the point went down (${shown0.text} → ${end.text})`);
   const row = page.locator('.slots .slot-row[data-level="3"]');
   check(await row.evaluate((el) => document.activeElement === el), `${title}: focus is on the slot row`);
   const after = (await slotLeft(page, 3))?.trim();
   check(before !== after, `${title}: a level 3 slot was spent (${before} → ${after})`);
   if (reduce) await p.cut(name, t0 - 700, 2.6, { width: 290 });
-  else await p.cut(name, t0 - 700, 5.4, { width: 280, fps: 15, colors: 96 });
+  else await p.cut(name, t0 - 700, 6.4, { width: 280, fps: 15, colors: 96 });
 }
 
 async function onPage(name, title) {
@@ -188,6 +224,7 @@ async function onPage(name, title) {
   await page.waitForTimeout(1200);
   check(!(await statsAtTop(page)), `${title}: the stats start off-screen`);
   const y0 = await page.evaluate(() => scrollY);
+  const shown0 = await shownSlot(page, 3);
   const t0 = p.now();
   await tap(page, c.getByRole('button', { name: /^Use Call Lightning with a/ }));
   await page.waitForTimeout(500);
@@ -195,10 +232,15 @@ async function onPage(name, title) {
   check(s.n === 10 && s.fills[0] === '#5b3a8c', `${title}: 10 purple stars fly (${s.n}, ${s.fills.join(',')})`);
   await page.waitForTimeout(1700 - (p.now() - t0));
   check((await page.evaluate(() => scrollY)) === y0, `${title}: no scroll during the first 1.7 s`);
-  await page.waitForTimeout(1900);
-  check(await statsAtTop(page), `${title}: then the page scrolled up to the player stats`);
+  const held = await shownSlot(page, 3);
+  check(held.text === shown0.text && held.full === shown0.full, `${title}: the slot row still shows ${held.text} during the wait`);
+  await page.waitForTimeout(2600);
+  check(await statsOrRow(page, 3), `${title}: then the page went up to the player stats, or only as far as the slot row needs`);
+  check(await rowInView(page, 3), `${title}: the whole level 3 slot row is on screen, above the toast`);
+  const end = await shownSlot(page, 3);
+  check(end.full === shown0.full - 1, `${title}: after the scroll the point went down (${shown0.text} → ${end.text})`);
   check(await page.evaluate(() => document.activeElement?.classList.contains('card-use-main')), `${title}: focus stays on the Use button`);
-  await p.cut(name, t0 - 600, 4.6, { width: 250, fps: 15, colors: 80 });
+  await p.cut(name, t0 - 600, 5.6, { width: 250, fps: 15, colors: 80 });
 }
 
 try {

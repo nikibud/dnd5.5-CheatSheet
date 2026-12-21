@@ -25,6 +25,7 @@ import {
 } from './resources.ts';
 import type { Tracker } from './useTracker.ts';
 import { playCardUse } from '../feedback/cardFeedback.ts';
+import { useHeldCounters } from '../feedback/heldCounter.ts';
 import './resources.css';
 
 const MAX_PIPS = 12;
@@ -72,6 +73,11 @@ export function Stepper({ pool, tracker, noun }: { pool: Pool; tracker: Tracker;
 }
 
 function PoolRow({ pool, tracker }: { pool: Pool; tracker: Tracker }) {
+  // #50: right after a card's Use the row still shows the old count until the page has scrolled
+  // back to it (feedback/heldCounter.ts); the spend itself, the buttons and the screen-reader text
+  // use the real pool.
+  const shownUsed = useHeldCounters()(pool.key, pool.used);
+  const shown = shownUsed === pool.used ? pool : { ...pool, used: shownUsed, left: pool.max - shownUsed };
   const ask = pool.askMax;
   return (
     <li class="res-row" data-pool={pool.key}>
@@ -80,9 +86,9 @@ function PoolRow({ pool, tracker }: { pool: Pool; tracker: Tracker }) {
         {pool.unit !== pool.title && pool.unit !== 'uses' && <span class="res-unit">{pool.unit}</span>}
       </span>
       <span class="res-count">
-        <Pips pool={pool} />
+        <Pips pool={shown} />
         <span class="res-left" aria-hidden="true">
-          {pool.left}/{pool.max}
+          {shown.left}/{shown.max}
         </span>
         <span class="visually-hidden">: {poolLabel(pool)}</span>
       </span>
@@ -193,6 +199,9 @@ export interface CardUsedDetail {
   poolKey?: string;
   /** Slot level spent by a spell. */
   slotLevel?: number;
+  /** #50: the pool's `used` before and after this Use (the counter shows the old value until the page has scrolled back). */
+  usedBefore?: number;
+  usedAfter?: number;
 }
 declare global {
   interface HTMLElementEventMap {
@@ -240,7 +249,7 @@ function SpellButtons({ card, tracker, use, onUsed }: { card: Card; tracker: Tra
     );
 
   const cast = (s: SlotChoice, el: EventTarget | null) => {
-    if (tracker.cast(s.pool.key, castMessage(card.name, s))) announceUse(el, { card, kind: 'spell', poolKey: s.pool.key, slotLevel: s.level }, onUsed);
+    if (tracker.cast(s.pool.key, castMessage(card.name, s))) announceUse(el, { card, kind: 'spell', poolKey: s.pool.key, slotLevel: s.level, usedBefore: s.pool.used, usedAfter: s.pool.used + 1 }, onUsed);
   };
   const auto = use.auto;
   const canPick = use.upcast;
@@ -345,7 +354,7 @@ export function CardUseButtons({ card, tracker, onUsed }: { card: Card; tracker:
             aria-label={`Use ${card.name} (${own ? cost : `costs ${amount} ${amount === 1 ? pool.unitOne : pool.unit}, ${pool.left} left`})`}
             title={pool.left < amount ? rechargeText(pool) : undefined}
             onClick={(e) => {
-              if (tracker.spend(pool.key, amount)) announceUse(e.currentTarget, { card, kind: 'feature', poolKey: pool.key }, onUsed);
+              if (tracker.spend(pool.key, amount)) announceUse(e.currentTarget, { card, kind: 'feature', poolKey: pool.key, usedBefore: pool.used, usedAfter: pool.used + amount }, onUsed);
             }}
           >
             Use <span class="card-use-left">({cost})</span>
