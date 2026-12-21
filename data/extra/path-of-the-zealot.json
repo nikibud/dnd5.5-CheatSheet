@@ -1,0 +1,94 @@
+{
+ "about": "Path of the Zealot (Barbarian subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "path-of-the-zealot",
+  "classId": "barbarian",
+  "name": "Path of the Zealot",
+  "tagline": "Rage as a warrior chosen by the gods",
+  "description": "Zealots feel a god's fury flow through their Rage. Their blows burn with divine power, the gods mend their wounds, and at the height of their power they take a divine form that can pull allies back from death.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-path-of-the-zealot-divine-fury",
+    "feature-path-of-the-zealot-warrior-of-the-gods"
+   ],
+   "6": [
+    "feature-path-of-the-zealot-fanatical-focus"
+   ],
+   "10": [
+    "feature-path-of-the-zealot-zealous-presence"
+   ],
+   "14": [
+    "feature-path-of-the-zealot-rage-of-the-gods"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-path-of-the-zealot-divine-fury",
+   "name": "Divine Fury",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "While raging, the first creature you hit on each of your turns with a weapon or Unarmed Strike takes an extra 1d6 + half your Barbarian level Necrotic or Radiant damage (your choice).",
+   "fullText": "On each of your turns while your Rage is active, the **first creature you hit** with a weapon or an Unarmed Strike takes extra damage: **1d6 + half your Barbarian level** (round down).\n\nYou choose **Necrotic** or **Radiant** each time."
+  },
+  {
+   "id": "feature-path-of-the-zealot-warrior-of-the-gods",
+   "name": "Warrior of the Gods",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "6": 5,
+      "12": 6,
+      "17": 7
+     }
+    },
+    "recharge": "long-rest",
+    "label": "Healing dice (d12)"
+   },
+   "summary": "A pool of d12s for healing (4 at level 3, 5 at 6, 6 at 12, 7 at 17). Bonus Action: spend any number, roll them and regain that many HP. The pool refills on a Long Rest.",
+   "fullText": "Your god gives you a pool of healing dice: **four d12s** at Barbarian level 3, five at level 6, six at level 12 and seven at level 17.\n\nAs a **Bonus Action**, spend any number of dice from the pool, roll them and regain Hit Points equal to the total.\n\nThe pool refills when you finish a **Long Rest**.\n\n**On the tracker:** tap Use once for each die you spend."
+  },
+  {
+   "id": "feature-path-of-the-zealot-fanatical-focus",
+   "name": "Fanatical Focus",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Once per Rage, when you fail a saving throw, reroll it with a bonus equal to your Rage Damage. You must use the new roll.",
+   "fullText": "Once per active Rage, when you **fail a saving throw**, you can reroll it and add a bonus equal to your **Rage Damage**. You must use the new roll."
+  },
+  {
+   "id": "feature-path-of-the-zealot-zealous-presence",
+   "name": "Zealous Presence",
+   "level": 10,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action: up to ten other creatures you pick within 60 ft have Advantage on attack rolls and saves until the start of your next turn. Once per Long Rest, or spend a Rage use to use it again.",
+   "fullText": "As a **Bonus Action**, you let out a battle cry. Up to **ten other creatures** of your choice within **60 feet** gain **Advantage on attack rolls and saving throws** until the start of your next turn.\n\nOnce you use this, you can't again until you finish a **Long Rest**, unless you spend one use of your **Rage** (no action needed) to get it back."
+  },
+  {
+   "id": "feature-path-of-the-zealot-rage-of-the-gods",
+   "name": "Rage of the Gods",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "When you Rage, take a divine form for 1 minute (once per Long Rest): fly and hover, Resistance to Necrotic, Psychic and Radiant, and spend a Rage as a Reaction to keep a dying ally at HP = your level.",
+   "fullText": "When you activate your Rage, you can take the form of a divine warrior. It lasts **1 minute** or until you drop to 0 Hit Points. Once you use it, you can't again until you finish a **Long Rest**.\n\nWhile in this form:\n\n- **Flight.** You have a Fly Speed equal to your Speed and can hover.\n- **Resistance.** You have Resistance to Necrotic, Psychic and Radiant damage.\n- **Revivification.** When a creature within **30 feet** would drop to 0 Hit Points, you can take a **Reaction** and spend one use of your **Rage** to set its Hit Points to your **Barbarian level** instead."
+  }
+ ]
+}

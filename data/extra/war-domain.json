@@ -1,0 +1,112 @@
+{
+ "about": "War Domain (Cleric subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "war-domain",
+  "classId": "cleric",
+  "name": "War Domain",
+  "tagline": "Inspire valor and smite foes",
+  "description": "Clerics of the War Domain serve gods of battle, courage and conquest. They fight in the front line, guide their allies' strikes with divine power and become living avatars of battle.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-war-domain-spells",
+    "feature-war-domain-guided-strike",
+    "feature-war-domain-war-priest"
+   ],
+   "6": [
+    "feature-war-domain-war-gods-blessing"
+   ],
+   "17": [
+    "feature-war-domain-avatar-of-battle"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-guiding-bolt",
+    "spell-magic-weapon",
+    "spell-shield-of-faith",
+    "spell-spiritual-weapon"
+   ],
+   "5": [
+    "spell-crusaders-mantle",
+    "spell-spirit-guardians"
+   ],
+   "7": [
+    "spell-fire-shield",
+    "spell-freedom-of-movement"
+   ],
+   "9": [
+    "spell-hold-monster",
+    "spell-steel-wind-strike"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-war-domain-spells",
+   "name": "War Domain Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Guiding Bolt, Magic Weapon, Shield of Faith, Spiritual Weapon (3), Crusader's Mantle, Spirit Guardians (5), Fire Shield, Freedom of Movement (7), Hold Monster, Steel Wind Strike (9).",
+   "fullText": "From the Cleric level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Cleric Level | Spells |\n| --- | --- |\n| 3 | Guiding Bolt, Magic Weapon, Shield of Faith, Spiritual Weapon |\n| 5 | Crusader's Mantle, Spirit Guardians |\n| 7 | Fire Shield, Freedom of Movement |\n| 9 | Hold Monster, Steel Wind Strike |"
+  },
+  {
+   "id": "feature-war-domain-guided-strike",
+   "name": "Guided Strike",
+   "level": 3,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "1 Channel Divinity, when you or a creature within 30 ft misses with an attack roll: add +10 to the roll, possibly turning it into a hit. Helping another creature takes your Reaction.",
+   "fullText": "When you or a creature within **30 feet** of you misses with an attack roll, you can spend **one use of Channel Divinity** to give that roll **+10**, possibly turning the miss into a hit.\n\nIf you use this on another creature's attack, it takes your **Reaction**."
+  },
+  {
+   "id": "feature-war-domain-war-priest",
+   "name": "War Priest",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "short-rest",
+    "label": "War Priest"
+   },
+   "summary": "Bonus Action: make one attack with a weapon or an Unarmed Strike. Uses equal to your Wis mod (min 1), back on a Short or Long Rest.",
+   "fullText": "As a **Bonus Action**, you can make **one attack with a weapon** or an **Unarmed Strike**.\n\nYou can do this a number of times equal to your **Wisdom modifier** (minimum once). You regain all uses when you finish a **Short or Long Rest**."
+  },
+  {
+   "id": "feature-war-domain-war-gods-blessing",
+   "name": "War God's Blessing",
+   "level": 6,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action, 1 Channel Divinity: cast Shield of Faith or Spiritual Weapon with no slot. It needs no Concentration and lasts 1 minute (ends early if you cast it again or are Incapacitated).",
+   "fullText": "You can spend **one use of Channel Divinity** to cast **Shield of Faith** or **Spiritual Weapon** without a spell slot (both take a **Bonus Action** to cast).\n\nCast this way, the spell **doesn't need Concentration**. It lasts **1 minute**, but ends early if you cast that spell again, have the Incapacitated condition or die."
+  },
+  {
+   "id": "feature-war-domain-avatar-of-battle",
+   "name": "Avatar of Battle",
+   "level": 17,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You have Resistance to Bludgeoning, Piercing and Slashing damage.",
+   "fullText": "You have **Resistance** to **Bludgeoning, Piercing and Slashing** damage."
+  }
+ ]
+}

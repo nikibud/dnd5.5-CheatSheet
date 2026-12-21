@@ -1,0 +1,90 @@
+{
+ "about": "College of Glamour (Bard subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "college-of-glamour",
+  "classId": "bard",
+  "name": "College of Glamour",
+  "tagline": "Weave beguiling Feywild magic",
+  "description": "Bards of the College of Glamour learned their art from the Feywild. Their performances charm and frighten, wrap allies in fey protection, and at their peak give them a majesty that foes can barely bring themselves to strike.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-college-of-glamour-beguiling-magic",
+    "feature-college-of-glamour-mantle-of-inspiration"
+   ],
+   "6": [
+    "feature-college-of-glamour-mantle-of-majesty"
+   ],
+   "14": [
+    "feature-college-of-glamour-unbreakable-majesty"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-charm-person",
+    "spell-mirror-image"
+   ],
+   "6": [
+    "spell-command"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-college-of-glamour-beguiling-magic",
+   "name": "Beguiling Magic",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "range": "60 feet",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Always prepared: Charm Person, Mirror Image. Right after you cast an Enchantment or Illusion spell with a slot, a creature within 60 ft makes a Wis save or is Charmed or Frightened for 1 minute.",
+   "fullText": "You always have **Charm Person** and **Mirror Image** prepared.\n\nRight after you cast an **Enchantment or Illusion** spell using a spell slot, you can make one creature you can see within **60 feet** make a **Wisdom saving throw** against your spell save DC. On a failure, it has the **Charmed** or **Frightened** condition (your choice) for **1 minute**. It repeats the save at the end of each of its turns, ending the effect on a success.\n\nOnce you use this, you can't again until you finish a **Long Rest**. You can also get it back by spending one use of **Bardic Inspiration** (no action needed)."
+  },
+  {
+   "id": "feature-college-of-glamour-mantle-of-inspiration",
+   "name": "Mantle of Inspiration",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "spends": [
+    {
+     "card": "feature-bard-bardic-inspiration",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action, 1 Bardic Inspiration: roll the die. Up to Cha mod creatures (min 1) within 60 ft gain Temp HP = 2 × the roll, and each can use its Reaction to move its Speed without Opportunity Attacks.",
+   "fullText": "As a **Bonus Action**, spend **one use of Bardic Inspiration** and roll the Bardic Inspiration die.\n\nChoose other creatures within **60 feet**, up to your **Charisma modifier** (minimum one). Each gains **Temporary Hit Points equal to twice the number rolled**, and each can then use its Reaction to move up to its Speed without provoking Opportunity Attacks."
+  },
+  {
+   "id": "feature-college-of-glamour-mantle-of-majesty",
+   "name": "Mantle of Majesty",
+   "level": 6,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Always prepared: Command. Bonus Action: cast Command with no slot, then cast it as a Bonus Action with no slot on each turn for 1 minute (Concentration). Charmed targets fail the save. Once per Long Rest.",
+   "fullText": "You always have **Command** prepared.\n\nAs a **Bonus Action**, you cast *Command* without a spell slot and take on an otherworldly look for **1 minute** or until your Concentration ends. Until then, you can cast *Command* as a **Bonus Action** without a spell slot. A creature you have Charmed automatically fails its save against these castings.\n\nOnce you use this, you can't again until you finish a **Long Rest**. You can also get it back by spending a **level 3+ spell slot** (no action needed)."
+  },
+  {
+   "id": "feature-college-of-glamour-unbreakable-majesty",
+   "name": "Unbreakable Majesty",
+   "level": 14,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "summary": "Bonus Action: for 1 minute, the first time each turn a creature hits you with an attack roll, it makes a Cha save against your spell save DC or the attack misses. Once per Short or Long Rest.",
+   "fullText": "As a **Bonus Action**, you take on a majestic presence for **1 minute** or until you have the Incapacitated condition.\n\nWhile it lasts, the **first time on a turn** that a creature hits you with an attack roll, the attacker makes a **Charisma saving throw** against your spell save DC. On a failure, the attack misses instead.\n\nOnce you use this, you can't again until you finish a **Short or Long Rest**."
+  }
+ ]
+}

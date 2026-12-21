@@ -9673,6 +9673,338 @@
    ]
   },
   {
+   "id": "feature-college-of-dance-dazzling-footwork",
+   "category": "subclass-feature",
+   "name": "Dazzling Footwork",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "bard"
+   ],
+   "level": 3,
+   "summary": "Without armor or a Shield: AC = 10 + Dex + Cha, Advantage on dance Performance checks, Unarmed Strikes with Dex for Bardic die + Dex damage, and a free Unarmed Strike when you spend Bardic Inspiration.",
+   "fullText": "While you aren't wearing armor or holding a Shield, you gain these benefits:\n\n- **Dance Virtuoso.** Advantage on Charisma (Performance) checks that involve dancing.\n- **Unarmored Defense.** Your base AC is **10 + Dexterity modifier + Charisma modifier**.\n- **Agile Strikes.** When you spend a use of Bardic Inspiration as part of an action, Bonus Action or Reaction, you can also make **one Unarmed Strike** as part of it.\n- **Bardic Damage.** You can use **Dexterity** for the attack rolls of your Unarmed Strikes. Their damage can be Bludgeoning equal to **a roll of your Bardic Inspiration die + your Dexterity modifier** instead of the usual damage. This roll doesn't spend a use.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-dance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-dance",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-dance-inspired-movement",
+   "category": "subclass-feature",
+   "name": "Inspired Movement",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-bard-bardic-inspiration",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "bard"
+   ],
+   "level": 6,
+   "summary": "Reaction, 1 Bardic Inspiration, when an enemy you can see ends its turn within 5 ft: move up to half your Speed, then one ally within 30 ft can use its Reaction to do the same. No Opportunity Attacks.",
+   "fullText": "When an enemy you can see **ends its turn within 5 feet** of you, you can take a Reaction and spend **one use of Bardic Inspiration** to move up to **half your Speed**.\n\nThen one ally of your choice within **30 feet** can use its own Reaction to move up to half its Speed.\n\nNone of this movement provokes Opportunity Attacks.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-dance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-dance",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-dance-tandem-footwork",
+   "category": "subclass-feature",
+   "name": "Tandem Footwork",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-bard-bardic-inspiration",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "bard"
+   ],
+   "level": 6,
+   "summary": "When you roll Initiative (and aren't Incapacitated), spend 1 Bardic Inspiration and roll the die: you and each ally within 30 ft who can see or hear you add the roll to Initiative.",
+   "fullText": "When you roll Initiative, you can spend **one use of Bardic Inspiration** if you don't have the Incapacitated condition.\n\nRoll your Bardic Inspiration die. You and every ally within **30 feet** who can see or hear you add the number rolled to your **Initiative**.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-dance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-dance",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-dance-leading-evasion",
+   "category": "subclass-feature",
+   "name": "Leading Evasion",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "bard"
+   ],
+   "level": 14,
+   "summary": "Dex saves for half damage: take none on a success and half on a failure. Creatures within 5 ft making the same save can share this. Not while Incapacitated.",
+   "fullText": "When an effect lets you make a **Dexterity saving throw** to take only half damage, you take **no damage** on a success and **half damage** on a failure.\n\nIf creatures within **5 feet** of you are making the same saving throw, you can share this benefit with them for that save.\n\nYou can't use this while you have the Incapacitated condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-dance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-dance",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-glamour-beguiling-magic",
+   "category": "subclass-feature",
+   "name": "Beguiling Magic",
+   "type": "passive",
+   "actionCost": "none",
+   "range": "60 feet",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "bard"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Charm Person, Mirror Image. Right after you cast an Enchantment or Illusion spell with a slot, a creature within 60 ft makes a Wis save or is Charmed or Frightened for 1 minute.",
+   "fullText": "You always have **Charm Person** and **Mirror Image** prepared.\n\nRight after you cast an **Enchantment or Illusion** spell using a spell slot, you can make one creature you can see within **60 feet** make a **Wisdom saving throw** against your spell save DC. On a failure, it has the **Charmed** or **Frightened** condition (your choice) for **1 minute**. It repeats the save at the end of each of its turns, ending the effect on a success.\n\nOnce you use this, you can't again until you finish a **Long Rest**. You can also get it back by spending one use of **Bardic Inspiration** (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-glamour"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-glamour",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-glamour-mantle-of-inspiration",
+   "category": "subclass-feature",
+   "name": "Mantle of Inspiration",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-bard-bardic-inspiration",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "bard"
+   ],
+   "level": 3,
+   "summary": "Bonus Action, 1 Bardic Inspiration: roll the die. Up to Cha mod creatures (min 1) within 60 ft gain Temp HP = 2 × the roll, and each can use its Reaction to move its Speed without Opportunity Attacks.",
+   "fullText": "As a **Bonus Action**, spend **one use of Bardic Inspiration** and roll the Bardic Inspiration die.\n\nChoose other creatures within **60 feet**, up to your **Charisma modifier** (minimum one). Each gains **Temporary Hit Points equal to twice the number rolled**, and each can then use its Reaction to move up to its Speed without provoking Opportunity Attacks.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-glamour"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-glamour",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-glamour-mantle-of-majesty",
+   "category": "subclass-feature",
+   "name": "Mantle of Majesty",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "bard"
+   ],
+   "level": 6,
+   "summary": "Always prepared: Command. Bonus Action: cast Command with no slot, then cast it as a Bonus Action with no slot on each turn for 1 minute (Concentration). Charmed targets fail the save. Once per Long Rest.",
+   "fullText": "You always have **Command** prepared.\n\nAs a **Bonus Action**, you cast *Command* without a spell slot and take on an otherworldly look for **1 minute** or until your Concentration ends. Until then, you can cast *Command* as a **Bonus Action** without a spell slot. A creature you have Charmed automatically fails its save against these castings.\n\nOnce you use this, you can't again until you finish a **Long Rest**. You can also get it back by spending a **level 3+ spell slot** (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-glamour"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-glamour",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-glamour-unbreakable-majesty",
+   "category": "subclass-feature",
+   "name": "Unbreakable Majesty",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "classes": [
+    "bard"
+   ],
+   "level": 14,
+   "summary": "Bonus Action: for 1 minute, the first time each turn a creature hits you with an attack roll, it makes a Cha save against your spell save DC or the attack misses. Once per Short or Long Rest.",
+   "fullText": "As a **Bonus Action**, you take on a majestic presence for **1 minute** or until you have the Incapacitated condition.\n\nWhile it lasts, the **first time on a turn** that a creature hits you with an attack roll, the attacker makes a **Charisma saving throw** against your spell save DC. On a failure, the attack misses instead.\n\nOnce you use this, you can't again until you finish a **Short or Long Rest**.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-glamour"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-glamour",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-valor-combat-inspiration",
+   "category": "subclass-feature",
+   "name": "Combat Inspiration",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "bard"
+   ],
+   "level": 3,
+   "summary": "A creature holding your Bardic Inspiration die can also use it to add the roll to its AC against one hit (Reaction), or to the damage of an attack it just hit with.",
+   "fullText": "A creature that has a Bardic Inspiration die from you can use it in one of these ways, as well as the usual one:\n\n- **Defense.** When it is hit by an attack roll, it can use its **Reaction** to roll the die and add the number to its **AC** against that attack, possibly turning the hit into a miss.\n- **Offense.** Right after it hits a target with an attack roll, it can roll the die and add the number to that attack's **damage**.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-valor"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-valor",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-valor-martial-training",
+   "category": "subclass-feature",
+   "name": "Martial Training",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "bard"
+   ],
+   "level": 3,
+   "summary": "You gain proficiency with Martial weapons and training with Medium armor and Shields. You can use a Simple or Martial weapon as a spellcasting focus for Bard spells.",
+   "fullText": "You gain **proficiency with Martial weapons** and **training with Medium armor and Shields**.\n\nYou can also use a **Simple or Martial weapon** as a spellcasting focus for your Bard spells.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-valor"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-valor",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-valor-extra-attack",
+   "category": "subclass-feature",
+   "name": "Extra Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "bard"
+   ],
+   "level": 6,
+   "summary": "When you take the Attack action, you can attack twice instead of once. You can cast one of your cantrips in place of one of those attacks.",
+   "fullText": "You can attack **twice** instead of once whenever you take the **Attack action** on your turn.\n\nYou can cast one of your **cantrips** that has a casting time of an action in place of one of those attacks.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-valor"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-valor",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-college-of-valor-battle-magic",
+   "category": "subclass-feature",
+   "name": "Battle Magic",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "bard"
+   ],
+   "level": 14,
+   "summary": "After you cast a spell that takes an action, you can make one weapon attack as a Bonus Action.",
+   "fullText": "After you cast a spell that has a casting time of **an action**, you can make **one attack with a weapon** as a **Bonus Action**.",
+   "source": "PHB 2024",
+   "tags": [
+    "college-of-valor"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "college-of-valor",
+     "level": 14
+    }
+   ]
+  },
+  {
    "id": "feature-diviner-divination-savant",
    "category": "subclass-feature",
    "name": "Divination Savant",
@@ -10277,6 +10609,529 @@
    ]
   },
   {
+   "id": "feature-light-domain-spells",
+   "category": "subclass-feature",
+   "name": "Light Domain Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Burning Hands, Faerie Fire, Scorching Ray, See Invisibility (3), Daylight, Fireball (5), Arcane Eye, Wall of Fire (7), Flame Strike, Scrying (9).",
+   "fullText": "From the Cleric level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Cleric Level | Spells |\n| --- | --- |\n| 3 | Burning Hands, Faerie Fire, Scorching Ray, See Invisibility |\n| 5 | Daylight, Fireball |\n| 7 | Arcane Eye, Wall of Fire |\n| 9 | Flame Strike, Scrying |",
+   "source": "PHB 2024",
+   "tags": [
+    "light-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "light-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-light-domain-radiance-of-the-dawn",
+   "category": "subclass-feature",
+   "name": "Radiance of the Dawn",
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Magic action, 1 Channel Divinity: end magical Darkness within 30 ft; creatures you pick within 30 ft make a Con save, taking 2d10 + Cleric level Radiant damage (half on a success).",
+   "fullText": "As a **Magic action**, you show your Holy Symbol and spend **one use of Channel Divinity** to release a flash of sunlight within **30 feet** of you.\n\n- Any magical **Darkness** in that area is dispelled.\n- Each creature of your choice in the area makes a **Constitution saving throw**. It takes **2d10 + your Cleric level** Radiant damage on a failure, or half as much on a success.",
+   "source": "PHB 2024",
+   "tags": [
+    "light-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "light-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-light-domain-warding-flare",
+   "category": "subclass-feature",
+   "name": "Warding Flare",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "shortRestFromLevel": 6,
+    "label": "Warding Flare"
+   },
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Reaction, when a creature you can see within 30 ft makes an attack roll: give it Disadvantage. Uses equal to your Wis mod (min 1), back on a Long Rest (or a Short Rest from level 6).",
+   "fullText": "When a creature you can see within **30 feet** makes an attack roll, you can take a **Reaction** to flash light in its eyes before it knows whether it hits. The attack roll has **Disadvantage**.\n\nYou can use this a number of times equal to your **Wisdom modifier** (minimum once). You regain all uses when you finish a **Long Rest** (also a Short Rest from Cleric level 6, see Improved Warding Flare).",
+   "source": "PHB 2024",
+   "tags": [
+    "light-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "light-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-light-domain-improved-warding-flare",
+   "category": "subclass-feature",
+   "name": "Improved Warding Flare",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 6,
+   "summary": "Warding Flare comes back on a Short Rest too. When you use it, the creature being attacked gains 2d6 + your Wis mod Temporary Hit Points.",
+   "fullText": "You regain all uses of **Warding Flare** when you finish a **Short or Long Rest**.\n\nWhenever you use Warding Flare, you can also give the target of the attack **Temporary Hit Points equal to 2d6 + your Wisdom modifier**.",
+   "source": "PHB 2024",
+   "tags": [
+    "light-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "light-domain",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-light-domain-corona-of-light",
+   "category": "subclass-feature",
+   "name": "Corona of Light",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "Corona of Light"
+   },
+   "classes": [
+    "cleric"
+   ],
+   "level": 17,
+   "summary": "Magic action, 1 minute: shed Bright Light 60 ft (Dim 30 ft more). Enemies in the Bright Light have Disadvantage on saves against Radiance of the Dawn and Fire or Radiant spells. Wis mod uses per Long Rest.",
+   "fullText": "As a **Magic action**, you surround yourself with an aura of sunlight for **1 minute** or until you dismiss it (no action needed). You shed **Bright Light in a 60-foot radius** and Dim Light for 30 feet beyond that.\n\nYour enemies in the Bright Light have **Disadvantage** on saving throws against your **Radiance of the Dawn** and against any spell that deals **Fire or Radiant** damage.\n\nYou can use this a number of times equal to your **Wisdom modifier** (minimum once), and you regain all uses when you finish a **Long Rest**.",
+   "source": "PHB 2024",
+   "tags": [
+    "light-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "light-domain",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-animal-speaker",
+   "category": "subclass-feature",
+   "name": "Animal Speaker",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 3,
+   "summary": "You can cast Beast Sense and Speak with Animals, but only as Rituals. Wisdom is your spellcasting ability for them.",
+   "fullText": "You can cast the *Beast Sense* and *Speak with Animals* spells, but only as **Rituals** (10 extra minutes, no spell slot). **Wisdom** is your spellcasting ability for them.\n\nThey are listed with your spells, always prepared.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-wild-heart"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-wild-heart",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-rage-of-the-wilds",
+   "category": "subclass-feature",
+   "name": "Rage of the Wilds",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 3,
+   "summary": "Each time you Rage, pick a beast for that Rage: Bear (Resistance to all damage but Force, Necrotic, Psychic, Radiant), Eagle (Dash + Disengage) or Wolf (allies get Advantage near you).",
+   "fullText": "Whenever you activate your Rage, choose one of these options. It lasts while that Rage is active.\n\n- **Bear.** You have Resistance to every damage type except Force, Necrotic, Psychic and Radiant.\n- **Eagle.** When you activate the Rage, you can take the Dash and Disengage actions as part of that Bonus Action. While raging, you can take a Bonus Action to do both again.\n- **Wolf.** While raging, your allies have Advantage on attack rolls against any enemy within 5 feet of you.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-wild-heart"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-wild-heart",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-aspect-of-the-wilds",
+   "category": "subclass-feature",
+   "name": "Aspect of the Wilds",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 6,
+   "summary": "Pick one, and swap it after a Long Rest: Owl (Darkvision 60 ft, or +60 ft), Panther (Climb Speed equal to your Speed) or Salmon (Swim Speed equal to your Speed).",
+   "fullText": "Choose one of these options. You can change your choice whenever you finish a Long Rest.\n\n- **Owl.** You gain Darkvision 60 ft. If you already have Darkvision, its range grows by 60 ft.\n- **Panther.** You gain a Climb Speed equal to your Speed.\n- **Salmon.** You gain a Swim Speed equal to your Speed.\n\nUnlike Rage of the Wilds, this works all the time, not just while raging.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-wild-heart"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-wild-heart",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-nature-speaker",
+   "category": "subclass-feature",
+   "name": "Nature Speaker",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 10,
+   "summary": "You can cast Commune with Nature, but only as a Ritual. Wisdom is your spellcasting ability for it.",
+   "fullText": "You can cast the *Commune with Nature* spell, but only as a **Ritual**. **Wisdom** is your spellcasting ability for it.\n\nIt is listed with your spells, always prepared.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-wild-heart"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-wild-heart",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-power-of-the-wilds",
+   "category": "subclass-feature",
+   "name": "Power of the Wilds",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 14,
+   "summary": "Each time you Rage, also pick: Falcon (fly at your Speed if not in armor), Lion (enemies near you have Disadvantage attacking others) or Ram (knock a Large or smaller target Prone on a melee hit).",
+   "fullText": "Whenever you activate your Rage, choose one of these options as well. It lasts while that Rage is active.\n\n- **Falcon.** While you aren't wearing armor, you have a Fly Speed equal to your Speed.\n- **Lion.** Enemies within 5 feet of you have Disadvantage on attack rolls against anyone other than you (or another Barbarian who picked Lion).\n- **Ram.** When you hit a Large or smaller creature with a melee attack, you can give it the Prone condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-wild-heart"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-wild-heart",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-world-tree-vitality-of-the-tree",
+   "category": "subclass-feature",
+   "name": "Vitality of the Tree",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 3,
+   "summary": "When you Rage, gain Temp HP equal to your Barbarian level. While raging, at the start of each turn give another creature within 10 ft Temp HP: roll as many d6s as your Rage Damage.",
+   "fullText": "Two benefits while you rage:\n\n- **Vitality Surge.** When you activate your Rage, you gain Temporary Hit Points equal to your **Barbarian level**.\n- **Life-Giving Force.** At the start of each of your turns while raging, you can pick another creature within **10 feet**. It gains Temporary Hit Points: roll a number of **d6s equal to your Rage Damage** bonus and add them up.\n\nAny of these Temporary Hit Points that are left when your Rage ends disappear.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-world-tree"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-world-tree",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-world-tree-branches-of-the-tree",
+   "category": "subclass-feature",
+   "name": "Branches of the Tree",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 6,
+   "summary": "Reaction, while raging, when a creature you can see starts its turn within 30 ft: it makes a Str save (DC 8 + Str mod + PB) or is teleported next to you, and you can drop its Speed to 0 this turn.",
+   "fullText": "While your Rage is active, when a creature you can see **starts its turn within 30 feet** of you, you can take a Reaction to grab it with spectral branches.\n\nIt makes a **Strength saving throw** (DC 8 + your Strength modifier + your Proficiency Bonus). On a failure, it is teleported to an unoccupied space you can see **within 5 feet of you** (or the nearest one you can see). After it arrives, you can reduce its **Speed to 0** until the end of the current turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-world-tree"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-world-tree",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-world-tree-battering-roots",
+   "category": "subclass-feature",
+   "name": "Battering Roots",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 10,
+   "summary": "On your turn, Heavy and Versatile melee weapons get +10 ft reach. A hit with one can also trigger Push or Topple, on top of the weapon's own mastery.",
+   "fullText": "During your turn, your reach is **10 feet greater** with any melee weapon that has the **Heavy** or **Versatile** property.\n\nWhen you hit with such a weapon on your turn, you can use the **Push** or **Topple** mastery property as well as a different mastery property you are already using with that weapon.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-world-tree"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-world-tree",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-world-tree-travel-along-the-tree",
+   "category": "subclass-feature",
+   "name": "Travel along the Tree",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 14,
+   "summary": "When you Rage, and as a Bonus Action while raging: teleport up to 60 ft. Once per Rage, make it 150 ft and bring up to six willing creatures within 10 ft of you.",
+   "fullText": "When you activate your Rage, and as a **Bonus Action** while it is active, you can teleport up to **60 feet** to an unoccupied space you can see.\n\n**Once per Rage**, you can stretch that teleport to **150 feet** and bring up to **six willing creatures** within 10 feet of you. Each of them arrives in an unoccupied space of your choice within 10 feet of where you land.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-world-tree"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-world-tree",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-zealot-divine-fury",
+   "category": "subclass-feature",
+   "name": "Divine Fury",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 3,
+   "summary": "While raging, the first creature you hit on each of your turns with a weapon or Unarmed Strike takes an extra 1d6 + half your Barbarian level Necrotic or Radiant damage (your choice).",
+   "fullText": "On each of your turns while your Rage is active, the **first creature you hit** with a weapon or an Unarmed Strike takes extra damage: **1d6 + half your Barbarian level** (round down).\n\nYou choose **Necrotic** or **Radiant** each time.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-zealot"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-zealot",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-zealot-warrior-of-the-gods",
+   "category": "subclass-feature",
+   "name": "Warrior of the Gods",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "6": 5,
+      "12": 6,
+      "17": 7
+     }
+    },
+    "recharge": "long-rest",
+    "label": "Healing dice (d12)"
+   },
+   "classes": [
+    "barbarian"
+   ],
+   "level": 3,
+   "summary": "A pool of d12s for healing (4 at level 3, 5 at 6, 6 at 12, 7 at 17). Bonus Action: spend any number, roll them and regain that many HP. The pool refills on a Long Rest.",
+   "fullText": "Your god gives you a pool of healing dice: **four d12s** at Barbarian level 3, five at level 6, six at level 12 and seven at level 17.\n\nAs a **Bonus Action**, spend any number of dice from the pool, roll them and regain Hit Points equal to the total.\n\nThe pool refills when you finish a **Long Rest**.\n\n**On the tracker:** tap Use once for each die you spend.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-zealot"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-zealot",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-zealot-fanatical-focus",
+   "category": "subclass-feature",
+   "name": "Fanatical Focus",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "barbarian"
+   ],
+   "level": 6,
+   "summary": "Once per Rage, when you fail a saving throw, reroll it with a bonus equal to your Rage Damage. You must use the new roll.",
+   "fullText": "Once per active Rage, when you **fail a saving throw**, you can reroll it and add a bonus equal to your **Rage Damage**. You must use the new roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-zealot"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-zealot",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-zealot-zealous-presence",
+   "category": "subclass-feature",
+   "name": "Zealous Presence",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "barbarian"
+   ],
+   "level": 10,
+   "summary": "Bonus Action: up to ten other creatures you pick within 60 ft have Advantage on attack rolls and saves until the start of your next turn. Once per Long Rest, or spend a Rage use to use it again.",
+   "fullText": "As a **Bonus Action**, you let out a battle cry. Up to **ten other creatures** of your choice within **60 feet** gain **Advantage on attack rolls and saving throws** until the start of your next turn.\n\nOnce you use this, you can't again until you finish a **Long Rest**, unless you spend one use of your **Rage** (no action needed) to get it back.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-zealot"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-zealot",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-path-of-the-zealot-rage-of-the-gods",
+   "category": "subclass-feature",
+   "name": "Rage of the Gods",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "barbarian"
+   ],
+   "level": 14,
+   "summary": "When you Rage, take a divine form for 1 minute (once per Long Rest): fly and hover, Resistance to Necrotic, Psychic and Radiant, and spend a Rage as a Reaction to keep a dying ally at HP = your level.",
+   "fullText": "When you activate your Rage, you can take the form of a divine warrior. It lasts **1 minute** or until you drop to 0 Hit Points. Once you use it, you can't again until you finish a **Long Rest**.\n\nWhile in this form:\n\n- **Flight.** You have a Fly Speed equal to your Speed and can hover.\n- **Resistance.** You have Resistance to Necrotic, Psychic and Radiant damage.\n- **Revivification.** When a creature within **30 feet** would drop to 0 Hit Points, you can take a **Reaction** and spend one use of your **Rage** to set its Hit Points to your **Barbarian level** instead.",
+   "source": "PHB 2024",
+   "tags": [
+    "path-of-the-zealot"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "path-of-the-zealot",
+     "level": 14
+    }
+   ]
+  },
+  {
    "id": "feature-psi-warrior-psionic-power",
    "category": "subclass-feature",
    "name": "Psionic Power",
@@ -10550,6 +11405,285 @@
      "kind": "subclass",
      "id": "psi-warrior",
      "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-trickery-domain-spells",
+   "category": "subclass-feature",
+   "name": "Trickery Domain Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Charm Person, Disguise Self, Invisibility, Pass without Trace (3), Hypnotic Pattern, Nondetection (5), Confusion, Dimension Door (7), Dominate Person, Modify Memory (9).",
+   "fullText": "From the Cleric level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Cleric Level | Spells |\n| --- | --- |\n| 3 | Charm Person, Disguise Self, Invisibility, Pass without Trace |\n| 5 | Hypnotic Pattern, Nondetection |\n| 7 | Confusion, Dimension Door |\n| 9 | Dominate Person, Modify Memory |",
+   "source": "PHB 2024",
+   "tags": [
+    "trickery-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "trickery-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-trickery-domain-blessing-of-the-trickster",
+   "category": "subclass-feature",
+   "name": "Blessing of the Trickster",
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Magic action: you or a willing creature within 30 ft has Advantage on Dexterity (Stealth) checks until you finish a Long Rest or use this again.",
+   "fullText": "As a **Magic action**, choose yourself or a willing creature within **30 feet**. It has **Advantage on Dexterity (Stealth) checks** until you finish a Long Rest or use this feature again.",
+   "source": "PHB 2024",
+   "tags": [
+    "trickery-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "trickery-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-trickery-domain-invoke-duplicity",
+   "category": "subclass-feature",
+   "name": "Invoke Duplicity",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Bonus Action, 1 Channel Divinity: make an illusory double within 30 ft for 1 minute. Cast spells from its space, gain Advantage on attacks against creatures next to both of you, and move it 30 ft as a Bonus Action.",
+   "fullText": "As a **Bonus Action**, spend **one use of Channel Divinity** to create a perfect illusion of yourself in an unoccupied space you can see within **30 feet**. It lasts **1 minute**, until you dismiss it (no action) or until you have the Incapacitated condition. It is intangible and doesn't take up space.\n\n- **Cast Spells.** You can cast spells as if you were in the illusion's space, but you use your own senses.\n- **Distract.** When both you and the illusion are within 5 feet of a creature that can see the illusion, you have **Advantage on attack rolls** against that creature.\n- **Move.** As a **Bonus Action**, you can move the illusion up to **30 feet** to a space you can see within 120 feet of you.",
+   "source": "PHB 2024",
+   "tags": [
+    "trickery-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "trickery-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-trickery-domain-tricksters-transposition",
+   "category": "subclass-feature",
+   "name": "Trickster's Transposition",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 6,
+   "summary": "Whenever you create your Invoke Duplicity illusion, or move it with a Bonus Action, you can teleport and swap places with it.",
+   "fullText": "Whenever you take the Bonus Action to **create** the Invoke Duplicity illusion or to **move** it, you can **teleport, swapping places** with the illusion.",
+   "source": "PHB 2024",
+   "tags": [
+    "trickery-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "trickery-domain",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-trickery-domain-improved-duplicity",
+   "category": "subclass-feature",
+   "name": "Improved Duplicity",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 17,
+   "summary": "Your allies also get Advantage on attacks against creatures within 5 ft of your illusion. When the illusion ends, you or a creature within 5 ft of it regains HP equal to your Cleric level.",
+   "fullText": "Your Invoke Duplicity illusion gets stronger:\n\n- **Shared Distraction.** When you **and your allies** attack a creature within 5 feet of the illusion, the attack rolls have **Advantage**.\n- **Healing Illusion.** When the illusion ends, you or a creature of your choice within 5 feet of it regains Hit Points equal to your **Cleric level**.",
+   "source": "PHB 2024",
+   "tags": [
+    "trickery-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "trickery-domain",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "id": "feature-war-domain-spells",
+   "category": "subclass-feature",
+   "name": "War Domain Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Guiding Bolt, Magic Weapon, Shield of Faith, Spiritual Weapon (3), Crusader's Mantle, Spirit Guardians (5), Fire Shield, Freedom of Movement (7), Hold Monster, Steel Wind Strike (9).",
+   "fullText": "From the Cleric level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Cleric Level | Spells |\n| --- | --- |\n| 3 | Guiding Bolt, Magic Weapon, Shield of Faith, Spiritual Weapon |\n| 5 | Crusader's Mantle, Spirit Guardians |\n| 7 | Fire Shield, Freedom of Movement |\n| 9 | Hold Monster, Steel Wind Strike |",
+   "source": "PHB 2024",
+   "tags": [
+    "war-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "war-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-war-domain-guided-strike",
+   "category": "subclass-feature",
+   "name": "Guided Strike",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "1 Channel Divinity, when you or a creature within 30 ft misses with an attack roll: add +10 to the roll, possibly turning it into a hit. Helping another creature takes your Reaction.",
+   "fullText": "When you or a creature within **30 feet** of you misses with an attack roll, you can spend **one use of Channel Divinity** to give that roll **+10**, possibly turning the miss into a hit.\n\nIf you use this on another creature's attack, it takes your **Reaction**.",
+   "source": "PHB 2024",
+   "tags": [
+    "war-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "war-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-war-domain-war-priest",
+   "category": "subclass-feature",
+   "name": "War Priest",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "short-rest",
+    "label": "War Priest"
+   },
+   "classes": [
+    "cleric"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: make one attack with a weapon or an Unarmed Strike. Uses equal to your Wis mod (min 1), back on a Short or Long Rest.",
+   "fullText": "As a **Bonus Action**, you can make **one attack with a weapon** or an **Unarmed Strike**.\n\nYou can do this a number of times equal to your **Wisdom modifier** (minimum once). You regain all uses when you finish a **Short or Long Rest**.",
+   "source": "PHB 2024",
+   "tags": [
+    "war-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "war-domain",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-war-domain-war-gods-blessing",
+   "category": "subclass-feature",
+   "name": "War God's Blessing",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "cleric"
+   ],
+   "level": 6,
+   "summary": "Bonus Action, 1 Channel Divinity: cast Shield of Faith or Spiritual Weapon with no slot. It needs no Concentration and lasts 1 minute (ends early if you cast it again or are Incapacitated).",
+   "fullText": "You can spend **one use of Channel Divinity** to cast **Shield of Faith** or **Spiritual Weapon** without a spell slot (both take a **Bonus Action** to cast).\n\nCast this way, the spell **doesn't need Concentration**. It lasts **1 minute**, but ends early if you cast that spell again, have the Incapacitated condition or die.",
+   "source": "PHB 2024",
+   "tags": [
+    "war-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "war-domain",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-war-domain-avatar-of-battle",
+   "category": "subclass-feature",
+   "name": "Avatar of Battle",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 17,
+   "summary": "You have Resistance to Bludgeoning, Piercing and Slashing damage.",
+   "fullText": "You have **Resistance** to **Bludgeoning, Piercing and Slashing** damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "war-domain"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "war-domain",
+     "level": 17
     }
    ]
   },

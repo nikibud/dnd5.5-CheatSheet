@@ -1,0 +1,116 @@
+{
+ "about": "Light Domain (Cleric subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "light-domain",
+  "classId": "cleric",
+  "name": "Light Domain",
+  "tagline": "Bring light to banish darkness",
+  "description": "Clerics of the Light Domain serve gods of the sun, fire and truth. They burn away darkness with radiant power, dazzle attackers with flashes of light and shine like a small sun at the height of their power.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-light-domain-spells",
+    "feature-light-domain-radiance-of-the-dawn",
+    "feature-light-domain-warding-flare"
+   ],
+   "6": [
+    "feature-light-domain-improved-warding-flare"
+   ],
+   "17": [
+    "feature-light-domain-corona-of-light"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-burning-hands",
+    "spell-faerie-fire",
+    "spell-scorching-ray",
+    "spell-see-invisibility"
+   ],
+   "5": [
+    "spell-daylight",
+    "spell-fireball"
+   ],
+   "7": [
+    "spell-arcane-eye",
+    "spell-wall-of-fire"
+   ],
+   "9": [
+    "spell-flame-strike",
+    "spell-scrying"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-light-domain-spells",
+   "name": "Light Domain Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Burning Hands, Faerie Fire, Scorching Ray, See Invisibility (3), Daylight, Fireball (5), Arcane Eye, Wall of Fire (7), Flame Strike, Scrying (9).",
+   "fullText": "From the Cleric level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Cleric Level | Spells |\n| --- | --- |\n| 3 | Burning Hands, Faerie Fire, Scorching Ray, See Invisibility |\n| 5 | Daylight, Fireball |\n| 7 | Arcane Eye, Wall of Fire |\n| 9 | Flame Strike, Scrying |"
+  },
+  {
+   "id": "feature-light-domain-radiance-of-the-dawn",
+   "name": "Radiance of the Dawn",
+   "level": 3,
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "Magic action, 1 Channel Divinity: end magical Darkness within 30 ft; creatures you pick within 30 ft make a Con save, taking 2d10 + Cleric level Radiant damage (half on a success).",
+   "fullText": "As a **Magic action**, you show your Holy Symbol and spend **one use of Channel Divinity** to release a flash of sunlight within **30 feet** of you.\n\n- Any magical **Darkness** in that area is dispelled.\n- Each creature of your choice in the area makes a **Constitution saving throw**. It takes **2d10 + your Cleric level** Radiant damage on a failure, or half as much on a success."
+  },
+  {
+   "id": "feature-light-domain-warding-flare",
+   "name": "Warding Flare",
+   "level": 3,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "shortRestFromLevel": 6,
+    "label": "Warding Flare"
+   },
+   "summary": "Reaction, when a creature you can see within 30 ft makes an attack roll: give it Disadvantage. Uses equal to your Wis mod (min 1), back on a Long Rest (or a Short Rest from level 6).",
+   "fullText": "When a creature you can see within **30 feet** makes an attack roll, you can take a **Reaction** to flash light in its eyes before it knows whether it hits. The attack roll has **Disadvantage**.\n\nYou can use this a number of times equal to your **Wisdom modifier** (minimum once). You regain all uses when you finish a **Long Rest** (also a Short Rest from Cleric level 6, see Improved Warding Flare)."
+  },
+  {
+   "id": "feature-light-domain-improved-warding-flare",
+   "name": "Improved Warding Flare",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Warding Flare comes back on a Short Rest too. When you use it, the creature being attacked gains 2d6 + your Wis mod Temporary Hit Points.",
+   "fullText": "You regain all uses of **Warding Flare** when you finish a **Short or Long Rest**.\n\nWhenever you use Warding Flare, you can also give the target of the attack **Temporary Hit Points equal to 2d6 + your Wisdom modifier**."
+  },
+  {
+   "id": "feature-light-domain-corona-of-light",
+   "name": "Corona of Light",
+   "level": 17,
+   "type": "action",
+   "actionCost": "action",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "Corona of Light"
+   },
+   "summary": "Magic action, 1 minute: shed Bright Light 60 ft (Dim 30 ft more). Enemies in the Bright Light have Disadvantage on saves against Radiance of the Dawn and Fire or Radiant spells. Wis mod uses per Long Rest.",
+   "fullText": "As a **Magic action**, you surround yourself with an aura of sunlight for **1 minute** or until you dismiss it (no action needed). You shed **Bright Light in a 60-foot radius** and Dim Light for 30 feet beyond that.\n\nYour enemies in the Bright Light have **Disadvantage** on saving throws against your **Radiance of the Dawn** and against any spell that deals **Fire or Radiant** damage.\n\nYou can use this a number of times equal to your **Wisdom modifier** (minimum once), and you regain all uses when you finish a **Long Rest**."
+  }
+ ]
+}

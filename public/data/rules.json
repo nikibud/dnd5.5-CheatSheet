@@ -33,7 +33,10 @@
    "startingEquipment": "Choose A or B: (A) Greataxe, 4 Handaxes, Explorer's Pack, and 15 GP; or (B) 75 GP",
    "subclassLevel": 3,
    "subclasses": [
-    "path-of-the-berserker"
+    "path-of-the-berserker",
+    "path-of-the-wild-heart",
+    "path-of-the-world-tree",
+    "path-of-the-zealot"
    ],
    "resources": [
     {
@@ -340,7 +343,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "college-of-lore"
+    "college-of-lore",
+    "college-of-dance",
+    "college-of-glamour",
+    "college-of-valor"
    ],
    "resources": [
     {
@@ -833,7 +839,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "life-domain"
+    "life-domain",
+    "light-domain",
+    "trickery-domain",
+    "war-domain"
    ],
    "resources": [
     {
@@ -5468,6 +5477,75 @@
    }
   },
   {
+   "id": "college-of-dance",
+   "classId": "bard",
+   "name": "College of Dance",
+   "tagline": "Move in harmony with the cosmos",
+   "description": "Bards of the College of Dance fight and inspire through movement. Unarmored, they dodge blows, strike with their hands and feet, and sweep their allies along in the rhythm of battle.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-college-of-dance-dazzling-footwork"
+    ],
+    "6": [
+     "feature-college-of-dance-inspired-movement",
+     "feature-college-of-dance-tandem-footwork"
+    ],
+    "14": [
+     "feature-college-of-dance-leading-evasion"
+    ]
+   }
+  },
+  {
+   "id": "college-of-glamour",
+   "classId": "bard",
+   "name": "College of Glamour",
+   "tagline": "Weave beguiling Feywild magic",
+   "description": "Bards of the College of Glamour learned their art from the Feywild. Their performances charm and frighten, wrap allies in fey protection, and at their peak give them a majesty that foes can barely bring themselves to strike.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-college-of-glamour-beguiling-magic",
+     "feature-college-of-glamour-mantle-of-inspiration"
+    ],
+    "6": [
+     "feature-college-of-glamour-mantle-of-majesty"
+    ],
+    "14": [
+     "feature-college-of-glamour-unbreakable-majesty"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-charm-person",
+     "spell-mirror-image"
+    ],
+    "6": [
+     "spell-command"
+    ]
+   }
+  },
+  {
+   "id": "college-of-valor",
+   "classId": "bard",
+   "name": "College of Valor",
+   "tagline": "Sing the deeds of heroes, and do them yourself",
+   "description": "Bards of the College of Valor are skalds who keep the memory of great warriors alive. They train with real weapons and armor, fight on the front line, and give their inspiration a sharper edge in battle.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-college-of-valor-combat-inspiration",
+     "feature-college-of-valor-martial-training"
+    ],
+    "6": [
+     "feature-college-of-valor-extra-attack"
+    ],
+    "14": [
+     "feature-college-of-valor-battle-magic"
+    ]
+   }
+  },
+  {
    "id": "diviner",
    "classId": "wizard",
    "name": "Diviner",
@@ -5651,6 +5729,124 @@
    }
   },
   {
+   "id": "light-domain",
+   "classId": "cleric",
+   "name": "Light Domain",
+   "tagline": "Bring light to banish darkness",
+   "description": "Clerics of the Light Domain serve gods of the sun, fire and truth. They burn away darkness with radiant power, dazzle attackers with flashes of light and shine like a small sun at the height of their power.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-light-domain-spells",
+     "feature-light-domain-radiance-of-the-dawn",
+     "feature-light-domain-warding-flare"
+    ],
+    "6": [
+     "feature-light-domain-improved-warding-flare"
+    ],
+    "17": [
+     "feature-light-domain-corona-of-light"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-burning-hands",
+     "spell-faerie-fire",
+     "spell-scorching-ray",
+     "spell-see-invisibility"
+    ],
+    "5": [
+     "spell-daylight",
+     "spell-fireball"
+    ],
+    "7": [
+     "spell-arcane-eye",
+     "spell-wall-of-fire"
+    ],
+    "9": [
+     "spell-flame-strike",
+     "spell-scrying"
+    ]
+   }
+  },
+  {
+   "id": "path-of-the-wild-heart",
+   "classId": "barbarian",
+   "name": "Path of the Wild Heart",
+   "tagline": "Rage with the spirits of beasts",
+   "description": "These Barbarians feel kinship with animals. Each time they rage they take on a beast's gift (the toughness of a bear, the speed of an eagle, the pack sense of a wolf), and they can speak with animals and with nature itself.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-path-of-the-wild-heart-animal-speaker",
+     "feature-path-of-the-wild-heart-rage-of-the-wilds"
+    ],
+    "6": [
+     "feature-path-of-the-wild-heart-aspect-of-the-wilds"
+    ],
+    "10": [
+     "feature-path-of-the-wild-heart-nature-speaker"
+    ],
+    "14": [
+     "feature-path-of-the-wild-heart-power-of-the-wilds"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-beast-sense",
+     "spell-speak-with-animals"
+    ],
+    "10": [
+     "spell-commune-with-nature"
+    ]
+   }
+  },
+  {
+   "id": "path-of-the-world-tree",
+   "classId": "barbarian",
+   "name": "Path of the World Tree",
+   "tagline": "Draw on the cosmic tree that links the planes",
+   "description": "These Barbarians feel the roots and branches of the World Tree, which joins the planes of existence. Their Rage shields friends with life force, pulls foes close with spectral branches and lets them step from place to place along the tree.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-path-of-the-world-tree-vitality-of-the-tree"
+    ],
+    "6": [
+     "feature-path-of-the-world-tree-branches-of-the-tree"
+    ],
+    "10": [
+     "feature-path-of-the-world-tree-battering-roots"
+    ],
+    "14": [
+     "feature-path-of-the-world-tree-travel-along-the-tree"
+    ]
+   }
+  },
+  {
+   "id": "path-of-the-zealot",
+   "classId": "barbarian",
+   "name": "Path of the Zealot",
+   "tagline": "Rage as a warrior chosen by the gods",
+   "description": "Zealots feel a god's fury flow through their Rage. Their blows burn with divine power, the gods mend their wounds, and at the height of their power they take a divine form that can pull allies back from death.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-path-of-the-zealot-divine-fury",
+     "feature-path-of-the-zealot-warrior-of-the-gods"
+    ],
+    "6": [
+     "feature-path-of-the-zealot-fanatical-focus"
+    ],
+    "10": [
+     "feature-path-of-the-zealot-zealous-presence"
+    ],
+    "14": [
+     "feature-path-of-the-zealot-rage-of-the-gods"
+    ]
+   }
+  },
+  {
    "id": "psi-warrior",
    "classId": "fighter",
    "name": "Psi Warrior",
@@ -5676,6 +5872,88 @@
     ],
     "18": [
      "feature-psi-warrior-telekinetic-master"
+    ]
+   }
+  },
+  {
+   "id": "trickery-domain",
+   "classId": "cleric",
+   "name": "Trickery Domain",
+   "tagline": "Make mischief and challenge authority",
+   "description": "Clerics of the Trickery Domain serve gods of mischief, thieves and change. They hide their friends, fool their enemies and fight beside an illusory double of themselves.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-trickery-domain-spells",
+     "feature-trickery-domain-blessing-of-the-trickster",
+     "feature-trickery-domain-invoke-duplicity"
+    ],
+    "6": [
+     "feature-trickery-domain-tricksters-transposition"
+    ],
+    "17": [
+     "feature-trickery-domain-improved-duplicity"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-charm-person",
+     "spell-disguise-self",
+     "spell-invisibility",
+     "spell-pass-without-trace"
+    ],
+    "5": [
+     "spell-hypnotic-pattern",
+     "spell-nondetection"
+    ],
+    "7": [
+     "spell-confusion",
+     "spell-dimension-door"
+    ],
+    "9": [
+     "spell-dominate-person",
+     "spell-modify-memory"
+    ]
+   }
+  },
+  {
+   "id": "war-domain",
+   "classId": "cleric",
+   "name": "War Domain",
+   "tagline": "Inspire valor and smite foes",
+   "description": "Clerics of the War Domain serve gods of battle, courage and conquest. They fight in the front line, guide their allies' strikes with divine power and become living avatars of battle.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-war-domain-spells",
+     "feature-war-domain-guided-strike",
+     "feature-war-domain-war-priest"
+    ],
+    "6": [
+     "feature-war-domain-war-gods-blessing"
+    ],
+    "17": [
+     "feature-war-domain-avatar-of-battle"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-guiding-bolt",
+     "spell-magic-weapon",
+     "spell-shield-of-faith",
+     "spell-spiritual-weapon"
+    ],
+    "5": [
+     "spell-crusaders-mantle",
+     "spell-spirit-guardians"
+    ],
+    "7": [
+     "spell-fire-shield",
+     "spell-freedom-of-movement"
+    ],
+    "9": [
+     "spell-hold-monster",
+     "spell-steel-wind-strike"
     ]
    }
   },

@@ -1,0 +1,65 @@
+{
+ "about": "Path of the World Tree (Barbarian subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "path-of-the-world-tree",
+  "classId": "barbarian",
+  "name": "Path of the World Tree",
+  "tagline": "Draw on the cosmic tree that links the planes",
+  "description": "These Barbarians feel the roots and branches of the World Tree, which joins the planes of existence. Their Rage shields friends with life force, pulls foes close with spectral branches and lets them step from place to place along the tree.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-path-of-the-world-tree-vitality-of-the-tree"
+   ],
+   "6": [
+    "feature-path-of-the-world-tree-branches-of-the-tree"
+   ],
+   "10": [
+    "feature-path-of-the-world-tree-battering-roots"
+   ],
+   "14": [
+    "feature-path-of-the-world-tree-travel-along-the-tree"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-path-of-the-world-tree-vitality-of-the-tree",
+   "name": "Vitality of the Tree",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you Rage, gain Temp HP equal to your Barbarian level. While raging, at the start of each turn give another creature within 10 ft Temp HP: roll as many d6s as your Rage Damage.",
+   "fullText": "Two benefits while you rage:\n\n- **Vitality Surge.** When you activate your Rage, you gain Temporary Hit Points equal to your **Barbarian level**.\n- **Life-Giving Force.** At the start of each of your turns while raging, you can pick another creature within **10 feet**. It gains Temporary Hit Points: roll a number of **d6s equal to your Rage Damage** bonus and add them up.\n\nAny of these Temporary Hit Points that are left when your Rage ends disappear."
+  },
+  {
+   "id": "feature-path-of-the-world-tree-branches-of-the-tree",
+   "name": "Branches of the Tree",
+   "level": 6,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "summary": "Reaction, while raging, when a creature you can see starts its turn within 30 ft: it makes a Str save (DC 8 + Str mod + PB) or is teleported next to you, and you can drop its Speed to 0 this turn.",
+   "fullText": "While your Rage is active, when a creature you can see **starts its turn within 30 feet** of you, you can take a Reaction to grab it with spectral branches.\n\nIt makes a **Strength saving throw** (DC 8 + your Strength modifier + your Proficiency Bonus). On a failure, it is teleported to an unoccupied space you can see **within 5 feet of you** (or the nearest one you can see). After it arrives, you can reduce its **Speed to 0** until the end of the current turn."
+  },
+  {
+   "id": "feature-path-of-the-world-tree-battering-roots",
+   "name": "Battering Roots",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "On your turn, Heavy and Versatile melee weapons get +10 ft reach. A hit with one can also trigger Push or Topple, on top of the weapon's own mastery.",
+   "fullText": "During your turn, your reach is **10 feet greater** with any melee weapon that has the **Heavy** or **Versatile** property.\n\nWhen you hit with such a weapon on your turn, you can use the **Push** or **Topple** mastery property as well as a different mastery property you are already using with that weapon."
+  },
+  {
+   "id": "feature-path-of-the-world-tree-travel-along-the-tree",
+   "name": "Travel along the Tree",
+   "level": 14,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "summary": "When you Rage, and as a Bonus Action while raging: teleport up to 60 ft. Once per Rage, make it 150 ft and bring up to six willing creatures within 10 ft of you.",
+   "fullText": "When you activate your Rage, and as a **Bonus Action** while it is active, you can teleport up to **60 feet** to an unoccupied space you can see.\n\n**Once per Rage**, you can stretch that teleport to **150 feet** and bring up to **six willing creatures** within 10 feet of you. Each of them arrives in an unoccupied space of your choice within 10 feet of where you land."
+  }
+ ]
+}

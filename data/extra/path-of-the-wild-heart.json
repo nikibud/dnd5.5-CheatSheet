@@ -1,0 +1,82 @@
+{
+ "about": "Path of the Wild Heart (Barbarian subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "path-of-the-wild-heart",
+  "classId": "barbarian",
+  "name": "Path of the Wild Heart",
+  "tagline": "Rage with the spirits of beasts",
+  "description": "These Barbarians feel kinship with animals. Each time they rage they take on a beast's gift (the toughness of a bear, the speed of an eagle, the pack sense of a wolf), and they can speak with animals and with nature itself.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-path-of-the-wild-heart-animal-speaker",
+    "feature-path-of-the-wild-heart-rage-of-the-wilds"
+   ],
+   "6": [
+    "feature-path-of-the-wild-heart-aspect-of-the-wilds"
+   ],
+   "10": [
+    "feature-path-of-the-wild-heart-nature-speaker"
+   ],
+   "14": [
+    "feature-path-of-the-wild-heart-power-of-the-wilds"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-beast-sense",
+    "spell-speak-with-animals"
+   ],
+   "10": [
+    "spell-commune-with-nature"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-path-of-the-wild-heart-animal-speaker",
+   "name": "Animal Speaker",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You can cast Beast Sense and Speak with Animals, but only as Rituals. Wisdom is your spellcasting ability for them.",
+   "fullText": "You can cast the *Beast Sense* and *Speak with Animals* spells, but only as **Rituals** (10 extra minutes, no spell slot). **Wisdom** is your spellcasting ability for them.\n\nThey are listed with your spells, always prepared."
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-rage-of-the-wilds",
+   "name": "Rage of the Wilds",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Each time you Rage, pick a beast for that Rage: Bear (Resistance to all damage but Force, Necrotic, Psychic, Radiant), Eagle (Dash + Disengage) or Wolf (allies get Advantage near you).",
+   "fullText": "Whenever you activate your Rage, choose one of these options. It lasts while that Rage is active.\n\n- **Bear.** You have Resistance to every damage type except Force, Necrotic, Psychic and Radiant.\n- **Eagle.** When you activate the Rage, you can take the Dash and Disengage actions as part of that Bonus Action. While raging, you can take a Bonus Action to do both again.\n- **Wolf.** While raging, your allies have Advantage on attack rolls against any enemy within 5 feet of you."
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-aspect-of-the-wilds",
+   "name": "Aspect of the Wilds",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Pick one, and swap it after a Long Rest: Owl (Darkvision 60 ft, or +60 ft), Panther (Climb Speed equal to your Speed) or Salmon (Swim Speed equal to your Speed).",
+   "fullText": "Choose one of these options. You can change your choice whenever you finish a Long Rest.\n\n- **Owl.** You gain Darkvision 60 ft. If you already have Darkvision, its range grows by 60 ft.\n- **Panther.** You gain a Climb Speed equal to your Speed.\n- **Salmon.** You gain a Swim Speed equal to your Speed.\n\nUnlike Rage of the Wilds, this works all the time, not just while raging."
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-nature-speaker",
+   "name": "Nature Speaker",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You can cast Commune with Nature, but only as a Ritual. Wisdom is your spellcasting ability for it.",
+   "fullText": "You can cast the *Commune with Nature* spell, but only as a **Ritual**. **Wisdom** is your spellcasting ability for it.\n\nIt is listed with your spells, always prepared."
+  },
+  {
+   "id": "feature-path-of-the-wild-heart-power-of-the-wilds",
+   "name": "Power of the Wilds",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Each time you Rage, also pick: Falcon (fly at your Speed if not in armor), Lion (enemies near you have Disadvantage attacking others) or Ram (knock a Large or smaller target Prone on a melee hit).",
+   "fullText": "Whenever you activate your Rage, choose one of these options as well. It lasts while that Rage is active.\n\n- **Falcon.** While you aren't wearing armor, you have a Fly Speed equal to your Speed.\n- **Lion.** Enemies within 5 feet of you have Disadvantage on attack rolls against anyone other than you (or another Barbarian who picked Lion).\n- **Ram.** When you hit a Large or smaller creature with a melee attack, you can give it the Prone condition."
+  }
+ ]
+}
