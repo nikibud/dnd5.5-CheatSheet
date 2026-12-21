@@ -17,6 +17,7 @@ subclass gets Tactics tips.
 - All five party characters can be built from real cards, with no custom cards needed for
   their species, background, class or subclass.
 - Cards say where they come from ("PHB 2024", "2022", "Playtest").
+- Players can change spells, feats and mastered weapons after creation.
 - Weapon Mastery properties show on the cards of characters who mastered a weapon with that property.
 - Druids can browse beast stat blocks in the Library.
 - Tactics tab has tips for every new subclass.
@@ -239,6 +240,24 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Tips data passes the tactics validator.
 - **Depends on:** F6, F7
 
+### F11. Edit spells, feats and weapons after creation
+- **Priority:** must
+- **Complexity:** medium
+- **Description:** An Edit button on the character page (needs the character's PIN, like other
+  changes) opens the creation pickers for spells (cantrips, prepared, extra spells from feats or
+  species), feats (including choices inside a feat) and mastered weapons. Pickers keep the same
+  rules checks as creation and Level Up (counts, levels, prerequisites). Species, background,
+  class, subclass and ability scores are not editable here. Spent HP, slots and uses stay as they
+  are; uses of a removed card disappear with it.
+- **Acceptance criteria:**
+  - [ ] Edit is hidden or locked until the PIN is entered.
+  - [ ] A level 5 druid can swap any prepared spell for another druid spell up to level 3.
+  - [ ] Swapping a feat re-checks prerequisites and removes cards granted by the old feat.
+  - [ ] Changing a mastered weapon updates the mastery property cards.
+  - [ ] Species, class, subclass, background and scores can't be changed from Edit.
+  - [ ] Live party sync keeps working after an edit.
+- **Depends on:** F2, F8 (works with today's content before they land)
+
 ## UI / UX
 - No new screens except the Library "Beasts" section and the Weapon Mastery step.
 - Source tags small, on the card front, distinct from the dashed "2014 rules" tag.
@@ -264,7 +283,7 @@ Existing app (Vite + React + TS, GitHub Pages). No new services.
 - Name clashes between SRD and PHB spell names.
 
 ## Open questions
-- Nik hasn't answered "anything I didn't ask about?" yet.
+- Nik answered "anything I didn't ask about?" by asking for F11 (edit after creation).
 
 ## Q&A log
 1. **How much of the missing content?** → "Full PHB all at once".
@@ -276,6 +295,8 @@ Existing app (Vite + React + TS, GitHub Pages). No new services.
 7. **Tips and import files?** → "only tips".
 8. **Which subclasses get tips?** → "Every new subclass".
 9. **How should Weapon Mastery cards reach a character?** → "Pick weapons, get their cards".
+10. **Anything I didn't ask about?** → "i also want the abillity to change the cards i have after creating the charcter"
+11. **What can be changed after creation?** → "Spells, feats and weapons only".
 
 ## Suggestions from Claude
 <!-- Claude keeps adding here. Never delete; mark handled items with ✅ or ❌. -->
