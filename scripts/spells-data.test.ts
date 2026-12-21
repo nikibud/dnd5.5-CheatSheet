@@ -32,13 +32,18 @@ describe('public/data/spells.json', () => {
     }
   });
 
-  it('adds SRD 5.1 spells missing from SRD 5.2, tagged 2014', () => {
-    expect(srd51.map((c) => c.name).sort()).toEqual(['Branding Smite', 'Feeblemind']);
-    for (const c of srd51) {
-      expect(c.tags).toContain('2014');
-      expect(c.id).toMatch(/-2014$/);
-    }
-    expect(byName.get('Feeblemind')?.replacedBy).toBe('spell-befuddlement');
+  it('#60: has no 2014 spell left, since every SRD 5.1 spell has a 2024 version', () => {
+    expect(srd51).toEqual([]);
+    // Branding Smite: PHB 2024 version, our own summary in data/extra/.
+    expect(byName.get('Branding Smite')).toMatchObject({ id: 'spell-branding-smite', source: 'PHB 2024', tags: [], level: 2 });
+    // Feeblemind became Befuddlement (SRD 5.2).
+    expect(byName.has('Feeblemind')).toBe(false);
+    expect(byName.get('Befuddlement')?.source).toBe('SRD 5.2');
+  });
+
+  it('#60: knows the PHB names of spells the SRD renamed', () => {
+    expect(byName.get('Arcane Hand')?.aliases).toEqual(["Bigby's Hand"]);
+    expect(byName.get('Tiny Hut')?.aliases).toEqual(["Leomund's Tiny Hut"]);
   });
 
   it('maps casting times to action costs', () => {

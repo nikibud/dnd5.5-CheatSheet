@@ -91,18 +91,18 @@ describe('spell counts (2024 tables)', () => {
     expect(casting(rules, 'cleric', 1, cleric)!.cantrips).toBe(4);
   });
 
-  it('spell options are only the class list and castable levels; replaced 2014 spells hidden', () => {
+  it('spell options are only the class list and castable levels; replaced 2014 spells gone', () => {
     const { cantrips, spells } = spellOptions(data.spells, 'druid', 2, false);
     expect(cantrips.length).toBeGreaterThan(0);
     expect([...cantrips, ...spells].every((s) => s.classes.includes('druid'))).toBe(true);
     expect(spells.every((s) => s.level >= 1 && s.level <= 2)).toBe(true);
     expect(spells.some((s) => s.level === 2)).toBe(true);
     expect(spells.map((s) => s.id)).not.toContain('spell-fireball');
-    const wiz = spellOptions(data.spells, 'wizard', 9, false).spells.map((s) => s.id);
-    expect(wiz).not.toContain('spell-feeblemind-2014');
-    expect(spellOptions(data.spells, 'wizard', 9, true).spells.map((s) => s.id)).toContain('spell-feeblemind-2014');
-    // Other 2014 spells show (with their tag).
-    expect(spellOptions(data.spells, 'paladin', 2, false).spells.map((s) => s.id)).toContain('spell-branding-smite-2014');
+    // #60: Feeblemind (now Befuddlement) is gone even with "show 2014"; Branding Smite is the PHB 2024 card.
+    expect(spellOptions(data.spells, 'wizard', 9, true).spells.map((s) => s.id)).not.toContain('spell-feeblemind-2014');
+    const paladin = spellOptions(data.spells, 'paladin', 2, false).spells.map((s) => s.id);
+    expect(paladin).toContain('spell-branding-smite');
+    expect(paladin).not.toContain('spell-branding-smite-2014');
   });
 
   it('spell step requires exact counts', () => {

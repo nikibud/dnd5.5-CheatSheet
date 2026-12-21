@@ -92,13 +92,11 @@ describe('Library screen', () => {
     expect(count()).toBe('698 cards');
   });
 
-  it('"Show 2014 rules" shows Feeblemind and the Half-Elf traits, and remembers the choice', async () => {
+  it('"Show 2014 rules" shows the Half-Elf traits, and remembers the choice', async () => {
     await renderLoaded();
     const search = screen.getByRole('searchbox');
     const toggle = screen.getByRole('switch', { name: /Show 2014 rules/ }) as HTMLInputElement;
     expect(toggle.checked).toBe(false);
-    fireEvent.input(search, { target: { value: 'feeblemind' } });
-    expect(screen.getByRole('heading', { name: 'No cards found' })).toBeTruthy();
     fireEvent.input(search, { target: { value: 'fey ancestry' } });
     expect(screen.queryByText('Half-Elf trait')).toBeNull();
     expect(screen.getByText('Elf trait')).toBeTruthy();
@@ -106,11 +104,13 @@ describe('Library screen', () => {
     fireEvent.click(toggle);
     expect(localStorage.getItem(SHOW_2014_KEY)).toBe('true');
     expect(screen.getByText('Half-Elf trait')).toBeTruthy();
-    fireEvent.input(search, { target: { value: 'feeblemind' } });
-    const card = screen.getByRole('button', { name: 'Feeblemind' }).closest('article')!;
+    const card = screen.getByText('Half-Elf trait').closest<HTMLElement>('li, article, section')!;
     expect(within(card).getByText('2014 rules')).toBeTruthy();
+    // #60: Feeblemind is gone for good (Befuddlement replaced it).
+    fireEvent.input(search, { target: { value: 'feeblemind' } });
+    expect(screen.getByRole('heading', { name: 'No cards found' })).toBeTruthy();
     fireEvent.input(search, { target: { value: '' } });
-    expect(count()).toBe('708 cards');
+    expect(count()).toBe('705 cards');
 
     // Unmount and come back: the switch stays on.
     cleanup();
@@ -118,10 +118,18 @@ describe('Library screen', () => {
     expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true);
   });
 
-  it('Branding Smite (2014, not replaced) shows without the switch', async () => {
+  it('#60: Branding Smite is the 2024 card, with no tag', async () => {
     await renderLoaded();
     fireEvent.input(screen.getByRole('searchbox'), { target: { value: 'branding' } });
     expect(cardNames()).toEqual(['Branding Smite']);
+    const card = screen.getByRole('button', { name: 'Branding Smite' }).closest('article')!;
+    expect(within(card).queryByText('2014 rules')).toBeNull();
+  });
+
+  it('#60: a search for "Bigby" finds Arcane Hand', async () => {
+    await renderLoaded();
+    fireEvent.input(screen.getByRole('searchbox'), { target: { value: 'Bigby' } });
+    expect(cardNames()).toEqual(['Arcane Hand']);
   });
 
   it('tapping a card flips it', async () => {

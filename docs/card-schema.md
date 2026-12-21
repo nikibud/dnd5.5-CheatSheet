@@ -36,10 +36,11 @@ Every rules card in the app uses one JSON shape. That includes SRD spells (#2), 
 | `level` | ✔ | integer | Spells: spell level, 0 = cantrip (0–9). Features: the level at which you gain it (1–20). |
 | `summary` | ✔ | string (≤ 220 chars) | One or two short plain-English sentences for new players, written for this app. Shown on the front of the card. |
 | `fullText` | ✔ | string | The full rules text, shown on the back of the card. Uses a small Markdown subset, described below. |
-| `source` | ✔ | `SRD 5.2` \| `SRD 5.1 (2014)` \| `PHB 2024` \| `Custom` | Where the content came from. `PHB 2024`: non-SRD rules written as our own short summaries in `data/extra/` (see below). |
+| `source` | ✔ | `SRD 5.2` \| `SRD 5.1 (2014)` \| `PHB 2024` \| `MotM 2022` \| `UA 2025` \| `Custom` | Where the content came from; see [Sources](#sources). |
 | `tags` | ✔ | string[] | Free-form labels. **Every `SRD 5.1 (2014)` card must have `"2014"`, and no other card may have it.** |
 | `spell` | spells | `{ school, ritual, components, material? }` | `components` is a list of `V`, `S`, `M`. `material` is present exactly when `M` is. |
-| `replacedBy` | – | card id | Set on an older card that a renamed 2024 card replaces (e.g. Feeblemind → `spell-befuddlement`). The UI can hide or label these cards. |
+| `replacedBy` | – | card id | Legacy: since #60 a 2014 card with a 2024 version is removed and its id listed in `REPLACED_CARD_IDS` instead (see below), so no shipped card has it. |
+| `aliases` | – | string[] | Other names search should match, e.g. the PHB 2024 name of a spell the SRD renamed (Arcane Hand → `Bigby's Hand`). Shown on the back as "Also called". |
 | `grantedBy` | – | `{ kind, id, level? }[]` | Which class, subclass, species, background or feat gives the card (`kind` is `class` \| `subclass` \| `species` \| `background` \| `feat`). Ids are the ones in `rules.json`, e.g. `druid`, `circle-of-the-land`, `elf`, `acolyte`; 2014 species end in `-2014`. |
 | `spends` | – | `{ card, amount }[]` | Using this card spends from another card's `uses` pool, e.g. Flurry of Blows → `{ "card": "feature-monk-monks-focus", "amount": 1 }`, Quickened Spell → 2 from `feature-sorcerer-font-of-magic`. |
 | `optionOf` | – | card id[] | On option cards: the feature(s) that let you pick this option. Eldritch Invocations → `feature-warlock-eldritch-invocations`, Metamagic → `feature-sorcerer-metamagic`, Fighting Style feats → the Fighting Style features, Epic Boons → the `*-epic-boon` features. |
@@ -73,13 +74,26 @@ The card renderer (#4) needs to handle only these:
 - Bullet lists: lines that start with `- `.
 - Pipe tables: a header row, a `| --- |` separator, then the data rows.
 
+## Sources
+
+| `source` | Means | Tag on the card front |
+|---|---|---|
+| `SRD 5.2` | System Reference Document 5.2.1 (2024 rules) | none |
+| `PHB 2024` | 2024 Player's Handbook rules not in the SRD; our own summaries in `data/extra/` | none |
+| `SRD 5.1 (2014)` | 2014 fallback, only when the 2024 rules have no version | dashed "2014 rules" (behind the "Show 2014 rules" switch) |
+| `MotM 2022` | Mordenkainen Presents: Monsters of the Multiverse (e.g. Tabaxi, Githzerai); our own summaries | solid "2022" (always shown) |
+| `UA 2025` | Unearthed Arcana playtest (e.g. the Psion); our own summaries | solid "Playtest" (always shown) |
+| `Custom` | Made by the player | "Custom" |
+
+Every non-SRD source is written as our own short description of the rule, never the book's wording.
+
 ## 2024 first, 2014 fallback
 
 1. Cards come from **SRD 5.2.1** (2024 rules) wherever possible.
 2. When SRD 5.2.1 has no entry of the same name (names are compared ignoring case and punctuation), the whole card comes from **SRD 5.1** (2014). It gets `source: "SRD 5.1 (2014)"`, `tags: ["2014"]` and an id ending in `-2014`. Fields from the two editions are never mixed inside one card.
-3. If the 2024 rules replaced the spell under a new name, `replacedBy` points to the 2024 card.
+3. **2014 only when 2024 lacks it.** Once the app has a 2024 version of a 2014 card (from SRD 5.2.1 or a PHB 2024 summary in `data/extra/`, even under a new name), the 2014 card is removed. Its old id goes into `REPLACED_CARD_IDS` in [`src/data/idMigrations.ts`](../src/data/idMigrations.ts) so saved characters and export files load with the 2024 card. `npm run data:validate` fails if a 2014 card has a 2024 version, or if a replaced id is still a card.
 
-For spells this currently adds **Branding Smite** (absent from SRD 5.2.1) and **Feeblemind** (`replacedBy: spell-befuddlement`).
+Replaced so far: Branding Smite, Dueling and Protection (PHB 2024 summaries), Feeblemind → Befuddlement, Book of Ancient Secrets → Pact of the Tome, Voice of the Chain Master → Investment of the Chain Master.
 
 ## Building the spell data
 
@@ -177,14 +191,16 @@ Hand-written inputs:
 
 Only things SRD 5.2.1 has no entry for at all are added from SRD 5.1:
 - Species **Half-Elf** and **Half-Orc** (`rules.json` ids `half-elf-2014`, `half-orc-2014`). Their `notes` say to skip the 2014 ability score increase and languages, which the 2024 rules give through the background.
-- Fighting Styles **Dueling** and **Protection** (as feats, like the 2024 Fighting Styles).
-- The 14 Eldritch Invocations that SRD 5.2.1 dropped. Book of Ancient Secrets and Voice of the Chain Master have `replacedBy` pointing to Pact of the Tome and Investment of the Chain Master.
+- The Eldritch Invocations that SRD 5.2.1 dropped and the 2024 rules have no version of (Book of Ancient Secrets and Voice of the Chain Master were replaced, see above).
+
+Dueling and Protection used to be added here; since #60 their PHB 2024 versions come from `data/extra/`.
 
 Not added: 2014 versions of things that still exist in 2024 (the 12 SRD subclasses are the same in both SRDs, renamed or updated), 2014 class features removed in 2024 (they would mix editions inside one class), and the Hill Dwarf / High Elf / Lightfoot Halfling / Rock Gnome subraces (the 2024 species replace them).
 
 ### Non-SRD content (`data/extra/`)
 
-A few things players asked for are not in either SRD. They live in hand-written files in `data/extra/*.json`, which `npm run data:rules` (subclass and feature cards) and `npm run data:spells` (spell cards) merge into `public/data/`. Their `source` is `PHB 2024`, and every summary and full text is **our own short description of the rule, never the book's wording**.
+A few things players asked for are not in either SRD. They live in hand-written files in `data/extra/*.json`, which `npm run data:rules` (subclass and feature cards) and `npm run data:spells` (spell cards) merge into `public/data/`. Their `source` is `PHB 2024` (or `MotM 2022` / `UA 2025` for 2022 and playtest content), and every summary and full text is **our own short description of the rule, never the book's wording**.
 
 - **Circle of the Moon** (Druid, `circle-of-the-moon`): Circle Forms, Circle of the Moon Spells, Improved Circle Forms, Moonlight Step and Lunar Form. Its always-prepared spells are in `alwaysPrepared`.
 - **Fount of Moonlight** (level 4 spell), which Circle of the Moon prepares at level 7.
+- **Dueling** and **Protection** Fighting Style feats and the **Branding Smite** spell (`phb-2024-fighting-styles-and-smites.json`), the 2024 versions that replace the old 2014 cards.

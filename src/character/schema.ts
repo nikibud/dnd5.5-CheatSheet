@@ -5,6 +5,7 @@
 
 import type { Ability, Card, ClassId } from '../data/cardSchema.ts';
 import type { Health } from './hp.ts';
+import { currentCardId, currentCardIds, withCurrentKeys } from '../data/idMigrations.ts';
 
 export const CHARACTER_SCHEMA_VERSION = 1;
 
@@ -181,8 +182,73 @@ export function nameProblem(name: string): string | undefined {
 /** Bring an older stored record up to the current version. */
 export function migrate(record: unknown): CharacterRecord {
   const r = record as Partial<CharacterRecord> & { schemaVersion?: number };
-  if (r.schemaVersion === CHARACTER_SCHEMA_VERSION) return r as CharacterRecord;
+  if (r.schemaVersion === CHARACTER_SCHEMA_VERSION) return withCurrentCardIds(r as CharacterRecord);
   // Future versions add `case` steps here; a newer record than this app knows is kept as is
   // so an old app never damages it.
   throw new Error(`Character "${r.name ?? '?'}" was saved by a newer version of the app (format ${r.schemaVersion}).`);
+}
+
+// The helpers below leave a missing or malformed part as it is: migrate() also sees import
+// files before they are checked, and the checker should be the one to report those.
+const isRec = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const ids = <T>(v: T): T => (Array.isArray(v) ? (currentCardIds(v) as T) : v);
+const keys = <T>(v: T): T => (isRec(v) ? (withCurrentKeys(v) as T) : v);
+
+function currentChoices(c: CharacterChoices): CharacterChoices {
+  if (!isRec(c)) return c;
+  const options = keys(c.classOptions);
+  const feats = keys(c.speciesFeats);
+  return {
+    ...c,
+    species: keys(c.species),
+    classOrders: keys(c.classOrders),
+    classOptions: isRec(options) ? Object.fromEntries(Object.entries(options).map(([k, v]) => [k, ids(v)])) : options,
+    speciesFeats: isRec(feats)
+      ? Object.fromEntries(Object.entries(feats).map(([k, v]) => [k, typeof v === 'string' ? currentCardId(v) : v]))
+      : feats,
+  };
+}
+
+function currentSpells(s: CharacterSpells): CharacterSpells {
+  if (!isRec(s)) return s;
+  return {
+    ...s,
+    cantrips: ids(s.cantrips),
+    prepared: ids(s.prepared),
+    extra: Array.isArray(s.extra)
+      ? s.extra.map((e) =>
+          isRec(e)
+            ? { ...e, source: typeof e.source === 'string' ? currentCardId(e.source) : e.source, cantrips: ids(e.cantrips), spells: ids(e.spells) }
+            : e,
+        )
+      : s.extra,
+  };
+}
+
+/**
+ * #60: card ids of removed 2014 cards → the 2024 card that replaced them (REPLACED_CARD_IDS),
+ * everywhere a record holds card ids. Runs on every load, so nothing needs to be written back;
+ * the next save stores the new ids. Not a schemaVersion bump: the shape is unchanged.
+ */
+export function withCurrentCardIds(r: CharacterRecord): CharacterRecord {
+  return {
+    ...r,
+    features: ids(r.features),
+    choices: currentChoices(r.choices),
+    spells: currentSpells(r.spells),
+    resources: keys(r.resources),
+    levelHistory: Array.isArray(r.levelHistory)
+      ? r.levelHistory.map((h) =>
+          isRec(h)
+            ? {
+                ...h,
+                gained: ids(h.gained),
+                ...(isRec(h.undo)
+                  ? { undo: { ...h.undo, choices: currentChoices(h.undo.choices), spells: currentSpells(h.undo.spells), features: ids(h.undo.features) } }
+                  : {}),
+              }
+            : h,
+        )
+      : r.levelHistory,
+  };
 }

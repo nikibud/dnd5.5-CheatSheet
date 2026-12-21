@@ -34,7 +34,10 @@
      "M"
     ],
     "material": "powdered rhubarb leaf"
-   }
+   },
+   "aliases": [
+    "Melf's Acid Arrow"
+   ]
   },
   {
    "id": "spell-acid-splash",
@@ -448,7 +451,10 @@
      "M"
     ],
     "material": "an eggshell and a glove"
-   }
+   },
+   "aliases": [
+    "Bigby's Hand"
+   ]
   },
   {
    "id": "spell-arcane-lock",
@@ -507,7 +513,10 @@
      "M"
     ],
     "material": "a miniature sword worth 250+ GP"
-   }
+   },
+   "aliases": [
+    "Mordenkainen's Sword"
+   ]
   },
   {
    "id": "spell-arcanists-magic-aura",
@@ -536,7 +545,10 @@
      "M"
     ],
     "material": "a small square of silk"
-   }
+   },
+   "aliases": [
+    "Nystul's Magic Aura"
+   ]
   },
   {
    "id": "spell-astral-projection",
@@ -866,7 +878,10 @@
      "M"
     ],
     "material": "a tentacle"
-   }
+   },
+   "aliases": [
+    "Evard's Black Tentacles"
+   ]
   },
   {
    "id": "spell-blade-barrier",
@@ -1033,6 +1048,32 @@
    "tags": [],
    "spell": {
     "school": "illusion",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-branding-smite",
+   "category": "spell",
+   "name": "Branding Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "paladin"
+   ],
+   "level": 2,
+   "summary": "Bonus Action right after a melee hit: +2d6 Radiant damage, and the target glows so it can't be Invisible while the spell lasts.",
+   "fullText": "The target you just hit takes an extra 2d6 Radiant damage from the attack.\n\nUntil the spell ends, the target gives off Dim Light in a 5-foot radius and can't benefit from the Invisible condition.\n\n**Using a Higher-Level Spell Slot.** The extra damage increases by 1d6 for each spell slot level above 2.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
     "ritual": false,
     "components": [
      "V"
@@ -3357,7 +3398,10 @@
      "M"
     ],
     "material": "a silver whistle"
-   }
+   },
+   "aliases": [
+    "Mordenkainen's Faithful Hound"
+   ]
   },
   {
    "id": "spell-false-life",
@@ -3862,7 +3906,10 @@
      "M"
     ],
     "material": "a drop of mercury"
-   }
+   },
+   "aliases": [
+    "Tenser's Floating Disk"
+   ]
   },
   {
    "id": "spell-fly",
@@ -4105,7 +4152,10 @@
      "M"
     ],
     "material": "a miniature crystal sphere"
-   }
+   },
+   "aliases": [
+    "Otiluke's Freezing Sphere"
+   ]
   },
   {
    "id": "spell-gaseous-form",
@@ -4959,7 +5009,10 @@
      "M"
     ],
     "material": "a tart and a feather"
-   }
+   },
+   "aliases": [
+    "Tasha's Hideous Laughter"
+   ]
   },
   {
    "id": "spell-hold-monster",
@@ -5378,7 +5431,10 @@
      "M"
     ],
     "material": "a sapphire worth 1,000+ GP"
-   }
+   },
+   "aliases": [
+    "Drawmij's Instant Summons"
+   ]
   },
   {
    "id": "spell-invisibility",
@@ -5437,7 +5493,10 @@
     "components": [
      "V"
     ]
-   }
+   },
+   "aliases": [
+    "Otto's Irresistible Dance"
+   ]
   },
   {
    "id": "spell-jump",
@@ -6020,7 +6079,10 @@
      "M"
     ],
     "material": "a miniature door worth 15+ GP"
-   }
+   },
+   "aliases": [
+    "Mordenkainen's Magnificent Mansion"
+   ]
   },
   {
    "id": "spell-major-image",
@@ -7191,7 +7253,10 @@
      "M"
     ],
     "material": "a thin sheet of lead"
-   }
+   },
+   "aliases": [
+    "Mordenkainen's Private Sanctum"
+   ]
   },
   {
    "id": "spell-produce-flame",
@@ -7635,7 +7700,10 @@
      "M"
     ],
     "material": "a glass sphere"
-   }
+   },
+   "aliases": [
+    "Otiluke's Resilient Sphere"
+   ]
   },
   {
    "id": "spell-resistance",
@@ -7957,7 +8025,10 @@
      "M"
     ],
     "material": "a chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth 5,000+ GP, and a Tiny replica of the chest made from the same materials worth 50+ GP"
-   }
+   },
+   "aliases": [
+    "Leomund's Secret Chest"
+   ]
   },
   {
    "id": "spell-see-invisibility",
@@ -9086,7 +9157,10 @@
      "M"
     ],
     "material": "two eggs"
-   }
+   },
+   "aliases": [
+    "Rary's Telepathic Bond"
+   ]
   },
   {
    "id": "spell-teleport",
@@ -9258,7 +9332,10 @@
      "M"
     ],
     "material": "a crystal bead"
-   }
+   },
+   "aliases": [
+    "Leomund's Tiny Hut"
+   ]
   },
   {
    "id": "spell-tongues",
@@ -10056,69 +10133,6 @@
      "S"
     ]
    }
-  },
-  {
-   "id": "spell-branding-smite-2014",
-   "category": "spell",
-   "name": "Branding Smite",
-   "type": "spell",
-   "actionCost": "bonus-action",
-   "castingTime": "Bonus Action",
-   "range": "Self",
-   "duration": "Concentration, up to 1 minute",
-   "concentration": true,
-   "classes": [
-    "paladin"
-   ],
-   "level": 2,
-   "summary": "2014 version. Your next weapon hit deals +2d6 Radiant damage and makes the target glow so it can't be invisible.",
-   "fullText": "The next time you hit a creature with a weapon attack before this spell ends, the weapon gleams with astral radiance as you strike. The attack deals an extra 2d6 radiant damage to the target, which becomes visible if it's invisible, and the target sheds dim light in a 5-foot radius and can't become invisible until the spell ends.\n\n**At Higher Levels.** When you cast this spell using a spell slot of 3rd level or higher, the extra damage increases by 1d6 for each slot level above 2nd.",
-   "source": "SRD 5.1 (2014)",
-   "tags": [
-    "2014"
-   ],
-   "spell": {
-    "school": "evocation",
-    "ritual": false,
-    "components": [
-     "V"
-    ]
-   }
-  },
-  {
-   "id": "spell-feeblemind-2014",
-   "category": "spell",
-   "name": "Feeblemind",
-   "type": "spell",
-   "actionCost": "action",
-   "castingTime": "Action",
-   "range": "150 feet",
-   "duration": "Instantaneous",
-   "concentration": false,
-   "classes": [
-    "bard",
-    "druid",
-    "warlock",
-    "wizard"
-   ],
-   "level": 8,
-   "summary": "2014 version (2024 uses Befuddlement). 4d6 Psychic damage, and on a failed Int save the target's Int and Cha become 1 and it can't cast spells.",
-   "fullText": "You blast the mind of a creature that you can see within range, attempting to shatter its intellect and personality. The target takes 4d6 psychic damage and must make an intelligence saving throw.\n\nOn a failed save, the creature's Intelligence and Charisma scores become 1. The creature can't cast spells, activate magic items, understand language, or communicate in any intelligible way. The creature can, however, identify its friends, follow them, and even protect them.\n\nAt the end of every 30 days, the creature can repeat its saving throw against this spell. If it succeeds on its saving throw, the spell ends.\n\nThe spell can also be ended by greater restoration, heal, or wish.",
-   "source": "SRD 5.1 (2014)",
-   "tags": [
-    "2014"
-   ],
-   "spell": {
-    "school": "enchantment",
-    "ritual": false,
-    "components": [
-     "V",
-     "S",
-     "M"
-    ],
-    "material": "A handful of clay, crystal, glass, or mineral spheres."
-   },
-   "replacedBy": "spell-befuddlement"
   }
  ]
 }

@@ -10,9 +10,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSpellCards } from './lib/spells.ts';
+import { buildSpellCards, staleSpellConfig } from './lib/spells.ts';
 import type { Bits2014Spell, Bits2024Spell, Open5eSpell } from './lib/spells.ts';
-import { addExtraSpells, loadExtraFiles } from './lib/extra-content.ts';
+import { addExtraSpells, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
 import { validateCardFile } from '../src/data/validateCards.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,10 +58,18 @@ const summaries = JSON.parse(
   await readFile(join(root, 'data', 'summaries', 'spells.json'), 'utf8'),
 ) as Record<string, string>;
 
-const result = buildSpellCards({ bits2024, open5e2024, bits2014, summaries });
-// Non-SRD spells a hand-written subclass needs (data/extra/, e.g. Fount of Moonlight).
-addExtraSpells(result.file.cards, loadExtraFiles(root));
-const problems = [...result.errors, ...validateCardFile(result.file)];
+const extra = loadExtraFiles(root);
+const extraNames = extra.flatMap((f) => f.spells ?? []).map((c) => c.name);
+const result = buildSpellCards({ bits2024, open5e2024, bits2014, summaries, extraNames });
+// Non-SRD spells we summarised ourselves (data/extra/, e.g. Fount of Moonlight, the PHB 2024
+// Branding Smite that replaces the 2014 card).
+addExtraSpells(result.file.cards, extra);
+const problems = [
+  ...result.errors,
+  ...staleSpellConfig(result.file.cards),
+  ...extra.flatMap((f) => validateExtraFile(f)),
+  ...validateCardFile(result.file),
+];
 for (const id of result.unusedSummaries) problems.push(`summary "${id}" has no matching card`);
 
 console.log(

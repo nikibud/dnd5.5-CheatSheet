@@ -147,10 +147,10 @@ export const FIGHTING_STYLE_FEATURES = [
 /** 2014 races with no 2024 species. Traits listed are turned into cards. */
 export const SPECIES_2014 = ['half-elf', 'half-orc'];
 
-/** 2014 Fighting Style options with no 2024 Fighting Style feat (5e-bits 2014 feature index). */
-export const FIGHTING_STYLES_2014 = ['fighter-fighting-style-dueling', 'fighter-fighting-style-protection'];
+// The 2014 Fighting Styles Dueling and Protection were dropped in #60: PHB 2024 has them, so
+// their 2024 versions are our own summaries in data/extra/phb-2024-fighting-styles-and-smites.json.
 
-/** 2014 invocations replaced in 2024 under a different name: 2014 name → 2024 invocation name. */
+/** 2014 invocations replaced in 2024 under a different name (left out): 2014 name → 2024 invocation name. */
 export const INVOCATIONS_REPLACED: Record<string, string> = {
   'Book of Ancient Secrets': 'Pact of the Tome',
   'Voice of the Chain Master': 'Investment of the Chain Master',

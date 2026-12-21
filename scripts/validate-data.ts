@@ -1,6 +1,7 @@
 // Validates every data file: card files against the card schema (src/data/cardSchema.ts) and the
 // rules catalogue (rules.json) against src/data/rulesSchema.ts. Ids that one file points to in
 // another (replacedBy, spends, optionOf, the cards a class level or species grants) must exist.
+// No 2014 card may have a 2024 version, and REPLACED_CARD_IDS must point to real cards (#60).
 //
 //   npm run data:validate                  # checks public/data/*.json and data/tactics/*.json
 //   node scripts/validate-data.ts a.json   # checks the given files (plus public/data for links)
@@ -13,7 +14,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateCardFile } from '../src/data/validateCards.ts';
+import { validateCardFile, validateEditions } from '../src/data/validateCards.ts';
 import { isRulesFile, validateRulesFile } from '../src/data/validateRules.ts';
 import type { Card, CardFile } from '../src/data/cardSchema.ts';
 import type { RulesFile } from '../src/data/rulesSchema.ts';
@@ -105,5 +106,13 @@ for (const file of files) {
   const breakdown = [...bySource].map(([s, n]) => `${n} ${s}`).join(', ');
   console.log(`✓ ${basename(file)}: ${cards.length} cards valid (${breakdown})`);
 }
+
+// #60: 2014 cards only where the 2024 rules lack them, and the old-id → new-id list matches.
+const editionErrors = validateEditions([...cardsByFile.values()].flat());
+if (editionErrors.length) {
+  failed = true;
+  console.error(`✗ 2014 vs 2024: ${editionErrors.length} problem(s)`);
+  for (const e of editionErrors) console.error(`    ${e}`);
+} else console.log('✓ 2014 vs 2024: no 2014 card has a 2024 version; replaced ids all point to cards');
 
 if (failed) process.exitCode = 1;

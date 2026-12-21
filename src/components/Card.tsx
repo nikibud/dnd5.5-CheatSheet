@@ -15,7 +15,7 @@ import { CLASS_LABELS } from './classLabels.ts';
 import { TypeIcon } from './cardIcons.tsx';
 import { CardArt } from './cardArt.tsx';
 import { RulesText } from './RulesText.tsx';
-import { TYPE_LABELS, costText, sourceBadge, spellLine, usesText, usesTextFor } from './cardFormat.ts';
+import { BADGE_LABELS, BADGE_TITLES, TYPE_LABELS, costText, sourceBadge, spellLine, usesText, usesTextFor } from './cardFormat.ts';
 import './Card.css';
 
 export interface CardProps {
@@ -83,8 +83,8 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, ac
           {TYPE_LABELS[card.type]}
         </span>
         {badge && (
-          <span class={`card-tag card-tag--${badge.toLowerCase()}`}>
-            {badge === '2014' ? '2014 rules' : 'Custom'}
+          <span class={`card-tag card-tag--${badge.toLowerCase()}`} title={BADGE_TITLES[badge]}>
+            {BADGE_LABELS[badge]}
           </span>
         )}
       </div>
@@ -170,6 +170,12 @@ function Back({ card }: { card: CardData }) {
               {s.components.join(', ')}
               {s.material && ` (${s.material})`}
             </dd>
+          </div>
+        )}
+        {card.aliases && (
+          <div>
+            <dt>Also called</dt>
+            <dd>{card.aliases.join(', ')}</dd>
           </div>
         )}
         {card.classes.length > 0 && (

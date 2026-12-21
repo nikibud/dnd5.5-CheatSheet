@@ -10,7 +10,9 @@ import {
   formatDuration,
   fullText2024,
   normalizeCastingTime,
+  PHB_SPELL_NAMES,
   splitBullets,
+  staleSpellConfig,
   toBlocks,
 } from './spells.ts';
 
@@ -162,6 +164,33 @@ describe('buildSpellCards', () => {
     });
     expect(smite.fullText).toBe('Smite.\n\n**At Higher Levels.** More smite.');
     expect(result.unusedSummaries).toEqual(['spell-test-strike']);
+  });
+
+  it('#60: leaves out 2014 spells that have a 2024 version (our own data/extra card or a renamed spell)', () => {
+    const result = buildSpellCards({
+      bits2024: [s2024()],
+      open5e2024: [o5e('test-bolt')],
+      bits2014: [s2014(), s2014({ index: 'feeblemind', name: 'Feeblemind' })],
+      summaries,
+      extraNames: ['Old  smite'],
+    });
+    expect(result.file.cards.map((c) => c.id)).toEqual(['spell-test-bolt']);
+    expect(result.count2014).toBe(0);
+  });
+
+  it('#60: gives SRD-renamed spells their PHB name as an alias, and reports config that points nowhere', () => {
+    const result = buildSpellCards({
+      bits2024: [s2024({ index: 'arcane-hand', name: 'Arcane Hand' })],
+      open5e2024: [o5e('arcane-hand', { name: 'Arcane Hand' })],
+      bits2014: [],
+      summaries: { 'spell-arcane-hand': 'Hand.' },
+    });
+    expect(result.file.cards[0].aliases).toEqual(["Bigby's Hand"]);
+    const stale = staleSpellConfig(result.file.cards);
+    expect(stale).toContain('REPLACED_IN_2024: feeblemind → unknown spell befuddlement');
+    expect(stale).toContain('PHB_SPELL_NAMES: no spell spell-tiny-hut');
+    expect(stale).not.toContain('PHB_SPELL_NAMES: no spell spell-arcane-hand');
+    expect(Object.keys(PHB_SPELL_NAMES).length).toBeGreaterThan(10);
   });
 
   it('reports disagreements between the two 2024 sources and missing summaries', () => {

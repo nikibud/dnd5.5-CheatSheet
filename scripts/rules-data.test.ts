@@ -217,20 +217,25 @@ describe('2014 fallback', () => {
     for (const c of all.filter((x) => x.source !== 'SRD 5.1 (2014)')) expect(c.tags).not.toContain('2014');
   });
 
-  it('adds only things SRD 5.2.1 lacks: Half-Elf, Half-Orc, two Fighting Styles, dropped invocations', () => {
+  it('adds only things the 2024 rules lack: Half-Elf, Half-Orc, dropped invocations', () => {
     expect(rules.species.filter((s) => s.source === 'SRD 5.1 (2014)').map((s) => s.name)).toEqual(['Half-Elf', 'Half-Orc']);
     // User decision on #3: 2014-only species are hidden unless "show 2014" is on.
     for (const s of rules.species) expect(s.hiddenByDefault === true).toBe(s.source === 'SRD 5.1 (2014)');
     for (const c of files.species.cards)
       expect(c.tags.includes('hidden-by-default')).toBe(c.source === 'SRD 5.1 (2014)');
-    expect(files.feats.cards.filter((c) => c.source === 'SRD 5.1 (2014)').map((c) => c.name)).toEqual(['Dueling', 'Protection']);
+    // #60: PHB 2024 has Dueling and Protection, so their 2024 versions (data/extra/) replace the 2014 cards.
+    expect(files.feats.cards.filter((c) => c.source === 'SRD 5.1 (2014)')).toEqual([]);
+    expect(card('feat-dueling')).toMatchObject({ source: 'PHB 2024', tags: ['fighting-style'], prerequisite: 'Fighting Style Feature' });
+    expect(card('feat-protection')).toMatchObject({ source: 'PHB 2024', type: 'reaction', actionCost: 'reaction' });
     const inv = files.classFeatures.cards.filter((c) => c.source === 'SRD 5.1 (2014)');
     expect(inv.every((c) => c.optionOf?.[0] === 'feature-warlock-eldritch-invocations')).toBe(true);
     const names2024 = new Set(files.classFeatures.cards.filter((c) => c.source === 'SRD 5.2').map((c) => c.name));
     for (const c of inv) expect(names2024.has(c.name), c.name).toBe(false);
-    expect(card('feature-warlock-invocation-voice-of-the-chain-master-2014').replacedBy).toBe(
-      'feature-warlock-invocation-investment-of-the-chain-master',
-    );
+    // #60: 2014 invocations renamed in 2024 are left out (saved ids migrate, see idMigrations.ts).
+    expect(inv.map((c) => c.id)).not.toContain('feature-warlock-invocation-voice-of-the-chain-master-2014');
+    expect(inv.map((c) => c.id)).not.toContain('feature-warlock-invocation-book-of-ancient-secrets-2014');
+    expect(inv).toHaveLength(12);
+    for (const c of all) expect(c.replacedBy, c.id).toBeUndefined();
     expect(rules.subclasses.filter((s) => s.source !== 'PHB 2024').every((s) => s.source === 'SRD 5.2')).toBe(true);
   });
 });
