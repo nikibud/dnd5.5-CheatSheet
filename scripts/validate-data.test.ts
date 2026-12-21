@@ -29,7 +29,7 @@ describe('npm run data:validate', () => {
     expect(out).toContain('✓ feats.json: 19 cards valid (17 SRD 5.2, 2 PHB 2024)');
     expect(out).toContain('✓ 2014 vs 2024: no 2014 card has a 2024 version');
     expect(out).toContain('✓ beasts.json: 91 beasts valid (89 SRD 5.2, 2 our own summaries)');
-    expect(out).toContain('✓ rules.json: 12 classes, 13 subclasses, 11 species, 4 backgrounds valid');
+    expect(out).toContain('✓ rules.json: 12 classes, 13 subclasses, 13 species, 4 backgrounds valid');
   });
 
   it('fails when a rules file points to a card that does not exist', () => {

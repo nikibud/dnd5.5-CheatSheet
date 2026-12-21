@@ -8,7 +8,7 @@
 //   npm run data:rules -- --todo  # list cards that still need a summary, with their text
 //
 // Hand-written inputs: data/summaries/{class-features,species,backgrounds,feats,weapon-mastery}.json,
-// data/extra/*.json (non-SRD subclasses, our own summaries) and
+// data/extra/*.json (non-SRD subclasses, species and feats, our own summaries) and
 // data/card-meta.json (type, uses, spends…). Configuration: scripts/lib/rules-config.ts.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRules } from './lib/rules.ts';
 import type { CardMeta, OutputName } from './lib/rules.ts';
 import type { RulesSources } from './lib/rules-sources.ts';
-import { addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
+import { addExtraSpecies, addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
 import { buildWeapons } from './lib/weapons.ts';
 import type { WeaponSources } from './lib/weapons.ts';
 import type { Card } from '../src/data/cardSchema.ts';
@@ -101,11 +101,14 @@ const result = buildRules({ sources, summaries, meta });
 // Non-SRD subclasses we summarised ourselves (data/extra/, e.g. Circle of the Moon).
 const extra = loadExtraFiles(root);
 result.errors.push(...addExtraSubclasses(result.rules, extra));
+// MotM 2022 species we summarised ourselves (Tabaxi, Githzerai, #64).
+result.errors.push(...addExtraSpecies(result.rules, extra));
 for (const f of extra) {
   result.errors.push(...validateExtraFile(f));
   result.files['class-features'].cards.push(...extraFeatureCards(f));
   // PHB 2024 feats we summarised ourselves (e.g. the 2024 Dueling and Protection, #60).
   result.files.feats.cards.push(...(f.feats ?? []));
+  result.files.species.cards.push(...(f.speciesTraits ?? []));
 }
 const weapons = buildWeapons(weaponSources, await readJson(join(root, 'data', 'summaries', 'weapon-mastery.json'), {}));
 result.errors.push(...weapons.errors);
