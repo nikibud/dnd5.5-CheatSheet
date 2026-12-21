@@ -6,6 +6,7 @@ import type { Ability, ClassId } from '../data/cardSchema.ts';
 import { ABILITIES } from '../data/cardSchema.ts';
 import { Card } from '../components/Card.tsx';
 import { CLASS_LABELS } from '../components/classLabels.ts';
+import { sourceTag } from '../components/cardFormat.ts';
 import { findClass } from '../data/rules.ts';
 import { getShow2014, isVisible, setShow2014 } from '../data/visibility.ts';
 import { RadioList, CheckList } from './ChoiceList.tsx';
@@ -292,7 +293,7 @@ function SpeciesStep(props: { data: RulesData; draft: Draft; update: Update; sho
         items={list.map((s) => ({
           value: s.id,
           label: s.name,
-          tag: s.source === 'SRD 5.1 (2014)' ? '2014 rules' : undefined,
+          tag: sourceTag(s),
           hint: `${s.size.replace(/ \(.*\)$/, '')} · Speed ${s.speed} ft · ${s.traits.map((t) => data.cards.get(t)?.name).filter(Boolean).join(', ')}`,
         }))}
       />
@@ -312,7 +313,7 @@ function SpeciesStep(props: { data: RulesData; draft: Draft; update: Update; sho
           legend={`${data.cards.get(c.trait)?.name ?? 'Versatile'}: choose an Origin feat`}
           value={draft.choices.speciesFeats[c.trait]}
           onChange={(v) => update((d) => ({ ...d, choices: { ...d.choices, speciesFeats: { ...d.choices.speciesFeats, [c.trait]: v } } }))}
-          items={c.options.map((o) => ({ value: o.id, label: o.name, hint: o.summary }))}
+          items={c.options.map((o) => ({ value: o.id, label: o.name, tag: sourceTag(o), hint: o.summary }))}
         />
       ))}
     </>
@@ -363,6 +364,7 @@ function ClassStep({ data, draft, update }: { data: RulesData; draft: Draft; upd
         items={data.rules.classes.map((c) => ({
           value: c.id,
           label: c.name,
+          tag: sourceTag(c),
           hint: `Main ability: ${c.primaryAbility} · d${c.hitDie} hit die${c.spellcasting ? ' · Casts spells' : ''}`,
         }))}
       />
@@ -384,7 +386,7 @@ export function SubclassStep({ data, draft, update }: { data: RulesData; draft: 
         hideLegend
         value={draft.subclassId}
         onChange={(subclassId) => update((d) => ({ ...d, subclassId }))}
-        items={subs.map((s) => ({ value: s.id, label: s.name, hint: s.tagline }))}
+        items={subs.map((s) => ({ value: s.id, label: s.name, tag: sourceTag(s), hint: s.tagline }))}
       />
     </>
   );
@@ -410,6 +412,7 @@ function BackgroundStep({ data, draft, update }: { data: RulesData; draft: Draft
         items={data.rules.backgrounds.map((b) => ({
           value: b.id,
           label: b.name,
+          tag: sourceTag(b),
           hint: `${b.abilityScores.map((a) => ABILITY_NAMES[a]).join(', ')} · ${data.cards.get(b.feat.card)?.name ?? ''}${b.feat.note ? ` (${b.feat.note})` : ''} · ${b.skills.join(', ')}`,
         }))}
       />
@@ -524,7 +527,7 @@ export function ChoicesStep(props: {
             items={g.options.map((c) => ({
               value: c.id,
               label: c.name,
-              tag: c.tags.includes('2014') ? '2014 rules' : undefined,
+              tag: sourceTag(c),
               hint: (
                 <>
                   {c.prerequisite && <span class="spell-line">Needs: {c.prerequisite}</span>}

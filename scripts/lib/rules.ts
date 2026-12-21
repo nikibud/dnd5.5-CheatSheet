@@ -33,7 +33,6 @@ import type {
 import {
   COLUMNS,
   FIGHTING_STYLE_FEATURES,
-  FIGHTING_STYLES_2014,
   INVOCATIONS_REPLACED,
   O5E_FEATURE_ALIASES,
   O5E_LEVEL_ERRORS,
@@ -725,30 +724,6 @@ export function buildRules(input: RulesInput): RulesResult {
     });
   }
 
-  // 2014 Fighting Styles with no 2024 Fighting Style feat
-  const featNames = new Set(src.bits.feats.map((f) => normName(f.name)));
-  for (const index of FIGHTING_STYLES_2014) {
-    const f = src.bits2014.features.find((x) => x.index === index);
-    if (!f) {
-      err(`2014 feature ${index} missing`);
-      continue;
-    }
-    const name = f.name.replace(/^Fighting Style:\s*/, '');
-    if (featNames.has(normName(name))) err(`2014 Fighting Style ${name} exists in SRD 5.2.1; remove it`);
-    makeCard('feats', {
-      id: `feat-${slug(name)}-2014`,
-      category: 'feat',
-      name,
-      classes: ['fighter', 'paladin', 'ranger'],
-      level: 1,
-      fullText: toCardText(f.desc.join('\n\n')),
-      source: S51,
-      prerequisite: 'Fighting Style Feature',
-      optionOf: FIGHTING_STYLE_FEATURES,
-      tags: ['fighting-style'],
-    });
-  }
-
   // 2014 Eldritch Invocations with no 2024 invocation of the same name
   const invocations2024 = new Map(
     cards['class-features'].filter((c) => c.tags.includes('eldritch-invocation')).map((c) => [normName(c.name), c.id]),
@@ -757,9 +732,13 @@ export function buildRules(input: RulesInput): RulesResult {
   for (const f of inv2014) {
     const name = f.name.replace(/^Eldritch Invocation:\s*/, '');
     if (invocations2024.has(normName(name))) continue;
+    // #60: a 2014 invocation that 2024 replaced under a new name is left out (saved characters
+    // are moved to the 2024 card by REPLACED_CARD_IDS in src/data/idMigrations.ts).
     const replacement = INVOCATIONS_REPLACED[name];
-    const replacedBy = replacement ? invocations2024.get(normName(replacement)) : undefined;
-    if (replacement && !replacedBy) err(`2014 invocation ${name}: replacement ${replacement} not found`);
+    if (replacement) {
+      if (!invocations2024.has(normName(replacement))) err(`2014 invocation ${name}: replacement ${replacement} not found`);
+      continue;
+    }
     const pre = f.prerequisites
       .map((p) => {
         if (p.type === 'level') return `Level ${p.level}+ Warlock`;
@@ -785,7 +764,6 @@ export function buildRules(input: RulesInput): RulesResult {
       grantedBy: [{ kind: 'class', id: 'warlock', level: f.level }],
       optionOf: ['feature-warlock-eldritch-invocations'],
       prerequisite,
-      ...(replacedBy ? { replacedBy } : {}),
       tags: ['option', 'eldritch-invocation'],
     });
   }

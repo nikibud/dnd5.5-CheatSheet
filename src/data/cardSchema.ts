@@ -16,10 +16,16 @@ export const ACTION_COSTS = ['action', 'bonus-action', 'reaction', 'longer', 'no
 export type ActionCost = (typeof ACTION_COSTS)[number];
 
 /**
- * Where a card's content came from. "PHB 2024": rules that are not in the SRD (Circle of the
- * Moon), written as our own short summaries in data/extra/, never the book's wording.
+ * Where a card's content came from (see docs/card-schema.md, "Sources"):
+ * - "SRD 5.2": the free 2024 System Reference Document; no tag on the card.
+ * - "SRD 5.1 (2014)": 2014 fallback, only when the 2024 rules have no version; dashed "2014 rules" tag.
+ * - "PHB 2024": 2024 Player's Handbook rules that are not in the SRD; no tag.
+ * - "MotM 2022": Mordenkainen Presents: Monsters of the Multiverse (2022); "2022" tag.
+ * - "UA 2025": Unearthed Arcana playtest (2025, e.g. the Psion); "Playtest" tag.
+ * - "Custom": made by the player (#12); "Custom" tag.
+ * Every non-SRD source is written as our own short summaries in data/extra/, never the book's wording.
  */
-export const SOURCES = ['SRD 5.2', 'SRD 5.1 (2014)', 'PHB 2024', 'Custom'] as const;
+export const SOURCES = ['SRD 5.2', 'SRD 5.1 (2014)', 'PHB 2024', 'MotM 2022', 'UA 2025', 'Custom'] as const;
 export type Source = (typeof SOURCES)[number];
 
 /** What a card describes. */
@@ -153,8 +159,17 @@ export interface Card {
   tags: string[];
   /** Required when category is "spell". */
   spell?: SpellInfo;
-  /** Id of the 2024 card that replaces this older one (lets the UI hide or label it). */
+  /**
+   * Id of the 2024 card that replaces this older one (lets the UI hide or label it). Since #60 a
+   * 2014 card with a 2024 version is removed instead and its id listed in REPLACED_CARD_IDS
+   * (src/data/idMigrations.ts), so no shipped card carries this any more.
+   */
   replacedBy?: string;
+  /**
+   * Other names the card is known by, matched by search but not shown as its name: the PHB 2024
+   * name of a spell the SRD renamed, e.g. Arcane Hand → ["Bigby's Hand"].
+   */
+  aliases?: string[];
   grantedBy?: GrantedBy[];
   /** Resource pools this card spends from when used (see Spend). */
   spends?: Spend[];

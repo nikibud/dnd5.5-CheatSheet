@@ -471,7 +471,7 @@
    "prerequisite": "Level 19+"
   },
   {
-   "id": "feat-dueling-2014",
+   "id": "feat-dueling",
    "category": "feat",
    "name": "Dueling",
    "type": "passive",
@@ -483,11 +483,10 @@
     "ranger"
    ],
    "level": 1,
-   "summary": "2014 Fighting Style: +2 damage with a melee weapon held in one hand when you hold no other weapon.",
-   "fullText": "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
-   "source": "SRD 5.1 (2014)",
+   "summary": "Fighting Style: +2 damage with a melee weapon held in one hand while you hold no other weapon.",
+   "fullText": "While you hold a Melee weapon in one hand and no other weapon, your damage rolls with that weapon get a +2 bonus.",
+   "source": "PHB 2024",
    "tags": [
-    "2014",
     "fighting-style"
    ],
    "optionOf": [
@@ -499,7 +498,7 @@
    "prerequisite": "Fighting Style Feature"
   },
   {
-   "id": "feat-protection-2014",
+   "id": "feat-protection",
    "category": "feat",
    "name": "Protection",
    "type": "reaction",
@@ -511,11 +510,10 @@
     "ranger"
    ],
    "level": 1,
-   "summary": "2014 Fighting Style: Reaction with a shield: give Disadvantage to an attack against a creature within 5 feet of you.",
-   "fullText": "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
-   "source": "SRD 5.1 (2014)",
+   "summary": "Fighting Style. Reaction (Shield needed): when someone within 5 feet of you is attacked, that attack and others against them have Disadvantage until your next turn.",
+   "fullText": "You need to be holding a Shield.\n\nWhen a creature you can see attacks a target other than you that is within 5 feet of you, you can take a Reaction to shield that target. The triggering attack roll has Disadvantage, and so does every other attack roll against that target until the start of your next turn, as long as you stay within 5 feet of it.",
+   "source": "PHB 2024",
    "tags": [
-    "2014",
     "fighting-style"
    ],
    "optionOf": [

@@ -12,6 +12,8 @@ import {
   SOURCES,
   SPELL_SCHOOLS,
 } from './cardSchema.ts';
+import type { Card } from './cardSchema.ts';
+import { REPLACED_CARD_IDS } from './idMigrations.ts';
 
 export const MAX_SUMMARY_LENGTH = 220;
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -97,6 +99,10 @@ export function validateCard(card: unknown): string[] {
     err('SRD 5.1 (2014) cards must carry the "2014" tag');
   else if (card.source !== 'SRD 5.1 (2014)' && card.tags.includes('2014'))
     err('only SRD 5.1 (2014) cards may carry the "2014" tag');
+
+  if (card.aliases !== undefined &&
+    (!Array.isArray(card.aliases) || card.aliases.length === 0 || card.aliases.some((a) => !isNonEmptyString(a))))
+    err('"aliases" must be a non-empty list of names when present');
 
   if (isNonEmptyString(card.summary) && card.summary.length > MAX_SUMMARY_LENGTH)
     err(`"summary" is ${card.summary.length} characters (max ${MAX_SUMMARY_LENGTH})`);
@@ -185,6 +191,30 @@ export function validateCardFile(data: unknown, knownIds: ReadonlySet<string> = 
       for (const o of card.optionOf)
         if (isNonEmptyString(o) && !known(o))
           errors.push(`${String(card.id)}: "optionOf" points to unknown id "${o}"`);
+  }
+  return errors;
+}
+
+/**
+ * #60, "2014 only when 2024 lacks it", checked across every card file at once:
+ * - no 2014 card has a 2024 card of the same name and category, or a `replacedBy` (species
+ *   traits are left out of the name check: Half-Elf's Darkvision is not a version of Tiefling's);
+ * - no id in REPLACED_CARD_IDS (src/data/idMigrations.ts) is still a card, and each points to one.
+ */
+export function validateEditions(cards: readonly Card[]): string[] {
+  const errors: string[] = [];
+  const ids = new Set(cards.map((c) => c.id));
+  const key = (c: Card) => `${c.category}:${c.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
+  const newer = new Map(cards.filter((c) => c.source !== 'SRD 5.1 (2014)').map((c) => [key(c), c.id]));
+  for (const c of cards) {
+    if (c.source !== 'SRD 5.1 (2014)') continue;
+    const twin = c.category === 'species-trait' ? undefined : newer.get(key(c));
+    if (twin) errors.push(`${c.id}: 2014 card has a 2024 version (${twin}); remove it and add it to REPLACED_CARD_IDS`);
+    if (c.replacedBy) errors.push(`${c.id}: replaced by ${c.replacedBy}; remove it and add it to REPLACED_CARD_IDS`);
+  }
+  for (const [old, now] of Object.entries(REPLACED_CARD_IDS)) {
+    if (ids.has(old)) errors.push(`REPLACED_CARD_IDS: ${old} is still a card`);
+    if (!ids.has(now)) errors.push(`REPLACED_CARD_IDS: ${old} → unknown card ${now}`);
   }
   return errors;
 }

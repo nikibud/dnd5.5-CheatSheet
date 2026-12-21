@@ -96,7 +96,7 @@ describe('tips validation', () => {
 
   it('rejects unknown cards, 2014 cards, cards of another class and missing fields', () => {
     expect(one({ text: 'Use {spell-nope}.' })).toEqual(['t: unknown card "spell-nope"']);
-    expect(one({ text: 'Cast {spell-feeblemind-2014}.' })).toEqual(['t: "spell-feeblemind-2014" is a 2014 card; name the 2024 one']);
+    expect(one({ text: 'Use {species-half-elf-darkvision-2014}.' })).toEqual(['t: "species-half-elf-darkvision-2014" is a 2014 card; name the 2024 one']);
     expect(one({ text: 'Cast {spell-fireball}.' })).toEqual(['t: "spell-fireball" is not on the Druid spell list']);
     expect(one({ text: 'Rage {feature-barbarian-rage}.' })).toEqual(['t: "feature-barbarian-rage" is not a Druid feature']);
     expect(one({ fallback: undefined })).toEqual(['t: missing "fallback"']);

@@ -81,9 +81,39 @@ export function costText(card: Card): string {
   return card.castingTime ?? COST_LABELS[card.actionCost];
 }
 
-/** Short source badge, or undefined for the default (SRD 5.2) source. */
-export function sourceBadge(card: Card): '2014' | 'Custom' | undefined {
-  if (card.source === 'SRD 5.1 (2014)' || card.tags.includes('2014')) return '2014';
-  if (card.source === 'Custom') return 'Custom';
+export type SourceBadge = '2014' | '2022' | 'Playtest' | 'Custom';
+
+/**
+ * Short source badge, or undefined for the 2024 rules (SRD 5.2 and PHB 2024 need no tag).
+ * #60: "2022" for Monsters of the Multiverse, "Playtest" for Unearthed Arcana. Takes a card,
+ * species or anything else with a source and tags.
+ */
+export function sourceBadge(item: { source: Card['source']; tags?: readonly string[] }): SourceBadge | undefined {
+  if (item.source === 'SRD 5.1 (2014)' || item.tags?.includes('2014')) return '2014';
+  if (item.source === 'MotM 2022') return '2022';
+  if (item.source === 'UA 2025') return 'Playtest';
+  if (item.source === 'Custom') return 'Custom';
   return undefined;
+}
+
+/** The words on a source badge: "2014 rules", "2022", "Playtest", "Custom". */
+export const BADGE_LABELS: Record<SourceBadge, string> = {
+  '2014': '2014 rules',
+  '2022': '2022',
+  Playtest: 'Playtest',
+  Custom: 'Custom',
+};
+
+/** What a badge means, for its tooltip and screen readers. */
+export const BADGE_TITLES: Record<SourceBadge, string> = {
+  '2014': 'Older 2014 rules: the 2024 rules have no version of this',
+  '2022': 'From Monsters of the Multiverse (2022)',
+  Playtest: 'Unearthed Arcana playtest: not final rules',
+  Custom: 'Made by a player',
+};
+
+/** Tag text for a picker row (ChoiceList), or undefined when the item needs none. */
+export function sourceTag(item: { source: Card['source']; tags?: readonly string[] }): string | undefined {
+  const badge = sourceBadge(item);
+  return badge && badge !== 'Custom' ? BADGE_LABELS[badge] : undefined;
 }

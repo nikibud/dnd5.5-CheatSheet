@@ -5,7 +5,7 @@ import { isVisible } from '../data/visibility.ts';
 import { CLASS_LABELS } from '../components/classLabels.ts';
 
 export interface LibraryFilters {
-  /** Free text, matched against the card name. */
+  /** Free text, matched against the card name and its `aliases` (PHB names like "Bigby's Hand"). */
   query: string;
   /** '' = every class. */
   classId: ClassId | '';
@@ -40,13 +40,35 @@ export function hasActiveFilters(f: LibraryFilters): boolean {
 interface Indexed {
   card: Card;
   key: string;
+  /** Normalized aliases (#60), searched like the name. */
+  aliases: string[];
 }
 
 /** Normalizes every name once; filtering then only compares strings. */
 export function indexCards(cards: Card[]): Indexed[] {
   return cards
-    .map((card) => ({ card, key: normalize(card.name) }))
+    .map((card) => ({ card, key: normalize(card.name), aliases: (card.aliases ?? []).map(normalize) }))
     .sort((a, b) => a.key.localeCompare(b.key) || a.card.id.localeCompare(b.card.id));
+}
+
+/**
+ * Where a normalized query `q` matches: 0 = the name or an alias starts with it, 1 = one
+ * contains it, -1 = no match. "bigby" finds Arcane Hand through "Bigby's Hand".
+ */
+function matchRank(q: string, key: string, aliases: readonly string[]): -1 | 0 | 1 {
+  let best: -1 | 0 | 1 = -1;
+  for (const text of [key, ...aliases]) {
+    const at = text.indexOf(q);
+    if (at === 0) return 0;
+    if (at > 0) best = 1;
+  }
+  return best;
+}
+
+/** Whether a card's name or one of its aliases contains the search text (spell pickers). */
+export function cardMatches(card: Pick<Card, 'name' | 'aliases'>, query: string): boolean {
+  const q = normalize(query);
+  return !q || matchRank(q, normalize(card.name), (card.aliases ?? []).map(normalize)) !== -1;
 }
 
 /**
@@ -58,7 +80,7 @@ export function filterCards(index: Indexed[], f: LibraryFilters): Card[] {
   const q = normalize(f.query);
   const starts: Card[] = [];
   const contains: Card[] = [];
-  for (const { card, key } of index) {
+  for (const { card, key, aliases } of index) {
     if (!isVisible(card, f.show2014)) continue;
     if (f.classId && !card.classes.includes(f.classId)) continue;
     if (f.spellLevel !== '' && (card.category !== 'spell' || card.level !== f.spellLevel)) continue;
@@ -67,9 +89,9 @@ export function filterCards(index: Indexed[], f: LibraryFilters): Card[] {
       starts.push(card);
       continue;
     }
-    const at = key.indexOf(q);
-    if (at === 0) starts.push(card);
-    else if (at > 0) contains.push(card);
+    const rank = matchRank(q, key, aliases);
+    if (rank === 0) starts.push(card);
+    else if (rank === 1) contains.push(card);
   }
   return starts.concat(contains);
 }

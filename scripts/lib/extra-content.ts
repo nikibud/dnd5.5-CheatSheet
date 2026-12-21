@@ -3,7 +3,7 @@
 // Every text in those files is our own short summary, never a book's wording.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Card, CardType, ActionCost, Uses } from '../../src/data/cardSchema.ts';
+import type { Card, CardType, ActionCost, Source, Uses } from '../../src/data/cardSchema.ts';
 import type { RulesFile, SubclassInfo } from '../../src/data/rulesSchema.ts';
 
 export interface ExtraFeature {
@@ -19,9 +19,30 @@ export interface ExtraFeature {
 }
 
 export interface ExtraFile {
+  /** What the file holds and that its texts are our own summaries (not merged anywhere). */
+  about?: string;
   subclass?: SubclassInfo;
   features?: ExtraFeature[];
   spells?: Card[];
+  /** Whole feat cards, merged into public/data/feats.json. */
+  feats?: Card[];
+}
+
+/** Sources a data/extra/ file may use: never an SRD (that text comes from the SRD builds). */
+export const EXTRA_SOURCES: readonly Source[] = ['PHB 2024', 'MotM 2022', 'UA 2025'];
+
+/** Problems with one extra file that the card validator does not catch. */
+export function validateExtraFile(file: ExtraFile): string[] {
+  const errors: string[] = [];
+  const check = (what: string, source: Source) => {
+    if (!EXTRA_SOURCES.includes(source)) errors.push(`data/extra ${what}: source must be one of ${EXTRA_SOURCES.join(', ')}, not "${source}"`);
+  };
+  if (file.subclass) check(file.subclass.id, file.subclass.source);
+  for (const c of [...(file.spells ?? []), ...(file.feats ?? [])]) {
+    check(c.id, c.source);
+    if (c.id.endsWith('-2014') || c.tags.includes('2014')) errors.push(`data/extra ${c.id}: 2014 cards come from SRD 5.1 only`);
+  }
+  return errors;
 }
 
 export function loadExtraFiles(root: string): ExtraFile[] {

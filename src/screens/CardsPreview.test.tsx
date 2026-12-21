@@ -22,6 +22,9 @@ describe('CardsPreview (temporary dev screen)', () => {
     const schoolArt = [...container.querySelectorAll('[data-preview="schools"] .card-art')].map((s) => s.getAttribute('data-art'));
     expect(new Set(schoolArt).size).toBe(8);
     expect(container.querySelectorAll('[data-preview="feature-art"] .card-art').length).toBeGreaterThanOrEqual(4);
+    // #60: the "2022" and "Playtest" tags.
+    const tags = [...container.querySelectorAll('[data-preview="source-tags"] .card-tag')].map((t) => t.textContent);
+    expect(tags).toEqual(expect.arrayContaining(['2022', 'Playtest']));
 
     fireEvent.click(screen.getByRole('button', { name: 'Backs' }));
     const flips = container.querySelectorAll('.card-flip');
