@@ -143,6 +143,606 @@
    "fallback": "Heal an ally with a spell; your feature heals you at the same time."
   },
   {
+   "id": "light-open-faerie-fire",
+   "group": "opening",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Faerie Fire for the whole party",
+   "text": "{spell-faerie-fire} is always prepared for you: outline foes so the party has Advantage, and reveal invisible ones before anyone attacks.",
+   "fallbackSummary": "Light up the enemies",
+   "fallback": "Open with a spell that outlines foes, so the whole party attacks with Advantage."
+  },
+  {
+   "id": "light-open-radiance",
+   "group": "opening",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Radiance on a crowd of foes",
+   "text": "Move within 30 feet of several foes and use {feature-light-domain-radiance-of-the-dawn}: it hits only the creatures you pick, for 2d10 + your Cleric level Radiant on a failed Con save.",
+   "fallbackSummary": "Burst the crowd, spare allies",
+   "fallback": "Use an area blast that only hits the creatures you choose when several foes are near you."
+  },
+  {
+   "id": "light-open-burning-hands",
+   "group": "opening",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Burning Hands the front rank",
+   "text": "{spell-burning-hands} fills a 15-foot cone: use it when two or three enemies stand together, before your allies close in.",
+   "fallbackSummary": "Blast the bunched foes",
+   "fallback": "Use a cone or area spell when enemies stand close together, before allies move in."
+  },
+  {
+   "id": "light-open-fireball",
+   "group": "opening",
+   "subclass": "light-domain",
+   "minLevel": 5,
+   "summary": "Fireball the pack",
+   "text": "{spell-fireball} is always prepared for you, rare for a Cleric: drop it on a group before they spread out, and keep allies out of the 20-foot sphere.",
+   "fallbackSummary": "Blast the group early",
+   "fallback": "Use your biggest area spell on the first turn, while the enemies are still bunched up."
+  },
+  {
+   "id": "light-open-wall",
+   "group": "opening",
+   "subclass": "light-domain",
+   "minLevel": 7,
+   "summary": "Wall of Fire splits the fight",
+   "text": "Raise {spell-wall-of-fire} between the enemies and your party, hot side toward them: they burn crossing it or waste turns going around.",
+   "fallbackSummary": "Wall them off",
+   "fallback": "Use a wall spell to split the enemy group, so they reach you a few at a time."
+  },
+  {
+   "id": "light-open-corona",
+   "group": "opening",
+   "subclass": "light-domain",
+   "minLevel": 17,
+   "summary": "Corona first, then the burn",
+   "text": "Turn on {feature-light-domain-corona-of-light} first: foes in its Bright Light have Disadvantage on saves against {feature-light-domain-radiance-of-the-dawn} and your Fire and Radiant spells, like {spell-fireball}.",
+   "fallbackSummary": "Weaken saves, then blast",
+   "fallback": "Use a feature that weakens enemy saves before your biggest area spells."
+  },
+  {
+   "id": "light-turn-flare-big",
+   "group": "every-turn",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Flare the big hits only",
+   "text": "{feature-light-domain-warding-flare} has few uses: spend it on the boss's attack or a hit on a dying ally, not on a goblin's dagger.",
+   "fallbackSummary": "Save it for the big hit",
+   "fallback": "Spend your limited defensive Reaction on the most dangerous attack, not a weak one."
+  },
+  {
+   "id": "light-turn-reaction",
+   "group": "every-turn",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Keep your Reaction for the flare",
+   "text": "{feature-light-domain-warding-flare} uses your Reaction and works within 30 feet, so stand where you can see your front-liners and skip Opportunity Attacks.",
+   "fallbackSummary": "Keep allies in sight",
+   "fallback": "Stay where you can see your allies, and keep your Reaction for your defensive trick."
+  },
+  {
+   "id": "light-turn-scorching",
+   "group": "every-turn",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Scorching Ray: split or focus",
+   "text": "{spell-scorching-ray} makes three ray attacks you can aim at one or several foes: finish off the wounded or focus on the caster.",
+   "fallbackSummary": "Split attacks to finish foes",
+   "fallback": "Use a spell with several attacks to finish off wounded foes or focus on one target."
+  },
+  {
+   "id": "light-turn-flare-temp",
+   "group": "every-turn",
+   "subclass": "light-domain",
+   "minLevel": 6,
+   "summary": "Flare also shields with Temp HP",
+   "text": "With {feature-light-domain-improved-warding-flare}, each {feature-light-domain-warding-flare} also gives the attack's target 2d6 + your Wisdom modifier Temporary Hit Points: flare the attack on your most hurt ally.",
+   "fallbackSummary": "Protect the most hurt ally",
+   "fallback": "Use your defensive Reaction on attacks against your most hurt ally."
+  },
+  {
+   "id": "light-turn-flame-strike",
+   "group": "every-turn",
+   "subclass": "light-domain",
+   "minLevel": 9,
+   "summary": "Flame Strike the brute",
+   "text": "{spell-flame-strike} brings down a 10-foot-radius column of Fire and Radiant: aim it at a big foe and the ones beside it.",
+   "fallbackSummary": "Hit the brute and its friends",
+   "fallback": "Use an area spell centered on the biggest foe to catch the ones around it too."
+  },
+  {
+   "id": "light-trouble-darkness",
+   "group": "trouble",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Magical Darkness? Radiance clears it",
+   "text": "{feature-light-domain-radiance-of-the-dawn} dispels magical Darkness within 30 feet as it burns foes. Careful: it also ends an ally's Darkness, like a Shadow Monk's.",
+   "fallbackSummary": "Clear magical darkness",
+   "fallback": "Use a light effect that dispels magical darkness when it blinds your party."
+  },
+  {
+   "id": "light-trouble-invisible",
+   "group": "trouble",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Invisible foe? Faerie Fire it",
+   "text": "{spell-faerie-fire} outlines an invisible attacker for everyone, and {spell-see-invisibility} lets you see it for an hour without Concentration.",
+   "fallbackSummary": "Reveal the hidden foe",
+   "fallback": "Use a spell that reveals invisible creatures so the party can hit them."
+  },
+  {
+   "id": "light-trouble-daylight",
+   "group": "trouble",
+   "subclass": "light-domain",
+   "minLevel": 5,
+   "summary": "No Channel left? Daylight",
+   "text": "Out of Channel Divinity? {spell-daylight} dispels Darkness from spells of level 3 or lower where it overlaps, and lights a 60-foot sphere.",
+   "fallbackSummary": "Light up the darkness",
+   "fallback": "Use a light spell that dispels magical darkness when your other options are spent."
+  },
+  {
+   "id": "light-trouble-wall-retreat",
+   "group": "trouble",
+   "subclass": "light-domain",
+   "minLevel": 7,
+   "summary": "Retreating? Wall of Fire behind",
+   "text": "Raise {spell-wall-of-fire} between the party and the chasing foes: they burn coming through it, or let you go.",
+   "fallbackSummary": "Cover the retreat",
+   "fallback": "Put a wall or barrier between your retreating party and the enemies."
+  },
+  {
+   "id": "light-ooc-prep",
+   "group": "out-of-combat",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "Domain spells free up prep",
+   "text": "{feature-light-domain-spells} are always prepared and don't count against your number: prepare healing and support spells, the fire is already there.",
+   "fallbackSummary": "Prepare support, fire is free",
+   "fallback": "Always-prepared spells don't use up your picks, so prepare spells that fill other gaps."
+  },
+  {
+   "id": "light-ooc-see-invisibility",
+   "group": "out-of-combat",
+   "subclass": "light-domain",
+   "minLevel": 3,
+   "summary": "See Invisibility before the lair",
+   "text": "Facing ghosts, imps or invisible stalkers? Cast {spell-see-invisibility} before you go in: it lasts an hour and needs no Concentration.",
+   "fallbackSummary": "See the unseen in advance",
+   "fallback": "Before entering a place with invisible foes, cast a spell that lets you see them."
+  },
+  {
+   "id": "light-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "light-domain",
+   "minLevel": 6,
+   "summary": "Short Rests refill your flares",
+   "text": "From level 6, {feature-light-domain-warding-flare} comes back on a Short Rest too, thanks to {feature-light-domain-improved-warding-flare}: spend it freely and ask for a rest after the fight.",
+   "fallbackSummary": "Rest to refill your Reaction",
+   "fallback": "If your defensive feature returns on a Short Rest, use it freely and ask for one."
+  },
+  {
+   "id": "light-ooc-arcane-eye",
+   "group": "out-of-combat",
+   "subclass": "light-domain",
+   "minLevel": 7,
+   "summary": "Scout with Arcane Eye",
+   "text": "{spell-arcane-eye} sends an invisible eye ahead for up to an hour: check the next rooms for traps and ambushes before the party walks in.",
+   "fallbackSummary": "Scout with a magic eye",
+   "fallback": "Send a magical scout ahead to look for traps and ambushes."
+  },
+  {
+   "id": "light-ooc-scrying",
+   "group": "out-of-combat",
+   "subclass": "light-domain",
+   "minLevel": 9,
+   "summary": "Scry on the villain",
+   "text": "Cast {spell-scrying} on the villain before you go: on a failed save you see where it is and who guards it.",
+   "fallbackSummary": "Spy on the villain",
+   "fallback": "Use divination magic to see the villain's location and guards before you attack."
+  },
+  {
+   "id": "trickery-open-duplicity",
+   "group": "opening",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Double first, cast from it",
+   "text": "Open with {feature-trickery-domain-invoke-duplicity} as a Bonus Action and put the double up to 30 feet away: your spells can start from its space, so you reach farther and stay safe.",
+   "fallbackSummary": "Cast from a safe distance",
+   "fallback": "Use a feature that lets your spells start from somewhere else, so you can stay out of reach."
+  },
+  {
+   "id": "trickery-open-pass",
+   "group": "opening",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Pass without Trace for surprise",
+   "text": "Before the fight, cast {spell-pass-without-trace}: +10 to the party's Stealth makes it likely foes are Surprised and roll Initiative with Disadvantage.",
+   "fallbackSummary": "Sneak up as a party",
+   "fallback": "Use magic that helps the whole party sneak, so you start the fight with surprise."
+  },
+  {
+   "id": "trickery-open-invisibility",
+   "group": "opening",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Invisibility on the striker",
+   "text": "{spell-invisibility} is always prepared: make the Rogue or yourself invisible before the fight for Advantage on the first attack.",
+   "fallbackSummary": "Hide your striker",
+   "fallback": "Make your best attacker invisible before the fight so the first attack has Advantage."
+  },
+  {
+   "id": "trickery-open-hypnotic",
+   "group": "opening",
+   "subclass": "trickery-domain",
+   "minLevel": 5,
+   "summary": "Hypnotic Pattern from the double",
+   "text": "{spell-hypnotic-pattern} is always prepared for you: cast it from your {feature-trickery-domain-invoke-duplicity|double}'s space to catch a group you couldn't reach from your own spot.",
+   "fallbackSummary": "Catch the crowd from afar",
+   "fallback": "Cast your crowd spell from wherever it catches the most foes."
+  },
+  {
+   "id": "trickery-open-swap-guardians",
+   "group": "opening",
+   "subclass": "trickery-domain",
+   "minLevel": 6,
+   "summary": "Swap in, then Spirit Guardians",
+   "text": "Create the double among the foes and swap places with it using {feature-trickery-domain-tricksters-transposition}, then cast {spell-spirit-guardians}: you arrive in the middle without walking past their attacks.",
+   "fallbackSummary": "Teleport in, then aura up",
+   "fallback": "Teleport into the middle of the enemies, then start an aura that hurts everyone around you."
+  },
+  {
+   "id": "trickery-open-confusion",
+   "group": "opening",
+   "subclass": "trickery-domain",
+   "minLevel": 7,
+   "summary": "Confusion on a crowd",
+   "text": "{spell-confusion} is always prepared: catch a pack in its 10-foot sphere and watch them waste turns attacking each other or wandering.",
+   "fallbackSummary": "Confuse the crowd",
+   "fallback": "Use a spell that makes a group of enemies waste their turns."
+  },
+  {
+   "id": "trickery-turn-flank",
+   "group": "every-turn",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Flank with your double",
+   "text": "{feature-trickery-domain-invoke-duplicity} gives you Advantage on attacks against a creature next to both you and the double: move it beside your target with your Bonus Action.",
+   "fallbackSummary": "Set up your own Advantage",
+   "fallback": "Use a decoy or ally next to your target to get Advantage on your attacks."
+  },
+  {
+   "id": "trickery-turn-move-cast",
+   "group": "every-turn",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Move the double, keep casting",
+   "text": "Moving the {feature-trickery-domain-invoke-duplicity|double} is a Bonus Action, so on most turns cast {spell-sacred-flame} or a levelled spell with your action from where it now stands.",
+   "fallbackSummary": "Reposition, then cast",
+   "fallback": "Use your Bonus Action to reposition and your action to cast."
+  },
+  {
+   "id": "trickery-turn-no-concentration",
+   "group": "every-turn",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "The double needs no Concentration",
+   "text": "{feature-trickery-domain-invoke-duplicity} doesn't use Concentration, so keep {spell-bless} running alongside it.",
+   "fallbackSummary": "Stack a free effect",
+   "fallback": "Pair a feature that needs no Concentration with your best Concentration spell."
+  },
+  {
+   "id": "trickery-turn-teleport",
+   "group": "every-turn",
+   "subclass": "trickery-domain",
+   "minLevel": 6,
+   "summary": "Teleport every turn",
+   "text": "With {feature-trickery-domain-tricksters-transposition}, every time you move the double you may swap places with it: a 30-foot teleport each turn that never provokes Opportunity Attacks.",
+   "fallbackSummary": "Teleport into position",
+   "fallback": "Use a teleport each turn to get to where you need to be without Opportunity Attacks."
+  },
+  {
+   "id": "trickery-turn-shared",
+   "group": "every-turn",
+   "subclass": "trickery-domain",
+   "minLevel": 17,
+   "summary": "Park the double by the boss",
+   "text": "With {feature-trickery-domain-improved-duplicity}, your allies also have Advantage on attacks against foes within 5 feet of the double: park it next to the boss.",
+   "fallbackSummary": "Give allies Advantage",
+   "fallback": "Put your decoy next to the biggest foe so the whole party attacks it with Advantage."
+  },
+  {
+   "id": "trickery-trouble-invisibility",
+   "group": "trouble",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Hunted? Turn invisible",
+   "text": "{spell-invisibility} on yourself takes you off the board: foes can't see you to target you, and it lasts until you attack, deal damage or cast.",
+   "fallbackSummary": "Hunted? Disappear",
+   "fallback": "Turn invisible when foes are hunting you, and move somewhere safe."
+  },
+  {
+   "id": "trickery-trouble-charm",
+   "group": "trouble",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Guard spots you? Charm Person",
+   "text": "Caught by a lone humanoid? {spell-charm-person} makes it friendly for an hour, long enough to talk your way past.",
+   "fallbackSummary": "Spotted? Talk your way out",
+   "fallback": "If a lone guard spots you, use charm magic or a good lie to get past without a fight."
+  },
+  {
+   "id": "trickery-trouble-escape",
+   "group": "trouble",
+   "subclass": "trickery-domain",
+   "minLevel": 6,
+   "summary": "Cornered? Swap out",
+   "text": "Surrounded? Move the double up to 30 feet away with your Bonus Action and swap places with it using {feature-trickery-domain-tricksters-transposition}: you leave melee without Opportunity Attacks.",
+   "fallbackSummary": "Cornered? Teleport out",
+   "fallback": "Use a teleport to leave melee without Opportunity Attacks."
+  },
+  {
+   "id": "trickery-trouble-downed-ally",
+   "group": "trouble",
+   "subclass": "trickery-domain",
+   "minLevel": 6,
+   "summary": "Ally down far away? Teleport",
+   "text": "Move the double next to a downed ally and swap places with {feature-trickery-domain-tricksters-transposition}, then touch them with {spell-cure-wounds}.",
+   "fallbackSummary": "Reach the downed ally",
+   "fallback": "Use a teleport to reach a fallen ally quickly, then heal them."
+  },
+  {
+   "id": "trickery-trouble-dimension-door",
+   "group": "trouble",
+   "subclass": "trickery-domain",
+   "minLevel": 7,
+   "summary": "Losing? Dimension Door out",
+   "text": "{spell-dimension-door} teleports you and one willing ally next to you up to 500 feet: pull the most wounded friend out of a lost fight.",
+   "fallbackSummary": "Teleport an ally to safety",
+   "fallback": "Use a teleport spell to get the most wounded ally out of a lost fight."
+  },
+  {
+   "id": "trickery-trouble-healing-illusion",
+   "group": "trouble",
+   "subclass": "trickery-domain",
+   "minLevel": 17,
+   "summary": "End the double by the hurt",
+   "text": "When the {feature-trickery-domain-improved-duplicity|double} ends, it heals you or a creature within 5 feet of it by your Cleric level: dismiss it next to a hurt ally.",
+   "fallbackSummary": "End it for a heal",
+   "fallback": "If ending a feature heals someone, end it next to the most hurt ally."
+  },
+  {
+   "id": "trickery-ooc-blessing",
+   "group": "out-of-combat",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Bless the worst sneak",
+   "text": "{feature-trickery-domain-blessing-of-the-trickster} gives one creature Advantage on Stealth until your next Long Rest: give it to the party's worst sneak, usually the armored fighter.",
+   "fallbackSummary": "Help the clumsy sneak",
+   "fallback": "Give your Stealth help to the party member most likely to give you away."
+  },
+  {
+   "id": "trickery-ooc-disguise",
+   "group": "out-of-combat",
+   "subclass": "trickery-domain",
+   "minLevel": 3,
+   "summary": "Disguise Self to get inside",
+   "text": "{spell-disguise-self} is always prepared: look like a guard, a servant or a noble for an hour to walk into places you shouldn't.",
+   "fallbackSummary": "Disguise yourself to get in",
+   "fallback": "Use a disguise to walk into places where you aren't welcome."
+  },
+  {
+   "id": "trickery-ooc-nondetection",
+   "group": "out-of-combat",
+   "subclass": "trickery-domain",
+   "minLevel": 5,
+   "summary": "Hide from scrying",
+   "text": "{spell-nondetection} on whoever the villain is hunting keeps divination magic from finding them for 8 hours.",
+   "fallbackSummary": "Hide from magic spying",
+   "fallback": "Protect the person the villain hunts with magic that blocks divination."
+  },
+  {
+   "id": "trickery-ooc-modify-memory",
+   "group": "out-of-combat",
+   "subclass": "trickery-domain",
+   "minLevel": 9,
+   "summary": "Erase a witness's memory",
+   "text": "{spell-modify-memory} can make a captured spy or a nosy guard forget meeting you, if it fails a Wisdom save.",
+   "fallbackSummary": "Make a witness forget",
+   "fallback": "Use memory magic so witnesses forget they saw you."
+  },
+  {
+   "id": "war-open-guiding-bolt",
+   "group": "opening",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Guiding Bolt, then strike",
+   "text": "Open with {spell-guiding-bolt}: the next attack on the target has Advantage, and with {feature-war-domain-war-priest} it can be your own Bonus Action strike.",
+   "fallbackSummary": "Mark the foe, then strike",
+   "fallback": "Use a spell that gives the next attack Advantage, then attack the same target yourself."
+  },
+  {
+   "id": "war-open-magic-weapon",
+   "group": "opening",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Magic Weapon on the fighter",
+   "text": "{spell-magic-weapon} is always prepared: +1 to attack and damage on the fighter's weapon for an hour, and it needs no Concentration.",
+   "fallbackSummary": "Enchant the fighter's weapon",
+   "fallback": "Cast a long-lasting weapon buff on your best attacker before or as the fight starts."
+  },
+  {
+   "id": "war-open-shield-of-faith",
+   "group": "opening",
+   "subclass": "war-domain",
+   "minLevel": 6,
+   "summary": "Free Shield of Faith, then Bless",
+   "text": "Spend Channel Divinity on {feature-war-domain-war-gods-blessing} to cast {spell-shield-of-faith} as a Bonus Action with no slot and no Concentration, then cast {spell-bless} with your action.",
+   "fallbackSummary": "Two buffs in one turn",
+   "fallback": "Use a feature that casts a buff without Concentration, then add your best Concentration spell."
+  },
+  {
+   "id": "war-open-spiritual-weapon",
+   "group": "opening",
+   "subclass": "war-domain",
+   "minLevel": 6,
+   "summary": "Spiritual Weapon, no Concentration",
+   "text": "Use {feature-war-domain-war-gods-blessing} to cast {spell-spiritual-weapon} without Concentration: keep Bless or {spell-spirit-guardians} up and still get the floating weapon.",
+   "fallbackSummary": "Summon a weapon for free",
+   "fallback": "Use a feature that frees a spell from Concentration so it can run beside your best spell."
+  },
+  {
+   "id": "war-open-crusaders-mantle",
+   "group": "opening",
+   "subclass": "war-domain",
+   "minLevel": 5,
+   "summary": "Crusader's Mantle for a martial party",
+   "text": "With a party of weapon users, {spell-crusaders-mantle} adds 1d4 Radiant to every weapon hit by allies within 30 feet of you.",
+   "fallbackSummary": "Boost every ally's weapon",
+   "fallback": "With many weapon users in the party, use an aura that adds damage to every weapon hit."
+  },
+  {
+   "id": "war-open-hold-monster",
+   "group": "opening",
+   "subclass": "war-domain",
+   "minLevel": 9,
+   "summary": "Hold Monster the boss",
+   "text": "{spell-hold-monster} is always prepared: Paralyze the boss, and your allies' melee hits from within 5 feet become Critical Hits.",
+   "fallbackSummary": "Paralyze the boss",
+   "fallback": "Paralyze the biggest foe so your allies' melee hits become Critical Hits."
+  },
+  {
+   "id": "war-turn-priest",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Bonus Action: one more attack",
+   "text": "{feature-war-domain-war-priest} gives you a weapon attack as a Bonus Action a few times per rest: use it on turns you don't need {spell-healing-word}.",
+   "fallbackSummary": "Spare Bonus Action? Attack",
+   "fallback": "If your Bonus Action is free, use it for an extra attack."
+  },
+  {
+   "id": "war-turn-cantrip-strike",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Cantrip, then a weapon strike",
+   "text": "Cast {spell-sacred-flame} with your action and attack with your weapon through {feature-war-domain-war-priest}: two damage rolls each turn.",
+   "fallbackSummary": "Cast, then strike",
+   "fallback": "Use your action for a cantrip and your Bonus Action for an attack."
+  },
+  {
+   "id": "war-turn-own-miss",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Missed your big attack? Add +10",
+   "text": "When your own attack misses, {feature-war-domain-guided-strike} adds +10 with Channel Divinity and no Reaction: worth it for {spell-guiding-bolt} or a hit that drops the foe.",
+   "fallbackSummary": "Turn your miss into a hit",
+   "fallback": "Spend a resource to turn your own important miss into a hit."
+  },
+  {
+   "id": "war-turn-weapon-or-priest",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Spiritual Weapon or War Priest?",
+   "text": "{spell-spiritual-weapon} and {feature-war-domain-war-priest} both use your Bonus Action: once the weapon is up, keep War Priest uses for after it ends.",
+   "fallbackSummary": "One Bonus Action per turn",
+   "fallback": "Two features that need your Bonus Action can't both be used in one turn: pick one."
+  },
+  {
+   "id": "war-turn-guardians",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 5,
+   "summary": "Spirit Guardians, then strike",
+   "text": "Cast {spell-spirit-guardians} and wade in; on later turns attack with your action and with {feature-war-domain-war-priest} while the spirits hurt every foe near you.",
+   "fallbackSummary": "Aura up, then attack",
+   "fallback": "Start a damaging aura, then keep attacking while it hurts every foe near you."
+  },
+  {
+   "id": "war-turn-steel-wind",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 9,
+   "summary": "Steel Wind Strike: five foes",
+   "text": "{spell-steel-wind-strike} attacks up to five creatures within 30 feet for heavy Force damage, then lets you teleport next to one of them.",
+   "fallbackSummary": "Hit many foes at once",
+   "fallback": "Use a spell that attacks several foes at once, then follow up on one of them."
+  },
+  {
+   "id": "war-turn-avatar",
+   "group": "every-turn",
+   "subclass": "war-domain",
+   "minLevel": 17,
+   "summary": "Stand in the thick of it",
+   "text": "{feature-war-domain-avatar-of-battle} gives you Resistance to Bludgeoning, Piercing and Slashing: stand in melee with {spell-spirit-guardians} running and let them swing at you.",
+   "fallbackSummary": "Draw the hits",
+   "fallback": "If you resist weapon damage, stand in the middle of the enemies and let them attack you."
+  },
+  {
+   "id": "war-trouble-ally-miss",
+   "group": "trouble",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Ally missed? Guided Strike",
+   "text": "When an ally within 30 feet misses a crucial attack, spend your Reaction and Channel Divinity on {feature-war-domain-guided-strike}: +10 usually turns it into a hit.",
+   "fallbackSummary": "Save an ally's crucial miss",
+   "fallback": "Spend a resource to turn an ally's crucial miss into a hit."
+  },
+  {
+   "id": "war-trouble-shield-self",
+   "group": "trouble",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Hit too often? Shield of Faith",
+   "text": "Taking too many hits? Cast {spell-shield-of-faith} on yourself as a Bonus Action: +2 AC for 10 minutes.",
+   "fallbackSummary": "Hit too often? Raise your AC",
+   "fallback": "Use a Bonus Action spell that raises your AC when you are being hit too often."
+  },
+  {
+   "id": "war-trouble-freedom",
+   "group": "trouble",
+   "subclass": "war-domain",
+   "minLevel": 7,
+   "summary": "Grappled or webbed? Freedom",
+   "text": "{spell-freedom-of-movement} is always prepared: cast it on an ally facing grapplers, webs or paralysis, and nothing slows them for an hour.",
+   "fallbackSummary": "Free the stuck ally",
+   "fallback": "Use a spell that stops grabs, webs and slowing effects on the ally who needs to move."
+  },
+  {
+   "id": "war-trouble-fire-shield",
+   "group": "trouble",
+   "subclass": "war-domain",
+   "minLevel": 7,
+   "summary": "Surrounded? Fire Shield",
+   "text": "{spell-fire-shield} needs no Concentration: you gain Resistance to Cold or Fire, and anyone who hits you in melee takes 2d8 damage back.",
+   "fallbackSummary": "Surrounded? Punish the hits",
+   "fallback": "When many foes attack you in melee, use an effect that hurts them back."
+  },
+  {
+   "id": "war-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Short Rests refill War Priest",
+   "text": "{feature-war-domain-war-priest} uses come back on a Short Rest, and so does one {feature-cleric-channel-divinity} use: rest between fights and spend them freely.",
+   "fallbackSummary": "Rest to refill your attacks",
+   "fallback": "If your features refill on a Short Rest, use them freely and ask for rests."
+  },
+  {
+   "id": "war-ooc-wisdom",
+   "group": "out-of-combat",
+   "subclass": "war-domain",
+   "minLevel": 3,
+   "summary": "Raise Wisdom for more attacks",
+   "text": "{feature-war-domain-war-priest} uses equal your Wisdom modifier, and so does your spell DC: raise Wisdom first, then Strength or Dexterity for your weapon.",
+   "fallbackSummary": "Raise your casting ability first",
+   "fallback": "Your casting ability powers both spells and many features, so raise it first."
+  },
+  {
    "id": "cleric-open-bless",
    "group": "opening",
    "minLevel": 1,
