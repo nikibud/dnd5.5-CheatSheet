@@ -1,28 +1,32 @@
-// Back to the character page after a Use (#50, rework from the PR 56 review): "after a use of a
-// card spell … a smooth transition to the player page".
+// Back to the character page after a Use (#50, reworks from the PR 56 review): "after a use of a
+// card spell … a smooth transition to the player page", then "after pressing the use button …
+// wait two sec, let the animation play out … and only then scroll up to the player stats".
 //
-// From the Tactics tab's card sheet (a modal <dialog> over the page): the Use glow / sparks play
-// on the card, the sheet slides down and fades (~300 ms), the page shows the tab that holds the
-// counter that just changed (Spells for a spell slot; the "Uses & rests" panel above the tabs for
-// a feature), scrolls smoothly to it if it is off-screen, and the counter glows twice. Focus goes
-// to that counter, so a screen reader reads "Level 3 … 1 of 2 left"; with no counter (a cantrip)
-// it goes back to the card name that opened the sheet.
+// Every Use / Cast plays the card effect (glow, sparks and stars, about 2 s: cardFeedback.ts). The
+// page waits for it (EFFECT_MS); a new Use during the wait starts the wait again (one move, after
+// the last tap). Then:
+//  - From the Tactics tab's card sheet (a modal <dialog>): the sheet slides down and fades
+//    (~300 ms); for a spell the page shows the Spells tab (its slot rows sit right under the stats).
+//  - On the page itself: nothing else first.
+// Then the page scrolls smoothly up to the player stats: the HP panel at the top of the character
+// page (HP ring, then "Uses & rests" under it). The counter that changed (the slot row of the
+// level spent, or the feature's "Uses & rests" row) glows twice, so the player sees what was
+// spent. From the sheet, focus goes to that counter (a screen reader reads "Level 3 … 1 of 2
+// left"); with no counter (a cantrip) the sheet just closes and focus goes back to the card name.
+// On the page focus stays on the Use button. A cantrip on the page changes no stats: no scroll.
 //
-// On the page itself (a spell card in the Spells tab): after the burst, the page scrolls smoothly
-// to the slot row of the level that was spent if that row is off-screen, and the row glows. Focus
-// stays on the Use button (another Use stays one tap away).
-//
-// Reduce motion or Animations off (feedback/prefs.ts): no slide, no fade-in, no smooth scroll (an
-// instant jump); with reduce motion the counter still gets a short colour fade, with Animations
-// off nothing animates at all. A refused Use fires no CARD_USED_EVENT, so nothing happens.
+// Reduce motion or Animations off (feedback/prefs.ts): no stars, no 2 s wait, no slide, no fade-in
+// and no smooth scroll (an instant jump); with reduce motion the card's short colour fade (420 ms)
+// still shows before the sheet goes and the counter gets a short colour fade, with Animations off
+// nothing animates or waits at all. A refused Use fires no CARD_USED_EVENT, so nothing happens.
 import type { CardUsedDetail } from "../character/ResourceTracker.tsx";
-import { BURST_MS } from "./cardFeedback.ts";
+import { EFFECT_MS } from "./cardFeedback.ts";
 import { canAnimate, prefersReducedMotion } from "./motion.ts";
 import { getFeedbackPref } from "./prefs.ts";
 import "./return.css";
 
 export interface ReturnTiming {
-  /** How long the card's Use effect plays before the sheet closes / the page scrolls. */
+  /** How long the card's Use effect plays before the sheet closes / the page scrolls (restarted by another Use). */
   waitMs: number;
   /** The sheet's slide-down + fade; 0 = it closes at once. */
   sheetOutMs: number;
@@ -59,7 +63,7 @@ export function returnTiming(o: {
       highlight: "fade",
     };
   return {
-    waitMs: BURST_MS + 40,
+    waitMs: EFFECT_MS,
     sheetOutMs: SHEET_OUT_MS,
     tabFadeMs: 200,
     scroll: "smooth",
@@ -98,6 +102,9 @@ export function counterFor(
   // A feature's uses (or the pool it spends, e.g. Channel Divinity): a row of the "Uses & rests" panel.
   return { selector: `.res-row[data-pool="${attr(d.poolKey)}"]` };
 }
+
+/** The player stats at the top of the character page: the HP panel (HP ring, temp HP, death saves). */
+export const STATS_SELECTOR = ".hp-panel";
 
 /** Space the fixed bits take: the bottom tab bar + the toast above it, a little air at the top. */
 export const VIEW_MARGIN = { top: 8, bottom: 150 };
@@ -210,6 +217,20 @@ function focusCounter(el: HTMLElement) {
   el.focus({ preventScroll: true });
 }
 
+/** Scrolls up so the player stats sit at the top of the screen; never down. Returns whether it scrolled. */
+export async function scrollToStats(
+  stats: Element,
+  t: ReturnTiming,
+): Promise<boolean> {
+  const r = stats.getBoundingClientRect();
+  if (r.top >= VIEW_MARGIN.top) return false;
+  const top = Math.max(0, Math.round(window.scrollY + r.top - VIEW_MARGIN.top));
+  if (Math.abs(top - window.scrollY) < 2) return false;
+  window.scrollTo({ top, behavior: t.scroll });
+  if (t.scroll === "smooth") await scrollEnd(1200);
+  return true;
+}
+
 export interface RevealOptions {
   /** Shows a tab of the character page without its own jump to the top. */
   showTab?: (tab: "spells") => void;
@@ -220,8 +241,8 @@ export interface RevealOptions {
 }
 
 /**
- * Brings the counter that `d` changed into view on the character page `root`: shows its tab,
- * scrolls to it if off-screen, highlights it, and (from the sheet) focuses it.
+ * After a Use (and its wait): shows the tab of the counter `d` changed, scrolls up to the player
+ * stats on the character page `root`, and highlights the counter (from the sheet: focuses it).
  * Resolves with the counter, or null when there is none (a cantrip) or it can't be found.
  */
 export async function revealCounter(
@@ -251,7 +272,10 @@ export async function revealCounter(
   const el = root.querySelector(ref.selector) as HTMLElement | null;
   if (!el || !el.getClientRects().length) return giveBack();
   if (o.focus) focusCounter(el);
-  await scrollToCounter(el, t);
+  const stats = root.querySelector(STATS_SELECTOR);
+  // No stats panel (should not happen): bring the counter itself into view instead.
+  if (stats) await scrollToStats(stats, t);
+  else await scrollToCounter(el, t);
   highlightCounter(el, t);
   return el;
 }
@@ -267,5 +291,28 @@ export async function sheetOut(
   await sleep(t.sheetOutMs);
 }
 
-export const waitForUseEffect = (t: ReturnTiming) =>
-  t.waitMs ? sleep(t.waitMs) : Promise.resolve();
+/**
+ * The wait after a Use, restarted by every new Use (a debounce): `run` is called once, `waitMs`
+ * after the last `restart`, with the value of that last call. `cancel` drops a pending call.
+ */
+export function restartableWait<T>(run: (value: T, t: ReturnTiming) => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const cancel = () => {
+    if (timer !== undefined) clearTimeout(timer);
+    timer = undefined;
+  };
+  return {
+    restart(value: T, t: ReturnTiming = currentReturnTiming()) {
+      cancel();
+      if (!t.waitMs) return run(value, t);
+      timer = setTimeout(() => {
+        timer = undefined;
+        run(value, t);
+      }, t.waitMs);
+    },
+    cancel,
+    get pending() {
+      return timer !== undefined;
+    },
+  };
+}

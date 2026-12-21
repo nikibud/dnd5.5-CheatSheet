@@ -1,4 +1,5 @@
-// GIF clips of "back to the page after a Use" (#50 rework, src/feedback/returnToPage.ts), recorded
+// GIF clips of "back to the page after a Use" (#50 reworks, src/feedback/returnToPage.ts): the card
+// effect with its stars plays ~2 s, then the page scrolls up to the player stats. Recorded
 // in real time from the built app in Chrome (the DevTools screencast: a frame each time the screen
 // changes, with its time), then resampled to 20 fps and turned into GIFs with ffmpeg. Unlike scripts/clips-feedback.mjs (which steps Web Animations frame by
 // frame) this one films the whole screen, because the transition also closes a dialog, switches a
@@ -129,13 +130,16 @@ async function tap(page, locator) {
 }
 
 const slotLeft = (page, level) => page.locator(`.slots .slot-row[data-level="${level}"] .slot-left`).first().textContent();
-const inView = (locator) =>
-  locator.evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return r.top >= 0 && r.bottom <= innerHeight - 68;
+/** The player stats (the HP panel) sit at the top of the screen. */
+const statsAtTop = (page) => page.locator('.hp-panel').evaluate((el) => Math.abs(el.getBoundingClientRect().top - 8) <= 4);
+const starsShown = (page) =>
+  page.evaluate(() => {
+    const stars = [...document.querySelectorAll('.fx-stars .fx-star')];
+    return { n: stars.length, fills: [...new Set(stars.map((s) => s.querySelector('path')?.getAttribute('fill')))] };
   });
 
-async function fromSheet(name, title, opts) {
+async function fromSheet(name, title, opts = {}) {
+  const reduce = opts.reducedMotion === 'reduce';
   const p = await phone(name, opts);
   const { page } = p;
   await page.locator('#char-tab-tactics').click();
@@ -152,15 +156,27 @@ async function fromSheet(name, title, opts) {
   const use = sheet.getByRole('button', { name: /^Use Call Lightning with a/ });
   const t0 = p.now();
   await tap(page, use);
-  await page.waitForTimeout(2600);
+  if (!reduce) {
+    await page.waitForTimeout(500);
+    const s = await starsShown(page);
+    check(s.n === 10 && s.fills.length === 1 && s.fills[0] === '#5b3a8c', `${title}: 10 purple stars fly (${s.n}, ${s.fills.join(',')})`);
+    await page.waitForTimeout(1600 - (p.now() - t0));
+    check((await page.getByRole('dialog').count()) === 1, `${title}: the sheet is still open 1.6 s after the Use`);
+    await page.waitForTimeout(2000);
+  } else {
+    await page.waitForTimeout(200);
+    check((await starsShown(page)).n === 0, `${title}: no stars`);
+    await page.waitForTimeout(1000);
+  }
   check((await page.getByRole('dialog').count()) === 0, `${title}: the sheet closed`);
   check((await page.locator('#char-tab-spells').getAttribute('aria-selected')) === 'true', `${title}: the Spells tab is shown`);
+  check(await statsAtTop(page), `${title}: the page scrolled up to the player stats (HP panel at the top)`);
   const row = page.locator('.slots .slot-row[data-level="3"]');
-  check(await inView(row), `${title}: the level 3 slot row is on screen`);
   check(await row.evaluate((el) => document.activeElement === el), `${title}: focus is on the slot row`);
   const after = (await slotLeft(page, 3))?.trim();
   check(before !== after, `${title}: a level 3 slot was spent (${before} → ${after})`);
-  await p.cut(name, t0 - 900, 4.2, { width: 290 });
+  if (reduce) await p.cut(name, t0 - 700, 2.6, { width: 290 });
+  else await p.cut(name, t0 - 700, 5.4, { width: 280, fps: 15, colors: 96 });
 }
 
 async function onPage(name, title) {
@@ -170,19 +186,24 @@ async function onPage(name, title) {
   const c = page.locator('article', { has: page.getByRole('heading', { name: 'Call Lightning', exact: true }) });
   await c.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 260));
   await page.waitForTimeout(1200);
-  const row = page.locator('.slots .slot-row[data-level="3"]');
-  check(!(await inView(row)), `${title}: the slot row starts off-screen`);
+  check(!(await statsAtTop(page)), `${title}: the stats start off-screen`);
+  const y0 = await page.evaluate(() => scrollY);
   const t0 = p.now();
   await tap(page, c.getByRole('button', { name: /^Use Call Lightning with a/ }));
-  await page.waitForTimeout(2400);
-  check(await inView(row), `${title}: the page scrolled to the level 3 slot row`);
+  await page.waitForTimeout(500);
+  const s = await starsShown(page);
+  check(s.n === 10 && s.fills[0] === '#5b3a8c', `${title}: 10 purple stars fly (${s.n}, ${s.fills.join(',')})`);
+  await page.waitForTimeout(1700 - (p.now() - t0));
+  check((await page.evaluate(() => scrollY)) === y0, `${title}: no scroll during the first 1.7 s`);
+  await page.waitForTimeout(1900);
+  check(await statsAtTop(page), `${title}: then the page scrolled up to the player stats`);
   check(await page.evaluate(() => document.activeElement?.classList.contains('card-use-main')), `${title}: focus stays on the Use button`);
-  await p.cut(name, t0 - 600, 3.3, { width: 250, fps: 15, colors: 80 });
+  await p.cut(name, t0 - 600, 4.6, { width: 250, fps: 15, colors: 80 });
 }
 
 try {
-  await fromSheet('return-tactics-sheet-spell', 'Tactics sheet → Spells tab');
-  await onPage('return-spells-tab-scroll', 'Spells tab → slot row');
+  await fromSheet('return-tactics-sheet-spell', 'Tactics sheet → player stats');
+  await onPage('return-spells-tab-scroll', 'Spells tab → player stats');
   await fromSheet('return-reduce-motion', 'Reduce motion', { reducedMotion: 'reduce' });
 } catch (e) {
   failures.push(String(e?.stack ?? e));

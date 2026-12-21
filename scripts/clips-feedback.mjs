@@ -9,6 +9,9 @@
 // then steps all of them forward 40 ms at a time (currentTime) and takes a screenshot of the
 // area after each step: real-speed frames, independent of how fast the machine is. Calls to
 // navigator.vibrate are logged and shown in a caption under the frame (a GIF can't vibrate).
+// Timers of 1 s or more set while a clip is stepped (the page's ~2 s wait after a Use before it
+// scrolls up to the player stats) are held and run on release, after the stepped time they still
+// had left; a `live` tail then films that scroll at real speed.
 // Frames → GIF with ffmpeg (palettegen/paletteuse), 25 fps.
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
@@ -66,8 +69,23 @@ const base = server.resolvedUrls.local[0];
 
 // ---- the in-page recorder ------------------------------------------------------------------
 const RECORDER = () => {
-  const cap = { armed: false, anims: null, base: null, vib: [] };
+  const cap = { armed: false, anims: null, base: null, vib: [], held: [], stepped: 0 };
   window.__cap = cap;
+  const realSet = window.setTimeout.bind(window);
+  const realClear = window.clearTimeout.bind(window);
+  let heldId = -1;
+  window.setTimeout = (fn, ms = 0, ...args) => {
+    if (cap.armed && ms >= 1000) {
+      const id = heldId--;
+      cap.held.push({ id, fn, ms, args, at: cap.stepped });
+      return id;
+    }
+    return realSet(fn, ms, ...args);
+  };
+  window.clearTimeout = (id) => {
+    if (typeof id === 'number' && id < 0) cap.held = cap.held.filter((h) => h.id !== id);
+    else realClear(id);
+  };
   const orig = Element.prototype.animate;
   Element.prototype.animate = function (...args) {
     const a = orig.apply(this, args);
@@ -92,13 +110,15 @@ const RECORDER = () => {
       return v(p);
     };
   }
-  window.__arm = () => Object.assign(cap, { armed: true, anims: null, base: null, vib: [] });
+  window.__arm = () => Object.assign(cap, { armed: true, anims: null, base: null, vib: [], held: [], stepped: 0 });
   window.__step = (t) => {
+    cap.stepped = t;
     for (const a of cap.anims ?? []) a.currentTime = cap.base.get(a) + t;
   };
   window.__release = () => {
     for (const a of cap.anims ?? []) a.play();
-    Object.assign(cap, { armed: false, anims: null, base: null });
+    for (const h of cap.held) realSet(h.fn, Math.max(0, h.ms - (cap.stepped - h.at)), ...h.args);
+    Object.assign(cap, { armed: false, anims: null, base: null, held: [] });
   };
 };
 
@@ -158,12 +178,13 @@ async function captioned(buf, title, vib) {
  * Records one clip: `area` (a locator or a function giving a clip box), `trigger` starts it.
  * Waits for the effect to start (up to `waitMs`, e.g. a DM's change arriving over the network).
  */
-async function clip(page, { file, title, area, trigger, ms = 800, hold = 8, tail = 12, waitMs = 3000, pad = 18 }) {
-  const box = typeof area === 'function' ? await area() : await area.boundingBox();
+async function clip(page, { file, title, area, trigger, ms = 800, hold = 8, tail = 12, live = 0, waitMs = 3000, pad = 18, width = 480 }) {
+  const box = area === 'screen' ? { x: 0, y: 0, ...page.viewportSize() } : typeof area === 'function' ? await area() : await area.boundingBox();
   const vw = page.viewportSize().width;
   const x = Math.max(0, Math.floor(box.x - pad));
   const y = Math.max(0, Math.floor(box.y - pad));
-  const rect = { x, y, width: Math.min(vw - x, Math.ceil(box.width + pad * 2)), height: Math.ceil(box.height + pad * 2) };
+  const vh = page.viewportSize().height;
+  const rect = area === 'screen' ? { x: 0, y: 0, width: vw, height: vh } : { x, y, width: Math.min(vw - x, Math.ceil(box.width + pad * 2)), height: Math.ceil(box.height + pad * 2) };
   const dir = `${tmp}${file}/`;
   await mkdir(dir, { recursive: true });
   let n = 0;
@@ -187,16 +208,27 @@ async function clip(page, { file, title, area, trigger, ms = 800, hold = 8, tail
   }
   check(widest <= vw, `${file}: no sideways scroll during the effect (${widest} ≤ ${vw})`);
   await page.evaluate(() => window.__release());
+  // A live tail (ms of real time): what the page does next (the scroll up to the stats), filmed
+  // at real speed (each screenshot repeated for the 40 ms frames it took).
+  if (live) {
+    const t0 = Date.now();
+    let shown = 0;
+    while (Date.now() - t0 < live) {
+      const buf = await captioned(await page.screenshot({ clip: rect, animations: 'allow', caret: 'hide' }), title, vib);
+      const due = Math.max(shown + 1, Math.round((Date.now() - t0) / 40));
+      for (; shown < due; shown++) await sharp(buf).toFile(`${dir}f${String(n++).padStart(3, '0')}.png`);
+    }
+  }
   await page.waitForTimeout(300);
   const after = await captioned(await page.screenshot({ clip: rect, caret: 'hide' }), title, vib);
   for (let i = 0; i < tail; i++) await sharp(after).toFile(`${dir}f${String(n++).padStart(3, '0')}.png`);
   // Keep a still from the middle of the effect for the report.
   const mid = `${dir}f${String(hold + Math.round(steps * 0.3)).padStart(3, '0')}.png`;
-  await sharp(mid).resize({ width: 480 }).png({ palette: true, quality: 85, compressionLevel: 9 }).toFile(`${outDir}${file}-frame.png`);
+  await sharp(mid).resize({ width }).png({ palette: true, quality: 85, compressionLevel: 9 }).toFile(`${outDir}${file}-frame.png`);
   const gif = `${outDir}${file}.gif`;
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error', '-framerate', '25', '-i', `${dir}f%03d.png`,
-    '-vf', 'scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
+    '-vf', `scale=${width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`,
     '-loop', '0', gif,
   ]);
   const size = (await stat(gif)).size;
@@ -229,28 +261,38 @@ try {
   await page.getByLabel(/^Enter .*PIN$/).fill(PIN);
   await page.getByRole('tablist', { name: 'Character sections' }).waitFor();
 
-  // 1. Spell Use: Moonbeam and Entangle (both glow in the spell border colour).
+  // 1. Spell Use: Moonbeam and Entangle (both glow in the spell border colour). The whole screen:
+  // the stars fly out past the card; the whole ~2 s effect, then (live) the scroll up to the stats.
   await page.locator('#char-tab-spells').click();
   for (const [name, file] of [
     ['Moonbeam', 'spell-use-moonbeam'],
     ['Entangle', 'spell-use-entangle'],
   ]) {
     const c = card(page, name);
-    await centre(page, c);
+    await centre(page, c, 120);
     const vib = await clip(page, {
       file,
-      title: `Spell Use: ${name} (spell border colour, purple)`,
-      area: c,
-      trigger: () => c.getByRole('button', { name: new RegExp(`^Use ${name}`) }).click(),
+      title: `Spell Use: ${name}: stars for 2 s, then up to HP`,
+      area: 'screen',
+      width: 360,
+      ms: 2040,
+      live: 1400,
+      trigger: async () => {
+        await c.getByRole('button', { name: new RegExp(`^Use ${name}`) }).click();
+        const stars = await page.evaluate(() => [...document.querySelectorAll('.fx-stars .fx-star path')].map((p) => p.getAttribute('fill')));
+        check(stars.length === 10 && stars.every((f) => f === '#5b3a8c'), `${name}: 10 purple stars (${stars.length})`);
+      },
     });
     check(JSON.stringify(vib) === '[35]', `${name}: vibrate(35) asked (${JSON.stringify(vib)})`);
+    const hpTop = await page.locator('.hp-panel').evaluate((el) => el.getBoundingClientRect().top);
+    check(Math.abs(hpTop - 8) <= 4, `${name}: after the effect the page is at the player stats (HP panel top ${Math.round(hpTop)})`);
   }
   // Cantrip Cast, at 360px (the sparks must not make the page scroll sideways).
   await page.setViewportSize({ width: 360, height: 780 });
   {
     const c = card(page, 'Druidcraft');
     await centre(page, c);
-    await clip(page, { file: 'cantrip-cast', title: 'Cantrip Cast: Druidcraft', area: c, trigger: () => c.getByRole('button', { name: /^Cast Druidcraft/ }).click() });
+    await clip(page, { file: 'cantrip-cast', title: 'Cantrip Cast: Druidcraft (no slot spent: no scroll)', area: 'screen', width: 340, ms: 2040, trigger: () => c.getByRole('button', { name: /^Cast Druidcraft/ }).click() });
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -259,7 +301,7 @@ try {
   {
     const c = card(page, 'Wild Shape');
     await centre(page, c);
-    const vib = await clip(page, { file: 'feature-use-wild-shape', title: 'Feature Use: Wild Shape (Bonus Action colour)', area: c, trigger: () => c.getByRole('button', { name: /^Use Wild Shape/ }).click() });
+    const vib = await clip(page, { file: 'feature-use-wild-shape', title: 'Feature Use: Wild Shape (Bonus Action colour)', area: 'screen', width: 360, ms: 2040, live: 1400, trigger: () => c.getByRole('button', { name: /^Use Wild Shape/ }).click() });
     check(vib.length === 1, 'Wild Shape: vibrates');
   }
 
@@ -368,8 +410,9 @@ try {
   {
     const c = card(p2, 'Moonbeam');
     await centre(p2, c);
-    await clip(p2, { file: 'reduce-motion-spell-use', title: 'Reduce motion: Use = colour fade, no sparks', area: c, trigger: () => c.getByRole('button', { name: /^Use Moonbeam/ }).click() });
+    await clip(p2, { file: 'reduce-motion-spell-use', title: 'Reduce motion: Use = colour fade, no sparks or stars', area: c, trigger: () => c.getByRole('button', { name: /^Use Moonbeam/ }).click() });
     check((await c.locator('.fx-spark').count()) === 0, 'reduce motion: no sparks');
+    check((await p2.locator('.fx-stars').count()) === 0, 'reduce motion: no stars');
   }
   const hp2 = p2.getByRole('region', { name: 'Hit Points' });
   await p2.evaluate(() => window.scrollTo(0, 0));

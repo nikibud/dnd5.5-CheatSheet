@@ -99,3 +99,28 @@
     0 0 0 3px rgb(46 150 66 / 0.9),
     0 0 20px 6px rgb(60 180 80 / 0.5);
 }
+
+/* The stars that shoot out of the card (#50, PR 56 review): a layer fixed over the screen (so they
+   can leave the card without a sideways scroll), each an SVG five-point star in the card's border
+   colour with a light outline and a soft halo, so it shows on parchment and on the dark sheet. */
+.fx-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-star {
+  position: absolute;
+  overflow: visible;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px var(--fx-colour)) drop-shadow(0 0 1px rgb(255 248 220 / 0.9));
+}
+
+.fx-star path {
+  stroke: #fff8dc;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}

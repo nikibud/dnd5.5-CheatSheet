@@ -25,7 +25,7 @@ import { characterCards } from '../character/characterTabs.ts';
 import { ownedCards, tacticsFor, type ShownTip } from './engine.ts';
 import { useTactics } from './loadTactics.ts';
 import { CARD_USED_EVENT, type CardUsedDetail } from '../character/ResourceTracker.tsx';
-import { currentReturnTiming, sheetOut, waitForUseEffect } from '../feedback/returnToPage.ts';
+import { restartableWait, sheetOut } from '../feedback/returnToPage.ts';
 import './tactics.css';
 
 export interface TacticsTabProps {
@@ -158,22 +158,26 @@ function CardSheet(props: { card: CardData; stats: CharacterStats; action?: Comp
     latest.current(used);
   };
 
-  // A successful Use / Cast on the card (refused taps fire nothing): let its effect play, slide
-  // the sheet away, then back to the page. Close / Esc / the backdrop during the wait still work.
+  // A successful Use / Cast on the card (refused taps fire nothing): let its effect play (~2 s; a
+  // new Use during the wait starts it again), slide the sheet away, then back to the page.
+  // Close / Esc / the backdrop during the wait still work.
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     let leaving = false;
-    const onUsed = (e: CustomEvent<CardUsedDetail>) => {
-      if (leaving) return;
+    const wait = restartableWait<CardUsedDetail>((used, t) => {
+      if (closed.current) return;
       leaving = true;
-      const t = currentReturnTiming();
-      void waitForUseEffect(t)
-        .then(() => (closed.current ? undefined : sheetOut(d, t)))
-        .then(() => close(e.detail));
+      void sheetOut(d, t).then(() => close(used));
+    });
+    const onUsed = (e: CustomEvent<CardUsedDetail>) => {
+      if (!leaving) wait.restart(e.detail);
     };
     d.addEventListener(CARD_USED_EVENT, onUsed);
-    return () => d.removeEventListener(CARD_USED_EVENT, onUsed);
+    return () => {
+      wait.cancel();
+      d.removeEventListener(CARD_USED_EVENT, onUsed);
+    };
   }, []);
 
   useEffect(() => {
