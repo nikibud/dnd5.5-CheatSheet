@@ -1,0 +1,306 @@
+{
+ "schemaVersion": 1,
+ "classId": "rogue",
+ "tips": [
+  {
+   "id": "rogue-open-ally",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Hit the foe your ally fights",
+   "text": "{feature-rogue-sneak-attack} needs no Advantage when an ally stands next to your target, so open on whoever your front-liner is fighting.",
+   "fallbackSummary": "Hit the foe your ally fights",
+   "fallback": "Open on an enemy that your front-line ally is already fighting."
+  },
+  {
+   "id": "rogue-open-hidden",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Start hidden, strike first",
+   "text": "Begin the fight hidden if you can: attacking while Invisible from the Hide action gives Advantage, which turns on {feature-rogue-sneak-attack}.",
+   "fallbackSummary": "Start hidden, strike first",
+   "fallback": "Begin the fight hidden if you can: attacking while unseen gives you Advantage."
+  },
+  {
+   "id": "rogue-open-vex",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Vex sets up your next hit",
+   "text": "With {feature-rogue-weapon-mastery}, a Vex weapon like a shortsword, rapier or shortbow gives your next attack on that foe Advantage after a hit.",
+   "fallbackSummary": "Weapon that sets up hits",
+   "fallback": "Use a weapon whose special property gives your next attack Advantage after a hit."
+  },
+  {
+   "id": "rogue-open-steady-aim",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Steady Aim from a safe spot",
+   "text": "Start somewhere with a clear shot, then use {feature-rogue-steady-aim} instead of moving: Advantage on your shot turns on {feature-rogue-sneak-attack}.",
+   "fallbackSummary": "Stay put and aim your shot",
+   "fallback": "Use a feature that trades your movement for Advantage on your next attack."
+  },
+  {
+   "id": "rogue-turn-once",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One sure hit is enough",
+   "text": "{feature-rogue-sneak-attack} works once per turn, not per attack, so one sure hit with a Finesse or ranged weapon is all you need.",
+   "fallbackSummary": "One sure hit is enough",
+   "fallback": "If your big damage works once per turn, focus on landing one sure hit."
+  },
+  {
+   "id": "rogue-turn-two-weapons",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Two light weapons, two chances",
+   "text": "Fighting with two Light weapons? If your first attack misses, the extra light-weapon attack is another chance to land {feature-rogue-sneak-attack}.",
+   "fallbackSummary": "Two light weapons, two chances",
+   "fallback": "Fight with two Light weapons so a miss still leaves you a second chance to hit."
+  },
+  {
+   "id": "rogue-turn-cunning",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Attack, then Hide or Disengage",
+   "text": "Attack, then use {feature-rogue-cunning-action} to Hide behind cover or Disengage away, so you start next turn safe and ready to strike again.",
+   "fallbackSummary": "Attack, then hide or slip away",
+   "fallback": "After attacking, use your Bonus Action to hide or Disengage."
+  },
+  {
+   "id": "rogue-turn-cunning-strike",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Trade a die: Trip or Withdraw",
+   "text": "With {feature-rogue-cunning-strike}, give up one Sneak Attack die to Trip a foe Prone for your melee allies, or to Withdraw half your Speed after the hit.",
+   "fallbackSummary": "Trade damage for an effect",
+   "fallback": "Give up some damage to knock the target down or move away safely after the hit."
+  },
+  {
+   "id": "rogue-turn-improved-cunning",
+   "group": "every-turn",
+   "minLevel": 11,
+   "summary": "Stack two Cunning Strikes",
+   "text": "{feature-rogue-improved-cunning-strike} lets you add two effects to one hit, like Trip plus Withdraw: knock the foe down and step away in one attack.",
+   "fallbackSummary": "Stack two effects on one hit",
+   "fallback": "Combine two effects on one hit, like knocking a foe down and stepping away."
+  },
+  {
+   "id": "rogue-turn-devious",
+   "group": "every-turn",
+   "minLevel": 14,
+   "summary": "Daze or Obscure the boss",
+   "text": "Against a dangerous foe, use {feature-rogue-devious-strikes}: Daze limits its next turn, and Obscure Blinds it until the end of its next turn.",
+   "fallbackSummary": "Weaken the boss with your hit",
+   "fallback": "Use your big hit to limit or blind a dangerous foe instead of only dealing damage."
+  },
+  {
+   "id": "rogue-trouble-range",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "In melee and hurt? Shoot instead",
+   "text": "You are fragile up close: if you are taking hits, step back and switch to a shortbow or thrown dagger, because {feature-rogue-sneak-attack} works at range too.",
+   "fallbackSummary": "In melee and hurt? Shoot instead",
+   "fallback": "If you are taking hits up close, step back and switch to a ranged weapon."
+  },
+  {
+   "id": "rogue-trouble-grappled",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Grabbed? Slip out with Acrobatics",
+   "text": "Grappled? Escape with a Dexterity (Acrobatics) check; if you chose it for {feature-rogue-expertise}, you will usually slip right out.",
+   "fallbackSummary": "Grabbed? Slip out with Acrobatics",
+   "fallback": "When grappled, escape with your best skill, Athletics or Acrobatics."
+  },
+  {
+   "id": "rogue-trouble-disengage",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Cornered? Disengage and go",
+   "text": "Cornered by melee foes? Use {feature-rogue-cunning-action} to Disengage as a Bonus Action and walk away without Opportunity Attacks.",
+   "fallbackSummary": "Cornered? Slip away safely",
+   "fallback": "Use a Bonus Action Disengage to walk away from melee foes."
+  },
+  {
+   "id": "rogue-trouble-uncanny",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Big hit? Uncanny Dodge halves it",
+   "text": "When an attacker you can see hits you, use {feature-rogue-uncanny-dodge} as a Reaction to halve the damage. Save it for the biggest hit of the round.",
+   "fallbackSummary": "Big hit? Halve the damage",
+   "fallback": "Keep your Reaction for a feature that halves the damage of a big hit."
+  },
+  {
+   "id": "rogue-trouble-evasion",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Area blast? Evasion saves you",
+   "text": "With {feature-rogue-evasion}, a good Dexterity save against a fireball or breath means no damage at all, and a failed one only half.",
+   "fallbackSummary": "Area blast? Trust your reflexes",
+   "fallback": "If you are good at Dexterity saves against area effects, don't fear standing near the blast."
+  },
+  {
+   "id": "rogue-trouble-stroke",
+   "group": "trouble",
+   "minLevel": 20,
+   "summary": "Key roll failed? Make it 20",
+   "text": "Missed the key attack or failed a deadly save? {feature-rogue-stroke-of-luck} turns that d20 roll into a 20, once per Short Rest.",
+   "fallbackSummary": "Failed when it mattered? Fix it",
+   "fallback": "Keep a feature that turns a failed roll into a success for the roll that matters most."
+  },
+  {
+   "id": "rogue-ooc-expertise",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Volunteer for your best skills",
+   "text": "Be the party's scout or lockpick: {feature-rogue-expertise} doubles your Proficiency Bonus in two skills, so take those checks for the group.",
+   "fallbackSummary": "Volunteer for your best skills",
+   "fallback": "Take the checks your character is best at for the group: scouting, locks, talking."
+  },
+  {
+   "id": "rogue-ooc-cant",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Leave signs in Thieves' Cant",
+   "text": "Use {feature-rogue-thieves-cant} to leave hidden signs for your allies, or to read the marks local thieves leave on walls and doors.",
+   "fallbackSummary": "Leave secret signs for allies",
+   "fallback": "Use secret signs or languages to pass messages to allies without others knowing."
+  },
+  {
+   "id": "rogue-ooc-mastery-swap",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Swap weapons for the next job",
+   "text": "After each Long Rest you can change both weapon choices for {feature-rogue-weapon-mastery}, so pick weapons that suit the next job.",
+   "fallbackSummary": "Swap weapons for the next job",
+   "fallback": "After a Long Rest, change your weapon training to suit the next job."
+  },
+  {
+   "id": "rogue-ooc-reliable",
+   "group": "out-of-combat",
+   "minLevel": 7,
+   "summary": "Skills never roll below 10",
+   "text": "{feature-rogue-reliable-talent} treats any roll of 9 or lower on a skill you are proficient in as a 10, so you can take on routine checks with confidence.",
+   "fallbackSummary": "Take the routine checks",
+   "fallback": "If your skill checks rarely roll low, take on the checks where a bad roll would hurt."
+  },
+  {
+   "id": "thief-open-high-ground",
+   "group": "opening",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Climb up high before it starts",
+   "text": "Use the Climb Speed from {feature-thief-second-story-work} to get onto a roof or ledge early, where you can shoot from cover and few foes can reach you.",
+   "fallbackSummary": "Get up high before it starts",
+   "fallback": "Start a fight from high ground, where you have cover and few foes can reach you."
+  },
+  {
+   "id": "thief-open-caltrops",
+   "group": "opening",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Scatter caltrops, still attack",
+   "text": "{feature-thief-fast-hands} turns the Utilize action into a Bonus Action: scatter caltrops or ball bearings in the enemy's path and still attack this turn.",
+   "fallbackSummary": "Use an item and still attack",
+   "fallback": "Use an item, like caltrops or ball bearings, with your Bonus Action and still attack."
+  },
+  {
+   "id": "thief-open-reflexes",
+   "group": "opening",
+   "subclass": "thief",
+   "minLevel": 17,
+   "summary": "Two turns in the first round",
+   "text": "{feature-thief-thiefs-reflexes} gives you a second turn in round one at your Initiative minus 10: strike, hide, then strike again before many foes act.",
+   "fallbackSummary": "Make your extra first turn count",
+   "fallback": "If you get an extra turn at the start of a fight, use both turns to strike hard."
+  },
+  {
+   "id": "thief-turn-bonus-choice",
+   "group": "every-turn",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Item or hide? Pick each turn",
+   "text": "Your Bonus Action has more options: {feature-thief-fast-hands} uses an item or a magic item, while {feature-rogue-cunning-action} hides or Disengages.",
+   "fallbackSummary": "Pick the best Bonus Action",
+   "fallback": "Each turn, choose the Bonus Action the moment needs: use an item, hide, or slip away."
+  },
+  {
+   "id": "thief-turn-perch",
+   "group": "every-turn",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Aim from your perch",
+   "text": "From a high spot, use {feature-rogue-steady-aim} and shoot: you were not going to move anyway, and Advantage turns on {feature-rogue-sneak-attack}.",
+   "fallbackSummary": "Stay up high and aim",
+   "fallback": "From a high spot, give up your movement for Advantage on your shot."
+  },
+  {
+   "id": "thief-turn-supreme-sneak",
+   "group": "every-turn",
+   "subclass": "thief",
+   "minLevel": 9,
+   "summary": "Stay hidden after a shot",
+   "text": "Hidden? Spend one Sneak Attack die on the Stealth Attack of {feature-thief-supreme-sneak}: end your turn behind Three-Quarters or Total Cover and you stay hidden for the next shot.",
+   "fallbackSummary": "Stay hidden after a shot",
+   "fallback": "Use an effect that keeps you hidden after attacking, and end your turn behind good cover."
+  },
+  {
+   "id": "thief-trouble-healers-kit",
+   "group": "trouble",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Ally dying? Healer's Kit, then attack",
+   "text": "Ally dying? With {feature-thief-fast-hands}, use a Healer's Kit as a Bonus Action to stabilize them, and still attack this turn.",
+   "fallbackSummary": "Ally dying? Stabilize, then attack",
+   "fallback": "Stabilize a dying ally with a Healer's Kit as fast as you can, then keep fighting."
+  },
+  {
+   "id": "thief-trouble-climb-away",
+   "group": "trouble",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Cornered? Climb out of reach",
+   "text": "Cornered by melee foes? Disengage with {feature-rogue-cunning-action}, then climb a wall with {feature-thief-second-story-work}, where most of them can't follow.",
+   "fallbackSummary": "Cornered? Climb out of reach",
+   "fallback": "Disengage and climb or jump somewhere melee foes can't follow."
+  },
+  {
+   "id": "thief-trouble-scroll",
+   "group": "trouble",
+   "subclass": "thief",
+   "minLevel": 13,
+   "summary": "Need magic? Read a scroll",
+   "text": "Out of options? {feature-thief-use-magic-device} lets you use any Spell Scroll, and cantrip or level 1 scrolls always work.",
+   "fallbackSummary": "Need magic? Use a magic item",
+   "fallback": "Carry a scroll or magic item for emergencies."
+  },
+  {
+   "id": "thief-ooc-locks",
+   "group": "out-of-combat",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Pick locks as a Bonus Action",
+   "text": "{feature-thief-fast-hands} lets you pick a lock or disarm a trap with Thieves' Tools as a Bonus Action, handy when a fight breaks out mid-job.",
+   "fallbackSummary": "Practice locks and traps",
+   "fallback": "Carry Thieves' Tools and take the locks and traps for the group."
+  },
+  {
+   "id": "thief-ooc-rooftops",
+   "group": "out-of-combat",
+   "subclass": "thief",
+   "minLevel": 3,
+   "summary": "Scout from rooftops",
+   "text": "Use the Climb Speed from {feature-thief-second-story-work} to scout from rooftops and walls, where guards rarely look.",
+   "fallbackSummary": "Scout from rooftops",
+   "fallback": "Scout from high places where guards rarely look."
+  },
+  {
+   "id": "thief-ooc-attune",
+   "group": "out-of-combat",
+   "subclass": "thief",
+   "minLevel": 13,
+   "summary": "Attune to four magic items",
+   "text": "{feature-thief-use-magic-device} lets you attune to four magic items and sometimes use charges for free, so ask for the party's spare wands.",
+   "fallbackSummary": "Carry the spare magic items",
+   "fallback": "Take the party's spare magic items if you can use them well."
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "schemaVersion": 1,
+ "classId": "paladin",
+ "tips": [
+  {
+   "id": "paladin-open-bless",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Bless the front line first",
+   "text": "Cast {spell-bless} on yourself and two allies before you close in: +1d4 to attack rolls and saves helps the whole front line all fight.",
+   "fallbackSummary": "Boost the party before you charge",
+   "fallback": "Open with a spell that boosts your allies' attack rolls and saves."
+  },
+  {
+   "id": "paladin-open-shield-of-faith",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Shield of Faith, then attack",
+   "text": "Cast {spell-shield-of-faith} as a Bonus Action for +2 AC, then still take the Attack action this turn.",
+   "fallbackSummary": "Raise your AC, then attack",
+   "fallback": "Use a Bonus Action spell that raises your AC, then still attack."
+  },
+  {
+   "id": "paladin-open-mastery",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Topple or Sap the leader",
+   "text": "Open with your best {feature-paladin-weapon-mastery|weapon mastery}: Topple the leader so melee allies get Advantage, or Sap it so its next attack has Disadvantage.",
+   "fallbackSummary": "Knock down or weaken the leader",
+   "fallback": "Open with a weapon trick that knocks the enemy leader down or weakens its next attack."
+  },
+  {
+   "id": "paladin-turn-attack",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Attack first, cast when it matters",
+   "text": "Your weapon is your steady damage: take the Attack action most turns and keep spell slots for moments that change the fight.",
+   "fallbackSummary": "Attack first, cast when it matters",
+   "fallback": "Take the Attack action most turns and keep spell slots for moments that change the fight."
+  },
+  {
+   "id": "paladin-turn-searing",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Searing Smite on a tough foe",
+   "text": "{spell-searing-smite} adds Fire damage on the hit and keeps burning each turn until the foe saves, so use it on a target that will last a few rounds.",
+   "fallbackSummary": "Burn a tough foe over time",
+   "fallback": "Use a smite that keeps hurting the target each turn on a foe that will last a few rounds."
+  },
+  {
+   "id": "paladin-turn-divine-favor",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Divine Favor for a long fight",
+   "text": "In a long fight, {spell-divine-favor} adds 1d4 Radiant damage to every weapon hit for a minute, with no Concentration to lose.",
+   "fallbackSummary": "Boost every hit in long fights",
+   "fallback": "In a long fight, use a spell that adds damage to every weapon hit."
+  },
+  {
+   "id": "paladin-turn-smite-crit",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Save Divine Smite for crits",
+   "text": "You cast {feature-paladin-paladins-smite|Divine Smite} after you hit, so save it for a Critical Hit, which doubles its dice, or for the blow that drops a foe.",
+   "fallbackSummary": "Save your big smite for crits",
+   "fallback": "Smites are chosen after you hit, so use them on Critical Hits or to finish a foe."
+  },
+  {
+   "id": "paladin-turn-one-slot",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "One spell slot per turn",
+   "text": "You can spend only one spell slot per turn, so on a turn you cast a spell with a slot, a slot-powered {feature-paladin-paladins-smite|Divine Smite} has to wait.",
+   "fallbackSummary": "One spell slot per turn",
+   "fallback": "You can spend only one spell slot per turn, so plan which spell gets it."
+  },
+  {
+   "id": "paladin-turn-shining",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Shining Smite for team Advantage",
+   "text": "{spell-shining-smite} makes the target glow: every attack against it has Advantage, so use it on the foe your whole party is hitting.",
+   "fallbackSummary": "Light up the main target",
+   "fallback": "Use a spell that gives everyone Advantage against the foe the party is focusing."
+  },
+  {
+   "id": "paladin-turn-aura",
+   "group": "every-turn",
+   "minLevel": 6,
+   "summary": "Keep allies inside your aura",
+   "text": "Stand within 10 feet of as many allies as you can: {feature-paladin-aura-of-protection} adds your Charisma modifier to their saving throws.",
+   "fallbackSummary": "Keep allies close to you",
+   "fallback": "If you boost nearby allies' saves, stand close to as many of them as you can."
+  },
+  {
+   "id": "paladin-turn-radiant",
+   "group": "every-turn",
+   "minLevel": 11,
+   "summary": "More hits, more Radiant",
+   "text": "{feature-paladin-radiant-strikes} adds 1d8 Radiant damage to every melee hit, so take every attack you can, Opportunity Attacks included.",
+   "fallbackSummary": "Take every attack you can",
+   "fallback": "If every hit adds bonus damage, take every attack you can, Opportunity Attacks included."
+  },
+  {
+   "id": "paladin-trouble-lay-on-hands",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Ally down? Lay On Hands",
+   "text": "Ally at 0 HP? Touch them with {feature-paladin-lay-on-hands} as a Bonus Action: even a few points get them back up, and you can still attack.",
+   "fallbackSummary": "Ally down? Bonus Action heal",
+   "fallback": "Bring a downed ally back with a Bonus Action heal, then still attack."
+  },
+  {
+   "id": "paladin-trouble-poison",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Poisoned? Spend 5 healing points",
+   "text": "Poisoned? Spend 5 points from {feature-paladin-lay-on-hands} to end the condition on yourself or an ally.",
+   "fallbackSummary": "Poisoned? End it with healing magic",
+   "fallback": "Use healing magic that can end the Poisoned condition."
+  },
+  {
+   "id": "paladin-trouble-heroism",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Fear effects? Heroism",
+   "text": "Facing something that frightens? {spell-heroism} makes one ally immune to Frightened and gives them Temporary HP at the start of each turn.",
+   "fallbackSummary": "Fear effects? Make an ally brave",
+   "fallback": "Use a spell that stops fear and gives Temporary HP to the ally who needs it."
+  },
+  {
+   "id": "paladin-trouble-abjure",
+   "group": "trouble",
+   "minLevel": 9,
+   "summary": "Too many foes? Abjure Foes",
+   "text": "Overwhelmed? Spend a Channel Divinity on {feature-paladin-abjure-foes}: foes that fail a Wisdom save are Frightened and can do only one thing each turn: move, act or take a Bonus Action.",
+   "fallbackSummary": "Overwhelmed? Frighten a few foes",
+   "fallback": "Use a feature that frightens several foes and limits what they can do on their turns."
+  },
+  {
+   "id": "paladin-trouble-courage",
+   "group": "trouble",
+   "minLevel": 10,
+   "summary": "Ally scared? Pull them close",
+   "text": "An ally is Frightened? Get them inside your aura: {feature-paladin-aura-of-courage} makes the condition do nothing while they stay there.",
+   "fallbackSummary": "Ally scared? Pull them close",
+   "fallback": "Bring a Frightened ally close to you if your aura protects against fear."
+  },
+  {
+   "id": "paladin-trouble-restoring",
+   "group": "trouble",
+   "minLevel": 14,
+   "summary": "Stunned ally? Restoring Touch",
+   "text": "Ally Stunned, Paralyzed or Blinded? Use {feature-paladin-lay-on-hands} and spend 5 points to end it with {feature-paladin-restoring-touch}.",
+   "fallbackSummary": "Ally stunned? Cure the condition",
+   "fallback": "Use healing that can end conditions like Stunned or Paralyzed."
+  },
+  {
+   "id": "paladin-ooc-lay-on-hands",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Lay On Hands between fights",
+   "text": "Heal between fights with {feature-paladin-lay-on-hands} instead of spending Hit Dice or spell slots; the pool refills on a Long Rest.",
+   "fallbackSummary": "Heal from your daily pool",
+   "fallback": "Heal between fights from a daily pool before spending Hit Dice or spell slots."
+  },
+  {
+   "id": "paladin-ooc-prepare",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Swap a spell for tomorrow",
+   "text": "After each Long Rest, {feature-paladin-spellcasting} lets you swap one prepared spell, so pick for what is ahead, like more healing before a long trip.",
+   "fallbackSummary": "Swap a spell for tomorrow",
+   "fallback": "After a Long Rest, change a prepared spell to suit the day ahead."
+  },
+  {
+   "id": "paladin-ooc-divine-sense",
+   "group": "out-of-combat",
+   "minLevel": 3,
+   "summary": "Divine Sense before you go in",
+   "text": "Suspect undead or fiends? Spend a Channel Divinity on {feature-paladin-divine-sense} before you open the door: for 10 minutes you know where any within 60 feet are.",
+   "fallbackSummary": "Sense undead before you go in",
+   "fallback": "Use a sensing feature before you enter a place where undead or fiends may hide."
+  },
+  {
+   "id": "paladin-ooc-aid",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Cast Aid in the morning",
+   "text": "Cast {spell-aid} at the start of the day: three allies get +5 to their max and current HP for 8 hours, with no Concentration.",
+   "fallbackSummary": "Raise the party's max HP",
+   "fallback": "Cast a long-lasting spell in the morning that raises your allies' Hit Points."
+  },
+  {
+   "id": "paladin-ooc-steed",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Call your steed for free",
+   "text": "Cast Find Steed for free each day with {feature-paladin-faithful-steed}: your mount travels with you and shares your Initiative in fights.",
+   "fallbackSummary": "Call your mount each day",
+   "fallback": "Summon your mount before setting out, so it is ready when a fight starts."
+  },
+  {
+   "id": "devotion-open-sacred-weapon",
+   "group": "opening",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Sacred Weapon on your first attack",
+   "text": "On your first Attack action, spend a Channel Divinity on {feature-oath-of-devotion-sacred-weapon}: your Charisma modifier is added to attack rolls for 10 minutes.",
+   "fallbackSummary": "Bless your weapon first",
+   "fallback": "Open with a feature that makes your weapon hit more often for the whole fight."
+  },
+  {
+   "id": "devotion-open-light",
+   "group": "opening",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Dark room? Light it up",
+   "text": "Dark room? {feature-oath-of-devotion-sacred-weapon} makes your weapon shed Bright Light 20 feet around you, so allies see without holding a torch.",
+   "fallbackSummary": "Dark room? Light it up",
+   "fallback": "In the dark, use a light source that leaves your hands free."
+  },
+  {
+   "id": "devotion-open-nimbus",
+   "group": "opening",
+   "subclass": "oath-of-devotion",
+   "minLevel": 20,
+   "summary": "Holy Nimbus for the big fight",
+   "text": "Start a big fight with {feature-oath-of-devotion-holy-nimbus}: enemies that start their turn in your aura take Radiant damage, and it fills with sunlight.",
+   "fallbackSummary": "Damage aura for the big fight",
+   "fallback": "Open a big fight with a feature that hurts enemies who stay near you."
+  },
+  {
+   "id": "devotion-turn-radiant",
+   "group": "every-turn",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Resists weapons? Go Radiant",
+   "text": "{feature-oath-of-devotion-sacred-weapon} lets your hits deal Radiant damage instead, which helps against foes that resist normal weapon damage.",
+   "fallbackSummary": "Resists weapons? Change damage",
+   "fallback": "Against foes that resist weapon damage, use a feature that changes your damage type."
+  },
+  {
+   "id": "devotion-turn-more-smites",
+   "group": "every-turn",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "More hits, more smites",
+   "text": "With Charisma on your attack rolls from {feature-oath-of-devotion-sacred-weapon}, you hit more often, giving you more chances for {feature-paladin-paladins-smite|Divine Smite}.",
+   "fallbackSummary": "More hits, more smites",
+   "fallback": "Make your attacks more accurate so you get more chances to smite."
+  },
+  {
+   "id": "devotion-turn-smite-cover",
+   "group": "every-turn",
+   "subclass": "oath-of-devotion",
+   "minLevel": 15,
+   "summary": "Smite to give allies cover",
+   "text": "Each {feature-paladin-paladins-smite|Divine Smite} now also gives you and allies in your aura Half Cover until your next turn ({feature-oath-of-devotion-smite-of-protection}).",
+   "fallbackSummary": "Smite to protect your allies",
+   "fallback": "Use a smite that also protects allies close to you."
+  },
+  {
+   "id": "devotion-trouble-shield",
+   "group": "trouble",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Taking hits? Shield of Faith",
+   "text": "Getting hit too often? Your {feature-oath-of-devotion-spells|Oath spells} include Shield of Faith: cast it as a Bonus Action for +2 AC.",
+   "fallbackSummary": "Taking hits? Raise your AC",
+   "fallback": "Use a Bonus Action spell that raises your AC."
+  },
+  {
+   "id": "devotion-trouble-fiends",
+   "group": "trouble",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Fiends or undead? Protect an ally",
+   "text": "Fiends, undead or fey? Your {feature-oath-of-devotion-spells|Oath spells} include Protection from Evil and Good: those foes attack the target with Disadvantage.",
+   "fallbackSummary": "Fiends or undead? Ward an ally",
+   "fallback": "Use a protection spell that makes fiends and undead worse at hitting an ally."
+  },
+  {
+   "id": "devotion-trouble-charm",
+   "group": "trouble",
+   "subclass": "oath-of-devotion",
+   "minLevel": 7,
+   "summary": "Ally charmed? Pull them close",
+   "text": "An ally is Charmed? Get them inside your aura: {feature-oath-of-devotion-aura-of-devotion} makes the condition do nothing while they stay there.",
+   "fallbackSummary": "Ally charmed? Pull them close",
+   "fallback": "Bring a Charmed ally close to you if your aura protects against charms."
+  },
+  {
+   "id": "devotion-ooc-prepared",
+   "group": "out-of-combat",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Oath spells are free picks",
+   "text": "Your {feature-oath-of-devotion-spells|Oath spells} don't count against your prepared spells, so spend your own picks on smites and healing.",
+   "fallbackSummary": "Your free spells are extra",
+   "fallback": "Spells you always have prepared are extra, so spend your own picks on other spells."
+  },
+  {
+   "id": "devotion-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "oath-of-devotion",
+   "minLevel": 3,
+   "summary": "Short Rest for Channel Divinity",
+   "text": "One use of {feature-paladin-channel-divinity} returns on a Short Rest, so rest after a fight to have {feature-oath-of-devotion-sacred-weapon} ready for the next.",
+   "fallbackSummary": "Rest to refill your divine power",
+   "fallback": "Take a Short Rest after a fight to get a use of your best feature back."
+  },
+  {
+   "id": "devotion-ooc-truth",
+   "group": "out-of-combat",
+   "subclass": "oath-of-devotion",
+   "minLevel": 5,
+   "summary": "Question them in Zone of Truth",
+   "text": "Questioning a prisoner? Your {feature-oath-of-devotion-spells|Oath spells} include Zone of Truth: creatures that fail a Charisma save can't knowingly lie.",
+   "fallbackSummary": "Make them tell the truth",
+   "fallback": "Use magic that stops creatures from lying when you question them."
+  }
+ ]
+}

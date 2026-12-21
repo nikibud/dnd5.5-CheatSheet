@@ -14,6 +14,21 @@ const druid = files.find((f) => f.classId === 'druid')!;
  * the end goal is every class and subclass in rules.json.
  */
 const REQUIRED: { classId: string; subclass?: string }[] = [{ classId: 'druid' }, { classId: 'druid', subclass: 'circle-of-the-moon' }];
+// Martial classes and their subclasses (#52).
+REQUIRED.push(
+  { classId: 'barbarian' },
+  { classId: 'barbarian', subclass: 'path-of-the-berserker' },
+  { classId: 'fighter' },
+  { classId: 'fighter', subclass: 'champion' },
+  { classId: 'monk' },
+  { classId: 'monk', subclass: 'warrior-of-the-open-hand' },
+  { classId: 'rogue' },
+  { classId: 'rogue', subclass: 'thief' },
+  { classId: 'paladin' },
+  { classId: 'paladin', subclass: 'oath-of-devotion' },
+  { classId: 'ranger' },
+  { classId: 'ranger', subclass: 'hunter' },
+);
 // #53: the caster classes and their subclasses, plus Circle of the Land.
 REQUIRED.push(
   { classId: 'druid', subclass: 'circle-of-the-land' },

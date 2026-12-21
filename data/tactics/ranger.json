@@ -1,0 +1,324 @@
+{
+ "schemaVersion": 1,
+ "classId": "ranger",
+ "tips": [
+  {
+   "id": "ranger-open-mark",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Hunter's Mark, then attack",
+   "text": "Cast Hunter's Mark for free with {feature-ranger-favored-enemy} as a Bonus Action, then attack: every hit on that foe adds 1d6 Force damage.",
+   "fallbackSummary": "Mark your target, then attack",
+   "fallback": "Use a Bonus Action spell that marks a foe for extra damage, then attack it."
+  },
+  {
+   "id": "ranger-open-range",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Shoot first from cover",
+   "text": "Start the fight at range from behind cover: you deal damage before foes reach you, and they have to cross open ground to get to you.",
+   "fallbackSummary": "Shoot first from cover",
+   "fallback": "Start the fight at range from behind cover."
+  },
+  {
+   "id": "ranger-open-mastery",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Slow the charge, Vex the shot",
+   "text": "With {feature-ranger-weapon-mastery}, a longbow's Slow cuts a charging foe's Speed by 10 feet, and a shortbow's Vex gives your next shot Advantage.",
+   "fallbackSummary": "Slow the charge, set up shots",
+   "fallback": "Use a weapon trick that slows charging foes or gives your next shot Advantage."
+  },
+  {
+   "id": "ranger-open-entangle",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Big group? Entangle instead",
+   "text": "Against a group, open with {spell-entangle} instead of Hunter's Mark: both need Concentration, and Restrained foes are easy for everyone to hit.",
+   "fallbackSummary": "Big group? Hold them in place",
+   "fallback": "Against a group, open with a spell that holds many enemies in place."
+  },
+  {
+   "id": "ranger-open-spike-growth",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Spike Growth on their path",
+   "text": "Put {spell-spike-growth} between the enemy and your party: foes walking through take 2d4 Piercing damage for every 5 feet.",
+   "fallbackSummary": "Hurt them on the way in",
+   "fallback": "Cover the enemy's path with a spell that damages them as they move through it."
+  },
+  {
+   "id": "ranger-turn-move-mark",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Target down? Move the mark",
+   "text": "When your marked foe drops, use a Bonus Action to move {feature-ranger-favored-enemy|Hunter's Mark} to a new target. It costs no slot and no free use.",
+   "fallbackSummary": "Target down? Move the mark",
+   "fallback": "When your marked target drops, move the mark to a new foe with your Bonus Action."
+  },
+  {
+   "id": "ranger-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "{feature-ranger-favored-enemy|Hunter's Mark} needs Concentration, so casting {spell-ensnaring-strike} ends it. Pick Ensnaring Strike only when holding the foe in place matters more.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "You can concentrate on only one spell; pick the one that matters most right now."
+  },
+  {
+   "id": "ranger-turn-ensnare",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Pin a runner with Ensnaring Strike",
+   "text": "Foe keeps running or rushing your caster? Hit it with {spell-ensnaring-strike}: on a failed Strength save it is Restrained and takes damage each turn.",
+   "fallbackSummary": "Pin down a runner",
+   "fallback": "Use a spell on your hit that holds a running foe in place."
+  },
+  {
+   "id": "ranger-turn-extra-attack",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Two attacks, both marked",
+   "text": "With {feature-ranger-extra-attack}, both hits add the {feature-ranger-favored-enemy|Hunter's Mark} damage, so keep the mark on the foe you attack most.",
+   "fallbackSummary": "Two hits on the marked foe",
+   "fallback": "Keep your extra damage on the foe you attack most."
+  },
+  {
+   "id": "ranger-turn-veil",
+   "group": "every-turn",
+   "minLevel": 14,
+   "summary": "Nature's Veil, then shoot",
+   "text": "Use {feature-ranger-natures-veil} as a Bonus Action to turn Invisible until the end of your next turn: your attacks have Advantage and attacks against you have Disadvantage.",
+   "fallbackSummary": "Turn invisible, then attack",
+   "fallback": "Use a Bonus Action to turn Invisible, then attack with Advantage."
+  },
+  {
+   "id": "ranger-turn-precise",
+   "group": "every-turn",
+   "minLevel": 17,
+   "summary": "Your mark gives Advantage",
+   "text": "{feature-ranger-precise-hunter} gives you Advantage on attacks against the creature marked by {feature-ranger-favored-enemy|Hunter's Mark}, so keep the mark on the foe you need to hit.",
+   "fallbackSummary": "Mark the foe you must hit",
+   "fallback": "If your mark gives Advantage, keep it on the foe you most need to hit."
+  },
+  {
+   "id": "ranger-trouble-cure",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Ally down? Cure Wounds",
+   "text": "Touch a downed ally with {spell-cure-wounds} to get them back up. It takes your action, so you give up your attacks this turn.",
+   "fallbackSummary": "Ally down? Heal them up",
+   "fallback": "Use a healing spell to get a downed ally back up."
+  },
+  {
+   "id": "ranger-trouble-adjacent",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Foe adjacent? Back off first",
+   "text": "An enemy next to you gives your ranged attacks Disadvantage, so step back first or switch to a melee weapon.",
+   "fallbackSummary": "Foe adjacent? Back off first",
+   "fallback": "An enemy next to you gives your ranged attacks Disadvantage, so step back first or switch to a melee weapon."
+  },
+  {
+   "id": "ranger-trouble-recast",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Mark broken? Cast it again",
+   "text": "Took a hit and lost Concentration on Hunter's Mark? {feature-ranger-favored-enemy} gives free casts, so recast it on the same foe without a spell slot.",
+   "fallbackSummary": "Mark broken? Cast it again",
+   "fallback": "If your mark spell breaks, recast it using a free use if you have one."
+  },
+  {
+   "id": "ranger-trouble-tireless",
+   "group": "trouble",
+   "minLevel": 10,
+   "summary": "Hurt? Tireless Temporary HP",
+   "text": "Use the Magic action of {feature-ranger-tireless} to gain 1d8 + your Wisdom modifier Temporary HP before a foe reaches you.",
+   "fallbackSummary": "Hurt? Gain Temporary HP",
+   "fallback": "Use a feature that gives you Temporary Hit Points before the enemy reaches you."
+  },
+  {
+   "id": "ranger-trouble-relentless",
+   "group": "trouble",
+   "minLevel": 13,
+   "summary": "Melee is safe for your mark",
+   "text": "Taking damage can't break your Concentration on {feature-ranger-favored-enemy|Hunter's Mark} anymore ({feature-ranger-relentless-hunter}), so you can fight up close without losing it.",
+   "fallbackSummary": "Protect your Concentration",
+   "fallback": "Stay out of melee to keep your Concentration spell going."
+  },
+  {
+   "id": "ranger-trouble-veil-escape",
+   "group": "trouble",
+   "minLevel": 14,
+   "summary": "Need to escape? Nature's Veil",
+   "text": "Cornered? Turn Invisible with {feature-ranger-natures-veil} and walk away; foes have Disadvantage to hit you until the end of your next turn.",
+   "fallbackSummary": "Cornered? Turn invisible and leave",
+   "fallback": "Turn Invisible with a Bonus Action and walk away."
+  },
+  {
+   "id": "ranger-ooc-track",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Mark a foe to track it",
+   "text": "Hunter's Mark from {feature-ranger-favored-enemy} gives Advantage on Perception and Survival checks to find the marked creature, great for chasing one that fled.",
+   "fallbackSummary": "Mark a foe to track it",
+   "fallback": "Use a spell that helps you find a creature that got away."
+  },
+  {
+   "id": "ranger-ooc-prepare",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Swap a spell for the journey",
+   "text": "After each Long Rest, {feature-ranger-spellcasting} lets you swap one prepared spell: travel spells for the wilds, fighting spells for a dungeon.",
+   "fallbackSummary": "Swap a spell for the journey",
+   "fallback": "After a Long Rest, change a prepared spell to suit the journey or dungeon ahead."
+  },
+  {
+   "id": "ranger-ooc-goodberry",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Goodberry feeds the party",
+   "text": "Cast {spell-goodberry} at the end of the day: ten berries feed the party for a day, and each one heals 1 HP.",
+   "fallbackSummary": "Magic food for the party",
+   "fallback": "Use a spell that creates food, so the party needs fewer supplies."
+  },
+  {
+   "id": "ranger-ooc-pass",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Pass Without Trace for sneaking",
+   "text": "Sneaking in as a group? {spell-pass-without-trace} gives you and allies within 30 feet +10 to Stealth checks.",
+   "fallbackSummary": "Help the party sneak",
+   "fallback": "Use a spell that helps the whole party sneak."
+  },
+  {
+   "id": "ranger-ooc-roving",
+   "group": "out-of-combat",
+   "minLevel": 6,
+   "summary": "Climb and swim at full speed",
+   "text": "{feature-ranger-roving} gives you a Climb and Swim Speed, so you can scout cliffs and rivers ahead of the party.",
+   "fallbackSummary": "Scout cliffs and rivers",
+   "fallback": "Use your climbing and swimming to scout routes ahead of the party."
+  },
+  {
+   "id": "hunter-open-lore",
+   "group": "opening",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Mark the boss, learn its weaknesses",
+   "text": "Put {feature-ranger-favored-enemy|Hunter's Mark} on the strongest foe first: {feature-hunter-hunters-lore} then tells you its Immunities, Resistances and Vulnerabilities.",
+   "fallbackSummary": "Study the boss first",
+   "fallback": "Use a feature that reveals the strongest foe's resistances, and tell your party."
+  },
+  {
+   "id": "hunter-open-horde",
+   "group": "opening",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Many foes? Horde Breaker",
+   "text": "Facing a pack? With Horde Breaker from {feature-hunter-hunters-prey}, once a turn you get an extra attack on a different foe within 5 feet of your target.",
+   "fallbackSummary": "Many foes? Take an extra swing",
+   "fallback": "Against a pack, use a feature that gives you an extra attack on a nearby foe."
+  },
+  {
+   "id": "hunter-turn-colossus",
+   "group": "every-turn",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Colossus Slayer on a wounded foe",
+   "text": "Against one big foe, pick Colossus Slayer from {feature-hunter-hunters-prey}: once a turn, a hit on a creature missing any HP adds 1d8 damage.",
+   "fallbackSummary": "Extra damage on a wounded foe",
+   "fallback": "Against one big foe, use a feature that adds damage once it is wounded."
+  },
+  {
+   "id": "hunter-turn-grouped",
+   "group": "every-turn",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Shoot foes that stand together",
+   "text": "Horde Breaker from {feature-hunter-hunters-prey} needs the second foe within 5 feet of your first target, so pick targets that stand close together.",
+   "fallbackSummary": "Shoot foes that stand together",
+   "fallback": "If your extra attack needs foes close together, pick targets standing side by side."
+  },
+  {
+   "id": "hunter-turn-superior-prey",
+   "group": "every-turn",
+   "subclass": "hunter",
+   "minLevel": 11,
+   "summary": "Your mark hits a second foe",
+   "text": "Once a turn, {feature-hunter-superior-hunters-prey} lets the extra damage of {feature-ranger-favored-enemy|Hunter's Mark} also hit another foe within 30 feet of your target.",
+   "fallbackSummary": "Spread your bonus damage",
+   "fallback": "Use a feature that spreads your bonus damage to a second foe."
+  },
+  {
+   "id": "hunter-trouble-resist",
+   "group": "trouble",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Damage too low? Check your Lore",
+   "text": "If your damage feels low, check what {feature-hunter-hunters-lore} says about the foe under {feature-ranger-favored-enemy|Hunter's Mark}, and switch to a damage type it doesn't resist.",
+   "fallbackSummary": "Damage too low? Change type",
+   "fallback": "If your damage feels low, find out what the foe resists and switch damage type."
+  },
+  {
+   "id": "hunter-trouble-tough",
+   "group": "trouble",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Tough boss? Mark plus Colossus",
+   "text": "Long fight against one tough foe? Keep {feature-ranger-favored-enemy|Hunter's Mark} on it and pick Colossus Slayer from {feature-hunter-hunters-prey}: 1d6 on every hit plus 1d8 once a turn.",
+   "fallbackSummary": "Tough boss? Stack your extras",
+   "fallback": "Against one tough foe, stack every source of extra damage on it."
+  },
+  {
+   "id": "hunter-trouble-defense",
+   "group": "trouble",
+   "subclass": "hunter",
+   "minLevel": 7,
+   "summary": "Big hitter? Multiattack Defense",
+   "text": "With Multiattack Defense from {feature-hunter-defensive-tactics}, after a foe hits you, its other attacks on you this turn have Disadvantage.",
+   "fallbackSummary": "Big hitter? Blunt its attacks",
+   "fallback": "Use a feature that makes a foe's later attacks on you less likely to hit."
+  },
+  {
+   "id": "hunter-trouble-resist-hit",
+   "group": "trouble",
+   "subclass": "hunter",
+   "minLevel": 15,
+   "summary": "Big hit? Resist it",
+   "text": "When you take damage, use {feature-hunter-superior-hunters-defense} as a Reaction to resist that damage type for the rest of the turn.",
+   "fallbackSummary": "Big hit? Resist it",
+   "fallback": "Use a Reaction that gives you Resistance to the damage you just took."
+  },
+  {
+   "id": "hunter-ooc-swap",
+   "group": "out-of-combat",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Swap your prey option on rests",
+   "text": "After a Short or Long Rest you can switch {feature-hunter-hunters-prey} between Colossus Slayer and Horde Breaker: pick by the foes you expect next.",
+   "fallbackSummary": "Pick the option for next fight",
+   "fallback": "After a rest, choose the option that suits the foes you expect next."
+  },
+  {
+   "id": "hunter-ooc-scout",
+   "group": "out-of-combat",
+   "subclass": "hunter",
+   "minLevel": 3,
+   "summary": "Scout a monster with your mark",
+   "text": "Scouting a monster? Mark it with {feature-ranger-favored-enemy|Hunter's Mark} from up to 90 feet away, and {feature-hunter-hunters-lore} reveals its weaknesses before the fight.",
+   "fallbackSummary": "Learn its weaknesses first",
+   "fallback": "Before a fight, find out what the monster resists and what hurts it most."
+  },
+  {
+   "id": "hunter-ooc-defense-choice",
+   "group": "out-of-combat",
+   "subclass": "hunter",
+   "minLevel": 7,
+   "summary": "Pick your defensive tactic",
+   "text": "After a rest, set {feature-hunter-defensive-tactics} to Escape the Horde if you often move past foes, or Multiattack Defense for one big hitter.",
+   "fallbackSummary": "Pick your defense for tomorrow",
+   "fallback": "After a rest, choose the defensive option that suits the foes you expect."
+  }
+ ]
+}
