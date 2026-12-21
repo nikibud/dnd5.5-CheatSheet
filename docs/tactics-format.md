@@ -111,8 +111,12 @@ The validation reports an error when any of these is true:
   Thirsting Blade needs 5. Options of a subclass feature (Battle Master maneuvers, the Beast Master's
   Primal Companion beasts) use that
   feature's subclass level, so they need the tip's `subclass`.
+  Psionic Disciplines are options of the Psion's level 2 feature, so every discipline needs 2.
+  A subclass's always-prepared spells count even when they aren't on the class list (Psykinetic:
+  Slow needs 5, Wall of Force needs 9).
   A subclass that casts from another class's list (Eldritch Knight, Arcane Trickster: Wizard
-  spells) uses its own spell table: Shield needs 3, Misty Step needs 7.
+  spells) uses its own
+  spell table: Shield needs 3, Misty Step needs 7.
 
 The coverage test (`src/tactics/tacticsData.test.ts`) also checks that every class with a file has
 at least **2 tips per group at level 1**. Every subclass with tips needs at least 2 per group at
