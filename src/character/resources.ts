@@ -47,8 +47,11 @@ export interface Pool {
   left: number;
   /** How many spent uses a Short Rest gives back (max = all). */
   shortRest: number;
-  /** The maximum is an ability modifier the app doesn't know: the player sets it. */
-  askMax?: { ability: Ability; min: number };
+  /**
+   * The maximum is an ability modifier the app doesn't know: the player sets it. With `base`
+   * (#68, Arcane Ward) the pool is base + that modifier.
+   */
+  askMax?: { ability: Ability; min: number; base?: number };
 }
 
 const ABILITY_NAMES: Record<Ability, string> = {
@@ -77,6 +80,9 @@ export function singular(label: string): string {
   if (/ points$/i.test(label)) return label.replace(/s$/, '');
   if (/^(rages|uses|slots)$/i.test(label)) return label.replace(/s$/, '');
   if (/ slots$/i.test(label)) return label.replace(/s$/, '');
+  // #68: "foretelling rolls", "free casts", "free Misty Steps", "Healing Light dice".
+  if (/ (rolls|casts|steps)$/i.test(label)) return label.replace(/s$/, '');
+  if (/ dice$/i.test(label)) return label.replace(/dice$/, 'die');
   return label;
 }
 
@@ -135,6 +141,13 @@ export function derivePools(record: CharacterRecord, data: RulesData, counters: 
       const min = uses.max.min ?? 1;
       askMax = { ability: uses.max.abilityModifier, min };
       max = Math.max(min, storedMax(counters, card.id) ?? min);
+    } else if (max === undefined && uses.plusAbilityModifier) {
+      // #68: level-based part + a modifier the player sets once (Arcane Ward); `max` stores the modifier.
+      const base = usesMax({ ...uses, plusAbilityModifier: undefined }, stats);
+      if (base !== undefined) {
+        askMax = { ability: uses.plusAbilityModifier, min: 1, base };
+        max = base + (storedMax(counters, card.id) ?? 1);
+      }
     }
     if (!max || max < 1) continue; // below the first level of a class table
     const allBack = uses.recharge === 'short-rest' || (uses.shortRestFromLevel !== undefined && record.level >= uses.shortRestFromLevel);
@@ -226,8 +239,10 @@ export function restore(counters: Counters, p: Pool, amount = 1): Counters {
 /** Set the player-chosen maximum of an ability-modifier pool (Bardic Inspiration …). */
 export function setMax(counters: Counters, p: Pool, max: number): Counters {
   if (!p.askMax) return counters;
-  const m = clamp(Math.round(max), p.askMax.min, 30);
-  return { ...counters, [p.key]: { spent: clamp(p.used, 0, m), max: m } };
+  // #68: with a base (Arcane Ward) the stored number is the modifier, the pool is base + modifier.
+  const base = p.askMax.base ?? 0;
+  const m = clamp(Math.round(max) - base, p.askMax.min, 30);
+  return { ...counters, [p.key]: { spent: clamp(p.used, 0, base + m), max: m } };
 }
 
 export interface RestResult {

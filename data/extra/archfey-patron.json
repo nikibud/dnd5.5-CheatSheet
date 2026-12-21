@@ -1,0 +1,106 @@
+{
+ "about": "Archfey Patron (Warlock subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "archfey-patron",
+  "classId": "warlock",
+  "name": "Archfey Patron",
+  "tagline": "Bargain with whimsical fey",
+  "description": "Your patron is a lord or lady of the Feywild. Their gifts are slippery: free teleports, fey charm, and defenses that turn an enemy's blow back on them.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-archfey-patron-archfey-spells",
+    "feature-archfey-patron-steps-of-the-fey"
+   ],
+   "6": [
+    "feature-archfey-patron-misty-escape"
+   ],
+   "10": [
+    "feature-archfey-patron-beguiling-defenses"
+   ],
+   "14": [
+    "feature-archfey-patron-bewitching-magic"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-calm-emotions",
+    "spell-faerie-fire",
+    "spell-misty-step",
+    "spell-phantasmal-force",
+    "spell-sleep"
+   ],
+   "5": [
+    "spell-blink",
+    "spell-plant-growth"
+   ],
+   "7": [
+    "spell-dominate-beast",
+    "spell-greater-invisibility"
+   ],
+   "9": [
+    "spell-dominate-person",
+    "spell-seeming"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-archfey-patron-archfey-spells",
+   "name": "Archfey Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Calm Emotions, Faerie Fire, Misty Step, Phantasmal Force, Sleep (3), Blink, Plant Growth (5), Dominate Beast, Greater Invisibility (7), Dominate Person, Seeming (9).",
+   "fullText": "From the Warlock level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Calm Emotions, Faerie Fire, Misty Step, Phantasmal Force, Sleep |\n| 5 | Blink, Plant Growth |\n| 7 | Dominate Beast, Greater Invisibility |\n| 9 | Dominate Person, Seeming |"
+  },
+  {
+   "id": "feature-archfey-patron-steps-of-the-fey",
+   "name": "Steps of the Fey",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": {
+     "abilityModifier": "cha",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "free Misty Steps"
+   },
+   "summary": "Cast Misty Step without a slot Cha mod times (min 1) per Long Rest. Each time, add Refreshing Step (you or a creature within 10 ft: 1d10 Temp HP) or Taunting Step (Wis save or Disadvantage vs others).",
+   "fullText": "You can cast Misty Step without a spell slot a number of times equal to your Charisma modifier (minimum once), and you regain all uses when you finish a Long Rest.\n\nWhenever you cast Misty Step, you can add one of these effects:\n\n**Refreshing Step.** Right after you teleport, you or one creature you can see within 10 feet of you gains 1d10 Temporary Hit Points.\n\n**Taunting Step.** Creatures within 5 feet of the space you left make a Wisdom saving throw against your spell save DC. On a failure, a creature has Disadvantage on attack rolls against creatures other than you until the start of your next turn."
+  },
+  {
+   "id": "feature-archfey-patron-misty-escape",
+   "name": "Misty Escape",
+   "level": 6,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "summary": "You can cast Misty Step as a Reaction when you take damage. New Misty Step options: Disappearing Step (Invisible until your next turn) and Dreadful Step (Wis save or 2d10 Psychic).",
+   "fullText": "When you take damage, you can cast Misty Step as a Reaction.\n\nYour Steps of the Fey also get two more effects to choose from:\n\n**Disappearing Step.** You have the Invisible condition until the start of your next turn, or until right after you attack, deal damage or cast a spell.\n\n**Dreadful Step.** Creatures within 5 feet of the space you left or the space you arrive in (your choice) make a Wisdom saving throw against your spell save DC. On a failure, a creature takes 2d10 Psychic damage."
+  },
+  {
+   "id": "feature-archfey-patron-beguiling-defenses",
+   "name": "Beguiling Defenses",
+   "level": 10,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "You can't be Charmed. Reaction when a creature hits you: halve the damage, and the attacker makes a Wis save or takes Psychic damage equal to what you took. Once per Long Rest, or spend a Pact slot.",
+   "fullText": "You are immune to the Charmed condition.\n\nWhen a creature you can see hits you with an attack roll, you can take a Reaction to halve the damage you take. The attacker then makes a Wisdom saving throw against your spell save DC. On a failure, it takes Psychic damage equal to the damage you took.\n\nYou can use the Reaction once per Long Rest. You can also use it again by spending a Pact Magic spell slot (no action needed)."
+  },
+  {
+   "id": "feature-archfey-patron-bewitching-magic",
+   "name": "Bewitching Magic",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Right after you cast an Enchantment or Illusion spell with an action and a spell slot, you can cast Misty Step as part of that same action, without a slot.",
+   "fullText": "Your patron makes your spells easier to slip away from. Right after you cast an Enchantment or Illusion spell using an action and a spell slot, you can cast Misty Step as part of that same action, without spending a spell slot."
+  }
+ ]
+}

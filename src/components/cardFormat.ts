@@ -40,23 +40,39 @@ export function spellLine(card: Card): string | undefined {
   return card.spell.ritual ? `${base} (ritual)` : base;
 }
 
-function maxText(max: UsesMax): string {
-  if (typeof max === 'number') return max === 1 ? 'Once' : `${max} times`;
-  if (max === 'proficiency-bonus') return 'Proficiency Bonus times';
+/**
+ * #68: a table that grows by the same amount every level (Lay On Hands, Healing Light, Arcane
+ * Ward) reads better as a formula: "5 × level", "1 + level", "2 × level".
+ */
+function linearText(steps: (readonly [number, number])[], extra = ''): string | undefined {
+  if (steps.length < 4) return undefined;
+  const per = steps[1][1] - steps[0][1];
+  if (per < 1 || steps.some(([lvl, n], i) => lvl !== steps[0][0] + i || n !== steps[0][1] + per * i)) return undefined;
+  const plus = steps[0][1] - per * steps[0][0];
+  const from = steps[0][0] > 1 ? ` (from ${ordinal(steps[0][0])} level)` : '';
+  return `${per === 1 ? 'level' : `${per} × level`}${plus > 0 ? ` + ${plus}` : plus < 0 ? ` − ${-plus}` : ''}${extra}${from}`;
+}
+
+function maxText(max: UsesMax, extra = ''): string {
+  if (typeof max === 'number') return (max === 1 ? 'Once' : `${max} times`) + extra;
+  if (max === 'proficiency-bonus') return 'Proficiency Bonus times' + extra;
   if ('byLevel' in max) {
     const steps = Object.entries(max.byLevel)
       .map(([lvl, n]) => [Number(lvl), n] as const)
       .sort((a, b) => a[0] - b[0]);
-    return steps.map(([lvl, n]) => `${n} at ${ordinal(lvl)} level`).join(', ');
+    const linear = linearText(steps, extra);
+    if (linear) return linear;
+    return steps.map(([lvl, n]) => `${n} at ${ordinal(lvl)} level`).join(', ') + extra;
   }
-  return `${ABILITY_NAMES[max.abilityModifier]} modifier times (min ${max.min ?? 1})`;
+  return `${ABILITY_NAMES[max.abilityModifier]} modifier times (min ${max.min ?? 1})${extra}`;
 }
 
 /** e.g. "2 times per Short Rest", "2 at 2nd level, 3 at 6th level per Long Rest; regain 1 on a Short Rest". */
 export function usesText(uses: Uses): string {
   const per = uses.recharge === 'short-rest' ? 'per Short or Long Rest' : 'per Long Rest';
   const extra = uses.regainOnShortRest ? `; regain ${uses.regainOnShortRest} on a Short Rest` : '';
-  const max = maxText(uses.max);
+  const plus = uses.plusAbilityModifier ? ` + ${ABILITY_NAMES[uses.plusAbilityModifier]} modifier` : '';
+  const max = maxText(uses.max, plus);
   return typeof uses.max === 'object' && 'byLevel' in uses.max
     ? `${max} (${per})${extra}`
     : `${max} ${per}${extra}`;

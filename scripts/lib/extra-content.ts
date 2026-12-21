@@ -16,7 +16,7 @@ export interface ExtraFeature {
   actionCost: ActionCost;
   range?: string;
   uses?: Uses;
-  /** #66: pools a use spends from (Wrath of the Sea → Wild Shape, Hand of Harm → Focus Points). */
+  /** #66: pools a use spends from (Bend Luck → Sorcery Points, Wrath of the Sea → Wild Shape, Hand of Harm → Focus Points). */
   spends?: Spend[];
   /** #66: how many options of this feature are picked, by class level (Combat Superiority → maneuvers). */
   optionCount?: Record<string, number>;

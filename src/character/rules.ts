@@ -500,7 +500,9 @@ export function alwaysPreparedSpells(data: RulesData, draft: Draft): ExtraSpells
     .filter((id) => data.cards.has(id));
   if (ids.length === 0) return [];
   const features = Object.values(sub.features).flat();
-  const source = features.find((id) => id.endsWith('-spells')) ?? features[0];
+  // #68: no "… Spells" feature (Abjurer's Spell Breaker at 10): the first feature of the first level with spells.
+  const firstLevel = Math.min(...Object.keys(sub.alwaysPrepared).map(Number));
+  const source = features.find((id) => id.endsWith('-spells')) ?? sub.features[String(firstLevel)]?.[0] ?? features[0];
   const isCantrip = (id: string) => data.cards.get(id)?.level === 0;
   return [{ source, list: sub.classId, cantrips: ids.filter(isCantrip), spells: ids.filter((id) => !isCantrip(id)) }];
 }
