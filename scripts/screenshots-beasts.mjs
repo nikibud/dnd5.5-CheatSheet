@@ -59,7 +59,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search beasts' }).fill('brown bear');
   const bear = card(page, 'Brown Bear');
   await bear.scrollIntoViewIfNeeded();
-  check((await bear.locator('.beast-temp-hp').textContent()).includes('+15 (Moon Druid 5)'), 'Moon Druid 5 card shows +15 temp HP');
+  check((await bear.locator('.beast-vitals-temp').textContent()).includes('+15'), 'Moon Druid 5 card shows +15 temp HP in the middle box');
   await bear.screenshot({ path: `${outDir}beast-card-front.png` });
   await bear.getByRole('button', { name: 'Brown Bear' }).click();
   check((await bear.getAttribute('data-face')) === 'back', 'tap flips the beast card to the back');

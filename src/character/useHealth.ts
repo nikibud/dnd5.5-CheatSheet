@@ -16,6 +16,11 @@ export interface HealthControls {
   heal: (amount: number) => void;
   addTempHp: (amount: number) => void;
   clearTempHp: () => void;
+  /**
+   * Wild Shape (2024): Temporary HP equal to the Druid level (×3 for Circle of the Moon). Saves
+   * without a toast and returns the line for the Use toast plus its undo.
+   */
+  wildShapeTempHp: (amount: number) => { message: string; undo: () => void };
   setDeathSaves: (kind: keyof DeathSaves, count: number) => void;
   toggleCondition: (id: ConditionId) => void;
   setExhaustion: (level: number) => void;
@@ -94,6 +99,13 @@ export function useHealth(record: CharacterRecord, update: (change: RecordChange
         return;
       }
       change(res.health, `Temporary HP: ${res.health.tempHp}.${before.tempHp ? ` They replace your ${before.tempHp} (they don’t add up).` : ''}`);
+    },
+    wildShapeTempHp(amount) {
+      const before = current.current;
+      const res = H.addTempHp(before, amount);
+      if (!res.changed) return { message: `You keep your ${before.tempHp} temporary HP (Wild Shape gives ${amount}; they don’t add up).`, undo: () => undefined };
+      commit(res.health);
+      return { message: `Wild Shape: ${amount} temporary HP.`, undo: () => commit(before) };
     },
     clearTempHp() {
       if (current.current.tempHp) change(H.setTempHp(current.current, 0), 'Temporary HP removed.');

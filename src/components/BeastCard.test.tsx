@@ -66,7 +66,9 @@ describe('Wild Shape temp HP', () => {
   it('shows level or 3 × level for Moon on the card front', () => {
     expect(tempHpText(get('Wolf'), { level: 5, moon: false })).toBe('+5 (Druid 5)');
     const { container } = render(<BeastCard beast={get('Brown Bear')} wildShape={{ level: 5, moon: true }} />);
-    expect(container.querySelector('.beast-temp-hp')!.textContent).toContain('+15 (Moon Druid 5)');
+    const box = container.querySelector('.beast-vitals-temp')!;
+    expect(box.textContent).toContain('Temp HP+15Moon Lv 5');
+    expect(container.querySelector('.beast-vitals')!.textContent).not.toContain('HP22');
   });
   it('says when the beast is not a form for that druid', () => {
     expect(tempHpText(get('Brown Bear'), { level: 5, moon: false })).toBe('Not a form for Druid 5');

@@ -37,6 +37,7 @@ import { useCustomCards } from './CustomCards.tsx';
 import { useLiveRecord } from './useLiveRecord.ts';
 import { useLevelUp } from './LevelUp.tsx';
 import { useHealth } from './useHealth.ts';
+import { wildShapeTempHp } from '../library/filterBeasts.ts';
 import { HealthPanel } from './HealthPanel.tsx';
 import type { Tracker } from './useTracker.ts';
 import { PartyJoinPanel } from '../party/PartyJoinPanel.tsx';
@@ -109,6 +110,9 @@ const COST_WORDS = { actions: 'an action', bonus: 'a Bonus Action', reactions: '
 /** The standard actions in the 2024 rules glossary (SRD 5.2); names only — they have no cards yet. */
 const EVERYONE_ACTIONS = ['Attack', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Influence', 'Magic', 'Ready', 'Search', 'Study', 'Utilize'];
 
+/** The Druid's Wild Shape card: its Use adds the Wild Shape Temporary HP. */
+export const WILD_SHAPE_CARD = 'feature-druid-wild-shape';
+
 export function CharacterPage(props: { record: CharacterRecord; data: RulesData; onLock: () => void }) {
   // One live record for the whole page (#9 counters, #12 custom cards, #11 inventory): Export gets every change.
   const { record, update } = useLiveRecord(props.record);
@@ -124,7 +128,10 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   // #30: HP block; its messages use the tracker's toast, and the tracker's Long Rest restores HP.
   const notify = useRef<Tracker['notify']>(undefined);
   const health = useHealth(record, update, notify);
-  const tracker = useTracker(record, data, update, { onLongRest: health.longRest });
+  // Wild Shape (2024): its Use (card or Uses panel) gives Temporary HP = Druid level, ×3 for Circle of the Moon.
+  const wildShape = (key: string) =>
+    key === WILD_SHAPE_CARD && record.classId === 'druid' ? health.wildShapeTempHp(wildShapeTempHp(record.level, record.subclassId === 'circle-of-the-moon')) : undefined;
+  const tracker = useTracker(record, data, update, { onLongRest: health.longRest, afterSpend: wildShape });
   notify.current = tracker.notify;
   const custom = useCustomCards({ record, onChange: update, onSaved: (c) => select(tabFor(c)) });
   // #11: the Inventory tab saves the list itself, then puts it in the live record (tab count, Export).

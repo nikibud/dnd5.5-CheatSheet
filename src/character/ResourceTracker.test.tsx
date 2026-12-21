@@ -124,4 +124,19 @@ describe('store + export round trip', () => {
     expect(back.name).toBe(r.name);
     expect(parseExport(exportJson(back)).resources).toEqual(counters);
   });
+
+  it('Wild Shape Use gives Temporary HP: Druid level, or 3 × level for Circle of the Moon', async () => {
+    const health = async (id: string) => (await getCharacter(id))!.health;
+    const view = await open(druid5(data));
+    fireEvent.click(useBtn('feature-druid-wild-shape'));
+    await waitFor(async () => expect((await health('druid5'))?.tempHp).toBe(5));
+    expect(status().textContent).toContain('Wild Shape: 5 temporary HP');
+    view.unmount();
+    cleanup();
+    await closeCharacterDb();
+    globalThis.indexedDB = new IDBFactory();
+    await open({ ...druid5(data), id: 'moon5', name: 'Moon Five', nameKey: 'moon five', subclassId: 'circle-of-the-moon' });
+    fireEvent.click(useBtn('feature-druid-wild-shape'));
+    await waitFor(async () => expect((await health('moon5'))?.tempHp).toBe(15));
+  });
 });

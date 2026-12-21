@@ -154,7 +154,16 @@ export function tempHpText(b: Beast, ws?: { level: number; moon: boolean }): str
   return `+${wildShapeTempHp(ws.level, moon)} (${who})`;
 }
 
+/** Temp HP for the picked Druid, when this beast is one of their forms; else undefined. */
+export function beastTempHp(b: Beast, ws?: { level: number; moon: boolean }): number | undefined {
+  if (!ws) return undefined;
+  const moon = ws.moon && ws.level >= 3;
+  return canWildShape(b, ws.level, moon) ? wildShapeTempHp(ws.level, moon) : undefined;
+}
+
 function Front({ beast, wildShape }: { beast: Beast; wildShape?: BeastCardProps['wildShape'] }) {
+  const temp = beastTempHp(beast, wildShape);
+  const tempWho = wildShape && `${wildShape.moon && wildShape.level >= 3 ? 'Moon ' : ''}Lv ${wildShape.level}`;
   return (
     <>
       <dl class="beast-vitals">
@@ -162,13 +171,23 @@ function Front({ beast, wildShape }: { beast: Beast; wildShape?: BeastCardProps[
           <dt>AC</dt>
           <dd>{beast.ac}</dd>
         </div>
-        <div>
-          <dt>HP</dt>
-          <dd>
-            {beast.hp}
-            <small>{beast.hitDice}</small>
-          </dd>
-        </div>
+        {temp !== undefined ? (
+          <div class="beast-vitals-temp" title={`Wild Shape gives ${temp} Temporary Hit Points`}>
+            <dt>Temp HP</dt>
+            <dd>
+              +{temp}
+              <small>{tempWho}</small>
+            </dd>
+          </div>
+        ) : (
+          <div>
+            <dt>HP</dt>
+            <dd>
+              {beast.hp}
+              <small>{beast.hitDice}</small>
+            </dd>
+          </div>
+        )}
         <div>
           <dt>CR</dt>
           <dd>{crLabel(beast.cr)}</dd>
@@ -187,10 +206,20 @@ function Front({ beast, wildShape }: { beast: Beast; wildShape?: BeastCardProps[
           <dt>Wild Shape</dt>
           <dd>{wildShapeText(beast)}</dd>
         </div>
-        <div class="beast-temp-hp">
-          <dt>Wild Shape temp HP</dt>
-          <dd>{tempHpText(beast, wildShape)}</dd>
-        </div>
+        {temp === undefined && (
+          <div class="beast-temp-hp">
+            <dt>Wild Shape temp HP</dt>
+            <dd>{tempHpText(beast, wildShape)}</dd>
+          </div>
+        )}
+        {temp !== undefined && (
+          <div>
+            <dt>Beast HP</dt>
+            <dd>
+              {beast.hp} ({beast.hitDice}) · you keep your own HP
+            </dd>
+          </div>
+        )}
       </dl>
       <dl class="beast-abilities" aria-label="Ability scores">
         {ABILITIES.map((a) => (

@@ -20,6 +20,11 @@ export interface Toast {
 export interface LongRestExtra {
   /** Applies the extra Long Rest effects and returns how to undo them, and whether anything changed. */
   onLongRest?: () => { changed: boolean; undo: () => void };
+  /**
+   * Runs after a successful Use of a pool (e.g. Wild Shape gives Temporary HP). Returns a line to
+   * add to the toast and how to undo it with the Use, or nothing.
+   */
+  afterSpend?: (key: string) => { message: string; undo: () => void } | undefined;
 }
 
 export interface Tracker {
@@ -94,7 +99,9 @@ export function useTracker(record: CharacterRecord, data: RulesData, update: (ch
         return false;
       }
       commit(res.counters);
-      show('done', res.message, undoTo(before));
+      const more = extra.afterSpend?.(key);
+      const undo = undoTo(before);
+      show('done', more ? `${res.message} ${more.message}` : res.message, more ? () => (undo(), more.undo()) : undo);
       return true;
     },
     cast(key, message) {
