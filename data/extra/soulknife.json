@@ -1,0 +1,101 @@
+{
+ "about": "Soulknife (Rogue subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "soulknife",
+  "classId": "rogue",
+  "name": "Soulknife",
+  "tagline": "Strike with blades of psychic energy",
+  "description": "Soulknives turn psionic power into blades of pure thought. Psionic Energy Dice boost their skills, link minds with allies, teleport them across the field and hide them from sight.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-soulknife-psionic-power",
+    "feature-soulknife-psychic-blades"
+   ],
+   "9": [
+    "feature-soulknife-soul-blades"
+   ],
+   "13": [
+    "feature-soulknife-psychic-veil"
+   ],
+   "17": [
+    "feature-soulknife-rend-mind"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-soulknife-psionic-power",
+   "name": "Psionic Power",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "5": 6,
+      "9": 8,
+      "13": 10,
+      "17": 12
+     }
+    },
+    "recharge": "long-rest",
+    "regainOnShortRest": 1,
+    "label": "Psionic Energy Dice"
+   },
+   "summary": "Psionic Energy Dice: 4 d6 at Rogue 3 (6 d8 at 5, 8 d8 at 9, 8 d10 at 11, 10 d10 at 13, 12 d12 at 17). A Short Rest gives back 1, a Long Rest all. Psi-Bolstered Knack and Psychic Whispers use them.",
+   "fullText": "You have a pool of **Psionic Energy Dice** that fuel your Soulknife features. You regain **one** spent die on a Short Rest and all of them on a Long Rest.\n\n| Rogue Level | Die | Number |\n| --- | --- | --- |\n| 3 | d6 | 4 |\n| 5 | d8 | 6 |\n| 9 | d8 | 8 |\n| 11 | d10 | 8 |\n| 13 | d10 | 10 |\n| 17 | d12 | 12 |\n\n**Psi-Bolstered Knack.** If you fail an ability check using a skill or tool you're proficient with, you can roll one Psionic Energy Die and add it to the check, possibly turning the failure into a success. The die is spent only if the check then succeeds.\n\n**Psychic Whispers.** As a **Magic action**, choose creatures you can see, up to your Proficiency Bonus, and roll one Psionic Energy Die. For that many **hours**, you and the chosen creatures can speak telepathically with each other while within **1 mile**. The first use after each Long Rest doesn't spend the die; later uses do."
+  },
+  {
+   "id": "feature-soulknife-psychic-blades",
+   "name": "Psychic Blades",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you take the Attack action or make an Opportunity Attack, you can attack with a Psychic Blade: Finesse, Thrown (60/120 ft), 1d6 Psychic, Vex mastery. Afterwards, a Bonus Action attack with a second blade (1d4).",
+   "fullText": "Whenever you take the **Attack** action or make an **Opportunity Attack**, you can manifest a **Psychic Blade** in your free hand and make the attack with it.\n\nThe blade is a Simple Melee weapon with the **Finesse** and **Thrown** (range 60/120 feet) properties. It deals **1d6 Psychic damage** + the ability modifier used for the attack, and has the **Vex** mastery property, which you can use. The blade vanishes right after it hits or misses, and leaves no mark.\n\nAfter you attack with the blade on your turn, you can make a melee or ranged attack with a second blade as a **Bonus Action** on the same turn if your other hand is free. Its damage die is a **d4** instead of a d6."
+  },
+  {
+   "id": "feature-soulknife-soul-blades",
+   "name": "Soul Blades",
+   "level": 9,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "spends": [
+    {
+     "card": "feature-soulknife-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "Homing Strikes: if a Psychic Blade attack misses, roll a Psionic Energy Die and add it (spent only if it then hits). Psychic Teleportation: Bonus Action, spend a die and teleport up to 10 × the roll in feet.",
+   "fullText": "Your blades are now an expression of your psyche. You gain these benefits:\n\n- **Homing Strikes.** If you make an attack roll with your Psychic Blade and miss, you can roll one Psionic Energy Die and add it to the roll. If the attack then hits, the die is spent.\n- **Psychic Teleportation.** As a **Bonus Action**, you manifest a blade, spend one Psionic Energy Die and roll it, then throw the blade at an unoccupied space you can see up to **10 × the number rolled** feet away. You teleport to that space, and the blade vanishes."
+  },
+  {
+   "id": "feature-soulknife-psychic-veil",
+   "name": "Psychic Veil",
+   "level": 13,
+   "type": "action",
+   "actionCost": "action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Magic action: become Invisible for 1 hour or until you dismiss it. It ends early right after you deal damage or force a saving throw. Once per Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "As a **Magic action**, you gain the **Invisible** condition for **1 hour** or until you dismiss it (no action required). The invisibility ends early immediately after you deal damage to a creature or force a creature to make a saving throw.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend a Psionic Energy Die to use it again."
+  },
+  {
+   "id": "feature-soulknife-rend-mind",
+   "name": "Rend Mind",
+   "level": 17,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "When a Psychic Blade deals Sneak Attack damage, the target saves (Wis, DC 8 + Dex mod + PB) or is Stunned for 1 minute, saving again each turn. Once per Long Rest, or spend 3 Psionic Energy Dice.",
+   "fullText": "When you use your **Psychic Blades** to deal **Sneak Attack** damage to a creature, you can force that target to make a **Wisdom saving throw** (DC 8 + your Dexterity modifier + your Proficiency Bonus). On a failure, it has the **Stunned** condition for **1 minute**. It repeats the save at the end of each of its turns, ending the effect on itself on a success.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend **three** Psionic Energy Dice to use it again."
+  }
+ ]
+}

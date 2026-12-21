@@ -1,0 +1,108 @@
+{
+ "about": "Gloom Stalker (Ranger subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "gloom-stalker",
+  "classId": "ranger",
+  "name": "Gloom Stalker",
+  "tagline": "Hunt from the shadows where others fear to go",
+  "description": "Gloom Stalkers are at home in the darkest places. They strike first in every fight, vanish from creatures that see in the dark and leave enemies shaken by dread.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-gloom-stalker-dread-ambusher",
+    "feature-gloom-stalker-spells",
+    "feature-gloom-stalker-umbral-sight"
+   ],
+   "7": [
+    "feature-gloom-stalker-iron-mind"
+   ],
+   "11": [
+    "feature-gloom-stalker-stalkers-flurry"
+   ],
+   "15": [
+    "feature-gloom-stalker-shadowy-dodge"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-disguise-self"
+   ],
+   "5": [
+    "spell-rope-trick"
+   ],
+   "9": [
+    "spell-fear"
+   ],
+   "13": [
+    "spell-greater-invisibility"
+   ],
+   "17": [
+    "spell-seeming"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-gloom-stalker-dread-ambusher",
+   "name": "Dread Ambusher",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "summary": "Add your Wis mod to Initiative. +10 ft Speed on your first turn of each combat. Dreadful Strike: once per turn, a weapon hit deals an extra 2d6 Psychic damage, Wis mod times (min 1) per Long Rest.",
+   "fullText": "You gain these benefits:\n\n- **Ambusher's Leap.** At the start of your first turn of each combat, your **Speed increases by 10 feet** until the end of that turn.\n- **Dreadful Strike.** When you attack a creature and hit it with a weapon, you can deal an extra **2d6 Psychic damage**. You can use this only **once per turn**, a number of times equal to your **Wisdom modifier** (minimum once), and you regain all uses when you finish a Long Rest.\n- **Initiative Bonus.** When you roll Initiative, you can add your **Wisdom modifier** to the roll.\n\n**On the tracker:** the uses are Dreadful Strike's."
+  },
+  {
+   "id": "feature-gloom-stalker-spells",
+   "name": "Gloom Stalker Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Disguise Self (3); Rope Trick (5); Fear (9); Greater Invisibility (13); Seeming (17).",
+   "fullText": "From the Ranger level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Ranger Level | Spells |\n| --- | --- |\n| 3 | Disguise Self |\n| 5 | Rope Trick |\n| 9 | Fear |\n| 13 | Greater Invisibility |\n| 17 | Seeming |"
+  },
+  {
+   "id": "feature-gloom-stalker-umbral-sight",
+   "name": "Umbral Sight",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain Darkvision 60 ft (or +60 ft if you already have it). While entirely in Darkness, you are Invisible to creatures that rely on Darkvision to see you.",
+   "fullText": "You gain **Darkvision** with a range of **60 feet**. If you already have Darkvision, its range increases by **60 feet**.\n\nYou are also adept at evading creatures that rely on Darkvision. While entirely in **Darkness**, you have the **Invisible** condition to any creature that relies on Darkvision to see you there."
+  },
+  {
+   "id": "feature-gloom-stalker-iron-mind",
+   "name": "Iron Mind",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain proficiency in Wisdom saving throws. If you already have it, take Intelligence or Charisma saving throws instead.",
+   "fullText": "You have honed your ability to resist mind-altering powers. You gain proficiency in **Wisdom saving throws**. If you already have this proficiency, you instead gain proficiency in **Intelligence or Charisma** saving throws (your choice)."
+  },
+  {
+   "id": "feature-gloom-stalker-stalkers-flurry",
+   "name": "Stalker's Flurry",
+   "level": 11,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Dreadful Strike now deals 2d8 Psychic and adds Sudden Strike (attack another creature within 5 ft of the target) or Mass Fear (creatures within 10 ft of it save (Wis) or are Frightened).",
+   "fullText": "The Psychic damage of your **Dreadful Strike** becomes **2d8**. In addition, when you use Dreadful Strike, you can cause one of these extra effects:\n\n- **Sudden Strike.** You can make another attack with the same weapon against a different creature that is within 5 feet of the original target and within the weapon's range.\n- **Mass Fear.** The target and each creature within 10 feet of it must make a **Wisdom saving throw** against your spell save DC. On a failure, a creature has the **Frightened** condition until the start of your next turn."
+  },
+  {
+   "id": "feature-gloom-stalker-shadowy-dodge",
+   "name": "Shadowy Dodge",
+   "level": 15,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "summary": "Reaction when a creature makes an attack roll against you: give it Disadvantage. Hit or miss, you can then teleport up to 30 ft to a space you can see.",
+   "fullText": "When a creature makes an attack roll against you, you can take a **Reaction** to impose **Disadvantage** on that roll. Whether the attack hits or misses, you can then **teleport up to 30 feet** to an unoccupied space you can see."
+  }
+ ]
+}

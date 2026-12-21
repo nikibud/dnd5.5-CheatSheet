@@ -93,7 +93,7 @@ export function masteryChange(data: RulesData, before: Draft, after: Draft): { f
 }
 
 /** Option groups whose picks can be changed when you gain a level (card text: "you can replace one…"). */
-export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style', 'feature-battle-master-combat-superiority', 'feature-psion-psionic-discipline'];
+export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style', 'feature-battle-master-combat-superiority', 'feature-beast-master-primal-companion', 'feature-psion-psionic-discipline'];
 
 const UNLIMITED = Number.POSITIVE_INFINITY;
 /** Classes that may change all prepared spells after any Long Rest. */

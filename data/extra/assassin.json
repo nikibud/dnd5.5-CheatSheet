@@ -1,0 +1,73 @@
+{
+ "about": "Assassin (Rogue subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "assassin",
+  "classId": "rogue",
+  "name": "Assassin",
+  "tagline": "Strike first and strike deadly",
+  "description": "Assassins study ambush, poison and disguise. They act before anyone else, hit hardest in the first moments of a fight and can pass themselves off as someone else.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-assassin-assassinate",
+    "feature-assassin-assassins-tools"
+   ],
+   "9": [
+    "feature-assassin-infiltration-expertise"
+   ],
+   "13": [
+    "feature-assassin-envenom-weapons"
+   ],
+   "17": [
+    "feature-assassin-death-strike"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-assassin-assassinate",
+   "name": "Assassinate",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Advantage on Initiative. In the first round of a combat, you have Advantage on attacks against creatures that haven't had a turn, and a Sneak Attack hit adds extra damage equal to your Rogue level.",
+   "fullText": "You gain these benefits:\n\n- **Initiative.** You have **Advantage on Initiative** rolls.\n- **Surprising Strikes.** During the **first round** of each combat, you have **Advantage** on attack rolls against any creature that hasn't taken a turn yet. If your Sneak Attack hits any target during that round, the target takes extra damage of the weapon's type equal to your **Rogue level**."
+  },
+  {
+   "id": "feature-assassin-assassins-tools",
+   "name": "Assassin's Tools",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain a Disguise Kit and a Poisoner's Kit, and proficiency with both.",
+   "fullText": "You gain a **Disguise Kit** and a **Poisoner's Kit**, and you have proficiency with them."
+  },
+  {
+   "id": "feature-assassin-infiltration-expertise",
+   "name": "Infiltration Expertise",
+   "level": 9,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "After 1 hour of study you can perfectly mimic a person's voice, handwriting or both. Using Steady Aim no longer drops your Speed to 0.",
+   "fullText": "You gain these benefits:\n\n- **Masterful Mimicry.** You can unerringly mimic another person's speech, handwriting or both, if you have spent at least **1 hour** studying them.\n- **Roving Aim.** Your Speed isn't reduced to 0 by using **Steady Aim**."
+  },
+  {
+   "id": "feature-assassin-envenom-weapons",
+   "name": "Envenom Weapons",
+   "level": 13,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you use Cunning Strike's Poison option, a target that fails the save also takes 2d6 Poison damage, which ignores Resistance to Poison.",
+   "fullText": "When you use the **Poison** option of your **Cunning Strike**, the target also takes **2d6 Poison damage** whenever it fails the saving throw. This damage ignores **Resistance to Poison damage**."
+  },
+  {
+   "id": "feature-assassin-death-strike",
+   "name": "Death Strike",
+   "level": 17,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When your Sneak Attack hits in the first round of a combat, the target makes a Constitution save (DC 8 + Dex mod + Proficiency Bonus) or the attack's damage is doubled against it.",
+   "fullText": "When you hit with your **Sneak Attack** on the first round of a combat, the target must succeed on a **Constitution saving throw** (DC 8 + your Dexterity modifier + your Proficiency Bonus), or the attack's damage is **doubled** against the target."
+  }
+ ]
+}

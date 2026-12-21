@@ -1,0 +1,136 @@
+{
+ "about": "Arcane Trickster (Rogue subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "arcane-trickster",
+  "classId": "rogue",
+  "name": "Arcane Trickster",
+  "tagline": "Add arcane spells to your bag of tricks",
+  "description": "Arcane Tricksters mix stealth and agility with Wizard spells, mostly enchantment and illusion. An invisible Mage Hand does their sleight of hand, and later they can steal a spell right out of an enemy's mind.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-arcane-trickster-spellcasting",
+    "feature-arcane-trickster-mage-hand-legerdemain"
+   ],
+   "9": [
+    "feature-arcane-trickster-magical-ambush"
+   ],
+   "13": [
+    "feature-arcane-trickster-versatile-trickster"
+   ],
+   "17": [
+    "feature-arcane-trickster-spell-thief"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-mage-hand"
+   ]
+  },
+  "spellcasting": {
+   "ability": "int",
+   "list": "wizard",
+   "kind": "third",
+   "cantrips": {
+    "3": 2,
+    "10": 3
+   },
+   "prepared": {
+    "3": 3,
+    "4": 4,
+    "7": 5,
+    "8": 6,
+    "10": 7,
+    "11": 8,
+    "13": 9,
+    "14": 10,
+    "16": 11,
+    "19": 12,
+    "20": 13
+   },
+   "spellSlots": {
+    "3": [
+     2
+    ],
+    "4": [
+     3
+    ],
+    "7": [
+     4,
+     2
+    ],
+    "10": [
+     4,
+     3
+    ],
+    "13": [
+     4,
+     3,
+     2
+    ],
+    "16": [
+     4,
+     3,
+     3
+    ],
+    "19": [
+     4,
+     3,
+     3,
+     1
+    ]
+   }
+  }
+ },
+ "features": [
+  {
+   "id": "feature-arcane-trickster-spellcasting",
+   "name": "Spellcasting",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You cast Wizard spells with Intelligence: Mage Hand plus 2 other cantrips (3 at level 10) and a few prepared spells, with your own small table of spell slots (up to level 4 slots at Rogue 19).",
+   "fullText": "You learn to cast spells from the Wizard list, using **Intelligence** as your spellcasting ability (spell save DC = 8 + Intelligence modifier + Proficiency Bonus; spell attack = Intelligence modifier + Proficiency Bonus). An Arcane Focus can be your spellcasting focus.\n\n**Cantrips.** You know *Mage Hand* (always prepared, listed with your spells) and two other Wizard cantrips, and one more at Rogue level 10. When you gain a Rogue level, you can swap one of the other cantrips for another Wizard cantrip.\n\n**Prepared spells.** You prepare Wizard spells of levels you have slots for. When you gain a Rogue level, you can swap one prepared spell for another.\n\n**Spell slots.** You regain all expended slots on a Long Rest.\n\n| Rogue Level | Cantrips (+ Mage Hand) | Prepared | Slots (by level) |\n| --- | --- | --- | --- |\n| 3 | 2 | 3 | 2 |\n| 4–6 | 2 | 4 | 3 |\n| 7 | 2 | 5 | 4, 2 |\n| 8–9 | 2 | 6 | 4, 2 |\n| 10 | 3 | 7 | 4, 3 |\n| 11–12 | 3 | 8 | 4, 3 |\n| 13 | 3 | 9 | 4, 3, 2 |\n| 14–15 | 3 | 10 | 4, 3, 2 |\n| 16–18 | 3 | 11 | 4, 3, 3 |\n| 19 | 3 | 12 | 4, 3, 3, 1 |\n| 20 | 3 | 13 | 4, 3, 3, 1 |"
+  },
+  {
+   "id": "feature-arcane-trickster-mage-hand-legerdemain",
+   "name": "Mage Hand Legerdemain",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "summary": "Cast Mage Hand as a Bonus Action and make the hand Invisible. Control it with a Bonus Action, and make Dexterity (Sleight of Hand) checks through it.",
+   "fullText": "When you cast *Mage Hand*, you can cast it as a **Bonus Action**, and you can make the spectral hand **Invisible**.\n\nYou can control the hand as a **Bonus Action**, and through it you can make **Dexterity (Sleight of Hand)** checks."
+  },
+  {
+   "id": "feature-arcane-trickster-magical-ambush",
+   "name": "Magical Ambush",
+   "level": 9,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "If you are Invisible when you cast a spell on a creature, it has Disadvantage on saves against that spell this turn.",
+   "fullText": "If you have the **Invisible** condition when you cast a spell on a creature, it has **Disadvantage** on any saving throw it makes against the spell on the same turn."
+  },
+  {
+   "id": "feature-arcane-trickster-versatile-trickster",
+   "name": "Versatile Trickster",
+   "level": 13,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you use Cunning Strike's Trip option on a creature, you can also use it on another creature within 5 ft of your Mage Hand.",
+   "fullText": "You can use your *Mage Hand* to distract targets. When you use the **Trip** option of your **Cunning Strike** on a creature, you can also use that option on another creature within **5 feet** of the spectral hand."
+  },
+  {
+   "id": "feature-arcane-trickster-spell-thief",
+   "name": "Spell Thief",
+   "level": 17,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Reaction when a spell targets or includes you: the caster makes an Int save. On a fail it doesn't affect you, and you steal the spell (level 1+, one you could cast) for 8 hours. Once per Long Rest.",
+   "fullText": "Immediately after a creature casts a spell that targets you or includes you in its area of effect, you can take a **Reaction** to force it to make an **Intelligence saving throw** against your spell save DC.\n\nOn a failed save, you negate the spell's effect against you, and you steal the knowledge of the spell if it is at least level 1 and of a level you can cast (it doesn't need to be a Wizard spell). For the next **8 hours**, you have the spell prepared, and the creature can't cast it until those 8 hours have passed.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest."
+  }
+ ]
+}

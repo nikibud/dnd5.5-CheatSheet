@@ -1,0 +1,110 @@
+{
+ "about": "Oath of the Ancients (Paladin subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "oath-of-the-ancients",
+  "classId": "paladin",
+  "name": "Oath of the Ancients",
+  "tagline": "Guard the light, life and joy of the world",
+  "description": "Paladins of the Ancients swear to protect the green, living world and the joy in it against darkness. Their oath draws on nature: vines that hold foes, an aura that wards off harmful magic, and a body that refuses to fall.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-oath-of-the-ancients-spells",
+    "feature-oath-of-the-ancients-natures-wrath"
+   ],
+   "7": [
+    "feature-oath-of-the-ancients-aura-of-warding"
+   ],
+   "15": [
+    "feature-oath-of-the-ancients-undying-sentinel"
+   ],
+   "20": [
+    "feature-oath-of-the-ancients-elder-champion"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-ensnaring-strike",
+    "spell-speak-with-animals"
+   ],
+   "5": [
+    "spell-misty-step",
+    "spell-moonbeam"
+   ],
+   "9": [
+    "spell-plant-growth",
+    "spell-protection-from-energy"
+   ],
+   "13": [
+    "spell-ice-storm",
+    "spell-stoneskin"
+   ],
+   "17": [
+    "spell-commune-with-nature",
+    "spell-tree-stride"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-oath-of-the-ancients-spells",
+   "name": "Oath of the Ancients Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Ensnaring Strike, Speak with Animals (3); Misty Step, Moonbeam (5); Plant Growth, Protection from Energy (9); Ice Storm, Stoneskin (13); Commune with Nature, Tree Stride (17).",
+   "fullText": "From the Paladin level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Ensnaring Strike, Speak with Animals |\n| 5 | Misty Step, Moonbeam |\n| 9 | Plant Growth, Protection from Energy |\n| 13 | Ice Storm, Stoneskin |\n| 17 | Commune with Nature, Tree Stride |"
+  },
+  {
+   "id": "feature-oath-of-the-ancients-natures-wrath",
+   "name": "Nature's Wrath",
+   "level": 3,
+   "type": "action",
+   "actionCost": "action",
+   "range": "15 feet",
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "Magic action, 1 Channel Divinity: spectral vines reach for creatures you choose within 15 ft. Each makes a Strength save or is Restrained for 1 minute (it saves again at the end of each of its turns).",
+   "fullText": "As a **Magic action**, you can spend one use of your **Channel Divinity** to make spectral vines spring up around you. Each creature of your choice within **15 feet** of you must succeed on a **Strength saving throw** or have the **Restrained** condition for 1 minute.\n\nA Restrained creature repeats the save at the end of each of its turns, ending the effect on itself on a success. The save DC is your Paladin spell save DC."
+  },
+  {
+   "id": "feature-oath-of-the-ancients-aura-of-warding",
+   "name": "Aura of Warding",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You and your allies have Resistance to Necrotic, Psychic and Radiant damage while in your Aura of Protection.",
+   "fullText": "Ancient magic shields you from harmful energy. While you and your allies are in your **Aura of Protection**, you have **Resistance to Necrotic, Psychic and Radiant damage**."
+  },
+  {
+   "id": "feature-oath-of-the-ancients-undying-sentinel",
+   "name": "Undying Sentinel",
+   "level": 15,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "When you drop to 0 HP and aren't killed outright, drop to 1 HP instead and regain HP equal to 3 × your Paladin level. Once per Long Rest. You also stop aging visibly and can't be aged by magic.",
+   "fullText": "When you are reduced to **0 Hit Points** and not killed outright, you can drop to **1 Hit Point** instead, and then you regain Hit Points equal to **three times your Paladin level**. Once you use this benefit, you can't use it again until you finish a Long Rest.\n\nYou also can't be aged magically, and you stop showing signs of age."
+  },
+  {
+   "id": "feature-oath-of-the-ancients-elder-champion",
+   "name": "Elder Champion",
+   "level": 20,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action for 1 minute: regain 10 HP each turn, cast action spells as a Bonus Action, and enemies in your aura have Disadvantage on saves against you. Once per Long Rest (or a level 5 slot).",
+   "fullText": "As a **Bonus Action**, you take on the form of an ancient force of nature for **1 minute**. You gain these benefits:\n\n- **Diminish Defiance.** Enemies in your Aura of Protection have **Disadvantage** on saving throws against your spells and your Channel Divinity options.\n- **Regeneration.** At the start of each of your turns, you regain **10 Hit Points**.\n- **Swift Spells.** Whenever you cast a spell that has a casting time of an action, you can cast it using a **Bonus Action** instead.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you expend a **level 5 spell slot** (no action required) to use it again."
+  }
+ ]
+}

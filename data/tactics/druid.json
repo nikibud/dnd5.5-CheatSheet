@@ -594,6 +594,386 @@
    "text": "{feature-circle-of-the-land-natures-ward} gives the resistance of your current land, so heading to a red dragon means choosing arid for Fire.",
    "fallbackSummary": "Pick the right resistance",
    "fallback": "Choose your daily options so your resistance matches the enemies you expect."
+  },
+  {
+   "id": "sea-open-wrath",
+   "group": "opening",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Wrath of the Sea, then cast",
+   "text": "Start {feature-circle-of-the-sea-wrath-of-the-sea} with your Bonus Action and cast a spell with your action. The spray needs no Concentration, so it runs alongside whatever spell you are holding.",
+   "fallbackSummary": "Bonus Action aura, then a spell",
+   "fallback": "Start an aura that needs no Concentration with your Bonus Action, then cast a spell with your action."
+  },
+  {
+   "id": "sea-open-shatter",
+   "group": "opening",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Shatter the bunched-up foes",
+   "text": "Enemies packed together? {spell-shatter} hits everyone in a 10-foot sphere with Thunder damage, and constructs make the save with Disadvantage.",
+   "fallbackSummary": "Blast the bunched-up foes",
+   "fallback": "Hit a tight group of enemies with an area spell that deals damage on a failed save."
+  },
+  {
+   "id": "sea-open-lightning",
+   "group": "opening",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 5,
+   "summary": "Line them up for Lightning Bolt",
+   "text": "Foes coming down a corridor or a road? {spell-lightning-bolt} hits everyone in a 100-foot line, and it is always prepared for you.",
+   "fallbackSummary": "Hit the whole line at once",
+   "fallback": "When enemies come at you in a line, use a spell that hits everything along it."
+  },
+  {
+   "id": "sea-open-ice-storm",
+   "group": "opening",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 7,
+   "summary": "Ice Storm slows the charge",
+   "text": "Drop {spell-ice-storm} on a group before it reaches you: it hits hard, and the ground there becomes Difficult Terrain until the end of your next turn.",
+   "fallbackSummary": "Hail on them, slow the charge",
+   "fallback": "Use an area spell that damages a group and leaves the ground hard to cross."
+  },
+  {
+   "id": "sea-open-hold-monster",
+   "group": "opening",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 9,
+   "summary": "Hold Monster the boss",
+   "text": "Open on the boss with {spell-hold-monster}: if it fails the save it is Paralyzed, and every melee hit on it is a Critical Hit.",
+   "fallbackSummary": "Paralyze the boss",
+   "fallback": "Use a spell that paralyzes the strongest foe so your melee allies land Critical Hits."
+  },
+  {
+   "id": "sea-open-oceanic-gift",
+   "group": "opening",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 14,
+   "summary": "Wrap your front-liner in spray",
+   "text": "With {feature-circle-of-the-sea-oceanic-gift}, put {feature-circle-of-the-sea-wrath-of-the-sea|the spray} on the Fighter or Barbarian in the thick of it: they shove foes away with your DC while you stay back.",
+   "fallbackSummary": "Give your aura to a front-liner",
+   "fallback": "If you can give your aura to an ally, give it to the one who stands in melee."
+  },
+  {
+   "id": "sea-turn-push",
+   "group": "every-turn",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Push one foe away each turn",
+   "text": "Spend your Bonus Action on {feature-circle-of-the-sea-wrath-of-the-sea} each turn: the target takes Cold damage and is pushed 15 feet, out of reach of you and your casters.",
+   "fallbackSummary": "Shove a foe away each turn",
+   "fallback": "Use a Bonus Action effect each turn to damage a foe and push it away from you."
+  },
+  {
+   "id": "sea-turn-hazard",
+   "group": "every-turn",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Push foes into hazards",
+   "text": "Aim the push of {feature-circle-of-the-sea-wrath-of-the-sea} at hazards: a ledge, a fire, deep water or your own Spike Growth, which hurts for every 5 feet they are moved through it.",
+   "fallbackSummary": "Push foes into hazards",
+   "fallback": "Push enemies into fire, off ledges or through damaging spell areas."
+  },
+  {
+   "id": "sea-turn-ray-of-frost",
+   "group": "every-turn",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Ray of Frost, then push",
+   "text": "Hit with {spell-ray-of-frost} to cut a foe's Speed by 10 feet, then push it 15 feet with {feature-circle-of-the-sea-wrath-of-the-sea}: it may not reach anyone next turn.",
+   "fallbackSummary": "Slow a foe, then push it",
+   "fallback": "Slow an enemy with a cantrip, then push it away, so it can't reach your party on its turn."
+  },
+  {
+   "id": "sea-turn-stormborn",
+   "group": "every-turn",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 10,
+   "summary": "Hover above the melee",
+   "text": "With {feature-circle-of-the-sea-stormborn} you fly while the spray lasts: hover 10 feet above melee foes, where most can't reach you but your 10-foot {feature-circle-of-the-sea-wrath-of-the-sea|spray} still can.",
+   "fallbackSummary": "Fly just out of their reach",
+   "fallback": "If you can fly, hover just above melee enemies where your aura reaches them but their weapons don't."
+  },
+  {
+   "id": "sea-trouble-swarmed",
+   "group": "trouble",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Swarmed? Thunderwave, then push",
+   "text": "Surrounded? {spell-thunderwave} throws the crowd 10 feet back with your action, and {feature-circle-of-the-sea-wrath-of-the-sea} shoves one more foe 15 feet with your Bonus Action.",
+   "fallbackSummary": "Swarmed? Blast them back",
+   "fallback": "When surrounded, use an area spell that pushes, then push one more foe with your Bonus Action."
+  },
+  {
+   "id": "sea-trouble-protect",
+   "group": "trouble",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Healer in danger? Push the foe",
+   "text": "Foe on your healer? Step next to it and use {feature-circle-of-the-sea-wrath-of-the-sea}: the push goes straight away from you, so stand on the ally's side and throw the foe 15 feet off them.",
+   "fallbackSummary": "Healer in danger? Push the foe",
+   "fallback": "Get next to the enemy that is on your healer and push it away from them."
+  },
+  {
+   "id": "sea-trouble-gust",
+   "group": "trouble",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Hold a corridor: Gust of Wind",
+   "text": "Need to hold a corridor? {spell-gust-of-wind} makes a 60-foot line of wind: foes in it are pushed 15 feet back and need double movement to come forward.",
+   "fallbackSummary": "Hold the corridor with wind",
+   "fallback": "Hold a narrow passage with a spell that pushes enemies back and slows them."
+  },
+  {
+   "id": "sea-trouble-stormborn",
+   "group": "trouble",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 10,
+   "summary": "Lightning or cold? Start the spray",
+   "text": "Facing a storm giant or a blue or white dragon? Start {feature-circle-of-the-sea-wrath-of-the-sea} first: {feature-circle-of-the-sea-stormborn} gives you Resistance to Cold, Lightning and Thunder while it lasts.",
+   "fallbackSummary": "Elemental foe? Get resistance first",
+   "fallback": "Before facing a foe that deals cold, lightning or thunder damage, turn on any feature that gives you resistance to it."
+  },
+  {
+   "id": "sea-trouble-oceanic",
+   "group": "trouble",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 14,
+   "summary": "Ally swarmed? Give them the spray",
+   "text": "Melee ally swarmed? Use {feature-circle-of-the-sea-oceanic-gift} to put {feature-circle-of-the-sea-wrath-of-the-sea|the spray} on them from 60 feet away: they can push a foe off each turn using your DC.",
+   "fallbackSummary": "Ally swarmed? Give them your aura",
+   "fallback": "If you can give your aura to an ally, give it to the one being swarmed so they can push foes away."
+  },
+  {
+   "id": "sea-ooc-budget",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Save Wild Shape for the spray",
+   "text": "{feature-druid-wild-shape} uses fuel {feature-circle-of-the-sea-wrath-of-the-sea}, so don't spend them on scouting forms before a fight; a Short Rest gives one back.",
+   "fallbackSummary": "Save your uses for the fight",
+   "fallback": "If your best combat feature spends Wild Shape uses, keep them for fights instead of scouting."
+  },
+  {
+   "id": "sea-ooc-wisdom",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 3,
+   "summary": "Raise Wisdom: more spray dice",
+   "text": "{feature-circle-of-the-sea-wrath-of-the-sea} rolls one d6 per point of your Wisdom modifier and uses your spell save DC, so Wisdom is the stat to raise first.",
+   "fallbackSummary": "Raise your casting stat first",
+   "fallback": "Raise Wisdom first: your spells and your aura both get stronger with it."
+  },
+  {
+   "id": "sea-ooc-water-breathing",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 5,
+   "summary": "Water Breathing for the party",
+   "text": "Cast {spell-water-breathing} as a Ritual (no slot) before a dive: up to ten creatures can breathe underwater for 24 hours.",
+   "fallbackSummary": "Let the party breathe underwater",
+   "fallback": "Before an underwater trip, use a ritual that lets the party breathe water for a day."
+  },
+  {
+   "id": "sea-ooc-swim",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 6,
+   "summary": "Swim across with the rope",
+   "text": "Your Swim Speed from {feature-circle-of-the-sea-aquatic-affinity} makes you the one to cross the river first, tie a rope, or check what lies under the water.",
+   "fallbackSummary": "Swim across with the rope",
+   "fallback": "Let the best swimmer cross first with a rope, or scout underwater."
+  },
+  {
+   "id": "sea-ooc-control-water",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-sea",
+   "minLevel": 7,
+   "summary": "Part the lake with Control Water",
+   "text": "{spell-control-water} can part a lake to walk across its bed, flood a room, or lower a flooded tunnel so the party can pass.",
+   "fallbackSummary": "Move the water aside",
+   "fallback": "Use a spell that parts, raises or lowers water to open a path."
+  },
+  {
+   "id": "stars-open-archer-bolt",
+   "group": "opening",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Starry Form, then Guiding Bolt",
+   "text": "Take {feature-circle-of-the-stars-starry-form} as the Archer with your Bonus Action (it shoots at once), then cast {spell-guiding-bolt} with your action, free with {feature-circle-of-the-stars-star-map}.",
+   "fallbackSummary": "Shine, shoot, then mark a foe",
+   "fallback": "Use your Bonus Action form that attacks at once, then a spell that gives your allies Advantage on that foe."
+  },
+  {
+   "id": "stars-open-dragon",
+   "group": "opening",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Big spell? Guard it as Dragon",
+   "text": "Opening with a Concentration spell the fight depends on? Take {feature-circle-of-the-stars-starry-form} as the Dragon: a d20 of 9 or lower on the save to keep it counts as a 10.",
+   "fallbackSummary": "Protect your big spell",
+   "fallback": "When the fight depends on your Concentration spell, use features that help you keep it."
+  },
+  {
+   "id": "stars-open-twinkling",
+   "group": "opening",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 10,
+   "summary": "Start as Archer, switch later",
+   "text": "Open as the Archer for damage: {feature-circle-of-the-stars-twinkling-constellations} lets you switch to Chalice or Dragon at the start of any later turn.",
+   "fallbackSummary": "Start on damage, switch later",
+   "fallback": "Start with the damage option of your form if you can change it on later turns."
+  },
+  {
+   "id": "stars-turn-archer",
+   "group": "every-turn",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Archer shot every Bonus Action",
+   "text": "In Archer form, spend your Bonus Action on a {feature-circle-of-the-stars-starry-form} shot each turn and keep your action for a spell or cantrip.",
+   "fallbackSummary": "Bonus Action shot every turn",
+   "fallback": "If your form gives you a Bonus Action attack, use it every turn and keep your action for spells."
+  },
+  {
+   "id": "stars-turn-free-bolt",
+   "group": "every-turn",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Free Guiding Bolt for the hitter",
+   "text": "{feature-circle-of-the-stars-star-map} gives you free {spell-guiding-bolt} casts (one per point of Wisdom modifier): aim them at the foe your heaviest hitter attacks next.",
+   "fallbackSummary": "Mark the foe your hitter attacks",
+   "fallback": "Use spells that give Advantage on the target right before your strongest ally attacks it."
+  },
+  {
+   "id": "stars-turn-chalice",
+   "group": "every-turn",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Chalice: two heals for one",
+   "text": "In Chalice form, every slot spell that heals, like Healing Word or Cure Wounds, also heals you or someone within 30 feet through {feature-circle-of-the-stars-starry-form}.",
+   "fallbackSummary": "Make every heal count twice",
+   "fallback": "If a feature adds a second heal to your healing spells, use it when two allies are hurt."
+  },
+  {
+   "id": "stars-turn-woe",
+   "group": "every-turn",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 6,
+   "summary": "Woe day? Make the boss fail",
+   "text": "On a Woe day, use {feature-circle-of-the-stars-cosmic-omen} as a Reaction when the boss saves against your party's big spell: take 1d6 off the roll before it is made.",
+   "fallbackSummary": "Spoil the boss's big save",
+   "fallback": "Use a feature that lowers an enemy's roll when the boss saves against your party's best spell."
+  },
+  {
+   "id": "stars-turn-switch",
+   "group": "every-turn",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 10,
+   "summary": "Switch stars as the fight turns",
+   "text": "{feature-circle-of-the-stars-twinkling-constellations} lets you switch each turn: Archer for damage, Chalice when allies are hurt, Dragon to hold Concentration or to fly.",
+   "fallbackSummary": "Switch modes as the fight turns",
+   "fallback": "If your form has modes you can switch each turn, pick the one the fight needs right now."
+  },
+  {
+   "id": "stars-trouble-chalice-heal",
+   "group": "trouble",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Ally down? Healing Word as Chalice",
+   "text": "Ally down? In Chalice form, {spell-healing-word} gets them up and {feature-circle-of-the-stars-starry-form} heals you or another creature within 30 feet as well.",
+   "fallbackSummary": "Ally down? Heal two at once",
+   "fallback": "Bring the fallen ally back with a Bonus Action heal, and let a healing boost top up someone else."
+  },
+  {
+   "id": "stars-trouble-concentration",
+   "group": "trouble",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Taking hits? Switch to Dragon",
+   "text": "Taking hits while holding a key spell? As the Dragon, {feature-circle-of-the-stars-starry-form} treats a 9 or lower on your Concentration save as a 10.",
+   "fallbackSummary": "Taking hits? Protect Concentration",
+   "fallback": "When you take damage while holding a key spell, step back or use features that help Concentration saves."
+  },
+  {
+   "id": "stars-trouble-weal",
+   "group": "trouble",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 6,
+   "summary": "Weal day? Save an ally's save",
+   "text": "On a Weal day, use {feature-circle-of-the-stars-cosmic-omen} as a Reaction when an ally within 30 feet is about to save against something nasty: add 1d6 to the roll.",
+   "fallbackSummary": "Boost an ally's big save",
+   "fallback": "Use a feature that adds to an ally's roll when they save against something dangerous."
+  },
+  {
+   "id": "stars-trouble-fly",
+   "group": "trouble",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 10,
+   "summary": "Melee on you? Fly as Dragon",
+   "text": "Melee foes on you? Switch to the Dragon: {feature-circle-of-the-stars-twinkling-constellations} gives you a 20-foot Fly Speed and hover, so rise out of their reach.",
+   "fallbackSummary": "Melee on you? Rise up",
+   "fallback": "If you can fly, rise out of melee foes' reach and keep casting."
+  },
+  {
+   "id": "stars-trouble-full-of-stars",
+   "group": "trouble",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 14,
+   "summary": "Weapons hurt less in Starry Form",
+   "text": "Swarmed by weapon users? Stay in {feature-circle-of-the-stars-starry-form}: {feature-circle-of-the-stars-full-of-stars} gives you Resistance to Bludgeoning, Piercing and Slashing damage.",
+   "fallbackSummary": "Swarmed? Weapons hurt less",
+   "fallback": "If a form gives you resistance to weapon damage, stay in it when foes reach you."
+  },
+  {
+   "id": "stars-ooc-dragon-checks",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Dragon form for big checks",
+   "text": "Searching a room or reading a stranger? As the Dragon, {feature-circle-of-the-stars-starry-form} turns a 9 or lower on Intelligence and Wisdom checks into a 10 for 10 minutes.",
+   "fallbackSummary": "Raise your floor on big checks",
+   "fallback": "Before an important Wisdom or Intelligence check, use features that raise your lowest roll."
+  },
+  {
+   "id": "stars-ooc-light",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Sneaking? Stay out of the form",
+   "text": "{feature-circle-of-the-stars-starry-form} sheds Bright Light 10 feet around you, so don't take it while the party is sneaking: it gives your position away.",
+   "fallbackSummary": "Sneaking? Don't glow",
+   "fallback": "Avoid any effect that makes you shed light while the party is sneaking."
+  },
+  {
+   "id": "stars-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Short Rest for another Starry Form",
+   "text": "A Short Rest gives back one {feature-druid-wild-shape} use, which means one more {feature-circle-of-the-stars-starry-form} in the next fight.",
+   "fallbackSummary": "Short Rest for another form",
+   "fallback": "A Short Rest gives back a use of your form, so ask for one before a hard fight."
+  },
+  {
+   "id": "stars-ooc-wisdom",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 3,
+   "summary": "Raise Wisdom: more free bolts",
+   "text": "Your Wisdom modifier sets how many free {spell-guiding-bolt} casts {feature-circle-of-the-stars-star-map} gives you, and it adds to every Archer shot and Chalice heal.",
+   "fallbackSummary": "Raise your casting stat first",
+   "fallback": "Raise Wisdom first: your spells and your form's attacks and heals all get stronger."
+  },
+  {
+   "id": "stars-ooc-omen",
+   "group": "out-of-combat",
+   "subclass": "circle-of-the-stars",
+   "minLevel": 6,
+   "summary": "Tell the party: Weal or Woe",
+   "text": "Roll for {feature-circle-of-the-stars-cosmic-omen} after each Long Rest and tell the party: on Weal you save allies' rolls, on Woe you spoil the enemies'.",
+   "fallbackSummary": "Tell the party today's omen",
+   "fallback": "Tell the party whether today's reaction helps allies or hinders enemies, so they can plan around it."
   }
  ]
 }

@@ -40,7 +40,9 @@ export function sentenceCount(text: string): number {
  * The first level of `classId` (with `subclass`) at which a character can have the card, or a
  * reason it never can. Class features: the level in the class table. Subclass features and
  * always-prepared spells: the level in the subclass. Spells on the class list: the first level
- * with a slot of the spell's level (cantrips: 1). Species traits, backgrounds and origin feats
+ * with a slot of the spell's level (cantrips: 1), also for a subclass that casts from another list
+ * (Eldritch Knight). Picked options of a subclass feature (maneuvers): the later of that feature's
+ * level and their own. Species traits, backgrounds and origin feats
  * don't depend on the class: level 1.
  */
 export function earliestLevel(cardId: string, classId: ClassId, subclass: string | undefined, ctx: TacticsContext): number | string {
@@ -60,11 +62,16 @@ export function earliestLevel(cardId: string, classId: ClassId, subclass: string
   const parentRow = card.optionOf && cls.levels.find((l) => l.features.some((f) => card.optionOf!.includes(f)));
   if (parentRow) return Math.max(parentRow.level, card.level);
 
-  const subLevel = (s: (typeof subs)[number], field: 'features' | 'alwaysPrepared') =>
+  const subLevel = (s: (typeof subs)[number], field: 'features' | 'alwaysPrepared', id = cardId) =>
     Object.entries(s[field] ?? {})
-      .filter(([, ids]) => ids.includes(cardId))
+      .filter(([, ids]) => ids.includes(id))
       .map(([lvl]) => Number(lvl))
       .sort((a, b) => a - b)[0];
+
+  // A picked option of a subclass feature (Battle Master maneuvers): the later of that feature's
+  // level in the subclass and the option's own level.
+  const parentSub = sub && card.optionOf?.map((f) => subLevel(sub, 'features', f)).find((l) => l !== undefined);
+  if (parentSub !== undefined) return Math.max(parentSub, card.level);
 
   if (card.category === 'subclass-feature' || subs.some((s) => subLevel(s, 'features') !== undefined)) {
     const lvl = sub ? subLevel(sub, 'features') : undefined;
@@ -85,9 +92,17 @@ export function earliestLevel(cardId: string, classId: ClassId, subclass: string
           l.pactSlots ? l.pactSlots.level >= card.level : (l.spellSlots?.[card.level - 1] ?? 0) > 0,
         )?.level;
     }
-    const best = Math.min(always ?? Infinity, fromList ?? Infinity);
+    // A subclass that casts from another class's list (Eldritch Knight: Wizard): the first level
+    // with a cantrip, or with a slot of the spell's level, in the subclass's own table.
+    const sc = sub?.spellcasting;
+    let fromSub: number | undefined;
+    if (sc && card.classes.includes(sc.list)) {
+      const has = card.level === 0 ? Object.entries(sc.cantrips).filter(([, n]) => n > 0) : Object.entries(sc.spellSlots).filter(([, slots]) => (slots[card.level - 1] ?? 0) > 0);
+      fromSub = has.map(([lvl]) => Number(lvl)).sort((a, b) => a - b)[0];
+    }
+    const best = Math.min(always ?? Infinity, fromList ?? Infinity, fromSub ?? Infinity);
     if (best !== Infinity) return best;
-    return `"${cardId}" is not on the ${cls.name} spell list${sub ? ` or always prepared by ${sub.name}` : ''}`;
+    return `"${cardId}" is not on the ${cls.name} spell list${sub ? ` or always prepared by ${sub.name}` : ''}${sc ? ` or the ${sub!.name} list` : ''}`;
   }
 
   if (card.category === 'class-feature') return `"${cardId}" is not a ${cls.name} feature`;

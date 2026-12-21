@@ -1,0 +1,106 @@
+{
+ "about": "Oath of Vengeance (Paladin subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "oath-of-vengeance",
+  "classId": "paladin",
+  "name": "Oath of Vengeance",
+  "tagline": "Punish evildoers at any cost",
+  "description": "Paladins of Vengeance swear to hunt down those who commit grave wrongs. They mark a foe with a vow, chase it across the battlefield and strike back the moment it acts.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-oath-of-vengeance-spells",
+    "feature-oath-of-vengeance-vow-of-enmity"
+   ],
+   "7": [
+    "feature-oath-of-vengeance-relentless-avenger"
+   ],
+   "15": [
+    "feature-oath-of-vengeance-soul-of-vengeance"
+   ],
+   "20": [
+    "feature-oath-of-vengeance-avenging-angel"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-bane",
+    "spell-hunters-mark"
+   ],
+   "5": [
+    "spell-hold-person",
+    "spell-misty-step"
+   ],
+   "9": [
+    "spell-haste",
+    "spell-protection-from-energy"
+   ],
+   "13": [
+    "spell-banishment",
+    "spell-dimension-door"
+   ],
+   "17": [
+    "spell-hold-monster",
+    "spell-scrying"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-oath-of-vengeance-spells",
+   "name": "Oath of Vengeance Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Bane, Hunter's Mark (3); Hold Person, Misty Step (5); Haste, Protection from Energy (9); Banishment, Dimension Door (13); Hold Monster, Scrying (17).",
+   "fullText": "From the Paladin level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Bane, Hunter's Mark |\n| 5 | Hold Person, Misty Step |\n| 9 | Haste, Protection from Energy |\n| 13 | Banishment, Dimension Door |\n| 17 | Hold Monster, Scrying |"
+  },
+  {
+   "id": "feature-oath-of-vengeance-vow-of-enmity",
+   "name": "Vow of Enmity",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "When you take the Attack action, spend 1 Channel Divinity: Advantage on attack rolls against a creature within 30 ft for 1 minute. If it drops to 0 HP, move the vow to another creature within 30 ft.",
+   "fullText": "When you take the **Attack** action, you can spend one use of your **Channel Divinity** to swear a vow against one creature you can see within **30 feet** of you. You have **Advantage on attack rolls** against that creature for **1 minute** or until you use this feature again.\n\nIf the creature drops to 0 Hit Points before the vow ends, you can move the vow to a different creature within 30 feet of you (no action required)."
+  },
+  {
+   "id": "feature-oath-of-vengeance-relentless-avenger",
+   "name": "Relentless Avenger",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you hit with an Opportunity Attack, you can drop the target's Speed to 0 this turn, then move up to half your Speed as part of the same Reaction without provoking Opportunity Attacks.",
+   "fullText": "When you hit a creature with an **Opportunity Attack**, you can reduce its **Speed to 0** until the end of the current turn. You can then move up to **half your Speed** as part of the same Reaction. This movement doesn't provoke Opportunity Attacks."
+  },
+  {
+   "id": "feature-oath-of-vengeance-soul-of-vengeance",
+   "name": "Soul of Vengeance",
+   "level": 15,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "summary": "Reaction right after the target of your Vow of Enmity makes an attack roll (hit or miss): make one melee attack against it if it's within reach.",
+   "fullText": "Immediately after a creature under the effect of your **Vow of Enmity** hits or misses with an attack roll, you can take a **Reaction** to make one **melee attack** against that creature if it's within range."
+  },
+  {
+   "id": "feature-oath-of-vengeance-avenging-angel",
+   "name": "Avenging Angel",
+   "level": 20,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action for 10 minutes: a 60 ft Fly Speed (hover), and enemies starting their turn in your aura save (Wis) or are Frightened, so attacks against them have Advantage. Once per Long Rest (or a level 5 slot).",
+   "fullText": "As a **Bonus Action**, you take on the form of an avenging angel for **10 minutes**. You gain these benefits:\n\n- **Flight.** Spectral wings sprout from your back: you have a **Fly Speed of 60 feet** and can hover.\n- **Frightful Aura.** Whenever an enemy starts its turn in your Aura of Protection, it must succeed on a **Wisdom saving throw** (your spell save DC) or have the **Frightened** condition for 1 minute or until it takes any damage. Attack rolls against a Frightened creature have Advantage.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you expend a **level 5 spell slot** (no action required) to use it again."
+  }
+ ]
+}

@@ -64,6 +64,9 @@ describe('class features, levels 1–20', () => {
     expect(extra('barbarian')).toEqual(expect.arrayContaining(['path-of-the-wild-heart', 'path-of-the-world-tree', 'path-of-the-zealot']));
     expect(extra('bard')).toEqual(expect.arrayContaining(['college-of-dance', 'college-of-glamour', 'college-of-valor']));
     expect(extra('cleric')).toEqual(expect.arrayContaining(['light-domain', 'trickery-domain', 'war-domain']));
+    expect(extra('paladin')).toEqual(expect.arrayContaining(['oath-of-glory', 'oath-of-the-ancients', 'oath-of-vengeance']));
+    expect(extra('ranger')).toEqual(expect.arrayContaining(['beast-master', 'fey-wanderer', 'gloom-stalker']));
+    expect(extra('rogue')).toEqual(expect.arrayContaining(['arcane-trickster', 'assassin', 'soulknife']));
   });
 
   it('puts each feature card at the level the table first lists it', () => {

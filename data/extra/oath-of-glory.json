@@ -1,0 +1,130 @@
+{
+ "about": "Oath of Glory (Paladin subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "oath-of-glory",
+  "classId": "paladin",
+  "name": "Oath of Glory",
+  "tagline": "Strive for heroic deeds worthy of legend",
+  "description": "Paladins of Glory believe they and their companions are destined for great deeds. They train hard, lift up their allies with every smite and move faster than anyone on the field, chasing a legend of their own.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-oath-of-glory-spells",
+    "feature-oath-of-glory-inspiring-smite",
+    "feature-oath-of-glory-peerless-athlete"
+   ],
+   "7": [
+    "feature-oath-of-glory-aura-of-alacrity"
+   ],
+   "15": [
+    "feature-oath-of-glory-glorious-defense"
+   ],
+   "20": [
+    "feature-oath-of-glory-living-legend"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-guiding-bolt",
+    "spell-heroism"
+   ],
+   "5": [
+    "spell-enhance-ability",
+    "spell-magic-weapon"
+   ],
+   "9": [
+    "spell-haste",
+    "spell-protection-from-energy"
+   ],
+   "13": [
+    "spell-compulsion",
+    "spell-freedom-of-movement"
+   ],
+   "17": [
+    "spell-legend-lore",
+    "spell-yolandes-regal-presence"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-oath-of-glory-spells",
+   "name": "Oath of Glory Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Guiding Bolt, Heroism (3); Enhance Ability, Magic Weapon (5); Haste, Protection from Energy (9); Compulsion, Freedom of Movement (13); Legend Lore, Yolande's Regal Presence (17).",
+   "fullText": "From the Paladin level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Guiding Bolt, Heroism |\n| 5 | Enhance Ability, Magic Weapon |\n| 9 | Haste, Protection from Energy |\n| 13 | Compulsion, Freedom of Movement |\n| 17 | Legend Lore, Yolande's Regal Presence |"
+  },
+  {
+   "id": "feature-oath-of-glory-inspiring-smite",
+   "name": "Inspiring Smite",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "Right after you cast Divine Smite, spend 1 Channel Divinity: share 2d8 + your Paladin level Temporary HP among creatures you choose within 30 ft (you can include yourself).",
+   "fullText": "Immediately after you cast *Divine Smite*, you can spend one use of your **Channel Divinity** and hand out **Temporary Hit Points** to creatures of your choice within **30 feet** of you, which can include you.\n\nThe total you hand out equals **2d8 + your Paladin level**, split among those creatures however you like."
+  },
+  {
+   "id": "feature-oath-of-glory-peerless-athlete",
+   "name": "Peerless Athlete",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action, 1 Channel Divinity: for 1 hour you have Advantage on Strength (Athletics) and Dexterity (Acrobatics) checks, and your Long and High Jumps go 10 ft further.",
+   "fullText": "As a **Bonus Action**, you can spend one use of your **Channel Divinity** to boost your athleticism for **1 hour**. During that time, you have **Advantage** on Strength (Athletics) and Dexterity (Acrobatics) checks, and the distance of your Long Jumps and High Jumps increases by **10 feet** (this extra distance still costs movement as normal)."
+  },
+  {
+   "id": "feature-oath-of-glory-aura-of-alacrity",
+   "name": "Aura of Alacrity",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Your Speed increases by 10 ft. An ally who enters your Aura of Protection for the first time on a turn, or starts its turn there, gets +10 ft Speed until the end of its next turn.",
+   "fullText": "Your **Speed increases by 10 feet**.\n\nAlso, whenever an ally enters your **Aura of Protection** for the first time on a turn or starts its turn there, that ally's Speed increases by **10 feet** until the end of its next turn."
+  },
+  {
+   "id": "feature-oath-of-glory-glorious-defense",
+   "name": "Glorious Defense",
+   "level": 15,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "10 feet",
+   "uses": {
+    "max": {
+     "abilityModifier": "cha",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "summary": "Reaction when you or a creature within 10 ft is hit: add your Cha mod (min +1) to its AC against that attack; if it misses, make one weapon attack at the attacker. Cha mod uses per Long Rest.",
+   "fullText": "When you or another creature you can see within **10 feet** of you is hit by an attack roll, you can take a **Reaction** to give the target a bonus to its AC against that attack equal to your **Charisma modifier** (minimum +1), possibly turning the hit into a miss.\n\nIf the attack misses, you can make **one attack with a weapon** against the attacker as part of this Reaction, if the attacker is within your weapon's range.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum once), and you regain all uses when you finish a Long Rest."
+  },
+  {
+   "id": "feature-oath-of-glory-living-legend",
+   "name": "Living Legend",
+   "level": 20,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action for 10 minutes: Advantage on Charisma checks, once per turn turn a missed weapon attack into a hit, and reroll a failed save with your Reaction. Once per Long Rest (or a level 5 slot).",
+   "fullText": "As a **Bonus Action**, you become larger than life for **10 minutes**. You gain these benefits:\n\n- **Charismatic.** You have **Advantage** on all Charisma checks.\n- **Saving Throw Reroll.** If you fail a saving throw, you can take a **Reaction** to reroll it. You must use the new roll.\n- **Unerring Strike.** Once on each of your turns, when you make an attack roll with a weapon and miss, you can make that attack hit instead.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you expend a **level 5 spell slot** (no action required) to use it again."
+  }
+ ]
+}
