@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Card, CardType, ActionCost, Source, Uses } from '../../src/data/cardSchema.ts';
-import type { RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
+import type { BackgroundInfo, RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
 import type { Beast } from '../../src/data/beastSchema.ts';
 
 export interface ExtraFeature {
@@ -33,6 +33,13 @@ export interface ExtraFile {
   /** #64: whole species (rules.json entries) and their trait cards (species.json). */
   species?: SpeciesInfo[];
   speciesTraits?: Card[];
+  /** #62: whole backgrounds; their card (background-<id>) is made from these fields. */
+  backgrounds?: ExtraBackground[];
+}
+
+/** A background as rules.json holds it, minus the card id, plus the card's one-line summary. */
+export interface ExtraBackground extends Omit<BackgroundInfo, 'card'> {
+  summary: string;
 }
 
 /** Sources a data/extra/ file may use: never an SRD (that text comes from the SRD builds). */
@@ -49,6 +56,11 @@ export function validateExtraFile(file: ExtraFile): string[] {
     check(sp.id, sp.source);
     for (const t of sp.traits)
       if (!file.speciesTraits?.some((c) => c.id === t)) errors.push(`data/extra ${sp.id}: trait card ${t} is not in this file`);
+  }
+  for (const b of file.backgrounds ?? []) {
+    check(b.id, b.source);
+    if (b.abilityScores.length !== 3 || new Set(b.abilityScores).size !== 3) errors.push(`data/extra ${b.id}: needs three different abilities`);
+    if (b.skills.length !== 2) errors.push(`data/extra ${b.id}: needs two skills`);
   }
   for (const c of file.speciesTraits ?? []) if (c.category !== 'species-trait') errors.push(`data/extra ${c.id}: speciesTraits need category "species-trait"`);
   for (const c of [...(file.spells ?? []), ...(file.feats ?? []), ...(file.speciesTraits ?? [])]) {
@@ -117,6 +129,54 @@ export function addExtraSpecies(rules: RulesFile, files: ExtraFile[]): string[] 
     rules.species.push(sp);
   }
   return errors;
+}
+
+const ABILITY_FULL: Record<string, string> = {
+  str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma',
+};
+
+/**
+ * #62: add the extra backgrounds (PHB 2024) to the rules catalogue, make their cards and mark
+ * their origin feat as granted by them. Call after every feat card is in `featCards`.
+ * The list is then sorted by name so creation shows one alphabetical list.
+ */
+export function addExtraBackgrounds(rules: RulesFile, files: ExtraFile[], featCards: Card[]): { cards: Card[]; errors: string[] } {
+  const errors: string[] = [];
+  const cards: Card[] = [];
+  for (const { summary, ...b } of files.flatMap((f) => f.backgrounds ?? [])) {
+    if (rules.backgrounds.some((x) => x.id === b.id)) errors.push(`${b.id}: background already exists`);
+    const feat = featCards.find((c) => c.id === b.feat.card);
+    if (!feat) {
+      errors.push(`background ${b.id}: feat card ${b.feat.card} missing`);
+      continue;
+    }
+    (feat.grantedBy ??= []).push({ kind: 'background', id: b.id });
+    const card = `background-${b.id}`;
+    cards.push({
+      id: card,
+      category: 'background',
+      name: b.name,
+      type: 'passive',
+      actionCost: 'none',
+      concentration: false,
+      classes: [],
+      level: 1,
+      summary,
+      fullText: [
+        `**Ability Scores:** ${b.abilityScores.map((a) => ABILITY_FULL[a]).join(', ')}`,
+        `**Feat:** ${feat.name}${b.feat.note ? ` (${b.feat.note})` : ''}`,
+        `**Skill Proficiencies:** ${b.skills.join(' and ')}`,
+        `**Tool Proficiency:** ${b.tool}`,
+        `**Equipment:** ${b.equipment.replace(/^Choose A or B:/, '_Choose A or B:_')}`,
+      ].join('\n\n'),
+      source: b.source,
+      tags: [],
+      grantedBy: [{ kind: 'background', id: b.id }],
+    });
+    rules.backgrounds.push({ ...b, card });
+  }
+  rules.backgrounds.sort((x, y) => x.name.localeCompare(y.name));
+  return { cards, errors };
 }
 
 /** Insert extra spell cards into the (id-sorted) spell list. */

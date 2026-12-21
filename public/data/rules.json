@@ -5484,6 +5484,46 @@
    "equipment": "Choose A or B: (A) Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP"
   },
   {
+   "id": "artisan",
+   "name": "Artisan",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "str",
+    "dex",
+    "int"
+   ],
+   "feat": {
+    "card": "feat-crafter"
+   },
+   "skills": [
+    "Investigation",
+    "Persuasion"
+   ],
+   "tool": "Choose one kind of Artisan's Tools",
+   "equipment": "Choose A or B: (A) Artisan's Tools (same as above), 2 Pouches, Traveler's Clothes, 32 GP; or (B) 50 GP",
+   "card": "background-artisan"
+  },
+  {
+   "id": "charlatan",
+   "name": "Charlatan",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "dex",
+    "con",
+    "cha"
+   ],
+   "feat": {
+    "card": "feat-skilled"
+   },
+   "skills": [
+    "Deception",
+    "Sleight of Hand"
+   ],
+   "tool": "Forgery Kit",
+   "equipment": "Choose A or B: (A) Forgery Kit, Costume, Fine Clothes, 15 GP; or (B) 50 GP",
+   "card": "background-charlatan"
+  },
+  {
    "id": "criminal",
    "name": "Criminal",
    "source": "SRD 5.2",
@@ -5502,6 +5542,147 @@
    ],
    "tool": "Thieves' Tools",
    "equipment": "Choose A or B: (A) 2 Daggers, Thieves' Tools, Crowbar, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP"
+  },
+  {
+   "id": "entertainer",
+   "name": "Entertainer",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "str",
+    "dex",
+    "cha"
+   ],
+   "feat": {
+    "card": "feat-musician"
+   },
+   "skills": [
+    "Acrobatics",
+    "Performance"
+   ],
+   "tool": "Choose one kind of Musical Instrument",
+   "equipment": "Choose A or B: (A) Musical Instrument (same as above), 2 Costumes, Mirror, Perfume, Traveler's Clothes, 11 GP; or (B) 50 GP",
+   "card": "background-entertainer"
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "str",
+    "con",
+    "wis"
+   ],
+   "feat": {
+    "card": "feat-tough"
+   },
+   "skills": [
+    "Animal Handling",
+    "Nature"
+   ],
+   "tool": "Carpenter's Tools",
+   "equipment": "Choose A or B: (A) Sickle, Carpenter's Tools, Healer's Kit, Iron Pot, Shovel, Traveler's Clothes, 30 GP; or (B) 50 GP",
+   "card": "background-farmer"
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "str",
+    "int",
+    "wis"
+   ],
+   "feat": {
+    "card": "feat-alert"
+   },
+   "skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "tool": "Choose one kind of Gaming Set",
+   "equipment": "Choose A or B: (A) Spear, Light Crossbow, 20 Bolts, Gaming Set (same as above), Hooded Lantern, Manacles, Quiver, Traveler's Clothes, 12 GP; or (B) 50 GP",
+   "card": "background-guard"
+  },
+  {
+   "id": "guide",
+   "name": "Guide",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "dex",
+    "con",
+    "wis"
+   ],
+   "feat": {
+    "card": "feat-magic-initiate",
+    "note": "Druid"
+   },
+   "skills": [
+    "Stealth",
+    "Survival"
+   ],
+   "tool": "Cartographer's Tools",
+   "equipment": "Choose A or B: (A) Shortbow, 20 Arrows, Cartographer's Tools, Bedroll, Quiver, Tent, Traveler's Clothes, 3 GP; or (B) 50 GP",
+   "card": "background-guide"
+  },
+  {
+   "id": "hermit",
+   "name": "Hermit",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "con",
+    "wis",
+    "cha"
+   ],
+   "feat": {
+    "card": "feat-healer"
+   },
+   "skills": [
+    "Medicine",
+    "Religion"
+   ],
+   "tool": "Herbalism Kit",
+   "equipment": "Choose A or B: (A) Quarterstaff, Herbalism Kit, Bedroll, Book (philosophy), Lamp, Oil (3 flasks), Traveler's Clothes, 16 GP; or (B) 50 GP",
+   "card": "background-hermit"
+  },
+  {
+   "id": "merchant",
+   "name": "Merchant",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "con",
+    "int",
+    "cha"
+   ],
+   "feat": {
+    "card": "feat-lucky"
+   },
+   "skills": [
+    "Animal Handling",
+    "Persuasion"
+   ],
+   "tool": "Navigator's Tools",
+   "equipment": "Choose A or B: (A) Navigator's Tools, 2 Pouches, Traveler's Clothes, 22 GP; or (B) 50 GP",
+   "card": "background-merchant"
+  },
+  {
+   "id": "noble",
+   "name": "Noble",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "str",
+    "int",
+    "cha"
+   ],
+   "feat": {
+    "card": "feat-skilled"
+   },
+   "skills": [
+    "History",
+    "Persuasion"
+   ],
+   "tool": "Choose one kind of Gaming Set",
+   "equipment": "Choose A or B: (A) Gaming Set (same as above), Fine Clothes, Perfume, 29 GP; or (B) 50 GP",
+   "card": "background-noble"
   },
   {
    "id": "sage",
@@ -5525,6 +5706,46 @@
    "equipment": "Choose A or B: (A) Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP"
   },
   {
+   "id": "sailor",
+   "name": "Sailor",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "str",
+    "dex",
+    "wis"
+   ],
+   "feat": {
+    "card": "feat-tavern-brawler"
+   },
+   "skills": [
+    "Acrobatics",
+    "Perception"
+   ],
+   "tool": "Navigator's Tools",
+   "equipment": "Choose A or B: (A) Dagger, Navigator's Tools, Rope, Traveler's Clothes, 20 GP; or (B) 50 GP",
+   "card": "background-sailor"
+  },
+  {
+   "id": "scribe",
+   "name": "Scribe",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "dex",
+    "int",
+    "wis"
+   ],
+   "feat": {
+    "card": "feat-skilled"
+   },
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "tool": "Calligrapher's Supplies",
+   "equipment": "Choose A or B: (A) Calligrapher's Supplies, Fine Clothes, Lamp, Oil (3 flasks), Parchment (12 sheets), 23 GP; or (B) 50 GP",
+   "card": "background-scribe"
+  },
+  {
    "id": "soldier",
    "name": "Soldier",
    "source": "SRD 5.2",
@@ -5543,6 +5764,26 @@
    ],
    "tool": "Choose one kind of Gaming Set",
    "equipment": "Choose A or B: (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer's Kit, Quiver, Traveler's Clothes, 14 GP; or (B) 50 GP"
+  },
+  {
+   "id": "wayfarer",
+   "name": "Wayfarer",
+   "source": "PHB 2024",
+   "abilityScores": [
+    "dex",
+    "wis",
+    "cha"
+   ],
+   "feat": {
+    "card": "feat-lucky"
+   },
+   "skills": [
+    "Insight",
+    "Stealth"
+   ],
+   "tool": "Thieves' Tools",
+   "equipment": "Choose A or B: (A) 2 Daggers, Thieves' Tools, Gaming Set (any), Bedroll, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP",
+   "card": "background-wayfarer"
   }
  ],
  "weapons": [

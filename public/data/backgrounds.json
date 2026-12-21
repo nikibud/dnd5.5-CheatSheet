@@ -28,6 +28,46 @@
    ]
   },
   {
+   "id": "background-artisan",
+   "category": "background",
+   "name": "Artisan",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You learned a trade in a workshop. Raise Strength, Dexterity or Intelligence; get the Crafter feat, Investigation, Persuasion and one kind of Artisan's Tools.",
+   "fullText": "**Ability Scores:** Strength, Dexterity, Intelligence\n\n**Feat:** Crafter\n\n**Skill Proficiencies:** Investigation and Persuasion\n\n**Tool Proficiency:** Choose one kind of Artisan's Tools\n\n**Equipment:** _Choose A or B:_ (A) Artisan's Tools (same as above), 2 Pouches, Traveler's Clothes, 32 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "artisan"
+    }
+   ]
+  },
+  {
+   "id": "background-charlatan",
+   "category": "background",
+   "name": "Charlatan",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You made a living from cons and forged papers. Raise Dexterity, Constitution or Charisma; get the Skilled feat, Deception, Sleight of Hand and Forgery Kit.",
+   "fullText": "**Ability Scores:** Dexterity, Constitution, Charisma\n\n**Feat:** Skilled\n\n**Skill Proficiencies:** Deception and Sleight of Hand\n\n**Tool Proficiency:** Forgery Kit\n\n**Equipment:** _Choose A or B:_ (A) Forgery Kit, Costume, Fine Clothes, 15 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "charlatan"
+    }
+   ]
+  },
+  {
    "id": "background-criminal",
    "category": "background",
    "name": "Criminal",
@@ -44,6 +84,146 @@
     {
      "kind": "background",
      "id": "criminal"
+    }
+   ]
+  },
+  {
+   "id": "background-entertainer",
+   "category": "background",
+   "name": "Entertainer",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You performed for crowds. Raise Strength, Dexterity or Charisma; get the Musician feat, Acrobatics, Performance and a Musical Instrument.",
+   "fullText": "**Ability Scores:** Strength, Dexterity, Charisma\n\n**Feat:** Musician\n\n**Skill Proficiencies:** Acrobatics and Performance\n\n**Tool Proficiency:** Choose one kind of Musical Instrument\n\n**Equipment:** _Choose A or B:_ (A) Musical Instrument (same as above), 2 Costumes, Mirror, Perfume, Traveler's Clothes, 11 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "entertainer"
+    }
+   ]
+  },
+  {
+   "id": "background-farmer",
+   "category": "background",
+   "name": "Farmer",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You grew up working the land. Raise Strength, Constitution or Wisdom; get the Tough feat, Animal Handling, Nature and Carpenter's Tools.",
+   "fullText": "**Ability Scores:** Strength, Constitution, Wisdom\n\n**Feat:** Tough\n\n**Skill Proficiencies:** Animal Handling and Nature\n\n**Tool Proficiency:** Carpenter's Tools\n\n**Equipment:** _Choose A or B:_ (A) Sickle, Carpenter's Tools, Healer's Kit, Iron Pot, Shovel, Traveler's Clothes, 30 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "farmer"
+    }
+   ]
+  },
+  {
+   "id": "background-guard",
+   "category": "background",
+   "name": "Guard",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You stood watch on walls and gates. Raise Strength, Intelligence or Wisdom; get the Alert feat, Athletics, Perception and a Gaming Set.",
+   "fullText": "**Ability Scores:** Strength, Intelligence, Wisdom\n\n**Feat:** Alert\n\n**Skill Proficiencies:** Athletics and Perception\n\n**Tool Proficiency:** Choose one kind of Gaming Set\n\n**Equipment:** _Choose A or B:_ (A) Spear, Light Crossbow, 20 Bolts, Gaming Set (same as above), Hooded Lantern, Manacles, Quiver, Traveler's Clothes, 12 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "guard"
+    }
+   ]
+  },
+  {
+   "id": "background-guide",
+   "category": "background",
+   "name": "Guide",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You led travellers through the wilds. Raise Dexterity, Constitution or Wisdom; get Magic Initiate (Druid), Stealth, Survival and Cartographer's Tools.",
+   "fullText": "**Ability Scores:** Dexterity, Constitution, Wisdom\n\n**Feat:** Magic Initiate (Druid)\n\n**Skill Proficiencies:** Stealth and Survival\n\n**Tool Proficiency:** Cartographer's Tools\n\n**Equipment:** _Choose A or B:_ (A) Shortbow, 20 Arrows, Cartographer's Tools, Bedroll, Quiver, Tent, Traveler's Clothes, 3 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "guide"
+    }
+   ]
+  },
+  {
+   "id": "background-hermit",
+   "category": "background",
+   "name": "Hermit",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You lived alone, far from others. Raise Constitution, Wisdom or Charisma; get the Healer feat, Medicine, Religion and Herbalism Kit.",
+   "fullText": "**Ability Scores:** Constitution, Wisdom, Charisma\n\n**Feat:** Healer\n\n**Skill Proficiencies:** Medicine and Religion\n\n**Tool Proficiency:** Herbalism Kit\n\n**Equipment:** _Choose A or B:_ (A) Quarterstaff, Herbalism Kit, Bedroll, Book (philosophy), Lamp, Oil (3 flasks), Traveler's Clothes, 16 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "hermit"
+    }
+   ]
+  },
+  {
+   "id": "background-merchant",
+   "category": "background",
+   "name": "Merchant",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You bought and sold goods along trade routes. Raise Constitution, Intelligence or Charisma; get the Lucky feat, Animal Handling, Persuasion and Navigator's Tools.",
+   "fullText": "**Ability Scores:** Constitution, Intelligence, Charisma\n\n**Feat:** Lucky\n\n**Skill Proficiencies:** Animal Handling and Persuasion\n\n**Tool Proficiency:** Navigator's Tools\n\n**Equipment:** _Choose A or B:_ (A) Navigator's Tools, 2 Pouches, Traveler's Clothes, 22 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "merchant"
+    }
+   ]
+  },
+  {
+   "id": "background-noble",
+   "category": "background",
+   "name": "Noble",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You were raised in a wealthy, titled family. Raise Strength, Intelligence or Charisma; get the Skilled feat, History, Persuasion and a Gaming Set.",
+   "fullText": "**Ability Scores:** Strength, Intelligence, Charisma\n\n**Feat:** Skilled\n\n**Skill Proficiencies:** History and Persuasion\n\n**Tool Proficiency:** Choose one kind of Gaming Set\n\n**Equipment:** _Choose A or B:_ (A) Gaming Set (same as above), Fine Clothes, Perfume, 29 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "noble"
     }
    ]
   },
@@ -68,6 +248,46 @@
    ]
   },
   {
+   "id": "background-sailor",
+   "category": "background",
+   "name": "Sailor",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You crewed ships at sea. Raise Strength, Dexterity or Wisdom; get Tavern Brawler, Acrobatics, Perception and Navigator's Tools.",
+   "fullText": "**Ability Scores:** Strength, Dexterity, Wisdom\n\n**Feat:** Tavern Brawler\n\n**Skill Proficiencies:** Acrobatics and Perception\n\n**Tool Proficiency:** Navigator's Tools\n\n**Equipment:** _Choose A or B:_ (A) Dagger, Navigator's Tools, Rope, Traveler's Clothes, 20 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "sailor"
+    }
+   ]
+  },
+  {
+   "id": "background-scribe",
+   "category": "background",
+   "name": "Scribe",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You copied and kept records. Raise Dexterity, Intelligence or Wisdom; get the Skilled feat, Investigation, Perception and Calligrapher's Supplies.",
+   "fullText": "**Ability Scores:** Dexterity, Intelligence, Wisdom\n\n**Feat:** Skilled\n\n**Skill Proficiencies:** Investigation and Perception\n\n**Tool Proficiency:** Calligrapher's Supplies\n\n**Equipment:** _Choose A or B:_ (A) Calligrapher's Supplies, Fine Clothes, Lamp, Oil (3 flasks), Parchment (12 sheets), 23 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "scribe"
+    }
+   ]
+  },
+  {
    "id": "background-soldier",
    "category": "background",
    "name": "Soldier",
@@ -84,6 +304,26 @@
     {
      "kind": "background",
      "id": "soldier"
+    }
+   ]
+  },
+  {
+   "id": "background-wayfarer",
+   "category": "background",
+   "name": "Wayfarer",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You grew up poor on the streets and roads. Raise Dexterity, Wisdom or Charisma; get the Lucky feat, Insight, Stealth and Thieves' Tools.",
+   "fullText": "**Ability Scores:** Dexterity, Wisdom, Charisma\n\n**Feat:** Lucky\n\n**Skill Proficiencies:** Insight and Stealth\n\n**Tool Proficiency:** Thieves' Tools\n\n**Equipment:** _Choose A or B:_ (A) 2 Daggers, Thieves' Tools, Gaming Set (any), Bedroll, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP",
+   "source": "PHB 2024",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "wayfarer"
     }
    ]
   }

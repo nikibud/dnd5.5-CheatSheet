@@ -26,6 +26,10 @@
     {
      "kind": "background",
      "id": "criminal"
+    },
+    {
+     "kind": "background",
+     "id": "guard"
     }
    ]
   },
@@ -52,6 +56,10 @@
     {
      "kind": "background",
      "id": "sage"
+    },
+    {
+     "kind": "background",
+     "id": "guide"
     }
    ]
   },
@@ -91,6 +99,20 @@
    "source": "SRD 5.2",
    "tags": [
     "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "charlatan"
+    },
+    {
+     "kind": "background",
+     "id": "noble"
+    },
+    {
+     "kind": "background",
+     "id": "scribe"
+    }
    ]
   },
   {
@@ -484,6 +506,12 @@
    "source": "PHB 2024",
    "tags": [
     "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "artisan"
+    }
    ]
   },
   {
@@ -500,6 +528,12 @@
    "source": "PHB 2024",
    "tags": [
     "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "hermit"
+    }
    ]
   },
   {
@@ -521,7 +555,17 @@
     "max": "proficiency-bonus",
     "recharge": "long-rest",
     "label": "Luck Points"
-   }
+   },
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "merchant"
+    },
+    {
+     "kind": "background",
+     "id": "wayfarer"
+    }
+   ]
   },
   {
    "id": "feat-musician",
@@ -537,6 +581,12 @@
    "source": "PHB 2024",
    "tags": [
     "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "entertainer"
+    }
    ]
   },
   {
@@ -553,6 +603,12 @@
    "source": "PHB 2024",
    "tags": [
     "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "sailor"
+    }
    ]
   },
   {
@@ -569,6 +625,12 @@
    "source": "PHB 2024",
    "tags": [
     "origin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "background",
+     "id": "farmer"
+    }
    ]
   },
   {

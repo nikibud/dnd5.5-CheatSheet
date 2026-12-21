@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRules } from './lib/rules.ts';
 import type { CardMeta, OutputName } from './lib/rules.ts';
 import type { RulesSources } from './lib/rules-sources.ts';
-import { addExtraSpecies, addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
+import { addExtraBackgrounds, addExtraSpecies, addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
 import { buildWeapons } from './lib/weapons.ts';
 import type { WeaponSources } from './lib/weapons.ts';
 import type { Card } from '../src/data/cardSchema.ts';
@@ -110,6 +110,11 @@ for (const f of extra) {
   result.files.feats.cards.push(...(f.feats ?? []));
   result.files.species.cards.push(...(f.speciesTraits ?? []));
 }
+// PHB 2024 backgrounds we summarised ourselves (#62), after the feats so Farmer → Tough links up.
+const extraBackgrounds = addExtraBackgrounds(result.rules, extra, result.files.feats.cards);
+result.errors.push(...extraBackgrounds.errors);
+result.files.backgrounds.cards.push(...extraBackgrounds.cards);
+result.files.backgrounds.cards.sort((x, y) => x.name.localeCompare(y.name));
 const weapons = buildWeapons(weaponSources, await readJson(join(root, 'data', 'summaries', 'weapon-mastery.json'), {}));
 result.errors.push(...weapons.errors);
 result.rules.weapons = weapons.weapons;

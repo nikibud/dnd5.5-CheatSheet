@@ -1,0 +1,246 @@
+{
+  "about": "The 12 Player's Handbook (2024) backgrounds that are not in SRD 5.2 (#62). Skills, tool, the three abilities, origin feat and starting gear are game facts; every sentence is our own short summary, not the book's wording. scripts/build-rules.ts adds them to public/data/rules.json and makes their cards in public/data/backgrounds.json.",
+  "backgrounds": [
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "source": "PHB 2024",
+      "summary": "You learned a trade in a workshop. Raise Strength, Dexterity or Intelligence; get the Crafter feat, Investigation, Persuasion and one kind of Artisan's Tools.",
+      "abilityScores": [
+        "str",
+        "dex",
+        "int"
+      ],
+      "feat": {
+        "card": "feat-crafter"
+      },
+      "skills": [
+        "Investigation",
+        "Persuasion"
+      ],
+      "tool": "Choose one kind of Artisan's Tools",
+      "equipment": "Choose A or B: (A) Artisan's Tools (same as above), 2 Pouches, Traveler's Clothes, 32 GP; or (B) 50 GP"
+    },
+    {
+      "id": "charlatan",
+      "name": "Charlatan",
+      "source": "PHB 2024",
+      "summary": "You made a living from cons and forged papers. Raise Dexterity, Constitution or Charisma; get the Skilled feat, Deception, Sleight of Hand and Forgery Kit.",
+      "abilityScores": [
+        "dex",
+        "con",
+        "cha"
+      ],
+      "feat": {
+        "card": "feat-skilled"
+      },
+      "skills": [
+        "Deception",
+        "Sleight of Hand"
+      ],
+      "tool": "Forgery Kit",
+      "equipment": "Choose A or B: (A) Forgery Kit, Costume, Fine Clothes, 15 GP; or (B) 50 GP"
+    },
+    {
+      "id": "entertainer",
+      "name": "Entertainer",
+      "source": "PHB 2024",
+      "summary": "You performed for crowds. Raise Strength, Dexterity or Charisma; get the Musician feat, Acrobatics, Performance and a Musical Instrument.",
+      "abilityScores": [
+        "str",
+        "dex",
+        "cha"
+      ],
+      "feat": {
+        "card": "feat-musician"
+      },
+      "skills": [
+        "Acrobatics",
+        "Performance"
+      ],
+      "tool": "Choose one kind of Musical Instrument",
+      "equipment": "Choose A or B: (A) Musical Instrument (same as above), 2 Costumes, Mirror, Perfume, Traveler's Clothes, 11 GP; or (B) 50 GP"
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "source": "PHB 2024",
+      "summary": "You grew up working the land. Raise Strength, Constitution or Wisdom; get the Tough feat, Animal Handling, Nature and Carpenter's Tools.",
+      "abilityScores": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "feat": {
+        "card": "feat-tough"
+      },
+      "skills": [
+        "Animal Handling",
+        "Nature"
+      ],
+      "tool": "Carpenter's Tools",
+      "equipment": "Choose A or B: (A) Sickle, Carpenter's Tools, Healer's Kit, Iron Pot, Shovel, Traveler's Clothes, 30 GP; or (B) 50 GP"
+    },
+    {
+      "id": "guard",
+      "name": "Guard",
+      "source": "PHB 2024",
+      "summary": "You stood watch on walls and gates. Raise Strength, Intelligence or Wisdom; get the Alert feat, Athletics, Perception and a Gaming Set.",
+      "abilityScores": [
+        "str",
+        "int",
+        "wis"
+      ],
+      "feat": {
+        "card": "feat-alert"
+      },
+      "skills": [
+        "Athletics",
+        "Perception"
+      ],
+      "tool": "Choose one kind of Gaming Set",
+      "equipment": "Choose A or B: (A) Spear, Light Crossbow, 20 Bolts, Gaming Set (same as above), Hooded Lantern, Manacles, Quiver, Traveler's Clothes, 12 GP; or (B) 50 GP"
+    },
+    {
+      "id": "guide",
+      "name": "Guide",
+      "source": "PHB 2024",
+      "summary": "You led travellers through the wilds. Raise Dexterity, Constitution or Wisdom; get Magic Initiate (Druid), Stealth, Survival and Cartographer's Tools.",
+      "abilityScores": [
+        "dex",
+        "con",
+        "wis"
+      ],
+      "feat": {
+        "card": "feat-magic-initiate",
+        "note": "Druid"
+      },
+      "skills": [
+        "Stealth",
+        "Survival"
+      ],
+      "tool": "Cartographer's Tools",
+      "equipment": "Choose A or B: (A) Shortbow, 20 Arrows, Cartographer's Tools, Bedroll, Quiver, Tent, Traveler's Clothes, 3 GP; or (B) 50 GP"
+    },
+    {
+      "id": "hermit",
+      "name": "Hermit",
+      "source": "PHB 2024",
+      "summary": "You lived alone, far from others. Raise Constitution, Wisdom or Charisma; get the Healer feat, Medicine, Religion and Herbalism Kit.",
+      "abilityScores": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "feat": {
+        "card": "feat-healer"
+      },
+      "skills": [
+        "Medicine",
+        "Religion"
+      ],
+      "tool": "Herbalism Kit",
+      "equipment": "Choose A or B: (A) Quarterstaff, Herbalism Kit, Bedroll, Book (philosophy), Lamp, Oil (3 flasks), Traveler's Clothes, 16 GP; or (B) 50 GP"
+    },
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "source": "PHB 2024",
+      "summary": "You bought and sold goods along trade routes. Raise Constitution, Intelligence or Charisma; get the Lucky feat, Animal Handling, Persuasion and Navigator's Tools.",
+      "abilityScores": [
+        "con",
+        "int",
+        "cha"
+      ],
+      "feat": {
+        "card": "feat-lucky"
+      },
+      "skills": [
+        "Animal Handling",
+        "Persuasion"
+      ],
+      "tool": "Navigator's Tools",
+      "equipment": "Choose A or B: (A) Navigator's Tools, 2 Pouches, Traveler's Clothes, 22 GP; or (B) 50 GP"
+    },
+    {
+      "id": "noble",
+      "name": "Noble",
+      "source": "PHB 2024",
+      "summary": "You were raised in a wealthy, titled family. Raise Strength, Intelligence or Charisma; get the Skilled feat, History, Persuasion and a Gaming Set.",
+      "abilityScores": [
+        "str",
+        "int",
+        "cha"
+      ],
+      "feat": {
+        "card": "feat-skilled"
+      },
+      "skills": [
+        "History",
+        "Persuasion"
+      ],
+      "tool": "Choose one kind of Gaming Set",
+      "equipment": "Choose A or B: (A) Gaming Set (same as above), Fine Clothes, Perfume, 29 GP; or (B) 50 GP"
+    },
+    {
+      "id": "sailor",
+      "name": "Sailor",
+      "source": "PHB 2024",
+      "summary": "You crewed ships at sea. Raise Strength, Dexterity or Wisdom; get Tavern Brawler, Acrobatics, Perception and Navigator's Tools.",
+      "abilityScores": [
+        "str",
+        "dex",
+        "wis"
+      ],
+      "feat": {
+        "card": "feat-tavern-brawler"
+      },
+      "skills": [
+        "Acrobatics",
+        "Perception"
+      ],
+      "tool": "Navigator's Tools",
+      "equipment": "Choose A or B: (A) Dagger, Navigator's Tools, Rope, Traveler's Clothes, 20 GP; or (B) 50 GP"
+    },
+    {
+      "id": "scribe",
+      "name": "Scribe",
+      "source": "PHB 2024",
+      "summary": "You copied and kept records. Raise Dexterity, Intelligence or Wisdom; get the Skilled feat, Investigation, Perception and Calligrapher's Supplies.",
+      "abilityScores": [
+        "dex",
+        "int",
+        "wis"
+      ],
+      "feat": {
+        "card": "feat-skilled"
+      },
+      "skills": [
+        "Investigation",
+        "Perception"
+      ],
+      "tool": "Calligrapher's Supplies",
+      "equipment": "Choose A or B: (A) Calligrapher's Supplies, Fine Clothes, Lamp, Oil (3 flasks), Parchment (12 sheets), 23 GP; or (B) 50 GP"
+    },
+    {
+      "id": "wayfarer",
+      "name": "Wayfarer",
+      "source": "PHB 2024",
+      "summary": "You grew up poor on the streets and roads. Raise Dexterity, Wisdom or Charisma; get the Lucky feat, Insight, Stealth and Thieves' Tools.",
+      "abilityScores": [
+        "dex",
+        "wis",
+        "cha"
+      ],
+      "feat": {
+        "card": "feat-lucky"
+      },
+      "skills": [
+        "Insight",
+        "Stealth"
+      ],
+      "tool": "Thieves' Tools",
+      "equipment": "Choose A or B: (A) 2 Daggers, Thieves' Tools, Gaming Set (any), Bedroll, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP"
+    }
+  ]
+}
