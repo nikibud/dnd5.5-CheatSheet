@@ -1,6 +1,6 @@
 # Fill missing content: full 2024 Player's Handbook + party extras
 
-> Status: drilled
+> Status: issues-created
 > Repo: nikibud/dnd5.5-CheatSheet
 > Last updated: 2026-12-21
 
@@ -103,7 +103,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
 3. Tap a beast card to flip it and see the full stat block.
 
 ## Features
-### F1. Source tags and 2014 clean-up
+### F1. Source tags and 2014 clean-up — #60
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Every card carries a source. Show a small tag on the card front: "2022" for
@@ -120,7 +120,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Search finds spells by PHB names too (e.g. "Bigby" finds Arcane Hand).
 - **Depends on:** none
 
-### F2. All feats
+### F2. All feats — #61
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Add every missing origin feat, general feat, fighting style and epic boon
@@ -136,7 +136,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Tough adds 2 HP per level to max HP, including after Level Up.
 - **Depends on:** F1
 
-### F3. All backgrounds
+### F3. All backgrounds — #62
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Add the 12 missing backgrounds with skills, tool, three ability options and
@@ -146,7 +146,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Picking Farmer adds Tough automatically and lets you spread +2/+1 or +1/+1/+1 over Str/Con/Wis.
 - **Depends on:** F2 (origin feats)
 
-### F4. All PHB spells
+### F4. All PHB spells — #63
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Add every PHB 2024 spell the app lacks, on the right class lists, with Use
@@ -157,7 +157,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] New spells pass the existing spells data validator.
 - **Depends on:** F1
 
-### F5. Tabaxi and Githzerai
+### F5. Tabaxi and Githzerai — #64
 - **Priority:** must
 - **Complexity:** low
 - **Description:** Add both species with their traits as cards, tagged "2022", using 2024-style
@@ -170,7 +170,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Tabaxi Cat's Claws shows as an unarmed attack card.
 - **Depends on:** F1
 
-### F6. All subclasses (35)
+### F6. All subclasses (35) — #65 #66 #67 #68
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Add every missing subclass with its features at the right levels, its spell lists
@@ -187,7 +187,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Warrior of Shadow's Shadow Arts adds Darkness and the Darkvision extension.
 - **Depends on:** F1, F4 (subclass spells)
 
-### F7. Psion class (Playtest)
+### F7. Psion class (Playtest) — #69
 - **Priority:** must
 - **Complexity:** high
 - **Description:** Add Psion as a 13th class from the October 2025 playtest, tagged "Playtest":
@@ -202,7 +202,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Playtest spells carry the "Playtest" tag and sit on the Psion list.
 - **Depends on:** F1, F4
 
-### F8. Weapons and Weapon Mastery
+### F8. Weapons and Weapon Mastery — #70
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** Add the SRD weapon table (damage, properties, mastery property) and 8 mastery
@@ -216,7 +216,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Classes without Weapon Mastery never see the step.
 - **Depends on:** none
 
-### F9. Beast cards (browse-only)
+### F9. Beast cards (browse-only) — #71
 - **Priority:** should
 - **Complexity:** medium
 - **Description:** Add beast stat blocks from the SRD as a new card layout (AC, HP, speed, senses,
@@ -229,7 +229,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Beast card front shows AC, HP, speed; back shows attacks and traits.
 - **Depends on:** none
 
-### F10. Tactics tips for new subclasses
+### F10. Tactics tips for new subclasses — #72 #73 #74 #75
 - **Priority:** should
 - **Complexity:** medium
 - **Description:** Write tips (same format as data/tactics/, docs/tactics-format.md) for every
@@ -240,7 +240,7 @@ Guides are in `/mnt/project-files/field-guides/` and are the reference for what 
   - [ ] Tips data passes the tactics validator.
 - **Depends on:** F6, F7
 
-### F11. Edit spells, feats and weapons after creation
+### F11. Edit spells, feats and weapons after creation — #76
 - **Priority:** must
 - **Complexity:** medium
 - **Description:** An Edit button on the character page (needs the character's PIN, like other
@@ -304,3 +304,6 @@ Existing app (Vite + React + TS, GitHub Pages). No new services.
 - [2026-12-21] 💡 After content lands, make import files for the four other party characters (Nik said not now).
 - [2026-12-21] 💡 Add a coverage test that fails when a class spell list, subclass list or feat list from PHB 2024 is incomplete, so gaps don't creep back.
 - [2026-12-21] 💡 Wild Magic: a small "Roll d20 after slot spell" reminder on spell Use for Wild Magic sorcerers, without a roller.
+- [2026-12-21] 💡 The four subclass issues (#65–#68) and four tips issues (#72–#75) all touch shared files (rules data, class-features, data/extra index). Run them one at a time or rebase often to avoid merge conflicts.
+- [2026-12-21] 💡 #61 (feats) and #63 (spells) both touch Fey-Touched/Shadow-Touched spell choices; whichever lands second should check the spell ids exist.
+- [2026-12-21] 💡 #60 is small and unblocks almost everything: do it first, and let it carry this spec file to main.
