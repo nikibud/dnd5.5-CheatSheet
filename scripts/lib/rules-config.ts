@@ -97,9 +97,10 @@ export const OPTION_LISTS: {
 
 /**
  * Table columns other than spell slots: 5e-bits class_specific key → resource id/label, and the
- * Open5e column (ClassFeature pk suffix) used to cross-check it.
+ * Open5e column (ClassFeature pk suffix) used to cross-check it. #69: not the Psion, whose table
+ * is in data/extra/psion.json.
  */
-export const COLUMNS: Record<ClassId, { key: string; id: string; label: string; o5e: string; format?: 'die' | 'dice' }[]> = {
+export const COLUMNS: Record<Exclude<ClassId, 'psion'>, { key: string; id: string; label: string; o5e: string; format?: 'die' | 'dice' }[]> = {
   barbarian: [
     { key: 'rage_count', id: 'rages', label: 'Rages', o5e: 'rages' },
     { key: 'rage_damage_bonus', id: 'rageDamage', label: 'Rage Damage', o5e: 'rage-damage' },

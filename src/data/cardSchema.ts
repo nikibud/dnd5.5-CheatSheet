@@ -48,7 +48,10 @@ export type Recharge = (typeof RECHARGES)[number];
 export const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
 export type Ability = (typeof ABILITIES)[number];
 
-/** The eight spellcasting classes of the 2024 SRD plus the four others, lowercase ids. */
+/**
+ * The eight spellcasting classes of the 2024 SRD plus the four others, lowercase ids, then
+ * #69 the Psion from the October 2025 playtest (source "UA 2025", data/extra/psion.json).
+ */
 export const CLASS_IDS = [
   'barbarian',
   'bard',
@@ -62,6 +65,7 @@ export const CLASS_IDS = [
   'sorcerer',
   'warlock',
   'wizard',
+  'psion',
 ] as const;
 export type ClassId = (typeof CLASS_IDS)[number];
 

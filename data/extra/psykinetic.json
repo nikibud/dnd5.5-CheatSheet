@@ -1,0 +1,137 @@
+{
+ "about": "Psykinetic (Psion subclass) from the Unearthed Arcana playtest (Psion update, October 2025), issue #69. Not in the SRD, so every text here is our own short summary of the playtest rules, never its wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "psykinetic",
+  "classId": "psion",
+  "name": "Psykinetic",
+  "tagline": "Move the world with your mind",
+  "description": "Psykinetics turn psionic power into raw telekinetic force: they hurl foes around, crush them in place, fly in a destructive trance and throw attacks back at the attacker.",
+  "source": "UA 2025",
+  "features": {
+   "3": [
+    "feature-psykinetic-psykinetic-spells",
+    "feature-psykinetic-stronger-telekinesis",
+    "feature-psykinetic-telekinetic-techniques"
+   ],
+   "6": [
+    "feature-psykinetic-destructive-trance",
+    "feature-psykinetic-rebounding-field"
+   ],
+   "10": [
+    "feature-psykinetic-enhanced-telekinetic-crush"
+   ],
+   "14": [
+    "feature-psykinetic-heightened-telekinesis"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-cloud-of-daggers",
+    "spell-levitate",
+    "spell-shield",
+    "spell-thunderwave"
+   ],
+   "5": [
+    "spell-slow",
+    "spell-telekinetic-crush"
+   ],
+   "7": [
+    "spell-resilient-sphere",
+    "spell-stone-shape"
+   ],
+   "9": [
+    "spell-telekinesis",
+    "spell-wall-of-force"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-psykinetic-psykinetic-spells",
+   "name": "Psykinetic Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared, not counted against your prepared spells: Cloud of Daggers, Levitate, Shield, Thunderwave (3); Slow, Telekinetic Crush (5); Resilient Sphere, Stone Shape (7); Telekinesis, Wall of Force (9).",
+   "fullText": "When you reach a Psion level in the table, you always have those spells prepared. They don't count against your prepared spells and are Psion spells for you.\n\n| Psion Level | Spells |\n| --- | --- |\n| 3 | Cloud of Daggers, Levitate, Shield, Thunderwave |\n| 5 | Slow, Telekinetic Crush |\n| 7 | Resilient Sphere, Stone Shape |\n| 9 | Telekinesis, Wall of Force |"
+  },
+  {
+   "id": "feature-psykinetic-stronger-telekinesis",
+   "name": "Stronger Telekinesis",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Your Mage Hand reaches 30 ft farther and can carry up to 20 pounds.",
+   "fullText": "When you cast **Mage Hand**, its range increases by **30 feet**, and the hand can lift and carry up to **20 pounds**."
+  },
+  {
+   "id": "feature-psykinetic-telekinetic-techniques",
+   "name": "Telekinetic Techniques",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Telekinetic Propel can roll a free d4 for its distance instead of a Psionic Energy Die. On a failed save, add Boost (+10 ft Speed), Disorient (no Opportunity Attacks) or Telekinetic Bolt (Force damage = the die).",
+   "fullText": "**Free die.** When you use **Telekinetic Propel**, you can roll a **d4** instead of a Psionic Energy Die to set the distance (5 feet × the roll); the d4 costs nothing.\n\n**Techniques.** When a creature fails its save against your Telekinetic Propel, you can add one effect:\n\n- **Boost.** Its Speed rises by 10 feet until the start of your next turn.\n- **Disorient.** It can't make Opportunity Attacks until the start of its next turn.\n- **Telekinetic Bolt.** It takes **Force damage** equal to the number on the die you rolled for Propel."
+  },
+  {
+   "id": "feature-psykinetic-destructive-trance",
+   "name": "Destructive Trance",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "At the start of your turn, spend 1 Psionic Energy Die: for 10 minutes you fly 20 ft (hover), and when you cast a Psion spell with a slot you roll a die and add it to one damage roll, without spending it.",
+   "fullText": "_Cost: 1 Psionic Energy Die, at the start of your turn_\n\nAt the start of your turn, you can spend one Psionic Energy Die to enter a trance for **10 minutes**. While in it:\n\n- You have a **Fly Speed of 20 feet** and can hover.\n- When you cast a Psion spell using a spell slot, roll one Psionic Energy Die (it isn't spent) and add the number to **one damage roll** of that spell."
+  },
+  {
+   "id": "feature-psykinetic-rebounding-field",
+   "name": "Rebounding Field",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "When Shield turns a hit into a miss, spend 1 die: the attacker makes a Dexterity save or takes Force damage = roll + Int modifier (half on a success), and you gain that much Temporary HP.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast **Shield** and it makes the triggering attack miss, you can spend one Psionic Energy Die and roll it. The attacker makes a **Dexterity saving throw** against your spell save DC, taking **Force damage** equal to the roll plus your Intelligence modifier on a failure, or half as much on a success. You gain **Temporary Hit Points** equal to the damage dealt."
+  },
+  {
+   "id": "feature-psykinetic-enhanced-telekinetic-crush",
+   "name": "Enhanced Telekinetic Crush",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "When you cast Telekinetic Crush, spend 1 die: add it to the damage, and every creature in the area has its Speed halved until your next turn, even on a successful save.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast **Telekinetic Crush**, you can spend one Psionic Energy Die and roll it. Add the number to one damage roll of the spell, and each creature in the area has its **Speed halved** until the start of your next turn, whether or not it succeeded on its save."
+  },
+  {
+   "id": "feature-psykinetic-heightened-telekinesis",
+   "name": "Heightened Telekinesis",
+   "level": 14,
+   "type": "action",
+   "actionCost": "action",
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 4
+    }
+   ],
+   "summary": "Cast Telekinesis by spending 4 Psionic Energy Dice instead of a slot. You can drop its Concentration (it then lasts 1 minute) and it can move Gargantuan creatures and objects.",
+   "fullText": "_Cost: 4 Psionic Energy Dice_\n\nYou can cast **Telekinesis** without a spell slot by spending **four** Psionic Energy Dice. When you do, you can change the spell so that:\n\n- it doesn't need **Concentration**, and its duration becomes **1 minute**;\n- it can affect **Gargantuan** creatures and objects."
+  }
+ ]
+}

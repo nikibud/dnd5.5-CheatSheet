@@ -197,7 +197,8 @@ export function buildRules(input: RulesInput): RulesResult {
   const subclassInfos: SubclassInfo[] = [];
   const o5eClassByPk = new Map(src.o5e.classes.map((c) => [c.pk, c]));
 
-  for (const classId of CLASS_IDS) {
+  // #69: the Psion is a playtest class from data/extra/psion.json, not in the SRD.
+  for (const classId of CLASS_IDS.filter((id) => id !== 'psion')) {
     const bc = src.bits.classes.find((c) => c.index === classId);
     if (!bc) {
       err(`class ${classId} missing from 5e-bits`);

@@ -116,6 +116,18 @@ export function validateRulesFile(data: unknown, cards: readonly Card[] = []): s
         if (sub && sub.classId !== c.id) err(`${at}: subclass "${id}" belongs to ${String(sub.classId)}`);
       }
 
+    // #69: spells the class always has prepared (Psion: Mage Hand).
+    if (c.alwaysPrepared !== undefined) {
+      if (!isObj(c.alwaysPrepared)) err(`${at}: "alwaysPrepared" must map class levels to spell ids`);
+      else
+        for (const [lvl, ids] of Object.entries(c.alwaysPrepared)) {
+          if (!/^\d+$/.test(lvl) || +lvl < 1 || +lvl > 20 || !isStrList(ids) || ids.length === 0 || !ids.every((id) => id.startsWith('spell-')))
+            err(`${at}: "alwaysPrepared" must map class levels to spell ids`);
+        }
+      if (!isStr(c.alwaysPreparedFrom)) err(`${at}: "alwaysPrepared" needs "alwaysPreparedFrom"`);
+      else needCard(`${at} alwaysPreparedFrom`, c.alwaysPreparedFrom);
+    }
+
     const columns = Array.isArray(c.resources) ? (c.resources as unknown[]) : [];
     if (!Array.isArray(c.resources)) err(`${at}: "resources" must be an array`);
     const columnIds = new Set<string>();

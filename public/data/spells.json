@@ -8,6 +8,35 @@
  ],
  "cards": [
   {
+   "id": "spell-abi-dalzims-horrid-wilting",
+   "category": "spell",
+   "name": "Abi-Dalzim's Horrid Wilting",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "150 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 8,
+   "summary": "Draw the moisture out of every creature in a 30-ft Cube: Constitution save or take 12d8 Necrotic damage, half on a success. Constructs are unaffected; Plants always fail.",
+   "fullText": "Each creature in a **30-foot Cube** within range makes a **Constitution saving throw**, taking **12d8 Necrotic damage** on a failure or half as much on a success. Constructs automatically succeed and take no damage; Plants automatically fail. Nonmagical plants in the area that aren't creatures wither and die.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a bit of sponge"
+   }
+  },
+  {
    "id": "spell-acid-arrow",
    "category": "spell",
    "name": "Acid Arrow",
@@ -171,6 +200,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "ranger"
    ],
    "level": 1,
@@ -202,6 +232,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "ranger"
    ],
    "level": 2,
@@ -289,6 +320,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -345,6 +377,7 @@
    "concentration": true,
    "classes": [
     "cleric",
+    "psion",
     "wizard"
    ],
    "level": 8,
@@ -376,6 +409,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "wizard"
    ],
    "level": 8,
@@ -405,6 +439,7 @@
    "duration": "Concentration, up to 1 hour",
    "concentration": true,
    "classes": [
+    "psion",
     "wizard"
    ],
    "level": 4,
@@ -675,6 +710,7 @@
    "concentration": false,
    "classes": [
     "cleric",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -819,7 +855,8 @@
    "concentration": false,
    "classes": [
     "bard",
-    "druid"
+    "druid",
+    "psion"
    ],
    "level": 5,
    "summary": "Give a Beast or plant human-like intelligence and speech. It is Charmed by you for 30 days and can choose to stay friendly after.",
@@ -907,6 +944,7 @@
    "classes": [
     "cleric",
     "paladin",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -1024,6 +1062,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -1056,6 +1095,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "wizard"
    ],
    "level": 3,
@@ -1115,7 +1155,8 @@
    "duration": "Concentration, up to 10 minutes",
    "concentration": true,
    "classes": [
-    "cleric"
+    "cleric",
+    "psion"
    ],
    "level": 6,
    "summary": "A wall of spinning blades: it gives cover and deals 6d10 Force damage (Dex save for half) to creatures that enter or start their turn in it.",
@@ -1143,6 +1184,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -1159,6 +1201,35 @@
      "V",
      "S"
     ]
+   }
+  },
+  {
+   "id": "spell-bleeding-darkness",
+   "category": "spell",
+   "name": "Bleeding Darkness",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "A 10-ft-radius, 40-ft-tall column of icy darkness: Difficult Terrain, blocks light; creatures in it make Constitution saves or take 3d8 Cold and are Blinded. You can move it 20 ft.",
+   "fullText": "Living darkness fills a **10-foot-radius, 40-foot-high Cylinder** centred on a point within range. It is Difficult Terrain and no light can shine in it.\n\nA creature makes a **Constitution saving throw** when the area appears on it, when it enters the area for the first time on a turn or ends its turn there. On a failure, it takes **3d8 Cold damage** and has the **Blinded** condition while inside. A creature makes this save only once per turn.\n\nAs a **Magic action**, you can move the area up to 20 feet.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each slot level above 3.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "rare ink worth 50+ GP"
    }
   },
   {
@@ -1260,6 +1331,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -1424,7 +1496,8 @@
    "concentration": true,
    "classes": [
     "bard",
-    "cleric"
+    "cleric",
+    "psion"
    ],
    "level": 2,
    "summary": "Humanoids in a 20-foot sphere make Charisma saves. You can make them immune to Charm/Fear, or make them stop being hostile.",
@@ -1483,6 +1556,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -1514,6 +1588,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -1663,6 +1738,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -1815,7 +1891,8 @@
    "classes": [
     "bard",
     "cleric",
-    "paladin"
+    "paladin",
+    "psion"
    ],
    "level": 1,
    "summary": "Speak a one-word order (Approach, Drop, Flee, Grovel, Halt…). The target makes a Wis save or obeys on its next turn.",
@@ -1925,6 +2002,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -1956,7 +2034,8 @@
    "duration": "Concentration, up to 1 minute",
    "concentration": true,
    "classes": [
-    "bard"
+    "bard",
+    "psion"
    ],
    "level": 4,
    "summary": "Creatures you choose make a Wis save or are Charmed. While it lasts, you can force them to move in a direction you pick with a Bonus Action.",
@@ -2016,6 +2095,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -2270,6 +2350,7 @@
    "duration": "1 minute",
    "concentration": false,
    "classes": [
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -2624,6 +2705,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -2711,6 +2793,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -2978,6 +3061,7 @@
     "cleric",
     "druid",
     "paladin",
+    "psion",
     "ranger",
     "sorcerer",
     "warlock",
@@ -3041,6 +3125,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -3072,6 +3157,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -3129,6 +3215,7 @@
    "duration": "Instantaneous",
    "concentration": false,
    "classes": [
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -3193,6 +3280,7 @@
     "cleric",
     "druid",
     "paladin",
+    "psion",
     "ranger",
     "sorcerer",
     "warlock",
@@ -3223,7 +3311,8 @@
    "duration": "Instantaneous",
    "concentration": false,
    "classes": [
-    "bard"
+    "bard",
+    "psion"
    ],
    "level": 1,
    "summary": "A creature makes a Wis save or takes 3d6 Psychic damage and must use its Reaction to run away from you. Half damage on a success.",
@@ -3389,6 +3478,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -3419,6 +3509,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -3478,6 +3569,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -3553,6 +3645,59 @@
      "M"
     ],
     "material": "a fractured rock"
+   }
+  },
+  {
+   "id": "spell-ectoplasmic-trail",
+   "category": "spell",
+   "name": "Ectoplasmic Trail",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Until the end of your turn you pass through creatures without Opportunity Attacks; each one you pass through is slowed 10 ft and takes 2d8 Necrotic at the start of its turn.",
+   "fullText": "Until the end of your turn you are wrapped in ectoplasm. You can move through other creatures' spaces (as Difficult Terrain) without provoking **Opportunity Attacks**. If you end your turn in an occupied space, you go back to the last unoccupied space you left.\n\nA creature whose space you enter is coated until the end of your next turn: its **Speed drops by 10 feet**, and it takes **2d8 Necrotic damage** at the start of each of its turns. A creature can be coated only once per turn.\n\n**Using a Higher-Level Spell Slot.** Your Speed increases by 10 feet while the spell lasts for each slot level above 2.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-ego-whip",
+   "category": "spell",
+   "name": "Ego Whip",
+   "type": "spell",
+   "actionCost": "reaction",
+   "castingTime": "Reaction, which you take when a creature you can see within 30 feet makes a Charisma check or saving throw",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Reaction when a creature makes a Charisma check or save: it makes a Charisma save or subtracts 1d8 from that roll.",
+   "fullText": "When a creature you can see makes a Charisma ability check or Charisma saving throw, you shake its confidence. It makes a **Charisma saving throw**. On a failure, it rolls **1d8** and subtracts the number from the check or save that triggered the spell.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
    }
   },
   {
@@ -3641,6 +3786,33 @@
    }
   },
   {
+   "id": "spell-enemies-abound",
+   "category": "spell",
+   "name": "Enemies Abound",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Intelligence save or the target is Frightened and sees everyone as an enemy: it picks targets at random and must make Opportunity Attacks. It saves again when it takes damage.",
+   "fullText": "One creature you can see within range makes an **Intelligence saving throw**. On a failure, it has the **Frightened** condition for the duration and can't tell friend from foe: it treats every creature it can see as an enemy, chooses the targets of its attacks and harmful spells at random among the creatures it can see, and must make an Opportunity Attack whenever one is provoked.\n\nEach time the target takes damage, it repeats the save, ending the spell on a success.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
    "id": "spell-enhance-ability",
    "category": "spell",
    "name": "Enhance Ability",
@@ -3654,6 +3826,7 @@
     "bard",
     "cleric",
     "druid",
+    "psion",
     "ranger",
     "sorcerer",
     "wizard"
@@ -3687,6 +3860,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -3772,6 +3946,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "warlock"
    ],
    "level": 2,
@@ -3801,6 +3976,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -3860,6 +4036,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -4006,6 +4183,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -4038,6 +4216,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -4157,7 +4336,8 @@
    "classes": [
     "bard",
     "cleric",
-    "druid"
+    "druid",
+    "psion"
    ],
    "level": 6,
    "summary": "Know the most direct route to a place you name, including which way to go at every turn, for up to a day.",
@@ -4483,6 +4663,7 @@
    "duration": "1 hour",
    "concentration": false,
    "classes": [
+    "psion",
     "wizard"
    ],
    "level": 1,
@@ -4515,6 +4696,7 @@
    "duration": "Concentration, up to 10 minutes",
    "concentration": true,
    "classes": [
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -4606,6 +4788,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -4638,6 +4821,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -4699,6 +4883,7 @@
     "bard",
     "cleric",
     "druid",
+    "psion",
     "ranger"
    ],
    "level": 4,
@@ -4762,6 +4947,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -4859,6 +5045,7 @@
     "cleric",
     "druid",
     "paladin",
+    "psion",
     "wizard"
    ],
    "level": 5,
@@ -4944,6 +5131,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "warlock"
    ],
    "level": 8,
@@ -5120,6 +5308,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -5381,6 +5570,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -5525,7 +5715,8 @@
    "concentration": true,
    "classes": [
     "bard",
-    "druid"
+    "druid",
+    "psion"
    ],
    "level": 2,
    "summary": "Make a metal object red-hot. Whoever touches it takes 2d8 Fire damage; you can repeat this with a Bonus Action each turn.",
@@ -5670,6 +5861,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -5704,6 +5896,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -5738,6 +5931,7 @@
     "bard",
     "cleric",
     "druid",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -5854,6 +6048,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -5946,6 +6141,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 1,
@@ -6144,6 +6340,32 @@
    ]
   },
   {
+   "id": "spell-intellect-fortress",
+   "category": "spell",
+   "name": "Intellect Fortress",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "30 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "One willing creature gets Resistance to Psychic damage and Advantage on Intelligence, Wisdom and Charisma saves.",
+   "fullText": "For the duration, one willing creature you can see within range has **Resistance to Psychic damage** and **Advantage on Intelligence, Wisdom and Charisma saving throws**.\n\n**Using a Higher-Level Spell Slot.** You can target one more creature for each slot level above 3.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
    "id": "spell-invisibility",
    "category": "spell",
    "name": "Invisibility",
@@ -6155,6 +6377,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -6187,6 +6410,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 6,
@@ -6247,6 +6471,7 @@
    "concentration": false,
    "classes": [
     "druid",
+    "psion",
     "ranger",
     "sorcerer",
     "wizard"
@@ -6279,6 +6504,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -6308,6 +6534,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "wizard"
    ],
    "level": 5,
@@ -6368,6 +6595,7 @@
    "duration": "Concentration, up to 10 minutes",
    "concentration": true,
    "classes": [
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -6388,6 +6616,59 @@
    }
   },
   {
+   "id": "spell-life-inversion-field",
+   "category": "spell",
+   "name": "Life Inversion Field",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 4,
+   "summary": "You regain 4d8 HP. For the duration, whenever you regain HP, one creature in your 30-ft aura makes a Constitution save or takes Necrotic damage equal to half the HP you regained.",
+   "fullText": "When you cast the spell, you regain **4d8 Hit Points**. Until it ends, a **30-foot Emanation** surrounds you. Whenever you regain Hit Points, you can pick one creature in the Emanation: it makes a **Constitution saving throw** or takes **Necrotic damage** equal to half the Hit Points you regained (round up).\n\n**Using a Higher-Level Spell Slot.** The healing increases by 1d8 for each slot level above 4.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-life-siphon",
+   "category": "spell",
+   "name": "Life Siphon",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "Ranged spell attack for 1d10 Psychic damage; spend a Hit Point Die to add another 1d10.",
+   "fullText": "Make a **ranged spell attack** against a creature you can see within range. On a hit, it takes **1d10 Psychic damage**. When you hit, you can also spend one of your **Hit Point Dice** to deal an extra **1d10** Psychic damage.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d10, and you can spend one more Hit Point Die for the extra damage, for each slot level above 1.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
    "id": "spell-light",
    "category": "spell",
    "name": "Light",
@@ -6400,6 +6681,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -6488,6 +6770,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "ranger"
    ],
    "level": 2,
@@ -6521,6 +6804,7 @@
     "cleric",
     "druid",
     "paladin",
+    "psion",
     "ranger",
     "wizard"
    ],
@@ -6555,6 +6839,7 @@
     "cleric",
     "druid",
     "paladin",
+    "psion",
     "ranger",
     "wizard"
    ],
@@ -6587,6 +6872,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "ranger",
     "wizard"
    ],
@@ -6617,6 +6903,7 @@
    "duration": "8 hours",
    "concentration": false,
    "classes": [
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -6648,6 +6935,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -6767,6 +7055,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 2,
@@ -6860,6 +7149,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -6975,6 +7265,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -7004,6 +7295,7 @@
    "duration": "Concentration, up to 10 minutes",
    "concentration": true,
    "classes": [
+    "psion",
     "wizard"
    ],
    "level": 8,
@@ -7063,6 +7355,7 @@
     "bard",
     "cleric",
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -7083,6 +7376,32 @@
    }
   },
   {
+   "id": "spell-mental-prison",
+   "category": "spell",
+   "name": "Mental Prison",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "Intelligence save or take 8d10 Psychic damage and be trapped in an illusion (Charmed, Restrained). Leaving it or striking through it deals 5d10 Psychic and ends the spell. Half damage on a success.",
+   "fullText": "One creature you can see within range makes an **Intelligence saving throw**. On a success, it takes half of **8d10 Psychic damage** and the spell ends. On a failure, it takes the full damage and an illusion of deadly danger surrounds it: for the duration it has the **Charmed** and **Restrained** conditions and can't see or hear past the illusion.\n\nIf the target is moved out of the illusion, makes a melee attack through it, or reaches through it, it takes **5d10 Psychic damage** and the spell ends.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "illusion",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
    "id": "spell-message",
    "category": "spell",
    "name": "Message",
@@ -7095,6 +7414,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -7153,6 +7473,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 8,
@@ -7180,6 +7501,7 @@
    "duration": "1 round",
    "concentration": false,
    "classes": [
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7208,6 +7530,7 @@
    "duration": "Concentration, up to 1 hour",
    "concentration": true,
    "classes": [
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7237,6 +7560,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7269,6 +7593,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "wizard"
    ],
    "level": 7,
@@ -7297,6 +7622,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7327,6 +7653,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -7383,6 +7710,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 5,
@@ -7440,6 +7768,7 @@
    "concentration": true,
    "classes": [
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -7471,6 +7800,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "ranger",
     "wizard"
    ],
@@ -7561,6 +7891,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -7592,6 +7923,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 4,
@@ -7708,6 +8040,7 @@
    "classes": [
     "cleric",
     "druid",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7800,6 +8133,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -7831,7 +8165,8 @@
    "concentration": false,
    "classes": [
     "bard",
-    "cleric"
+    "cleric",
+    "psion"
    ],
    "level": 7,
    "summary": "One word shares 120 Temporary Hit Points among up to six creatures you can see.",
@@ -7858,7 +8193,8 @@
    "concentration": false,
    "classes": [
     "bard",
-    "cleric"
+    "cleric",
+    "psion"
    ],
    "level": 9,
    "summary": "One creature regains all its Hit Points and is freed from Charmed, Frightened, Paralyzed, Poisoned and Stunned.",
@@ -7885,6 +8221,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7914,6 +8251,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -7970,6 +8308,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -8116,6 +8455,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 6,
@@ -8146,6 +8486,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 7,
@@ -8259,6 +8600,61 @@
    }
   },
   {
+   "id": "spell-psionic-blast",
+   "category": "spell",
+   "name": "Psionic Blast",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "A 60-ft Cone of mental force: Intelligence save or take 6d8 Psychic damage and be Stunned until your next turn; half damage on a success.",
+   "fullText": "Each creature in a **60-foot Cone** makes an **Intelligence saving throw**. On a failure, it takes **6d8 Psychic damage** and has the **Stunned** condition until the start of your next turn. On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each slot level above 6.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a small crystal"
+   }
+  },
+  {
+   "id": "spell-psychic-scream",
+   "category": "spell",
+   "name": "Psychic Scream",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 9,
+   "summary": "Up to ten creatures make Intelligence saves: 14d6 Psychic damage and Stunned on a failure (they save again each turn), half damage on a success.",
+   "fullText": "Pick up to **ten creatures** you can see within range; creatures with an Intelligence of 2 or lower are unaffected. Each makes an **Intelligence saving throw**. On a failure, it takes **14d6 Psychic damage** and has the **Stunned** condition. On a success, it takes half damage only.\n\nA Stunned target repeats the save at the end of each of its turns, ending the effect on a success. A creature killed by this damage has its head explode, if it has one.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
    "id": "spell-purify-food-and-drink",
    "category": "spell",
    "name": "Purify Food and Drink",
@@ -8316,6 +8712,32 @@
      "M"
     ],
     "material": "a diamond worth 500+ GP, which the spell consumes"
+   }
+  },
+  {
+   "id": "spell-raulothims-psychic-lance",
+   "category": "spell",
+   "name": "Raulothim's Psychic Lance",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 4,
+   "summary": "Intelligence save or take 7d6 Psychic damage and be Incapacitated until your next turn; half damage on a success. You can aim it at a creature you name, even unseen.",
+   "fullText": "Pick a creature within range that you can see, or name a creature you know is within range. It makes an **Intelligence saving throw**. On a failure, it takes **7d6 Psychic damage** and has the **Incapacitated** condition until the start of your next turn. On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each slot level above 4.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
    }
   },
   {
@@ -8594,6 +9016,7 @@
    "concentration": true,
    "classes": [
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -8712,7 +9135,8 @@
    "duration": "1 minute",
    "concentration": false,
    "classes": [
-    "cleric"
+    "cleric",
+    "psion"
    ],
    "level": 1,
    "summary": "As a Bonus Action, protect a creature: enemies must pass a Wis save to attack or target it with a harmful spell. Ends if it attacks.",
@@ -8772,6 +9196,7 @@
     "bard",
     "cleric",
     "druid",
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -8861,6 +9286,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -8892,6 +9318,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -8922,6 +9349,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "wizard"
    ],
    "level": 3,
@@ -8981,6 +9409,7 @@
    "concentration": true,
    "classes": [
     "druid",
+    "psion",
     "wizard"
    ],
    "level": 9,
@@ -9011,6 +9440,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -9041,6 +9471,7 @@
    "duration": "1 round",
    "concentration": false,
    "classes": [
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -9184,6 +9615,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "ranger"
    ],
    "level": 2,
@@ -9212,6 +9644,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -9272,6 +9705,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -9421,6 +9855,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "ranger",
     "warlock"
    ],
@@ -9861,6 +10296,7 @@
    "concentration": true,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -9891,6 +10327,7 @@
    "duration": "Concentration, up to 1 hour",
    "concentration": true,
    "classes": [
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -9908,6 +10345,35 @@
      "M"
     ],
     "material": "a pickled tentacle and an eyeball in a platinum-inlaid vial worth 400+ GP"
+   }
+  },
+  {
+   "id": "spell-summon-astral-entity",
+   "category": "spell",
+   "name": "Summon Astral Entity",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Summon a psionic spirit (Crystal, Ectoplasmic or Ghostly) that fights for you. It acts right after you; its HP and attacks grow with the slot level.",
+   "fullText": "You call a **Psionic Spirit** into an unoccupied space within range; choose its form: **Crystal**, **Ectoplasmic** or **Ghostly**. It is friendly to you and your allies, shares your Initiative and takes its turn right after yours. It obeys your spoken or mental commands (no action needed); without a command it takes the Dodge action and moves to avoid danger.\n\n**Psionic Spirit (summary).** Medium Aberration. **HP** 40 + 10 for each slot level above 3. **AC** 11 + the spell's level (+2 for Crystal). **Speed** 30 ft. (Ghostly also flies 30 ft.). Immune to Psychic damage; Darkvision 60 ft.; Telepathy 60 ft. Str 16, Dex 12, Con 11, Int 16, Wis 12, Cha 10.\n\n**Multiattack.** It makes a number of attacks equal to half the spell's level (round down), using your spell attack modifier:\n\n- **Crystal Strike** (Crystal): melee, reach 5 ft., 1d10 + 3 + spell level Piercing. **Shard Swarm** (Reaction): when hit by a melee attack, halve the damage and teleport up to 30 ft.\n- **Ectoplasmic Splash** (Ectoplasmic): ranged 30 ft., 1d6 + 3 + spell level Psychic; hit or miss, creatures within 5 ft. of the target lose 5 ft. of Speed until the end of their next turn.\n- **Ephemeral Ray** (Ghostly): ranged 120 ft., 1d8 + 3 + spell level Psychic.\n- **Incorporeal Passage** (Ectoplasmic, Ghostly): moves through creatures and objects as Difficult Terrain; ending a turn inside one shunts it out with 1d10 Force damage per 5 ft. moved.\n\n**Using a Higher-Level Spell Slot.** Use the slot's level for the spell's level in the stat block.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a gem or crystal worth 300+ GP"
    }
   },
   {
@@ -10288,6 +10754,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -10337,6 +10804,32 @@
    }
   },
   {
+   "id": "spell-tashas-mind-whip",
+   "category": "spell",
+   "name": "Tasha's Mind Whip",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Intelligence save or take 3d6 Psychic damage, lose Opportunity Attacks, and get only one of move, action or Bonus Action next turn. Half damage on a success.",
+   "fullText": "One creature you can see within range makes an **Intelligence saving throw**. On a failure, it takes **3d6 Psychic damage**, can't take Reactions such as Opportunity Attacks until the end of this turn, and on its next turn can only move, take an action or take a Bonus Action (one of the three). On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** You can target one more creature for each slot level above 2.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
    "id": "spell-telekinesis",
    "category": "spell",
    "name": "Telekinesis",
@@ -10347,6 +10840,7 @@
    "duration": "Concentration, up to 10 minutes",
    "concentration": true,
    "classes": [
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -10365,6 +10859,58 @@
    }
   },
   {
+   "id": "spell-telekinetic-crush",
+   "category": "spell",
+   "name": "Telekinetic Crush",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Crushing force fills a 30-ft Cube: Strength save or take 5d6 Force damage and fall Prone; half damage on a success.",
+   "fullText": "Each creature in a **30-foot Cube** within range makes a **Strength saving throw**. On a failure, it takes **5d6 Force damage** and has the **Prone** condition. On a success, it takes half damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each slot level above 3.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-telekinetic-fling",
+   "category": "spell",
+   "name": "Telekinetic Fling",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 0,
+   "summary": "Hurl a small loose object at a creature within 60 ft: ranged spell attack, 1d10 Force damage.",
+   "fullText": "Pick a loose, unworn object weighing 1 to 5 pounds within 10 feet of you and launch it at a creature or object you can see within range. Make a **ranged spell attack**. On a hit, the target takes **1d10 Force damage**.\n\n**Cantrip Upgrade.** The damage increases by one d10 when you reach levels 5, 11 and 17 (2d10, 3d10, 4d10).",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
    "id": "spell-telepathic-bond",
    "category": "spell",
    "name": "Telepathic Bond",
@@ -10376,6 +10922,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "wizard"
    ],
    "level": 5,
@@ -10398,6 +10945,35 @@
    ]
   },
   {
+   "id": "spell-telepathy",
+   "category": "spell",
+   "name": "Telepathy",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Unlimited",
+   "duration": "24 hours",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 8,
+   "summary": "Link your mind with a willing creature you know well, anywhere on the same plane, so you can talk mind to mind for 24 hours.",
+   "fullText": "Pick a willing creature you are familiar with; it can be anywhere on the same plane of existence as you. For the duration, the two of you share a **telepathic link**: you can send each other words, images, sounds and other sensory messages instantly, and it understands you even without a shared language (it needs an Intelligence of at least 1). The spell ends early if one of you leaves that plane.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a pair of linked silver rings"
+   }
+  },
+  {
    "id": "spell-teleport",
    "category": "spell",
    "name": "Teleport",
@@ -10409,6 +10985,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -10437,6 +11014,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -10512,6 +11090,34 @@
    }
   },
   {
+   "id": "spell-thought-form",
+   "category": "spell",
+   "name": "Thought Form",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "Become pure thought: immune to Poison, Psychic damage and Exhaustion, Fly 60 ft with hover. Magic action: touch a creature so it regains a spell slot (1d6 roll, up to half that level).",
+   "fullText": "You turn into a being of thought for the duration. You have **Immunity to Poison and Psychic damage** and to the **Exhaustion** condition, and a **Fly Speed of 60 feet** with hover.\n\n**Restore magic.** As a **Magic action**, touch a creature and roll **1d6**: it regains one spent spell slot of a level up to half the number rolled (round up). A creature can benefit from this only once per Long Rest.",
+   "source": "UA 2025",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "M"
+    ],
+    "material": "preserved brain matter in a vessel worth 500+ GP"
+   }
+  },
+  {
    "id": "spell-thunderclap",
    "category": "spell",
    "name": "Thunderclap",
@@ -10580,6 +11186,7 @@
    "classes": [
     "bard",
     "druid",
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -10608,6 +11215,7 @@
    "duration": "Instantaneous",
    "concentration": false,
    "classes": [
+    "psion",
     "sorcerer",
     "wizard"
    ],
@@ -10699,6 +11307,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -10847,6 +11456,7 @@
    "classes": [
     "bard",
     "cleric",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -10879,6 +11489,7 @@
    "concentration": false,
    "classes": [
     "bard",
+    "psion",
     "sorcerer",
     "warlock",
     "wizard"
@@ -11325,6 +11936,7 @@
    "duration": "Concentration, up to 1 minute",
    "concentration": true,
    "classes": [
+    "psion",
     "warlock",
     "wizard"
    ],
@@ -11582,7 +12194,8 @@
    "classes": [
     "bard",
     "cleric",
-    "paladin"
+    "paladin",
+    "psion"
    ],
    "level": 2,
    "summary": "Creatures in a 15-foot sphere make a Cha save or can't knowingly lie while there.",

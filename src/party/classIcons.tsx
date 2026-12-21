@@ -93,6 +93,14 @@ const ICONS: Record<string, () => JSX.Element> = {
       <path fill="var(--oxblood, #5b2a1a)" d="M12 9.5l.8 1.6 1.7.2-1.3 1.2.3 1.7-1.5-.8-1.5.8.3-1.7-1.3-1.2 1.7-.2z" />
     </>
   ),
+  // #69: a mind giving off waves (head outline with ripples)
+  psion: () => (
+    <>
+      <circle {...F} cx="12" cy="12" r="3.4" />
+      <path {...S} d="M6.8 7.2a7 7 0 0 0 0 9.6M17.2 7.2a7 7 0 0 1 0 9.6" />
+      <path {...S} d="M3.8 4.6a11 11 0 0 0 0 14.8M20.2 4.6a11 11 0 0 1 0 14.8" />
+    </>
+  ),
 };
 
 // unknown class: a die
