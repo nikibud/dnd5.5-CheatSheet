@@ -43,6 +43,17 @@ REQUIRED.push(
   { classId: 'wizard' },
   { classId: 'wizard', subclass: 'evoker' },
 );
+// #73: the PHB 2024 Druid, Fighter and Monk subclasses (#66).
+REQUIRED.push(
+  { classId: 'druid', subclass: 'circle-of-the-sea' },
+  { classId: 'druid', subclass: 'circle-of-the-stars' },
+  { classId: 'fighter', subclass: 'battle-master' },
+  { classId: 'fighter', subclass: 'eldritch-knight' },
+  { classId: 'fighter', subclass: 'psi-warrior' },
+  { classId: 'monk', subclass: 'warrior-of-mercy' },
+  { classId: 'monk', subclass: 'warrior-of-shadow' },
+  { classId: 'monk', subclass: 'warrior-of-the-elements' },
+);
 const MIN_PER_GROUP = 2;
 
 describe('tips data', () => {
@@ -126,6 +137,20 @@ describe('tips validation', () => {
     expect(earliestLevel('feature-warlock-invocation-thirsting-blade', 'warlock', undefined, ctx)).toBe(5);
     expect(earliestLevel('feature-sorcerer-metamagic-quickened-spell', 'sorcerer', undefined, ctx)).toBe(2);
     expect(earliestLevel('feature-sorcerer-metamagic-quickened-spell', 'wizard', undefined, ctx)).toMatch(/not a Wizard feature/);
+  });
+
+  it('maneuvers count from the Battle Master feature that offers them (#73)', () => {
+    expect(earliestLevel('feature-battle-master-maneuver-trip-attack', 'fighter', 'battle-master', ctx)).toBe(3);
+    expect(earliestLevel('feature-battle-master-maneuver-trip-attack', 'fighter', 'champion', ctx)).toMatch(/not a Fighter feature/);
+  });
+
+  it('Eldritch Knight spells count from the subclass spell table (#73)', () => {
+    expect(earliestLevel('spell-shield', 'fighter', 'eldritch-knight', ctx)).toBe(3);
+    expect(earliestLevel('spell-shocking-grasp', 'fighter', 'eldritch-knight', ctx)).toBe(3);
+    expect(earliestLevel('spell-misty-step', 'fighter', 'eldritch-knight', ctx)).toBe(7);
+    expect(earliestLevel('spell-haste', 'fighter', 'eldritch-knight', ctx)).toBe(13);
+    expect(earliestLevel('spell-cure-wounds', 'fighter', 'eldritch-knight', ctx)).toMatch(/not on the Fighter spell list/);
+    expect(earliestLevel('spell-shield', 'fighter', 'champion', ctx)).toMatch(/not on the Fighter spell list/);
   });
 
   it('keeps tips short: at most two sentences and no cards in the fallback', () => {

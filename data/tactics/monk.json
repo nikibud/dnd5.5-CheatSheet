@@ -347,6 +347,556 @@
    "text": "The vibrations of {feature-warrior-of-the-open-hand-quivering-palm} last for days, so you can set them up with one hit and end them at a moment you choose.",
    "fallbackSummary": "Set up a finisher in advance",
    "fallback": "If an effect lasts for days, set it up early and trigger it when the time is right."
+  },
+  {
+   "id": "shadow-open-darkness-casters",
+   "group": "opening",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Darkness over their archers",
+   "text": "Drop {feature-warrior-of-shadow-darkness} on the enemy archers or caster: they can't see out, so their shots have Disadvantage and spells that need sight can't target your party.",
+   "fallbackSummary": "Blind their archers and casters",
+   "fallback": "Cover the enemy archers or caster in magical dark or fog so they can't see their targets."
+  },
+  {
+   "id": "shadow-open-darkness-melee",
+   "group": "opening",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Fight inside your own Darkness",
+   "text": "Put {feature-warrior-of-shadow-darkness} on the melee you are in: you see inside it and foes don't, so you attack with Advantage and they attack you with Disadvantage.",
+   "fallbackSummary": "Fight where only you can see",
+   "fallback": "Fight inside an area foes can't see in but you can: you get Advantage, they get Disadvantage."
+  },
+  {
+   "id": "shadow-open-step-caster",
+   "group": "opening",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 6,
+   "summary": "Shadow Step to the caster",
+   "text": "From a dark spot, use {feature-warrior-of-shadow-shadow-step} to teleport 60 feet to a shadow next to the enemy caster, then make your first attack with Advantage.",
+   "fallbackSummary": "Teleport next to the caster",
+   "fallback": "Use a teleport to reach the enemy caster at the back and attack it at once."
+  },
+  {
+   "id": "shadow-open-improved-step",
+   "group": "opening",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 11,
+   "summary": "Step and strike from anywhere",
+   "text": "Bright room? Spend 1 Focus Point on {feature-warrior-of-shadow-improved-shadow-step} to teleport in any light and make an Unarmed Strike right away.",
+   "fallbackSummary": "Teleport in and strike",
+   "fallback": "Teleport next to a key foe and attack in the same turn."
+  },
+  {
+   "id": "shadow-open-cloak",
+   "group": "opening",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 17,
+   "summary": "Cloak of Shadows for the boss",
+   "text": "From Dim Light, use {feature-warrior-of-shadow-cloak-of-shadows}: you are Invisible, so you attack with Advantage, and Flurry of Blows costs no Focus for a minute.",
+   "fallbackSummary": "Turn invisible, then fight",
+   "fallback": "Become invisible before you engage: you attack with Advantage and foes struggle to target you."
+  },
+  {
+   "id": "shadow-turn-move-darkness",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Move the Darkness every turn",
+   "text": "At the start of each turn you can move {feature-warrior-of-shadow-darkness} up to 60 feet from you: keep it on the archers, or follow the melee as it moves.",
+   "fallbackSummary": "Move your area with the fight",
+   "fallback": "If you can move your spell's area, keep it where the fight is each turn."
+  },
+  {
+   "id": "shadow-turn-stun",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 5,
+   "summary": "Advantage, then Stunning Strike",
+   "text": "Advantage from {feature-warrior-of-shadow-darkness} means more hits, and each hit is another chance to use {feature-monk-stunning-strike} on the foe that matters.",
+   "fallbackSummary": "Get Advantage, then stun",
+   "fallback": "Get Advantage first: more hits means more chances to stun the dangerous foe."
+  },
+  {
+   "id": "shadow-turn-step-or-flurry",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 6,
+   "summary": "Shadow Step or Flurry, not both",
+   "text": "Both use your Bonus Action: use {feature-warrior-of-shadow-shadow-step} when the target is far or you need Advantage, and {feature-monk-flurry-of-blows} when you are already next to it.",
+   "fallbackSummary": "Move or strike: pick one",
+   "fallback": "Choose between a mobile Bonus Action and extra strikes each turn: one gets you there, the other hits harder."
+  },
+  {
+   "id": "shadow-turn-bright-room",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 6,
+   "summary": "Bright room? Make your own dark",
+   "text": "No shadows to use? {feature-warrior-of-shadow-shadow-step} works inside your {feature-warrior-of-shadow-darkness}, so cast it first, then teleport between it and any other dim patch.",
+   "fallbackSummary": "No shadows? Make some",
+   "fallback": "When a feature needs dim light, make your own darkness or fight where the lights are out."
+  },
+  {
+   "id": "shadow-turn-improved-strike",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 11,
+   "summary": "Teleport plus strike for 1 Focus",
+   "text": "For 1 Focus Point, {feature-warrior-of-shadow-improved-shadow-step} teleports you and adds an Unarmed Strike: nearly a Flurry, but you also cross 60 feet.",
+   "fallbackSummary": "Teleport and strike together",
+   "fallback": "Use a feature that moves you and attacks in one Bonus Action to reach far targets."
+  },
+  {
+   "id": "shadow-turn-concentration",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Darkness needs Concentration",
+   "text": "{feature-warrior-of-shadow-darkness} ends if you fail a Concentration save, so avoid taking too many hits while it does the work, and don't cast another Concentration spell.",
+   "fallbackSummary": "Protect your Concentration",
+   "fallback": "Keep your Concentration spell going: avoid big hits and don't start another one."
+  },
+  {
+   "id": "shadow-turn-cloak-flurry",
+   "group": "every-turn",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 17,
+   "summary": "Free Flurry while cloaked",
+   "text": "Under {feature-warrior-of-shadow-cloak-of-shadows}, use Flurry of Blows every turn for free, and never end your turn in Bright Light or the cloak ends.",
+   "fallbackSummary": "Use your free strikes every turn",
+   "fallback": "While your extra strikes are free, use them every turn and stay out of bright light."
+  },
+  {
+   "id": "shadow-trouble-ally-pinned",
+   "group": "trouble",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Ally pinned by archers? Darkness",
+   "text": "Hurt ally shot from afar? Put {feature-warrior-of-shadow-darkness} over them: the archers can't see them, which gives the ally a turn to retreat or be healed.",
+   "fallbackSummary": "Hide a pinned ally",
+   "fallback": "Hide a hurt ally from enemy archers with magical dark or fog."
+  },
+  {
+   "id": "shadow-trouble-hurt",
+   "group": "trouble",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Hurt? Fall back into the dark",
+   "text": "Hurt? Retreat into your {feature-warrior-of-shadow-darkness} with {feature-monk-patient-defense}: foes outside can't see you, so their attacks and many spells struggle to reach you.",
+   "fallbackSummary": "Hurt? Retreat out of sight",
+   "fallback": "Retreat into an area your foes can't see into, then defend."
+  },
+  {
+   "id": "shadow-trouble-allies-blind",
+   "group": "trouble",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Allies can't see? Move it off",
+   "text": "{feature-warrior-of-shadow-darkness} blinds your allies too: if it covers them, move it off at the start of your turn or tell them to step out.",
+   "fallbackSummary": "Blinding allies? Move the area",
+   "fallback": "If your area effect hinders allies, move it off them or warn them to step out."
+  },
+  {
+   "id": "shadow-trouble-blindsight",
+   "group": "trouble",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Sees in the dark? Change plan",
+   "text": "Some foes, like bats, oozes and many dragons, have Blindsight and see inside {feature-warrior-of-shadow-darkness}: against them, save your Focus for Flurry or Stunning Strike.",
+   "fallbackSummary": "Foe sees in the dark? Switch",
+   "fallback": "If a foe can see in darkness, switch to strikes instead of darkness tricks."
+  },
+  {
+   "id": "shadow-trouble-grappled",
+   "group": "trouble",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 6,
+   "summary": "Grabbed? Shadow Step out",
+   "text": "Grappled in Dim Light or Darkness? {feature-warrior-of-shadow-shadow-step} teleports you up to 60 feet away, which ends the grapple.",
+   "fallbackSummary": "Grabbed? Teleport out",
+   "fallback": "Use a teleport to escape a grapple; the hold ends when you are out of reach."
+  },
+  {
+   "id": "shadow-trouble-cloak-escape",
+   "group": "trouble",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 17,
+   "summary": "Surrounded? Cloak and slip out",
+   "text": "Surrounded? {feature-warrior-of-shadow-cloak-of-shadows} makes you Invisible and lets you move through enemies' spaces, so walk out through them.",
+   "fallbackSummary": "Surrounded? Vanish and walk out",
+   "fallback": "Turn invisible and move through or past the enemies to get out."
+  },
+  {
+   "id": "shadow-ooc-darkvision",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Scout ahead without a light",
+   "text": "Your {feature-warrior-of-shadow-darkvision} reaches far (120 feet if you already had it), so scout dark halls alone: the party's torches would give you away.",
+   "fallbackSummary": "Scout ahead without a light",
+   "fallback": "If you see in the dark, scout ahead without the party's lights giving you away."
+  },
+  {
+   "id": "shadow-ooc-minor-illusion",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Minor Illusion lures the guard",
+   "text": "Use {spell-minor-illusion} to make a noise around a corner and lure a guard away, or make a crate image to hide behind.",
+   "fallbackSummary": "Lure guards with a fake noise",
+   "fallback": "Use an illusion of sound or an object to distract guards or hide."
+  },
+  {
+   "id": "shadow-ooc-plan",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Agree on a Darkness plan",
+   "text": "Before a fight, tell the party where you'll put {feature-warrior-of-shadow-darkness}: casters stay outside, and anyone who goes in knows they won't see.",
+   "fallbackSummary": "Agree a plan for your area",
+   "fallback": "Tell the party before a fight where your area effect will go, so nobody is caught in it."
+  },
+  {
+   "id": "shadow-ooc-escape",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 3,
+   "summary": "Caught? Darkness covers the run",
+   "text": "Caught where you shouldn't be? Drop {feature-warrior-of-shadow-darkness} on the guards and run: they can't see where you go, and you can see out.",
+   "fallbackSummary": "Caught? Blind them and run",
+   "fallback": "If you are caught, block the guards' sight and get away."
+  },
+  {
+   "id": "shadow-ooc-lights",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-shadow",
+   "minLevel": 6,
+   "summary": "Put out the lights first",
+   "text": "{feature-warrior-of-shadow-shadow-step} needs Dim Light or Darkness at both ends, so plan ambushes at night, put out torches, or strike in dim corridors.",
+   "fallbackSummary": "Fight where the lights are low",
+   "fallback": "If your tricks need dim light, plan to fight at night or put out the lights first."
+  },
+  {
+   "id": "mercy-open-harm",
+   "group": "opening",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Hand of Harm the biggest threat",
+   "text": "Open on the most dangerous foe and add {feature-warrior-of-mercy-hand-of-harm} to your first Unarmed Strike that hits: extra Necrotic damage, once per turn.",
+   "fallbackSummary": "Extra damage on the first hit",
+   "fallback": "Add your once-per-turn extra damage to the first hit on the most dangerous foe."
+  },
+  {
+   "id": "mercy-open-position",
+   "group": "opening",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Stay near your fragile allies",
+   "text": "{feature-warrior-of-mercy-hand-of-healing} needs a touch, so fight next to your caster or front-liner: you can punch the foe on them and heal them in one turn.",
+   "fallbackSummary": "Fight next to who you'll heal",
+   "fallback": "Your healing needs a touch, so fight close to the allies most likely to need it."
+  },
+  {
+   "id": "mercy-open-poison",
+   "group": "opening",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 6,
+   "summary": "Poison the brute first",
+   "text": "With {feature-warrior-of-mercy-physicians-touch}, {feature-warrior-of-mercy-hand-of-harm} also Poisons the target: the brute attacks with Disadvantage until the end of your next turn.",
+   "fallbackSummary": "Weaken the brute's attacks",
+   "fallback": "Use an effect that gives the strongest attacker Disadvantage on its attacks."
+  },
+  {
+   "id": "mercy-turn-flurry-heal",
+   "group": "every-turn",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Flurry: punch and heal",
+   "text": "Use {feature-monk-flurry-of-blows} and swap one strike for {feature-warrior-of-mercy-hand-of-healing}: for one Focus Point you hit once and heal an ally next to you.",
+   "fallbackSummary": "Strike and heal in one turn",
+   "fallback": "Combine your extra strikes with a touch heal on an ally next to you."
+  },
+  {
+   "id": "mercy-turn-harm-once",
+   "group": "every-turn",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Hand of Harm once per turn",
+   "text": "{feature-warrior-of-mercy-hand-of-harm} is once per turn, so add it to the first hit that lands, even your Bonus Action strike.",
+   "fallbackSummary": "Extra damage on the first hit",
+   "fallback": "Add your once-per-turn extra damage to the first hit that lands."
+  },
+  {
+   "id": "mercy-turn-free",
+   "group": "every-turn",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 11,
+   "summary": "Free heals and harms in Flurry",
+   "text": "{feature-warrior-of-mercy-flurry-of-healing-and-harm} makes heals and Hand of Harm free during Flurry a few times a day: use them on the turns that count.",
+   "fallbackSummary": "Use free heals when it counts",
+   "fallback": "Spend free daily heals and extra damage on the turns that matter most."
+  },
+  {
+   "id": "mercy-trouble-ally-down",
+   "group": "trouble",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Ally down? Run over and heal",
+   "text": "Ally at 0 HP? Use your speed to reach them and touch them with {feature-warrior-of-mercy-hand-of-healing}: any healing gets them up and back in the fight.",
+   "fallbackSummary": "Ally down? Run and heal",
+   "fallback": "Get to a downed ally fast and use any healing: even a little gets them back up."
+  },
+  {
+   "id": "mercy-trouble-condition",
+   "group": "trouble",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 6,
+   "summary": "Ally Paralyzed? Hand of Healing",
+   "text": "Ally Paralyzed, Stunned, Blinded or Poisoned? With {feature-warrior-of-mercy-physicians-touch}, {feature-warrior-of-mercy-hand-of-healing} also ends the condition.",
+   "fallbackSummary": "Ally Paralyzed? End it",
+   "fallback": "Use healing that also ends a condition like Paralyzed or Stunned."
+  },
+  {
+   "id": "mercy-trouble-self",
+   "group": "trouble",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Hurt? Heal yourself mid-Flurry",
+   "text": "Low on HP? {feature-warrior-of-mercy-hand-of-healing} can touch you too: swap a {feature-monk-flurry-of-blows} strike for a heal on yourself and keep fighting.",
+   "fallbackSummary": "Hurt? Heal yourself and fight on",
+   "fallback": "Heal yourself with a Bonus Action trick and still fight in the same turn."
+  },
+  {
+   "id": "mercy-trouble-no-focus",
+   "group": "trouble",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Out of Focus? Medicine",
+   "text": "No Focus left and an ally is dying? {feature-warrior-of-mercy-implements-of-mercy} gives you Medicine: a DC 10 check with your action stabilizes them.",
+   "fallbackSummary": "Out of points? Stabilize them",
+   "fallback": "With no healing left, use a Medicine check or a Healer's Kit to stabilize a dying ally."
+  },
+  {
+   "id": "mercy-trouble-ultimate",
+   "group": "trouble",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 17,
+   "summary": "Ally died? Bring them back",
+   "text": "{feature-warrior-of-mercy-hand-of-ultimate-mercy} works up to 24 hours after death, so you don't have to cast it mid-fight.",
+   "fallbackSummary": "Ally died? Raise them after",
+   "fallback": "Raising the dead can often wait until the fight is over."
+  },
+  {
+   "id": "mercy-ooc-heal",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Spend spare Focus on heals",
+   "text": "Focus comes back on a Short Rest, so spend leftover points on {feature-warrior-of-mercy-hand-of-healing} to top up the party before you rest.",
+   "fallbackSummary": "Heal with spare points",
+   "fallback": "Spend leftover points that return on a rest on healing before you rest."
+  },
+  {
+   "id": "mercy-ooc-herbalism",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Brew potions with your kit",
+   "text": "{feature-warrior-of-mercy-implements-of-mercy} gives you the Herbalism Kit: in downtime, craft Potions of Healing and Antitoxin for the party.",
+   "fallbackSummary": "Craft potions in downtime",
+   "fallback": "Use tool proficiencies in downtime to craft healing potions."
+  },
+  {
+   "id": "mercy-ooc-insight",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 3,
+   "summary": "Read people with Insight",
+   "text": "Your Insight from {feature-warrior-of-mercy-implements-of-mercy} makes you the one to watch a stranger's face during a tense talk.",
+   "fallbackSummary": "Watch for lies",
+   "fallback": "Let the party member best at Insight watch strangers during a tense talk."
+  },
+  {
+   "id": "mercy-ooc-ultimate",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-mercy",
+   "minLevel": 17,
+   "summary": "Rest, then raise the fallen",
+   "text": "{feature-warrior-of-mercy-hand-of-ultimate-mercy} costs 5 Focus: if you ran dry in the fight, take a Short Rest first, then bring your ally back.",
+   "fallbackSummary": "Out of points? Rest, then raise",
+   "fallback": "If a raise can wait, rest first to get your points back."
+  },
+  {
+   "id": "elements-open-attune",
+   "group": "opening",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Attune on turn one",
+   "text": "Spend 1 Focus Point on {feature-warrior-of-the-elements-elemental-attunement} at the start of your first turn: it lasts 10 minutes, so it covers the whole fight.",
+   "fallbackSummary": "Turn on your buff early",
+   "fallback": "Start a long-lasting buff on your first turn so it covers the whole fight."
+  },
+  {
+   "id": "elements-open-pull",
+   "group": "opening",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Pull the caster into the fight",
+   "text": "With {feature-warrior-of-the-elements-elemental-attunement}, hit the enemy caster from 15 feet and pull it 10 feet toward you, into the reach of your melee allies.",
+   "fallbackSummary": "Pull the caster to you",
+   "fallback": "Use an effect that pulls a back-line foe into your party's reach."
+  },
+  {
+   "id": "elements-open-type",
+   "group": "opening",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Pick the element they hate",
+   "text": "{feature-warrior-of-the-elements-elemental-attunement} lets your strikes deal Acid, Cold, Fire, Lightning or Thunder: use fire or acid on trolls, and avoid the type a foe resists.",
+   "fallbackSummary": "Pick the damage type they hate",
+   "fallback": "Choose a damage type the enemy is weak to, and avoid one it resists."
+  },
+  {
+   "id": "elements-open-burst",
+   "group": "opening",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 6,
+   "summary": "Elemental Burst the cluster",
+   "text": "Foes clumped up? {feature-warrior-of-the-elements-elemental-burst} hits a 20-foot sphere up to 120 feet away; aim it so you and your allies are outside it.",
+   "fallbackSummary": "Blast the clumped-up foes",
+   "fallback": "Use an area attack on a tight group of foes, and keep your allies outside it."
+  },
+  {
+   "id": "elements-turn-reach",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Hit from 15 feet away",
+   "text": "While attuned, {feature-warrior-of-the-elements-elemental-attunement} gives your Unarmed Strikes 15 feet of reach: hit from outside a foe's reach so it has to come to you.",
+   "fallbackSummary": "Fight from outside their reach",
+   "fallback": "If you have longer reach than your foe, attack from just outside its reach."
+  },
+  {
+   "id": "elements-turn-push",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Every hit can push or pull",
+   "text": "Each Unarmed Strike that hits can push or pull 10 feet with {feature-warrior-of-the-elements-elemental-attunement}, so a Flurry can move a foe away from your caster twice.",
+   "fallbackSummary": "Push foes with every hit",
+   "fallback": "Use strikes that can push or pull to move enemies away from your fragile allies."
+  },
+  {
+   "id": "elements-turn-stride",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 11,
+   "summary": "Fly to hit the flyers",
+   "text": "While attuned, {feature-warrior-of-the-elements-stride-of-the-elements} gives you a Fly Speed: go after the flyers nobody else can reach.",
+   "fallbackSummary": "Fly up to the flyers",
+   "fallback": "If you can fly, take on the flying enemies the rest of the party can't reach."
+  },
+  {
+   "id": "elements-turn-epitome",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 17,
+   "summary": "Step of the Wind through them",
+   "text": "With {feature-warrior-of-the-elements-elemental-epitome}, {feature-monk-step-of-the-wind} adds 20 feet and hurts each foe you pass, so dash through the whole line.",
+   "fallbackSummary": "Dash through the enemy line",
+   "fallback": "If moving past foes hurts them, take a route that passes as many as you can."
+  },
+  {
+   "id": "elements-trouble-ally-mobbed",
+   "group": "trouble",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Ally mobbed? Push foes off",
+   "text": "Ally mobbed? From 15 feet away, use {feature-warrior-of-the-elements-elemental-attunement} to push foes off them one hit at a time.",
+   "fallbackSummary": "Ally mobbed? Push foes off",
+   "fallback": "Push the enemies away from the mobbed ally."
+  },
+  {
+   "id": "elements-trouble-resist",
+   "group": "trouble",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Foe resists? Switch element",
+   "text": "Your hits barely hurt? {feature-warrior-of-the-elements-elemental-attunement} lets you pick the damage type on each hit, so switch until you find one that works.",
+   "fallbackSummary": "Foe resists? Switch damage type",
+   "fallback": "If a foe resists your damage, switch to another type."
+  },
+  {
+   "id": "elements-trouble-flyer",
+   "group": "trouble",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Flyer out of reach? Use reach",
+   "text": "A foe hovering just out of reach? Your 15-foot reach from {feature-warrior-of-the-elements-elemental-attunement} can hit it, and a pull brings it down toward you.",
+   "fallbackSummary": "Flyer close by? Reach up",
+   "fallback": "Use reach or ranged attacks against a foe hovering just above you."
+  },
+  {
+   "id": "elements-trouble-burst-swarm",
+   "group": "trouble",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 6,
+   "summary": "Swarm of weak foes? Burst",
+   "text": "Swarm of weak foes? {feature-warrior-of-the-elements-elemental-burst} damages every one of them at once, while your fists hit only one or two.",
+   "fallbackSummary": "Swarm? Use an area attack",
+   "fallback": "Against many weak enemies, use an area attack rather than single strikes."
+  },
+  {
+   "id": "elements-trouble-epitome",
+   "group": "trouble",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 17,
+   "summary": "Dragon breath coming? Resist it",
+   "text": "{feature-warrior-of-the-elements-elemental-epitome} lets you change your elemental Resistance at the start of each turn: match the dragon's breath.",
+   "fallbackSummary": "Match your resistance to the foe",
+   "fallback": "If you can choose a resistance, match it to the attack you expect next."
+  },
+  {
+   "id": "elements-ooc-elementalism",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Elementalism for small tricks",
+   "text": "{spell-elementalism} lights a candle, puts out a torch, makes a breeze or shapes a cube of dirt or water: handy for camp and puzzles.",
+   "fallbackSummary": "Use small elemental tricks",
+   "fallback": "Use small elemental magic to light fires, put out torches or move dust and water."
+  },
+  {
+   "id": "elements-ooc-attune-lasts",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Attunement lasts 10 minutes",
+   "text": "{feature-warrior-of-the-elements-elemental-attunement} lasts 10 minutes, so if a second fight starts soon after the first, you are still attuned and don't spend another point.",
+   "fallbackSummary": "Your buff may still be running",
+   "fallback": "Long-lasting buffs can carry into the next fight, so check before spending again."
+  },
+  {
+   "id": "elements-ooc-wisdom",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 3,
+   "summary": "Raise Wisdom for harder saves",
+   "text": "The save against the push of {feature-warrior-of-the-elements-elemental-attunement} uses your Focus DC, which grows with Wisdom, so raise it right after Dexterity.",
+   "fallbackSummary": "Raise Wisdom after Dexterity",
+   "fallback": "Raise Wisdom after Dexterity: it makes foes fail the saves your features force."
+  },
+  {
+   "id": "elements-ooc-explore",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-elements",
+   "minLevel": 11,
+   "summary": "Fly and swim while attuned",
+   "text": "{feature-warrior-of-the-elements-stride-of-the-elements} lets you fly up a cliff or swim a flooded tunnel, then help the others across.",
+   "fallbackSummary": "Fly or swim ahead",
+   "fallback": "Use flying or swimming to cross first and help the party across."
   }
  ]
 }
