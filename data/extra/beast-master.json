@@ -1,0 +1,159 @@
+{
+ "about": "Beast Master (Ranger subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "beast-master",
+  "classId": "ranger",
+  "name": "Beast Master",
+  "tagline": "Fight side by side with a primal beast",
+  "description": "Beast Masters share a bond with a beast of primal magic from the land, the sea or the sky. The beast fights on your command, grows stronger as you do and even shares your spells.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-beast-master-primal-companion"
+   ],
+   "7": [
+    "feature-beast-master-exceptional-training"
+   ],
+   "11": [
+    "feature-beast-master-bestial-fury"
+   ],
+   "15": [
+    "feature-beast-master-share-spells"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-beast-master-primal-companion",
+   "name": "Primal Companion",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "optionCount": {
+    "3": 1
+   },
+   "summary": "A primal beast fights at your side: Beast of the Land, Sea or Sky (pick one in Class choices; each has its own stat block card). Command it with a Bonus Action, or swap one of your attacks for its Beast's Strike.",
+   "fullText": "You magically summon a primal beast that draws strength from your bond with nature. Choose its stat block: **Beast of the Land**, **Beast of the Sea** or **Beast of the Sky** (each is its own card). It is friendly to you and your allies and obeys your commands.\n\n**In combat.** The beast acts during your turn. It can move and use its Reaction on its own, but the only action it takes is **Dodge** unless you take a **Bonus Action** to command it to take an action from its stat block or another action. When you take the **Attack** action, you can give up one of your attacks to command the beast to use **Beast's Strike**. If you have the Incapacitated condition, the beast acts on its own instead of only dodging.\n\n**Bringing it back.** If the beast died within the last hour, you can take a **Magic action** to touch it and spend a spell slot. It returns to life after 1 minute with all its Hit Points.\n\n**Changing beasts.** When you finish a Long Rest, you can summon a different primal beast; the old one vanishes. (In the app the pick can be changed at Level Up.)"
+  },
+  {
+   "id": "feature-beast-master-exceptional-training",
+   "name": "Exceptional Training",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you command your beast with a Bonus Action, it can also take the Dash, Disengage, Dodge or Help action. Its hits can deal Force damage instead of their normal type.",
+   "fullText": "When you take a **Bonus Action** to command your Primal Companion, you can also have it take the **Dash, Disengage, Dodge or Help** action as part of that Bonus Action.\n\nIn addition, whenever the beast hits with an attack and deals damage, it can deal **Force damage** or its normal damage type (your choice)."
+  },
+  {
+   "id": "feature-beast-master-bestial-fury",
+   "name": "Bestial Fury",
+   "level": 11,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you command Beast's Strike, the beast strikes twice. The first time each turn it hits a creature marked by your Hunter's Mark, it adds that spell's extra damage as Force damage.",
+   "fullText": "When you command your beast to use **Beast's Strike**, it can make the attack **twice**.\n\nIn addition, the first time each turn the beast hits a creature under the effect of your *Hunter's Mark*, it deals extra **Force damage** equal to the spell's bonus damage."
+  },
+  {
+   "id": "feature-beast-master-share-spells",
+   "name": "Share Spells",
+   "level": 15,
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "summary": "When you cast a spell that targets only yourself, it can also affect your beast if the beast is within 30 ft of you.",
+   "fullText": "When you cast a spell that targets yourself, you can also have it affect your **Primal Companion** if the beast is within **30 feet** of you."
+  }
+ ],
+ "options": [
+  {
+   "id": "feature-beast-master-beast-of-the-land",
+   "category": "subclass-feature",
+   "name": "Beast of the Land",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Medium beast, AC 13 + Wis, HP 5 + 5 × Ranger level, Speed 40 ft, Climb 40 ft. Beast's Strike: 1d8 + 2 + Wis; after a 20 ft charge +1d6 and knocks Large or smaller Prone.",
+   "fullText": "_Medium Beast (primal companion). Pick it with Primal Companion; at a Long Rest you can call a different beast._\n\n| AC | Hit Points | Speed |\n| --- | --- | --- |\n| 13 + your Wis mod | 5 + 5 × your Ranger level (d8 Hit Dice equal to your Ranger level) | 40 ft, Climb 40 ft |\n\n| STR | DEX | CON | INT | WIS | CHA |\n| --- | --- | --- | --- | --- | --- |\n| 14 (+2) | 14 (+2) | 15 (+2) | 8 (−1) | 14 (+2) | 11 (+0) |\n\n**Senses** Darkvision 60 ft, Passive Perception 12. **Languages** understands the languages you know. **CR** none (its Proficiency Bonus equals yours).\n\n**Traits.** _Primal Bond:_ it adds your Proficiency Bonus to every ability check and saving throw it makes.\n\n**Beast's Strike.** _Melee attack roll:_ your spell attack modifier, reach 5 ft. _Hit:_ 1d8 + 2 + your Wis mod Bludgeoning, Piercing or Slashing damage (picked when you summon it). If it moved at least 20 ft straight toward the target right before the hit, the target takes an extra 1d6 damage of the same type and, if Large or smaller, has the Prone condition.\n\n**In combat.** It acts on your turn and takes the Dodge action unless you spend a **Bonus Action** to command it (or give up one of your attacks when you take the Attack action to have it use Beast's Strike).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master",
+    "option",
+    "primal-companion"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-beast-master-primal-companion"
+   ]
+  },
+  {
+   "id": "feature-beast-master-beast-of-the-sea",
+   "category": "subclass-feature",
+   "name": "Beast of the Sea",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Medium beast, AC 13 + Wis, HP 5 + 5 × Ranger level, Swim 60 ft, amphibious. Beast's Strike: 1d6 + 2 + Wis and the target is Grappled (escape DC = your spell save DC).",
+   "fullText": "_Medium Beast (primal companion). Pick it with Primal Companion; at a Long Rest you can call a different beast._\n\n| AC | Hit Points | Speed |\n| --- | --- | --- |\n| 13 + your Wis mod | 5 + 5 × your Ranger level (d8 Hit Dice equal to your Ranger level) | 5 ft, Swim 60 ft |\n\n| STR | DEX | CON | INT | WIS | CHA |\n| --- | --- | --- | --- | --- | --- |\n| 14 (+2) | 14 (+2) | 15 (+2) | 8 (−1) | 14 (+2) | 11 (+0) |\n\n**Senses** Darkvision 90 ft, Passive Perception 12. **Languages** understands the languages you know. **CR** none (its Proficiency Bonus equals yours).\n\n**Traits.** _Amphibious:_ it can breathe air and water. _Primal Bond:_ it adds your Proficiency Bonus to every ability check and saving throw it makes.\n\n**Beast's Strike.** _Melee attack roll:_ your spell attack modifier, reach 5 ft. _Hit:_ 1d6 + 2 + your Wis mod Bludgeoning or Piercing damage (picked when you summon it), and the target has the Grappled condition (escape DC = your spell save DC).\n\n**In combat.** It acts on your turn and takes the Dodge action unless you spend a **Bonus Action** to command it (or give up one of your attacks when you take the Attack action to have it use Beast's Strike).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master",
+    "option",
+    "primal-companion"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-beast-master-primal-companion"
+   ]
+  },
+  {
+   "id": "feature-beast-master-beast-of-the-sky",
+   "category": "subclass-feature",
+   "name": "Beast of the Sky",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Small beast, AC 13 + Wis, HP 4 + 4 × Ranger level, Fly 60 ft, Flyby (no Opportunity Attacks when it flies away). Beast's Strike: 1d4 + 3 + Wis Slashing.",
+   "fullText": "_Small Beast (primal companion). Pick it with Primal Companion; at a Long Rest you can call a different beast._\n\n| AC | Hit Points | Speed |\n| --- | --- | --- |\n| 13 + your Wis mod | 4 + 4 × your Ranger level (d6 Hit Dice equal to your Ranger level) | 10 ft, Fly 60 ft |\n\n| STR | DEX | CON | INT | WIS | CHA |\n| --- | --- | --- | --- | --- | --- |\n| 6 (−2) | 16 (+3) | 13 (+1) | 8 (−1) | 14 (+2) | 11 (+0) |\n\n**Senses** Darkvision 60 ft, Passive Perception 12. **Languages** understands the languages you know. **CR** none (its Proficiency Bonus equals yours).\n\n**Traits.** _Flyby:_ it doesn't provoke Opportunity Attacks when it flies out of an enemy's reach. _Primal Bond:_ it adds your Proficiency Bonus to every ability check and saving throw it makes.\n\n**Beast's Strike.** _Melee attack roll:_ your spell attack modifier, reach 5 ft. _Hit:_ 1d4 + 3 + your Wis mod Slashing damage.\n\n**In combat.** It acts on your turn and takes the Dodge action unless you spend a **Bonus Action** to command it (or give up one of your attacks when you take the Attack action to have it use Beast's Strike).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master",
+    "option",
+    "primal-companion"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-beast-master-primal-companion"
+   ]
+  }
+ ]
+}

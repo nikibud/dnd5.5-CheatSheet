@@ -1,0 +1,114 @@
+{
+ "about": "Fey Wanderer (Ranger subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "fey-wanderer",
+  "classId": "ranger",
+  "name": "Fey Wanderer",
+  "tagline": "Carry the joy and dread of the Feywild",
+  "description": "Fey Wanderers carry a touch of the Feywild with them. Their strikes fill foes with dread, their charm wins over strangers, and later they call fey spirits and blink between places.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-fey-wanderer-dreadful-strikes",
+    "feature-fey-wanderer-spells",
+    "feature-fey-wanderer-otherworldly-glamour"
+   ],
+   "7": [
+    "feature-fey-wanderer-beguiling-twist"
+   ],
+   "11": [
+    "feature-fey-wanderer-fey-reinforcements"
+   ],
+   "15": [
+    "feature-fey-wanderer-misty-wanderer"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-charm-person"
+   ],
+   "5": [
+    "spell-misty-step"
+   ],
+   "9": [
+    "spell-summon-fey"
+   ],
+   "13": [
+    "spell-dimension-door"
+   ],
+   "17": [
+    "spell-mislead"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-fey-wanderer-dreadful-strikes",
+   "name": "Dreadful Strikes",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you hit a creature with a weapon, you can deal an extra 1d4 Psychic damage (1d6 from Ranger 11). A target takes this extra damage only once per turn.",
+   "fullText": "You can augment your weapon strikes with mind-bending fey magic. When you hit a creature with a weapon, you can deal an extra **1d4 Psychic damage** to the target. A creature can take this extra damage only **once per turn**.\n\nThe extra damage becomes **1d6** at Ranger level 11."
+  },
+  {
+   "id": "feature-fey-wanderer-spells",
+   "name": "Fey Wanderer Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Charm Person (3); Misty Step (5); Summon Fey (9); Dimension Door (13); Mislead (17).",
+   "fullText": "From the Ranger level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Ranger Level | Spells |\n| --- | --- |\n| 3 | Charm Person |\n| 5 | Misty Step |\n| 9 | Summon Fey |\n| 13 | Dimension Door |\n| 17 | Mislead |\n\nYou also carry a small trinket from the Feywild (a flower that never wilts, a bell with no clapper and so on)."
+  },
+  {
+   "id": "feature-fey-wanderer-otherworldly-glamour",
+   "name": "Otherworldly Glamour",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Add your Wis mod (min +1) to every Charisma check. You also gain proficiency in Deception, Performance or Persuasion (your choice).",
+   "fullText": "Whenever you make a **Charisma check**, you gain a bonus to it equal to your **Wisdom modifier** (minimum +1).\n\nYou also gain proficiency in one of these skills of your choice: **Deception, Performance or Persuasion**."
+  },
+  {
+   "id": "feature-fey-wanderer-beguiling-twist",
+   "name": "Beguiling Twist",
+   "level": 7,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "120 feet",
+   "summary": "Advantage on saves against Charmed and Frightened. When you or a creature within 120 ft succeeds on one, your Reaction makes another creature save (Wis) or be Charmed or Frightened for 1 minute.",
+   "fullText": "You have **Advantage** on saving throws to avoid or end the **Charmed** or **Frightened** condition.\n\nWhenever you or a creature you can see within **120 feet** of you succeeds on a saving throw to avoid or end the Charmed or Frightened condition, you can take a **Reaction** to force a different creature you can see within 120 feet of you to make a **Wisdom saving throw** against your spell save DC. On a failure, the target is Charmed or Frightened (your choice) for 1 minute. It repeats the save at the end of each of its turns, ending the effect on itself on a success."
+  },
+  {
+   "id": "feature-fey-wanderer-fey-reinforcements",
+   "name": "Fey Reinforcements",
+   "level": 11,
+   "type": "action",
+   "actionCost": "action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest",
+    "label": "free casts"
+   },
+   "summary": "Cast Summon Fey without a Material component; once per Long Rest without a spell slot. When you cast it, you can drop Concentration and make it last 1 minute instead.",
+   "fullText": "You can cast *Summon Fey* without a Material component. You can also cast it once **without a spell slot**, and you regain that ability when you finish a Long Rest.\n\nWhenever you start casting the spell, you can change it so it doesn't require **Concentration**. If you do, the spell lasts **1 minute** for that casting."
+  },
+  {
+   "id": "feature-fey-wanderer-misty-wanderer",
+   "name": "Misty Wanderer",
+   "level": 15,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "free Misty Steps"
+   },
+   "summary": "Cast Misty Step without a spell slot Wis mod times (min 1) per Long Rest. Each time you cast Misty Step, you can bring one willing creature within 5 ft along.",
+   "fullText": "You can cast *Misty Step* **without a spell slot** a number of times equal to your **Wisdom modifier** (minimum once), and you regain all uses when you finish a Long Rest.\n\nWhenever you cast *Misty Step*, you can bring along one willing creature you can see within **5 feet** of you. That creature teleports to an unoccupied space of your choice within 5 feet of your destination."
+  }
+ ]
+}
