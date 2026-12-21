@@ -516,12 +516,14 @@ export function ChoicesStep(props: {
   show2014: boolean;
   /** #10 Level Up: show only these groups (feature card ids / ASI keys). */
   only?: (feature: string) => boolean;
+  /** #76 Edit: replaces the opening line (null for none). */
+  intro?: ComponentChildren;
 }) {
   const { data, draft, update, show2014, only = () => true } = props;
   const groups = optionGroups(data, draft, show2014).filter((g) => only(g.feature));
   return (
     <>
-      <p class="muted">Some {CLASS_LABELS[draft.classId!]} features let you choose. Tap a choice; the last screen shows the full cards.</p>
+      {props.intro !== undefined ? props.intro : <p class="muted">Some {CLASS_LABELS[draft.classId!]} features let you choose. Tap a choice; the last screen shows the full cards.</p>}
       {orderChoices(data, draft).filter((o) => only(o.card)).map((o) => (
         <RadioList
           key={o.card}
