@@ -1,0 +1,107 @@
+{
+ "about": "Abjurer (Wizard subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "abjurer",
+  "classId": "wizard",
+  "name": "Abjurer",
+  "tagline": "Shield companions and banish foes",
+  "description": "You study magic that protects, blocks and banishes. A ward of arcane force soaks up damage for you and later for your friends, and you become an expert at stopping other casters' spells.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-abjurer-abjuration-savant",
+    "feature-abjurer-arcane-ward"
+   ],
+   "6": [
+    "feature-abjurer-projected-ward"
+   ],
+   "10": [
+    "feature-abjurer-spell-breaker"
+   ],
+   "14": [
+    "feature-abjurer-spell-resistance"
+   ]
+  },
+  "alwaysPrepared": {
+   "10": [
+    "spell-counterspell",
+    "spell-dispel-magic"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-abjurer-abjuration-savant",
+   "name": "Abjuration Savant",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Add two Wizard Abjuration spells of level 2 or lower to your spellbook for free. Each time you gain a new level of spell slots, add one more Wizard Abjuration spell for free.",
+   "fullText": "Choose two Wizard spells from the Abjuration school, each of level 2 or lower, and add them to your spellbook for free.\n\nAfter that, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Abjuration school to your spellbook for free."
+  },
+  {
+   "id": "feature-abjurer-arcane-ward",
+   "name": "Arcane Ward",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 6,
+      "4": 8,
+      "5": 10,
+      "6": 12,
+      "7": 14,
+      "8": 16,
+      "9": 18,
+      "10": 20,
+      "11": 22,
+      "12": 24,
+      "13": 26,
+      "14": 28,
+      "15": 30,
+      "16": 32,
+      "17": 34,
+      "18": 36,
+      "19": 38,
+      "20": 40
+     }
+    },
+    "recharge": "long-rest",
+    "label": "Ward Hit Points",
+    "plusAbilityModifier": "int"
+   },
+   "summary": "Cast an Abjuration spell with a slot to make a ward (once per Long Rest): HP = 2 × Wizard level + Int mod, and it takes your damage first. Abjuration spells, or a Bonus Action and a slot, restore 2 HP per slot level.",
+   "fullText": "When you cast an Abjuration spell with a spell slot, you can also wrap yourself in a magical ward that lasts until you finish a Long Rest. Once you make it, you can't make another until you finish a Long Rest.\n\n**Ward Hit Points.** The ward's Hit Point maximum is twice your Wizard level plus your Intelligence modifier.\n\n**Absorbing damage.** When you take damage, the ward takes it instead (apply your Resistances and Vulnerabilities first). If the ward drops to 0 HP, you take the rest. At 0 HP the ward absorbs nothing but doesn't go away.\n\n**Recharging.** Whenever you cast an Abjuration spell with a spell slot, the ward regains HP equal to twice the slot's level. You can also take a Bonus Action to spend a spell slot: the ward regains twice that slot's level in HP.\n\n**On the tracker:** tap Use for each HP the ward absorbs and + for each HP it regains; set your Intelligence modifier once."
+  },
+  {
+   "id": "feature-abjurer-projected-ward",
+   "name": "Projected Ward",
+   "level": 6,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "summary": "Reaction: when a creature you can see within 30 ft takes damage, your Arcane Ward takes that damage instead.",
+   "fullText": "When a creature you can see within 30 feet of you takes damage, you can take a Reaction to have your Arcane Ward absorb that damage instead. If the ward drops to 0 HP, the creature takes the rest."
+  },
+  {
+   "id": "feature-abjurer-spell-breaker",
+   "name": "Spell Breaker",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Counterspell and Dispel Magic are always prepared. Dispel Magic can be cast as a Bonus Action and adds your Proficiency Bonus to its check. If either spell fails to stop a spell, you keep the slot.",
+   "fullText": "You always have Counterspell and Dispel Magic prepared, and they don't count against the number of spells you can prepare.\n\nYou can cast Dispel Magic as a Bonus Action, and you add your Proficiency Bonus to its ability check.\n\nWhen you cast either spell with a spell slot and it fails to stop a spell, the slot isn't spent."
+  },
+  {
+   "id": "feature-abjurer-spell-resistance",
+   "name": "Spell Resistance",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Advantage on saving throws against spells, and Resistance to the damage of spells.",
+   "fullText": "You have Advantage on saving throws against spells, and you have Resistance to the damage of spells."
+  }
+ ]
+}

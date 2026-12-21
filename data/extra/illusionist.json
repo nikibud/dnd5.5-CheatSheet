@@ -1,0 +1,91 @@
+{
+ "about": "Illusionist (Wizard subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "illusionist",
+  "classId": "wizard",
+  "name": "Illusionist",
+  "tagline": "Weave subtle spells of deception",
+  "description": "You study illusion magic. Your illusions are quieter and reach farther, summoned creatures can be phantasms, and in time you can make parts of an illusion real.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-illusionist-illusion-savant",
+    "feature-illusionist-improved-illusions"
+   ],
+   "6": [
+    "feature-illusionist-phantasmal-creatures"
+   ],
+   "10": [
+    "feature-illusionist-illusory-self"
+   ],
+   "14": [
+    "feature-illusionist-illusory-reality"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-minor-illusion"
+   ],
+   "6": [
+    "spell-summon-beast",
+    "spell-summon-fey"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-illusionist-illusion-savant",
+   "name": "Illusion Savant",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Add two Wizard Illusion spells of level 2 or lower to your spellbook for free. Each time you gain a new level of spell slots, add one more Wizard Illusion spell for free.",
+   "fullText": "Choose two Wizard spells from the Illusion school, each of level 2 or lower, and add them to your spellbook for free.\n\nAfter that, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Illusion school to your spellbook for free."
+  },
+  {
+   "id": "feature-illusionist-improved-illusions",
+   "name": "Improved Illusions",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Illusion spells need no Verbal components, and ranges of 10+ ft grow by 60 ft. You know Minor Illusion (extra cantrip), can make both a sound and an image with it, and can cast it as a Bonus Action.",
+   "fullText": "You can cast Illusion spells without Verbal components. If an Illusion spell you cast has a range of 10 feet or more, its range increases by 60 feet.\n\nYou also know the Minor Illusion cantrip; it doesn't count against your cantrips. (If you already knew it, pick another Wizard cantrip.) A single casting of Minor Illusion can make both a sound and an image, and you can cast it as a Bonus Action."
+  },
+  {
+   "id": "feature-illusionist-phantasmal-creatures",
+   "name": "Phantasmal Creatures",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 2,
+    "recharge": "long-rest",
+    "label": "free casts"
+   },
+   "summary": "Summon Beast and Summon Fey are always prepared and can be cast as Illusion spells. Once per Long Rest each, cast the Illusion version without a slot; the creature then has half its HP.",
+   "fullText": "You always have Summon Beast and Summon Fey prepared, and they don't count against the number of spells you can prepare.\n\nWhen you cast either spell, you can make it an Illusion spell: the creature looks spectral.\n\nYou can cast the Illusion version of each spell once without a spell slot, but then the creature has only half its normal Hit Points. You regain both free casts when you finish a Long Rest."
+  },
+  {
+   "id": "feature-illusionist-illusory-self",
+   "name": "Illusory Self",
+   "level": 10,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "summary": "Reaction when an attack roll hits you: an illusion of you takes the blow and the attack misses. Once per Short Rest, or spend a slot of level 2+.",
+   "fullText": "When a creature hits you with an attack roll, you can take a Reaction to put an illusory copy of yourself in the way. The attack misses you, and the illusion vanishes.\n\nYou can do this once per Short or Long Rest. You can also do it again by spending a spell slot of level 2 or higher (no action needed)."
+  },
+  {
+   "id": "feature-illusionist-illusory-reality",
+   "name": "Illusory Reality",
+   "level": 14,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "summary": "After you cast an Illusion spell with a slot, Bonus Action on a later turn while it lasts: make one nonmagical object in the illusion real for 1 minute. It can't deal damage or cause conditions.",
+   "fullText": "When you cast an Illusion spell with a spell slot, you can make part of it real. While the spell lasts, take a Bonus Action on your turn to choose one inanimate, nonmagical object that is part of the illusion. That object becomes real for 1 minute.\n\nThe real object can't deal damage or give anyone a condition."
+  }
+ ]
+}

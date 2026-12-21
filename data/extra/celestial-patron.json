@@ -1,0 +1,126 @@
+{
+ "about": "Celestial Patron (Warlock subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "celestial-patron",
+  "classId": "warlock",
+  "name": "Celestial Patron",
+  "tagline": "Call on the power of the heavens",
+  "description": "Your patron is a being of the Upper Planes, such as an angel or a ki-rin. Their light lets you heal friends, burn foes with radiant fire, and pull allies back from the brink of death.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-celestial-patron-celestial-spells",
+    "feature-celestial-patron-healing-light"
+   ],
+   "6": [
+    "feature-celestial-patron-radiant-soul"
+   ],
+   "10": [
+    "feature-celestial-patron-celestial-resilience"
+   ],
+   "14": [
+    "feature-celestial-patron-searing-vengeance"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-aid",
+    "spell-cure-wounds",
+    "spell-guiding-bolt",
+    "spell-lesser-restoration",
+    "spell-light",
+    "spell-sacred-flame"
+   ],
+   "5": [
+    "spell-daylight",
+    "spell-revivify"
+   ],
+   "7": [
+    "spell-guardian-of-faith",
+    "spell-wall-of-fire"
+   ],
+   "9": [
+    "spell-greater-restoration",
+    "spell-summon-celestial"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-celestial-patron-celestial-spells",
+   "name": "Celestial Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Aid, Cure Wounds, Guiding Bolt, Lesser Restoration, Light, Sacred Flame (3), Daylight, Revivify (5), Guardian of Faith, Wall of Fire (7), Greater Restoration, Summon Celestial (9).",
+   "fullText": "From the Warlock level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Aid, Cure Wounds, Guiding Bolt, Lesser Restoration, Light, Sacred Flame |\n| 5 | Daylight, Revivify |\n| 7 | Guardian of Faith, Wall of Fire |\n| 9 | Greater Restoration, Summon Celestial |"
+  },
+  {
+   "id": "feature-celestial-patron-healing-light",
+   "name": "Healing Light",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "4": 5,
+      "5": 6,
+      "6": 7,
+      "7": 8,
+      "8": 9,
+      "9": 10,
+      "10": 11,
+      "11": 12,
+      "12": 13,
+      "13": 14,
+      "14": 15,
+      "15": 16,
+      "16": 17,
+      "17": 18,
+      "18": 19,
+      "19": 20,
+      "20": 21
+     }
+    },
+    "recharge": "long-rest",
+    "label": "Healing Light dice"
+   },
+   "summary": "Pool of d6s = 1 + Warlock level. Bonus Action: heal a creature within 60 ft by rolling up to Cha mod (min 1) dice from the pool. Pool refills on a Long Rest.",
+   "fullText": "You have a pool of healing dice: d6s equal to 1 + your Warlock level.\n\nAs a Bonus Action, you can heal yourself or one creature you can see within 60 feet. Spend dice from the pool (at most your Charisma modifier, minimum one), roll them, and the creature regains Hit Points equal to the total.\n\nThe pool refills when you finish a Long Rest.\n\n**On the tracker:** tap Use once for each die you spend."
+  },
+  {
+   "id": "feature-celestial-patron-radiant-soul",
+   "name": "Radiant Soul",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Resistance to Radiant damage. Once per turn, when a spell you cast deals Radiant or Fire damage, add your Cha mod to that damage against one of the targets.",
+   "fullText": "You have Resistance to Radiant damage.\n\nOnce per turn, when a spell you cast deals Radiant or Fire damage, you can add your Charisma modifier to that spell's damage against one of its targets."
+  },
+  {
+   "id": "feature-celestial-patron-celestial-resilience",
+   "name": "Celestial Resilience",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you use Magical Cunning or finish a Short or Long Rest: you gain Temp HP = Warlock level + Cha mod, and up to five creatures you pick gain half your Warlock level + Cha mod.",
+   "fullText": "Whenever you use your Magical Cunning feature or finish a Short or Long Rest, you gain Temporary Hit Points equal to your Warlock level plus your Charisma modifier.\n\nAt the same time, up to five creatures you can see each gain Temporary Hit Points equal to half your Warlock level (round down) plus your Charisma modifier."
+  },
+  {
+   "id": "feature-celestial-patron-searing-vengeance",
+   "name": "Searing Vengeance",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "When you or an ally within 60 ft makes a Death Saving Throw, they instead regain half their HP max and stand up; creatures you pick within 30 ft take 2d8 + Cha mod Radiant and are Blinded this turn. Once per Long Rest.",
+   "fullText": "When you or an ally you can see within 60 feet is about to make a Death Saving Throw, you can unleash radiant energy instead. The creature regains Hit Points equal to half its Hit Point maximum and can end the Prone condition on itself.\n\nEach creature of your choice within 30 feet of it takes Radiant damage equal to 2d8 + your Charisma modifier and has the Blinded condition until the end of the current turn.\n\nOnce you use this feature, you can't again until you finish a Long Rest."
+  }
+ ]
+}

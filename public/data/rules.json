@@ -3599,7 +3599,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "draconic-sorcery"
+    "draconic-sorcery",
+    "aberrant-sorcery",
+    "clockwork-sorcery",
+    "wild-magic-sorcery"
    ],
    "resources": [
     {
@@ -4091,7 +4094,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "fiend-patron"
+    "fiend-patron",
+    "archfey-patron",
+    "celestial-patron",
+    "great-old-one-patron"
    ],
    "resources": [
     {
@@ -4446,7 +4452,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "evoker"
+    "evoker",
+    "abjurer",
+    "diviner",
+    "illusionist"
    ],
    "resources": [],
    "levels": [
@@ -5115,6 +5124,124 @@
    }
   },
   {
+   "id": "aberrant-sorcery",
+   "classId": "sorcerer",
+   "name": "Aberrant Sorcery",
+   "tagline": "Wield alien psionic power",
+   "description": "Your magic comes from a strange, far-off influence: an aberration, the Far Realm or a mind flayer's touch. It shows up as telepathy and psionic spells, and later lets your body twist into alien shapes.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-aberrant-sorcery-psionic-spells",
+     "feature-aberrant-sorcery-telepathic-speech"
+    ],
+    "6": [
+     "feature-aberrant-sorcery-psionic-sorcery",
+     "feature-aberrant-sorcery-psychic-defenses"
+    ],
+    "14": [
+     "feature-aberrant-sorcery-revelation-in-flesh"
+    ],
+    "18": [
+     "feature-aberrant-sorcery-warping-implosion"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-arms-of-hadar",
+     "spell-calm-emotions",
+     "spell-detect-thoughts",
+     "spell-dissonant-whispers",
+     "spell-mind-sliver"
+    ],
+    "5": [
+     "spell-hunger-of-hadar",
+     "spell-sending"
+    ],
+    "7": [
+     "spell-black-tentacles",
+     "spell-summon-aberration"
+    ],
+    "9": [
+     "spell-telepathic-bond",
+     "spell-telekinesis"
+    ]
+   }
+  },
+  {
+   "id": "abjurer",
+   "classId": "wizard",
+   "name": "Abjurer",
+   "tagline": "Shield companions and banish foes",
+   "description": "You study magic that protects, blocks and banishes. A ward of arcane force soaks up damage for you and later for your friends, and you become an expert at stopping other casters' spells.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-abjurer-abjuration-savant",
+     "feature-abjurer-arcane-ward"
+    ],
+    "6": [
+     "feature-abjurer-projected-ward"
+    ],
+    "10": [
+     "feature-abjurer-spell-breaker"
+    ],
+    "14": [
+     "feature-abjurer-spell-resistance"
+    ]
+   },
+   "alwaysPrepared": {
+    "10": [
+     "spell-counterspell",
+     "spell-dispel-magic"
+    ]
+   }
+  },
+  {
+   "id": "archfey-patron",
+   "classId": "warlock",
+   "name": "Archfey Patron",
+   "tagline": "Bargain with whimsical fey",
+   "description": "Your patron is a lord or lady of the Feywild. Their gifts are slippery: free teleports, fey charm, and defenses that turn an enemy's blow back on them.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-archfey-patron-archfey-spells",
+     "feature-archfey-patron-steps-of-the-fey"
+    ],
+    "6": [
+     "feature-archfey-patron-misty-escape"
+    ],
+    "10": [
+     "feature-archfey-patron-beguiling-defenses"
+    ],
+    "14": [
+     "feature-archfey-patron-bewitching-magic"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-calm-emotions",
+     "spell-faerie-fire",
+     "spell-misty-step",
+     "spell-phantasmal-force",
+     "spell-sleep"
+    ],
+    "5": [
+     "spell-blink",
+     "spell-plant-growth"
+    ],
+    "7": [
+     "spell-dominate-beast",
+     "spell-greater-invisibility"
+    ],
+    "9": [
+     "spell-dominate-person",
+     "spell-seeming"
+    ]
+   }
+  },
+  {
    "id": "battle-master",
    "classId": "fighter",
    "name": "Battle Master",
@@ -5137,6 +5264,51 @@
     ],
     "18": [
      "feature-battle-master-ultimate-combat-superiority"
+    ]
+   }
+  },
+  {
+   "id": "celestial-patron",
+   "classId": "warlock",
+   "name": "Celestial Patron",
+   "tagline": "Call on the power of the heavens",
+   "description": "Your patron is a being of the Upper Planes, such as an angel or a ki-rin. Their light lets you heal friends, burn foes with radiant fire, and pull allies back from the brink of death.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-celestial-patron-celestial-spells",
+     "feature-celestial-patron-healing-light"
+    ],
+    "6": [
+     "feature-celestial-patron-radiant-soul"
+    ],
+    "10": [
+     "feature-celestial-patron-celestial-resilience"
+    ],
+    "14": [
+     "feature-celestial-patron-searing-vengeance"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-aid",
+     "spell-cure-wounds",
+     "spell-guiding-bolt",
+     "spell-lesser-restoration",
+     "spell-light",
+     "spell-sacred-flame"
+    ],
+    "5": [
+     "spell-daylight",
+     "spell-revivify"
+    ],
+    "7": [
+     "spell-guardian-of-faith",
+     "spell-wall-of-fire"
+    ],
+    "9": [
+     "spell-greater-restoration",
+     "spell-summon-celestial"
     ]
    }
   },
@@ -5253,6 +5425,72 @@
    }
   },
   {
+   "id": "clockwork-sorcery",
+   "classId": "sorcerer",
+   "name": "Clockwork Sorcery",
+   "tagline": "Channel the cosmic forces of order",
+   "description": "Your power flows from Mechanus, the plane of perfect order. You can even out luck for friends and foes, shield allies with law-bound wards, and later restore a whole area to its proper state.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-clockwork-sorcery-clockwork-spells",
+     "feature-clockwork-sorcery-restore-balance"
+    ],
+    "6": [
+     "feature-clockwork-sorcery-bastion-of-law"
+    ],
+    "14": [
+     "feature-clockwork-sorcery-trance-of-order"
+    ],
+    "18": [
+     "feature-clockwork-sorcery-clockwork-cavalcade"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-aid",
+     "spell-alarm",
+     "spell-lesser-restoration",
+     "spell-protection-from-evil-and-good"
+    ],
+    "5": [
+     "spell-dispel-magic",
+     "spell-protection-from-energy"
+    ],
+    "7": [
+     "spell-freedom-of-movement",
+     "spell-summon-construct"
+    ],
+    "9": [
+     "spell-greater-restoration",
+     "spell-wall-of-force"
+    ]
+   }
+  },
+  {
+   "id": "diviner",
+   "classId": "wizard",
+   "name": "Diviner",
+   "tagline": "Learn the secrets of the multiverse",
+   "description": "You study divination: seeing the future, the far away and the hidden. Your visions let you fix dice results before they are rolled, and divination spells barely tire you.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-diviner-divination-savant",
+     "feature-diviner-portent"
+    ],
+    "6": [
+     "feature-diviner-expert-divination"
+    ],
+    "10": [
+     "feature-diviner-the-third-eye"
+    ],
+    "14": [
+     "feature-diviner-greater-portent"
+    ]
+   }
+  },
+  {
    "id": "eldritch-knight",
    "classId": "fighter",
    "name": "Eldritch Knight",
@@ -5330,6 +5568,86 @@
       1
      ]
     }
+   }
+  },
+  {
+   "id": "great-old-one-patron",
+   "classId": "warlock",
+   "name": "Great Old One Patron",
+   "tagline": "Unearth forbidden lore of ineffable beings",
+   "description": "Your patron is an unknowable being from beyond the stars or the deep places of the world. It opens your mind to telepathy and psychic magic, and later lets you bind an aberration to your will.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-great-old-one-patron-awakened-mind",
+     "feature-great-old-one-patron-great-old-one-spells",
+     "feature-great-old-one-patron-psychic-spells"
+    ],
+    "6": [
+     "feature-great-old-one-patron-clairvoyant-combatant"
+    ],
+    "10": [
+     "feature-great-old-one-patron-eldritch-hex",
+     "feature-great-old-one-patron-thought-shield"
+    ],
+    "14": [
+     "feature-great-old-one-patron-create-thrall"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-detect-thoughts",
+     "spell-dissonant-whispers",
+     "spell-phantasmal-force",
+     "spell-hideous-laughter"
+    ],
+    "5": [
+     "spell-clairvoyance",
+     "spell-hunger-of-hadar"
+    ],
+    "7": [
+     "spell-confusion",
+     "spell-summon-aberration"
+    ],
+    "9": [
+     "spell-modify-memory",
+     "spell-telekinesis"
+    ],
+    "10": [
+     "spell-hex"
+    ]
+   }
+  },
+  {
+   "id": "illusionist",
+   "classId": "wizard",
+   "name": "Illusionist",
+   "tagline": "Weave subtle spells of deception",
+   "description": "You study illusion magic. Your illusions are quieter and reach farther, summoned creatures can be phantasms, and in time you can make parts of an illusion real.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-illusionist-illusion-savant",
+     "feature-illusionist-improved-illusions"
+    ],
+    "6": [
+     "feature-illusionist-phantasmal-creatures"
+    ],
+    "10": [
+     "feature-illusionist-illusory-self"
+    ],
+    "14": [
+     "feature-illusionist-illusory-reality"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-minor-illusion"
+    ],
+    "6": [
+     "spell-summon-beast",
+     "spell-summon-fey"
+    ]
    }
   },
   {
@@ -5440,6 +5758,29 @@
    "alwaysPrepared": {
     "3": [
      "spell-elementalism"
+    ]
+   }
+  },
+  {
+   "id": "wild-magic-sorcery",
+   "classId": "sorcerer",
+   "name": "Wild Magic Sorcery",
+   "tagline": "Unleash chaotic magic",
+   "description": "Your power is raw chaos. Your spells can set off random surges, and you learn to lean on luck: yours and other people's. The Wild Magic Surge table is on the back of the Wild Magic Surge card.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-wild-magic-sorcery-wild-magic-surge",
+     "feature-wild-magic-sorcery-tides-of-chaos"
+    ],
+    "6": [
+     "feature-wild-magic-sorcery-bend-luck"
+    ],
+    "14": [
+     "feature-wild-magic-sorcery-controlled-chaos"
+    ],
+    "18": [
+     "feature-wild-magic-sorcery-tamed-surge"
     ]
    }
   }

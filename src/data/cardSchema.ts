@@ -106,6 +106,11 @@ export interface Uses {
   shortRestFromLevel?: number;
   /** What one use is called on the counter, e.g. "Focus Points", "Rages", "Hit Points". */
   label?: string;
+  /**
+   * #68: the maximum also adds this ability modifier (e.g. Arcane Ward: 2 × Wizard level + Int
+   * modifier). Characters store no ability scores, so the player sets the modifier once.
+   */
+  plusAbilityModifier?: Ability;
 }
 
 /** A use of this card spends points from another card's pool (e.g. Flurry of Blows → Focus). */

@@ -1,0 +1,111 @@
+{
+ "about": "Clockwork Sorcery (Sorcerer subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "clockwork-sorcery",
+  "classId": "sorcerer",
+  "name": "Clockwork Sorcery",
+  "tagline": "Channel the cosmic forces of order",
+  "description": "Your power flows from Mechanus, the plane of perfect order. You can even out luck for friends and foes, shield allies with law-bound wards, and later restore a whole area to its proper state.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-clockwork-sorcery-clockwork-spells",
+    "feature-clockwork-sorcery-restore-balance"
+   ],
+   "6": [
+    "feature-clockwork-sorcery-bastion-of-law"
+   ],
+   "14": [
+    "feature-clockwork-sorcery-trance-of-order"
+   ],
+   "18": [
+    "feature-clockwork-sorcery-clockwork-cavalcade"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-aid",
+    "spell-alarm",
+    "spell-lesser-restoration",
+    "spell-protection-from-evil-and-good"
+   ],
+   "5": [
+    "spell-dispel-magic",
+    "spell-protection-from-energy"
+   ],
+   "7": [
+    "spell-freedom-of-movement",
+    "spell-summon-construct"
+   ],
+   "9": [
+    "spell-greater-restoration",
+    "spell-wall-of-force"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-clockwork-sorcery-clockwork-spells",
+   "name": "Clockwork Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Aid, Alarm, Lesser Restoration, Protection from Evil and Good (3), Dispel Magic, Protection from Energy (5), Freedom of Movement, Summon Construct (7), Greater Restoration, Wall of Force (9).",
+   "fullText": "From the Sorcerer level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | Aid, Alarm, Lesser Restoration, Protection from Evil and Good |\n| 5 | Dispel Magic, Protection from Energy |\n| 7 | Freedom of Movement, Summon Construct |\n| 9 | Greater Restoration, Wall of Force |\n\nWhen you gain a Sorcerer level, you can swap one of these spells for another Sorcerer spell of the same level from the Abjuration or Transmutation school.\n\n**Signs of order.** When you cast a spell, you can show a harmless sign of your magic (roll or pick):\n\n| d6 | Sign of order (cosmetic) |\n| --- | --- |\n| 1 | Ghostly gears spin behind you. |\n| 2 | Clock hands appear in your eyes. |\n| 3 | Your skin gleams like brass. |\n| 4 | Floating shapes of perfect geometry circle you. |\n| 5 | Your spellcasting focus briefly turns into a tiny clockwork machine. |\n| 6 | A soft ticking sounds, loud to you and faint to others. |"
+  },
+  {
+   "id": "feature-clockwork-sorcery-restore-balance",
+   "name": "Restore Balance",
+   "level": 3,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "60 feet",
+   "uses": {
+    "max": {
+     "abilityModifier": "cha",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "summary": "Reaction: when a creature within 60 ft is about to roll a D20 Test with Advantage or Disadvantage, cancel it so it rolls normally. Uses = Cha mod (min 1) per Long Rest.",
+   "fullText": "When a creature you can see within 60 feet of you is about to roll a D20 Test with Advantage or Disadvantage, you can take a Reaction to cancel the Advantage or Disadvantage: the roll is made normally.\n\nYou can do this a number of times equal to your Charisma modifier (minimum once), and you regain all uses when you finish a Long Rest."
+  },
+  {
+   "id": "feature-clockwork-sorcery-bastion-of-law",
+   "name": "Bastion of Law",
+   "level": 6,
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "summary": "Action, spend 1–5 Sorcery Points: you or a creature within 30 ft gets a ward of that many d8s. When it takes damage, it can roll some of those dice and reduce the damage by the total.",
+   "fullText": "As a Magic action, spend 1 to 5 Sorcery Points to protect yourself or a creature you can see within 30 feet. The ward is a pool of d8s, one per point spent.\n\nWhen the warded creature takes damage, it can spend any number of those dice, roll them and reduce the damage by the total.\n\nThe ward lasts until you finish a Long Rest or use this feature again."
+  },
+  {
+   "id": "feature-clockwork-sorcery-trance-of-order",
+   "name": "Trance of Order",
+   "level": 14,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action, 1 minute: attacks against you can't have Advantage, and when you roll a D20 Test a roll of 9 or lower counts as a 10. Once per Long Rest, or 5 Sorcery Points.",
+   "fullText": "As a Bonus Action, you enter a state of clockwork calm for 1 minute. For the duration, attack rolls against you can't have Advantage, and whenever you make a D20 Test you can treat a roll of 9 or lower on the d20 as a 10.\n\nYou can do this once per Long Rest. You can also do it again by spending 5 Sorcery Points (no action needed)."
+  },
+  {
+   "id": "feature-clockwork-sorcery-clockwork-cavalcade",
+   "name": "Clockwork Cavalcade",
+   "level": 18,
+   "type": "action",
+   "actionCost": "action",
+   "range": "Self (30-foot Cube)",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Action: in a 30-ft Cube, heal up to 100 HP split as you like among creatures, repair damaged objects, and end spells of level 6 or lower on chosen creatures and objects. Once per Long Rest, or 7 Sorcery Points.",
+   "fullText": "As a Magic action, you call spirits of order into a 30-foot Cube that starts from you. They do the following, then vanish:\n\n**Heal.** Restore up to 100 Hit Points, split as you choose among any creatures in the Cube.\n\n**Repair.** Damaged objects entirely in the Cube are mended at once.\n\n**Dispel.** Every spell of level 6 or lower ends on creatures and objects of your choice in the Cube.\n\nYou can do this once per Long Rest. You can also do it again by spending 7 Sorcery Points (no action needed)."
+  }
+ ]
+}

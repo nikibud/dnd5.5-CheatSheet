@@ -1,0 +1,121 @@
+{
+ "about": "Great Old One Patron (Warlock subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "great-old-one-patron",
+  "classId": "warlock",
+  "name": "Great Old One Patron",
+  "tagline": "Unearth forbidden lore of ineffable beings",
+  "description": "Your patron is an unknowable being from beyond the stars or the deep places of the world. It opens your mind to telepathy and psychic magic, and later lets you bind an aberration to your will.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-great-old-one-patron-awakened-mind",
+    "feature-great-old-one-patron-great-old-one-spells",
+    "feature-great-old-one-patron-psychic-spells"
+   ],
+   "6": [
+    "feature-great-old-one-patron-clairvoyant-combatant"
+   ],
+   "10": [
+    "feature-great-old-one-patron-eldritch-hex",
+    "feature-great-old-one-patron-thought-shield"
+   ],
+   "14": [
+    "feature-great-old-one-patron-create-thrall"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-detect-thoughts",
+    "spell-dissonant-whispers",
+    "spell-phantasmal-force",
+    "spell-hideous-laughter"
+   ],
+   "5": [
+    "spell-clairvoyance",
+    "spell-hunger-of-hadar"
+   ],
+   "7": [
+    "spell-confusion",
+    "spell-summon-aberration"
+   ],
+   "9": [
+    "spell-modify-memory",
+    "spell-telekinesis"
+   ],
+   "10": [
+    "spell-hex"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-great-old-one-patron-awakened-mind",
+   "name": "Awakened Mind",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "summary": "Bonus Action: link minds with a creature within 30 ft. You can talk telepathically for Warlock-level minutes while within Cha mod miles (min 1) of each other.",
+   "fullText": "As a Bonus Action, pick one creature you can see within 30 feet. You and it can speak telepathically to each other while you are within a number of miles equal to your Charisma modifier (minimum 1). You both need to know a language to be understood.\n\nThe link lasts for a number of minutes equal to your Warlock level. It ends early if you use this feature to link with a different creature."
+  },
+  {
+   "id": "feature-great-old-one-patron-great-old-one-spells",
+   "name": "Great Old One Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Detect Thoughts, Dissonant Whispers, Phantasmal Force, Tasha's Hideous Laughter (3), Clairvoyance, Hunger of Hadar (5), Confusion, Summon Aberration (7), Modify Memory, Telekinesis (9).",
+   "fullText": "From the Warlock level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Detect Thoughts, Dissonant Whispers, Phantasmal Force, Tasha's Hideous Laughter |\n| 5 | Clairvoyance, Hunger of Hadar |\n| 7 | Confusion, Summon Aberration |\n| 9 | Modify Memory, Telekinesis |"
+  },
+  {
+   "id": "feature-great-old-one-patron-psychic-spells",
+   "name": "Psychic Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Your Warlock spells that deal damage can deal Psychic instead. Your Warlock Enchantment and Illusion spells need no Verbal or Somatic components.",
+   "fullText": "When you cast a Warlock spell that deals damage, you can change its damage type to Psychic.\n\nWhen you cast a Warlock spell from the Enchantment or Illusion school, you can do it without Verbal or Somatic components."
+  },
+  {
+   "id": "feature-great-old-one-patron-clairvoyant-combatant",
+   "name": "Clairvoyant Combatant",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "summary": "When you link with Awakened Mind, the creature makes a Wis save. On a fail, during the link it has Disadvantage on attacks against you and you have Advantage against it. Once per Short Rest, or a Pact slot.",
+   "fullText": "When you form a link with Awakened Mind, you can force the creature to make a Wisdom saving throw against your spell save DC. On a failure, for as long as the link lasts it has Disadvantage on attack rolls against you, and you have Advantage on attack rolls against it.\n\nYou can do this once per Short or Long Rest. You can also do it again by spending a Pact Magic spell slot (no action needed)."
+  },
+  {
+   "id": "feature-great-old-one-patron-eldritch-hex",
+   "name": "Eldritch Hex",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Hex is always prepared. When you cast Hex and pick an ability, the target also has Disadvantage on saving throws with that ability while Hex lasts.",
+   "fullText": "You always have the Hex spell prepared, and it doesn't count against the number of spells you can prepare.\n\nWhen you cast Hex and choose an ability, the target also has Disadvantage on saving throws made with that ability for the spell's duration."
+  },
+  {
+   "id": "feature-great-old-one-patron-thought-shield",
+   "name": "Thought Shield",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "No one can read your thoughts unless you let them. Resistance to Psychic damage, and a creature that deals Psychic damage to you takes the same amount.",
+   "fullText": "Your thoughts can't be read by telepathy or other means unless you allow it.\n\nYou have Resistance to Psychic damage, and whenever a creature deals Psychic damage to you, that creature takes the same amount of damage you take."
+  },
+  {
+   "id": "feature-great-old-one-patron-create-thrall",
+   "name": "Create Thrall",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you cast Summon Aberration, it needs no Concentration and lasts 1 minute. The aberration gains Temp HP = Warlock level + Cha mod, and its first hit each turn on a Hexed creature adds your Hex damage.",
+   "fullText": "When you cast Summon Aberration, you can change it so that it doesn't need Concentration. If you do, the spell lasts 1 minute, and the aberration gains Temporary Hit Points equal to your Warlock level plus your Charisma modifier when it appears.\n\nAlso, the first time on each of its turns that the aberration hits a creature cursed by your Hex, it deals the Hex's extra damage to that creature."
+  }
+ ]
+}
