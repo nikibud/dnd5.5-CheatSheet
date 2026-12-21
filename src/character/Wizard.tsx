@@ -1,6 +1,7 @@
 // New character wizard (#6): name → species → class & level → subclass → background →
 // class choices → spells → review → save. Steps that don't apply are skipped (see stepsFor).
 // Everything is decided by rules.json and the card files; this file is only the UI.
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Ability, ClassId } from '../data/cardSchema.ts';
 import { ABILITIES } from '../data/cardSchema.ts';
@@ -11,6 +12,7 @@ import { findClass } from '../data/rules.ts';
 import { getShow2014, isVisible, setShow2014 } from '../data/visibility.ts';
 import { RadioList, CheckList } from './ChoiceList.tsx';
 import { SpellList, SpellSearch } from './SpellPicker.tsx';
+import { WeaponPicker } from './WeaponPicker.tsx';
 import {
   MAGIC_INITIATE_LISTS,
   allSpellIds,
@@ -22,6 +24,9 @@ import {
   extraSpellSources,
   findBackground,
   findSpecies,
+  masteryCardIds,
+  masteryCount,
+  masteryWeapons,
   optionGroups,
   orderChoices,
   speciesFeatChoices,
@@ -62,6 +67,7 @@ const STEP_TITLES: Record<StepId, string> = {
   subclass: 'Subclass',
   background: 'Background',
   choices: 'Class choices',
+  weapons: 'Weapon Mastery',
   spells: 'Spells',
   review: 'Check and save',
 };
@@ -201,6 +207,7 @@ export function CharacterWizard({ newId = () => crypto.randomUUID() }: WizardPro
       {step === 'subclass' && <SubclassStep data={rules} draft={draft} update={update} />}
       {step === 'background' && <BackgroundStep data={rules} draft={draft} update={update} />}
       {step === 'choices' && <ChoicesStep data={rules} draft={draft} update={update} show2014={show2014} />}
+      {step === 'weapons' && <WeaponMasteryStep data={rules} draft={draft} update={update} />}
       {step === 'spells' && <SpellsStep data={rules} draft={draft} update={update} show2014={show2014} />}
       {step === 'review' && <ReviewStep data={rules} draft={draft} />}
 
@@ -356,7 +363,7 @@ function ClassStep({ data, draft, update }: { data: RulesData; draft: Draft; upd
                   ...d,
                   classId: v as ClassId,
                   subclassId: undefined,
-                  choices: { ...d.choices, classOrders: {}, classOptions: {} },
+                  choices: { ...d.choices, classOrders: {}, classOptions: {}, weaponMasteries: undefined },
                   spells: { ...d.spells, cantrips: [], prepared: [] },
                 },
           )
@@ -539,6 +546,45 @@ export function ChoicesStep(props: {
           />
         );
       })}
+    </>
+  );
+}
+
+/**
+ * #70: pick the kinds of weapons whose mastery property you can use; below, the property cards
+ * those picks give (one card per property). Level Up passes `intro` to say what's new.
+ */
+export function WeaponMasteryStep(props: { data: RulesData; draft: Draft; update: Update; intro?: ComponentChildren }) {
+  const { data, draft, update } = props;
+  const cls = findClass(data.rules, draft.classId!);
+  const count = masteryCount(data.rules, cls.id, draft.level);
+  const cards = masteryCardIds(data, draft).map((id) => data.cards.get(id)!);
+  return (
+    <>
+      {props.intro ?? (
+        <p class="muted">
+          Pick {count} kinds of weapons. When you attack with one of them, you can use its mastery property, like Graze or Topple.
+          {' '}You can change one pick after a Long Rest.
+        </p>
+      )}
+      {cls.id === 'barbarian' && <p class="muted note">A Barbarian masters melee weapons only.</p>}
+      {cls.id === 'rogue' && <p class="muted note">A Rogue masters Simple weapons and Martial weapons with Finesse or Light.</p>}
+      <WeaponPicker
+        weapons={masteryWeapons(data.rules, cls.id)}
+        values={draft.choices.weaponMasteries ?? []}
+        max={count}
+        onChange={(ids) => update((d) => ({ ...d, choices: { ...d.choices, weaponMasteries: ids } }))}
+      />
+      <h3 class="step-sub">Your mastery cards ({cards.length})</h3>
+      {cards.length ? (
+        <div class="card-list">
+          {cards.map((c) => (
+            <Card key={c.id} card={c} headingLevel={4} />
+          ))}
+        </div>
+      ) : (
+        <p class="muted">Pick a weapon to see the card it gives you. Two weapons with the same property give one card.</p>
+      )}
     </>
   );
 }

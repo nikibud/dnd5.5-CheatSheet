@@ -1,0 +1,10 @@
+{
+ "weapon-mastery-cleave": "Hit a creature in melee? Make one more attack against a second creature within 5 feet of it. That hit adds no ability modifier to damage. Once per turn.",
+ "weapon-mastery-graze": "Even when you miss, the target takes damage equal to the ability modifier you attacked with, of the weapon's damage type.",
+ "weapon-mastery-nick": "The extra attack from fighting with two Light weapons happens as part of your Attack action, so your Bonus Action stays free. Once per turn.",
+ "weapon-mastery-push": "On a hit, shove a Large or smaller creature up to 10 feet straight away from you.",
+ "weapon-mastery-sap": "On a hit, the creature has Disadvantage on its next attack roll before your next turn starts.",
+ "weapon-mastery-slow": "Hit and deal damage: the creature's Speed drops by 10 feet until your next turn starts. Several hits still slow it by only 10 feet.",
+ "weapon-mastery-topple": "On a hit, the creature makes a Constitution save (DC 8 + your attack's ability modifier + Proficiency Bonus) or falls Prone.",
+ "weapon-mastery-vex": "Hit and deal damage: you have Advantage on your next attack roll against that creature before the end of your next turn."
+}

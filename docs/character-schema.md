@@ -46,7 +46,8 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
     "classOptions": {                                                // option cards (optionOf) per feature
       "feature-warlock-eldritch-invocations": ["feature-warlock-invocation-pact-of-the-blade"]
     },
-    "speciesFeats": { "species-human-versatile": "feat-skilled" }    // Origin feat from a species trait
+    "speciesFeats": { "species-human-versatile": "feat-skilled" },   // Origin feat from a species trait
+    "weaponMasteries": ["greatsword", "handaxe", "longsword"]        // #70, optional: weapon ids (rules.json weapons)
   },
 
   "spells": {
@@ -131,9 +132,10 @@ One character per file, named `<Name>.dnd55.json`:
   - Only spells whose `classes` include the class, of level 1 up to the highest slot level (Warlock: the Pact Magic slot level).
   - 2014 spells that a 2024 spell replaced (`replacedBy`, e.g. Feeblemind) are hidden unless "Show 2014 options" is on; other 2014 spells (Branding Smite) show with their tag.
   - Magic Initiate: 2 cantrips + 1 level 1 spell from its list (from the background's note, or the player's pick when it comes from Human Versatile).
+- **Weapon Mastery** (#70, its own step, only for Barbarian, Fighter, Paladin, Ranger, Rogue): exactly as many weapons as the class has (Fighter 3/4/5/6 at 1/4/10/16, Barbarian 2/3/4 at 1/4/10 from the class table; Paladin, Ranger, Rogue 2). Barbarians pick melee weapons only; Rogues Simple weapons and Martial weapons with Finesse or Light. The record's `features` get one `weapon-mastery-<property>` card per property the weapons give (two weapons with the same property → one card), plus Push, Sap and Slow for a Fighter with Tactical Master (level 9). `choices.weaponMasteries` is optional (no `schemaVersion` bump): absent for other classes and for characters saved before #70. Level Up asks again when the count goes up (or when a character has fewer picks than it should) and allows one swap; Undo puts the old picks back (they are part of `choices`). Export/import carries the field.
 - **Options**: Fighting Style 1, Eldritch Invocations = the table's *Invocations* column (level and "X Invocation" prerequisites checked), Metamagic 2 / 4 / 6 at levels 2 / 10 / 17, Epic Boon 1.
 
-Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Weapon Mastery / Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.
+Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.
 
 ## Inventory (#11)
 

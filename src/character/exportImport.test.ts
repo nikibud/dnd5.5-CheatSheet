@@ -124,6 +124,32 @@ describe('broken or wrong files are refused', () => {
   });
 });
 
+describe('#70 mastered weapons', () => {
+  const fighter = (): CharacterRecord => ({
+    ...fullRecord('King', 'id-king'),
+    classId: 'fighter',
+    choices: { ...fullRecord().choices, weaponMasteries: ['greatsword', 'handaxe', 'longsword'] },
+  });
+
+  it('travel in the export file and come back on import', () => {
+    expect(parseExport(exportJson(fighter())).choices.weaponMasteries).toEqual(['greatsword', 'handaxe', 'longsword']);
+  });
+
+  it('files from before #70 (no weaponMasteries) still import, without the field', () => {
+    const r = fullRecord();
+    expect('weaponMasteries' in r.choices).toBe(false);
+    expect('weaponMasteries' in parseExport(exportJson(r)).choices).toBe(false);
+  });
+
+  it('a broken list is refused; an unknown weapon is kept and reported', () => {
+    const f = fileOf(fighter());
+    (f.character.choices as Record<string, unknown>).weaponMasteries = 'greatsword';
+    expect(() => parseExport(textOf(f))).toThrow(ImportError);
+    const future = { ...fighter(), choices: { ...fighter().choices, weaponMasteries: ['laser-sword'] } };
+    expect(unknownIds(parseExport(exportJson(future)), data)).toEqual(['laser-sword']);
+  });
+});
+
 describe('unknown card ids', () => {
   it('are kept and reported', () => {
     const r = { ...fullRecord(), features: [...fullRecord().features, 'feature-from-the-future'] };
