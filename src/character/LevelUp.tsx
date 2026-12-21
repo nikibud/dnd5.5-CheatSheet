@@ -286,7 +286,7 @@ function LevelUpChoices({ data, before, draft, update, show2014 }: StepProps) {
   const only = levelUpChoiceFilter(data, before, draft, show2014);
   const asiCard = findClass(data.rules, draft.classId!).levels[draft.level - 1].features.find((f) => f.endsWith('-ability-score-improvement'));
   const hasAsi = !!asiCard && only(asiKey(asiCard, draft.level));
-  const canReplace = optionGroups(data, draft, show2014).some((g) => only(g.feature) && REPLACEABLE_ON_LEVEL_UP.includes(g.feature));
+  const replaceable = optionGroups(data, draft, show2014).filter((g) => only(g.feature) && REPLACEABLE_ON_LEVEL_UP.includes(g.feature));
   return (
     <>
       {hasAsi && (
@@ -296,7 +296,9 @@ function LevelUpChoices({ data, before, draft, update, show2014 }: StepProps) {
         </p>
       )}
       <ChoicesStep data={data} draft={draft} update={update} show2014={show2014} only={only} />
-      {canReplace && <p class="muted note">You may also replace one earlier pick here (Eldritch Invocations, Metamagic or Fighting Style).</p>}
+      {replaceable.length > 0 && (
+        <p class="muted note">You may also replace one earlier pick here ({replaceable.map((g) => g.name).join(', ')}).</p>
+      )}
     </>
   );
 }

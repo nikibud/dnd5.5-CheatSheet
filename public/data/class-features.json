@@ -7933,6 +7933,135 @@
    ]
   },
   {
+   "id": "feature-arcane-trickster-spellcasting",
+   "category": "subclass-feature",
+   "name": "Spellcasting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 3,
+   "summary": "You cast Wizard spells with Intelligence: Mage Hand plus 2 other cantrips (3 at level 10) and a few prepared spells, with your own small table of spell slots (up to level 4 slots at Rogue 19).",
+   "fullText": "You learn to cast spells from the Wizard list, using **Intelligence** as your spellcasting ability (spell save DC = 8 + Intelligence modifier + Proficiency Bonus; spell attack = Intelligence modifier + Proficiency Bonus). An Arcane Focus can be your spellcasting focus.\n\n**Cantrips.** You know *Mage Hand* (always prepared, listed with your spells) and two other Wizard cantrips, and one more at Rogue level 10. When you gain a Rogue level, you can swap one of the other cantrips for another Wizard cantrip.\n\n**Prepared spells.** You prepare Wizard spells of levels you have slots for. When you gain a Rogue level, you can swap one prepared spell for another.\n\n**Spell slots.** You regain all expended slots on a Long Rest.\n\n| Rogue Level | Cantrips (+ Mage Hand) | Prepared | Slots (by level) |\n| --- | --- | --- | --- |\n| 3 | 2 | 3 | 2 |\n| 4–6 | 2 | 4 | 3 |\n| 7 | 2 | 5 | 4, 2 |\n| 8–9 | 2 | 6 | 4, 2 |\n| 10 | 3 | 7 | 4, 3 |\n| 11–12 | 3 | 8 | 4, 3 |\n| 13 | 3 | 9 | 4, 3, 2 |\n| 14–15 | 3 | 10 | 4, 3, 2 |\n| 16–18 | 3 | 11 | 4, 3, 3 |\n| 19 | 3 | 12 | 4, 3, 3, 1 |\n| 20 | 3 | 13 | 4, 3, 3, 1 |",
+   "source": "PHB 2024",
+   "tags": [
+    "arcane-trickster"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "arcane-trickster",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-arcane-trickster-mage-hand-legerdemain",
+   "category": "subclass-feature",
+   "name": "Mage Hand Legerdemain",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 3,
+   "summary": "Cast Mage Hand as a Bonus Action and make the hand Invisible. Control it with a Bonus Action, and make Dexterity (Sleight of Hand) checks through it.",
+   "fullText": "When you cast *Mage Hand*, you can cast it as a **Bonus Action**, and you can make the spectral hand **Invisible**.\n\nYou can control the hand as a **Bonus Action**, and through it you can make **Dexterity (Sleight of Hand)** checks.",
+   "source": "PHB 2024",
+   "tags": [
+    "arcane-trickster"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "arcane-trickster",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-arcane-trickster-magical-ambush",
+   "category": "subclass-feature",
+   "name": "Magical Ambush",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 9,
+   "summary": "If you are Invisible when you cast a spell on a creature, it has Disadvantage on saves against that spell this turn.",
+   "fullText": "If you have the **Invisible** condition when you cast a spell on a creature, it has **Disadvantage** on any saving throw it makes against the spell on the same turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "arcane-trickster"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "arcane-trickster",
+     "level": 9
+    }
+   ]
+  },
+  {
+   "id": "feature-arcane-trickster-versatile-trickster",
+   "category": "subclass-feature",
+   "name": "Versatile Trickster",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 13,
+   "summary": "When you use Cunning Strike's Trip option on a creature, you can also use it on another creature within 5 ft of your Mage Hand.",
+   "fullText": "You can use your *Mage Hand* to distract targets. When you use the **Trip** option of your **Cunning Strike** on a creature, you can also use that option on another creature within **5 feet** of the spectral hand.",
+   "source": "PHB 2024",
+   "tags": [
+    "arcane-trickster"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "arcane-trickster",
+     "level": 13
+    }
+   ]
+  },
+  {
+   "id": "feature-arcane-trickster-spell-thief",
+   "category": "subclass-feature",
+   "name": "Spell Thief",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "rogue"
+   ],
+   "level": 17,
+   "summary": "Reaction when a spell targets or includes you: the caster makes an Int save. On a fail it doesn't affect you, and you steal the spell (level 1+, one you could cast) for 8 hours. Once per Long Rest.",
+   "fullText": "Immediately after a creature casts a spell that targets you or includes you in its area of effect, you can take a **Reaction** to force it to make an **Intelligence saving throw** against your spell save DC.\n\nOn a failed save, you negate the spell's effect against you, and you steal the knowledge of the spell if it is at least level 1 and of a level you can cast (it doesn't need to be a Wizard spell). For the next **8 hours**, you have the spell prepared, and the creature can't cast it until those 8 hours have passed.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "arcane-trickster"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "arcane-trickster",
+     "level": 17
+    }
+   ]
+  },
+  {
    "id": "feature-archfey-patron-archfey-spells",
    "category": "subclass-feature",
    "name": "Archfey Spells",
@@ -8066,6 +8195,131 @@
      "kind": "subclass",
      "id": "archfey-patron",
      "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-assassin-assassinate",
+   "category": "subclass-feature",
+   "name": "Assassinate",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 3,
+   "summary": "Advantage on Initiative. In the first round of a combat, you have Advantage on attacks against creatures that haven't had a turn, and a Sneak Attack hit adds extra damage equal to your Rogue level.",
+   "fullText": "You gain these benefits:\n\n- **Initiative.** You have **Advantage on Initiative** rolls.\n- **Surprising Strikes.** During the **first round** of each combat, you have **Advantage** on attack rolls against any creature that hasn't taken a turn yet. If your Sneak Attack hits any target during that round, the target takes extra damage of the weapon's type equal to your **Rogue level**.",
+   "source": "PHB 2024",
+   "tags": [
+    "assassin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "assassin",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-assassin-assassins-tools",
+   "category": "subclass-feature",
+   "name": "Assassin's Tools",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 3,
+   "summary": "You gain a Disguise Kit and a Poisoner's Kit, and proficiency with both.",
+   "fullText": "You gain a **Disguise Kit** and a **Poisoner's Kit**, and you have proficiency with them.",
+   "source": "PHB 2024",
+   "tags": [
+    "assassin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "assassin",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-assassin-infiltration-expertise",
+   "category": "subclass-feature",
+   "name": "Infiltration Expertise",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 9,
+   "summary": "After 1 hour of study you can perfectly mimic a person's voice, handwriting or both. Using Steady Aim no longer drops your Speed to 0.",
+   "fullText": "You gain these benefits:\n\n- **Masterful Mimicry.** You can unerringly mimic another person's speech, handwriting or both, if you have spent at least **1 hour** studying them.\n- **Roving Aim.** Your Speed isn't reduced to 0 by using **Steady Aim**.",
+   "source": "PHB 2024",
+   "tags": [
+    "assassin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "assassin",
+     "level": 9
+    }
+   ]
+  },
+  {
+   "id": "feature-assassin-envenom-weapons",
+   "category": "subclass-feature",
+   "name": "Envenom Weapons",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 13,
+   "summary": "When you use Cunning Strike's Poison option, a target that fails the save also takes 2d6 Poison damage, which ignores Resistance to Poison.",
+   "fullText": "When you use the **Poison** option of your **Cunning Strike**, the target also takes **2d6 Poison damage** whenever it fails the saving throw. This damage ignores **Resistance to Poison damage**.",
+   "source": "PHB 2024",
+   "tags": [
+    "assassin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "assassin",
+     "level": 13
+    }
+   ]
+  },
+  {
+   "id": "feature-assassin-death-strike",
+   "category": "subclass-feature",
+   "name": "Death Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 17,
+   "summary": "When your Sneak Attack hits in the first round of a combat, the target makes a Constitution save (DC 8 + Dex mod + Proficiency Bonus) or the attack's damage is doubled against it.",
+   "fullText": "When you hit with your **Sneak Attack** on the first round of a combat, the target must succeed on a **Constitution saving throw** (DC 8 + your Dexterity modifier + your Proficiency Bonus), or the attack's damage is **doubled** against the target.",
+   "source": "PHB 2024",
+   "tags": [
+    "assassin"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "assassin",
+     "level": 17
     }
    ]
   },
@@ -8959,6 +9213,200 @@
      "card": "feature-battle-master-combat-superiority",
      "amount": 1
     }
+   ]
+  },
+  {
+   "id": "feature-beast-master-primal-companion",
+   "category": "subclass-feature",
+   "name": "Primal Companion",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "optionCount": {
+    "3": 1
+   },
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "A primal beast fights at your side: Beast of the Land, Sea or Sky (pick one in Class choices; each has its own stat block card). Command it with a Bonus Action, or swap one of your attacks for its Beast's Strike.",
+   "fullText": "You magically summon a primal beast that draws strength from your bond with nature. Choose its stat block: **Beast of the Land**, **Beast of the Sea** or **Beast of the Sky** (each is its own card). It is friendly to you and your allies and obeys your commands.\n\n**In combat.** The beast acts during your turn. It can move and use its Reaction on its own, but the only action it takes is **Dodge** unless you take a **Bonus Action** to command it to take an action from its stat block or another action. When you take the **Attack** action, you can give up one of your attacks to command the beast to use **Beast's Strike**. If you have the Incapacitated condition, the beast acts on its own instead of only dodging.\n\n**Bringing it back.** If the beast died within the last hour, you can take a **Magic action** to touch it and spend a spell slot. It returns to life after 1 minute with all its Hit Points.\n\n**Changing beasts.** When you finish a Long Rest, you can summon a different primal beast; the old one vanishes. (In the app the pick can be changed at Level Up.)",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-beast-master-exceptional-training",
+   "category": "subclass-feature",
+   "name": "Exceptional Training",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 7,
+   "summary": "When you command your beast with a Bonus Action, it can also take the Dash, Disengage, Dodge or Help action. Its hits can deal Force damage instead of their normal type.",
+   "fullText": "When you take a **Bonus Action** to command your Primal Companion, you can also have it take the **Dash, Disengage, Dodge or Help** action as part of that Bonus Action.\n\nIn addition, whenever the beast hits with an attack and deals damage, it can deal **Force damage** or its normal damage type (your choice).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-beast-master-bestial-fury",
+   "category": "subclass-feature",
+   "name": "Bestial Fury",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 11,
+   "summary": "When you command Beast's Strike, the beast strikes twice. The first time each turn it hits a creature marked by your Hunter's Mark, it adds that spell's extra damage as Force damage.",
+   "fullText": "When you command your beast to use **Beast's Strike**, it can make the attack **twice**.\n\nIn addition, the first time each turn the beast hits a creature under the effect of your *Hunter's Mark*, it deals extra **Force damage** equal to the spell's bonus damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "id": "feature-beast-master-share-spells",
+   "category": "subclass-feature",
+   "name": "Share Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 15,
+   "summary": "When you cast a spell that targets only yourself, it can also affect your beast if the beast is within 30 ft of you.",
+   "fullText": "When you cast a spell that targets yourself, you can also have it affect your **Primal Companion** if the beast is within **30 feet** of you.",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-beast-master-beast-of-the-land",
+   "category": "subclass-feature",
+   "name": "Beast of the Land",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Medium beast, AC 13 + Wis, HP 5 + 5 × Ranger level, Speed 40 ft, Climb 40 ft. Beast's Strike: 1d8 + 2 + Wis; after a 20 ft charge +1d6 and knocks Large or smaller Prone.",
+   "fullText": "_Medium Beast (primal companion). Pick it with Primal Companion; at a Long Rest you can call a different beast._\n\n| AC | Hit Points | Speed |\n| --- | --- | --- |\n| 13 + your Wis mod | 5 + 5 × your Ranger level (d8 Hit Dice equal to your Ranger level) | 40 ft, Climb 40 ft |\n\n| STR | DEX | CON | INT | WIS | CHA |\n| --- | --- | --- | --- | --- | --- |\n| 14 (+2) | 14 (+2) | 15 (+2) | 8 (−1) | 14 (+2) | 11 (+0) |\n\n**Senses** Darkvision 60 ft, Passive Perception 12. **Languages** understands the languages you know. **CR** none (its Proficiency Bonus equals yours).\n\n**Traits.** _Primal Bond:_ it adds your Proficiency Bonus to every ability check and saving throw it makes.\n\n**Beast's Strike.** _Melee attack roll:_ your spell attack modifier, reach 5 ft. _Hit:_ 1d8 + 2 + your Wis mod Bludgeoning, Piercing or Slashing damage (picked when you summon it). If it moved at least 20 ft straight toward the target right before the hit, the target takes an extra 1d6 damage of the same type and, if Large or smaller, has the Prone condition.\n\n**In combat.** It acts on your turn and takes the Dodge action unless you spend a **Bonus Action** to command it (or give up one of your attacks when you take the Attack action to have it use Beast's Strike).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master",
+    "option",
+    "primal-companion"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-beast-master-primal-companion"
+   ]
+  },
+  {
+   "id": "feature-beast-master-beast-of-the-sea",
+   "category": "subclass-feature",
+   "name": "Beast of the Sea",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Medium beast, AC 13 + Wis, HP 5 + 5 × Ranger level, Swim 60 ft, amphibious. Beast's Strike: 1d6 + 2 + Wis and the target is Grappled (escape DC = your spell save DC).",
+   "fullText": "_Medium Beast (primal companion). Pick it with Primal Companion; at a Long Rest you can call a different beast._\n\n| AC | Hit Points | Speed |\n| --- | --- | --- |\n| 13 + your Wis mod | 5 + 5 × your Ranger level (d8 Hit Dice equal to your Ranger level) | 5 ft, Swim 60 ft |\n\n| STR | DEX | CON | INT | WIS | CHA |\n| --- | --- | --- | --- | --- | --- |\n| 14 (+2) | 14 (+2) | 15 (+2) | 8 (−1) | 14 (+2) | 11 (+0) |\n\n**Senses** Darkvision 90 ft, Passive Perception 12. **Languages** understands the languages you know. **CR** none (its Proficiency Bonus equals yours).\n\n**Traits.** _Amphibious:_ it can breathe air and water. _Primal Bond:_ it adds your Proficiency Bonus to every ability check and saving throw it makes.\n\n**Beast's Strike.** _Melee attack roll:_ your spell attack modifier, reach 5 ft. _Hit:_ 1d6 + 2 + your Wis mod Bludgeoning or Piercing damage (picked when you summon it), and the target has the Grappled condition (escape DC = your spell save DC).\n\n**In combat.** It acts on your turn and takes the Dodge action unless you spend a **Bonus Action** to command it (or give up one of your attacks when you take the Attack action to have it use Beast's Strike).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master",
+    "option",
+    "primal-companion"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-beast-master-primal-companion"
+   ]
+  },
+  {
+   "id": "feature-beast-master-beast-of-the-sky",
+   "category": "subclass-feature",
+   "name": "Beast of the Sky",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Small beast, AC 13 + Wis, HP 4 + 4 × Ranger level, Fly 60 ft, Flyby (no Opportunity Attacks when it flies away). Beast's Strike: 1d4 + 3 + Wis Slashing.",
+   "fullText": "_Small Beast (primal companion). Pick it with Primal Companion; at a Long Rest you can call a different beast._\n\n| AC | Hit Points | Speed |\n| --- | --- | --- |\n| 13 + your Wis mod | 4 + 4 × your Ranger level (d6 Hit Dice equal to your Ranger level) | 10 ft, Fly 60 ft |\n\n| STR | DEX | CON | INT | WIS | CHA |\n| --- | --- | --- | --- | --- | --- |\n| 6 (−2) | 16 (+3) | 13 (+1) | 8 (−1) | 14 (+2) | 11 (+0) |\n\n**Senses** Darkvision 60 ft, Passive Perception 12. **Languages** understands the languages you know. **CR** none (its Proficiency Bonus equals yours).\n\n**Traits.** _Flyby:_ it doesn't provoke Opportunity Attacks when it flies out of an enemy's reach. _Primal Bond:_ it adds your Proficiency Bonus to every ability check and saving throw it makes.\n\n**Beast's Strike.** _Melee attack roll:_ your spell attack modifier, reach 5 ft. _Hit:_ 1d4 + 3 + your Wis mod Slashing damage.\n\n**In combat.** It acts on your turn and takes the Dodge action unless you spend a **Bonus Action** to command it (or give up one of your attacks when you take the Attack action to have it use Beast's Strike).",
+   "source": "PHB 2024",
+   "tags": [
+    "beast-master",
+    "option",
+    "primal-companion"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "beast-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-beast-master-primal-companion"
    ]
   },
   {
@@ -9963,6 +10411,328 @@
    ]
   },
   {
+   "id": "feature-fey-wanderer-dreadful-strikes",
+   "category": "subclass-feature",
+   "name": "Dreadful Strikes",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "When you hit a creature with a weapon, you can deal an extra 1d4 Psychic damage (1d6 from Ranger 11). A target takes this extra damage only once per turn.",
+   "fullText": "You can augment your weapon strikes with mind-bending fey magic. When you hit a creature with a weapon, you can deal an extra **1d4 Psychic damage** to the target. A creature can take this extra damage only **once per turn**.\n\nThe extra damage becomes **1d6** at Ranger level 11.",
+   "source": "PHB 2024",
+   "tags": [
+    "fey-wanderer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "fey-wanderer",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-fey-wanderer-spells",
+   "category": "subclass-feature",
+   "name": "Fey Wanderer Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Charm Person (3); Misty Step (5); Summon Fey (9); Dimension Door (13); Mislead (17).",
+   "fullText": "From the Ranger level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Ranger Level | Spells |\n| --- | --- |\n| 3 | Charm Person |\n| 5 | Misty Step |\n| 9 | Summon Fey |\n| 13 | Dimension Door |\n| 17 | Mislead |\n\nYou also carry a small trinket from the Feywild (a flower that never wilts, a bell with no clapper and so on).",
+   "source": "PHB 2024",
+   "tags": [
+    "fey-wanderer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "fey-wanderer",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-fey-wanderer-otherworldly-glamour",
+   "category": "subclass-feature",
+   "name": "Otherworldly Glamour",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Add your Wis mod (min +1) to every Charisma check. You also gain proficiency in Deception, Performance or Persuasion (your choice).",
+   "fullText": "Whenever you make a **Charisma check**, you gain a bonus to it equal to your **Wisdom modifier** (minimum +1).\n\nYou also gain proficiency in one of these skills of your choice: **Deception, Performance or Persuasion**.",
+   "source": "PHB 2024",
+   "tags": [
+    "fey-wanderer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "fey-wanderer",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-fey-wanderer-beguiling-twist",
+   "category": "subclass-feature",
+   "name": "Beguiling Twist",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "120 feet",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 7,
+   "summary": "Advantage on saves against Charmed and Frightened. When you or a creature within 120 ft succeeds on one, your Reaction makes another creature save (Wis) or be Charmed or Frightened for 1 minute.",
+   "fullText": "You have **Advantage** on saving throws to avoid or end the **Charmed** or **Frightened** condition.\n\nWhenever you or a creature you can see within **120 feet** of you succeeds on a saving throw to avoid or end the Charmed or Frightened condition, you can take a **Reaction** to force a different creature you can see within 120 feet of you to make a **Wisdom saving throw** against your spell save DC. On a failure, the target is Charmed or Frightened (your choice) for 1 minute. It repeats the save at the end of each of its turns, ending the effect on itself on a success.",
+   "source": "PHB 2024",
+   "tags": [
+    "fey-wanderer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "fey-wanderer",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-fey-wanderer-fey-reinforcements",
+   "category": "subclass-feature",
+   "name": "Fey Reinforcements",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest",
+    "label": "free casts"
+   },
+   "classes": [
+    "ranger"
+   ],
+   "level": 11,
+   "summary": "Cast Summon Fey without a Material component; once per Long Rest without a spell slot. When you cast it, you can drop Concentration and make it last 1 minute instead.",
+   "fullText": "You can cast *Summon Fey* without a Material component. You can also cast it once **without a spell slot**, and you regain that ability when you finish a Long Rest.\n\nWhenever you start casting the spell, you can change it so it doesn't require **Concentration**. If you do, the spell lasts **1 minute** for that casting.",
+   "source": "PHB 2024",
+   "tags": [
+    "fey-wanderer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "fey-wanderer",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "id": "feature-fey-wanderer-misty-wanderer",
+   "category": "subclass-feature",
+   "name": "Misty Wanderer",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "free Misty Steps"
+   },
+   "classes": [
+    "ranger"
+   ],
+   "level": 15,
+   "summary": "Cast Misty Step without a spell slot Wis mod times (min 1) per Long Rest. Each time you cast Misty Step, you can bring one willing creature within 5 ft along.",
+   "fullText": "You can cast *Misty Step* **without a spell slot** a number of times equal to your **Wisdom modifier** (minimum once), and you regain all uses when you finish a Long Rest.\n\nWhenever you cast *Misty Step*, you can bring along one willing creature you can see within **5 feet** of you. That creature teleports to an unoccupied space of your choice within 5 feet of your destination.",
+   "source": "PHB 2024",
+   "tags": [
+    "fey-wanderer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "fey-wanderer",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-gloom-stalker-dread-ambusher",
+   "category": "subclass-feature",
+   "name": "Dread Ambusher",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Add your Wis mod to Initiative. +10 ft Speed on your first turn of each combat. Dreadful Strike: once per turn, a weapon hit deals an extra 2d6 Psychic damage, Wis mod times (min 1) per Long Rest.",
+   "fullText": "You gain these benefits:\n\n- **Ambusher's Leap.** At the start of your first turn of each combat, your **Speed increases by 10 feet** until the end of that turn.\n- **Dreadful Strike.** When you attack a creature and hit it with a weapon, you can deal an extra **2d6 Psychic damage**. You can use this only **once per turn**, a number of times equal to your **Wisdom modifier** (minimum once), and you regain all uses when you finish a Long Rest.\n- **Initiative Bonus.** When you roll Initiative, you can add your **Wisdom modifier** to the roll.\n\n**On the tracker:** the uses are Dreadful Strike's.",
+   "source": "PHB 2024",
+   "tags": [
+    "gloom-stalker"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "gloom-stalker",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-gloom-stalker-spells",
+   "category": "subclass-feature",
+   "name": "Gloom Stalker Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Disguise Self (3); Rope Trick (5); Fear (9); Greater Invisibility (13); Seeming (17).",
+   "fullText": "From the Ranger level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Ranger Level | Spells |\n| --- | --- |\n| 3 | Disguise Self |\n| 5 | Rope Trick |\n| 9 | Fear |\n| 13 | Greater Invisibility |\n| 17 | Seeming |",
+   "source": "PHB 2024",
+   "tags": [
+    "gloom-stalker"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "gloom-stalker",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-gloom-stalker-umbral-sight",
+   "category": "subclass-feature",
+   "name": "Umbral Sight",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "You gain Darkvision 60 ft (or +60 ft if you already have it). While entirely in Darkness, you are Invisible to creatures that rely on Darkvision to see you.",
+   "fullText": "You gain **Darkvision** with a range of **60 feet**. If you already have Darkvision, its range increases by **60 feet**.\n\nYou are also adept at evading creatures that rely on Darkvision. While entirely in **Darkness**, you have the **Invisible** condition to any creature that relies on Darkvision to see you there.",
+   "source": "PHB 2024",
+   "tags": [
+    "gloom-stalker"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "gloom-stalker",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-gloom-stalker-iron-mind",
+   "category": "subclass-feature",
+   "name": "Iron Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 7,
+   "summary": "You gain proficiency in Wisdom saving throws. If you already have it, take Intelligence or Charisma saving throws instead.",
+   "fullText": "You have honed your ability to resist mind-altering powers. You gain proficiency in **Wisdom saving throws**. If you already have this proficiency, you instead gain proficiency in **Intelligence or Charisma** saving throws (your choice).",
+   "source": "PHB 2024",
+   "tags": [
+    "gloom-stalker"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "gloom-stalker",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-gloom-stalker-stalkers-flurry",
+   "category": "subclass-feature",
+   "name": "Stalker's Flurry",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 11,
+   "summary": "Dreadful Strike now deals 2d8 Psychic and adds Sudden Strike (attack another creature within 5 ft of the target) or Mass Fear (creatures within 10 ft of it save (Wis) or are Frightened).",
+   "fullText": "The Psychic damage of your **Dreadful Strike** becomes **2d8**. In addition, when you use Dreadful Strike, you can cause one of these extra effects:\n\n- **Sudden Strike.** You can make another attack with the same weapon against a different creature that is within 5 feet of the original target and within the weapon's range.\n- **Mass Fear.** The target and each creature within 10 feet of it must make a **Wisdom saving throw** against your spell save DC. On a failure, a creature has the **Frightened** condition until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "gloom-stalker"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "gloom-stalker",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "id": "feature-gloom-stalker-shadowy-dodge",
+   "category": "subclass-feature",
+   "name": "Shadowy Dodge",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 15,
+   "summary": "Reaction when a creature makes an attack roll against you: give it Disadvantage. Hit or miss, you can then teleport up to 30 ft to a space you can see.",
+   "fullText": "When a creature makes an attack roll against you, you can take a **Reaction** to impose **Disadvantage** on that roll. Whether the attack hits or misses, you can then **teleport up to 30 feet** to an unoccupied space you can see.",
+   "source": "PHB 2024",
+   "tags": [
+    "gloom-stalker"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "gloom-stalker",
+     "level": 15
+    }
+   ]
+  },
+  {
    "id": "feature-great-old-one-patron-awakened-mind",
    "category": "subclass-feature",
    "name": "Awakened Mind",
@@ -10277,6 +11047,457 @@
    ]
   },
   {
+   "id": "feature-oath-of-glory-spells",
+   "category": "subclass-feature",
+   "name": "Oath of Glory Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Guiding Bolt, Heroism (3); Enhance Ability, Magic Weapon (5); Haste, Protection from Energy (9); Compulsion, Freedom of Movement (13); Legend Lore, Yolande's Regal Presence (17).",
+   "fullText": "From the Paladin level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Guiding Bolt, Heroism |\n| 5 | Enhance Ability, Magic Weapon |\n| 9 | Haste, Protection from Energy |\n| 13 | Compulsion, Freedom of Movement |\n| 17 | Legend Lore, Yolande's Regal Presence |",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-glory"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-glory",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-glory-inspiring-smite",
+   "category": "subclass-feature",
+   "name": "Inspiring Smite",
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Right after you cast Divine Smite, spend 1 Channel Divinity: share 2d8 + your Paladin level Temporary HP among creatures you choose within 30 ft (you can include yourself).",
+   "fullText": "Immediately after you cast *Divine Smite*, you can spend one use of your **Channel Divinity** and hand out **Temporary Hit Points** to creatures of your choice within **30 feet** of you, which can include you.\n\nThe total you hand out equals **2d8 + your Paladin level**, split among those creatures however you like.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-glory"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-glory",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-glory-peerless-athlete",
+   "category": "subclass-feature",
+   "name": "Peerless Athlete",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Bonus Action, 1 Channel Divinity: for 1 hour you have Advantage on Strength (Athletics) and Dexterity (Acrobatics) checks, and your Long and High Jumps go 10 ft further.",
+   "fullText": "As a **Bonus Action**, you can spend one use of your **Channel Divinity** to boost your athleticism for **1 hour**. During that time, you have **Advantage** on Strength (Athletics) and Dexterity (Acrobatics) checks, and the distance of your Long Jumps and High Jumps increases by **10 feet** (this extra distance still costs movement as normal).",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-glory"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-glory",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-glory-aura-of-alacrity",
+   "category": "subclass-feature",
+   "name": "Aura of Alacrity",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 7,
+   "summary": "Your Speed increases by 10 ft. An ally who enters your Aura of Protection for the first time on a turn, or starts its turn there, gets +10 ft Speed until the end of its next turn.",
+   "fullText": "Your **Speed increases by 10 feet**.\n\nAlso, whenever an ally enters your **Aura of Protection** for the first time on a turn or starts its turn there, that ally's Speed increases by **10 feet** until the end of its next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-glory"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-glory",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-glory-glorious-defense",
+   "category": "subclass-feature",
+   "name": "Glorious Defense",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "10 feet",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "cha",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "paladin"
+   ],
+   "level": 15,
+   "summary": "Reaction when you or a creature within 10 ft is hit: add your Cha mod (min +1) to its AC against that attack; if it misses, make one weapon attack at the attacker. Cha mod uses per Long Rest.",
+   "fullText": "When you or another creature you can see within **10 feet** of you is hit by an attack roll, you can take a **Reaction** to give the target a bonus to its AC against that attack equal to your **Charisma modifier** (minimum +1), possibly turning the hit into a miss.\n\nIf the attack misses, you can make **one attack with a weapon** against the attacker as part of this Reaction, if the attacker is within your weapon's range.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum once), and you regain all uses when you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-glory"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-glory",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-glory-living-legend",
+   "category": "subclass-feature",
+   "name": "Living Legend",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "paladin"
+   ],
+   "level": 20,
+   "summary": "Bonus Action for 10 minutes: Advantage on Charisma checks, once per turn turn a missed weapon attack into a hit, and reroll a failed save with your Reaction. Once per Long Rest (or a level 5 slot).",
+   "fullText": "As a **Bonus Action**, you become larger than life for **10 minutes**. You gain these benefits:\n\n- **Charismatic.** You have **Advantage** on all Charisma checks.\n- **Saving Throw Reroll.** If you fail a saving throw, you can take a **Reaction** to reroll it. You must use the new roll.\n- **Unerring Strike.** Once on each of your turns, when you make an attack roll with a weapon and miss, you can make that attack hit instead.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you expend a **level 5 spell slot** (no action required) to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-glory"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-glory",
+     "level": 20
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-the-ancients-spells",
+   "category": "subclass-feature",
+   "name": "Oath of the Ancients Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Ensnaring Strike, Speak with Animals (3); Misty Step, Moonbeam (5); Plant Growth, Protection from Energy (9); Ice Storm, Stoneskin (13); Commune with Nature, Tree Stride (17).",
+   "fullText": "From the Paladin level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Ensnaring Strike, Speak with Animals |\n| 5 | Misty Step, Moonbeam |\n| 9 | Plant Growth, Protection from Energy |\n| 13 | Ice Storm, Stoneskin |\n| 17 | Commune with Nature, Tree Stride |",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-the-ancients"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-the-ancients",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-the-ancients-natures-wrath",
+   "category": "subclass-feature",
+   "name": "Nature's Wrath",
+   "type": "action",
+   "actionCost": "action",
+   "range": "15 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Magic action, 1 Channel Divinity: spectral vines reach for creatures you choose within 15 ft. Each makes a Strength save or is Restrained for 1 minute (it saves again at the end of each of its turns).",
+   "fullText": "As a **Magic action**, you can spend one use of your **Channel Divinity** to make spectral vines spring up around you. Each creature of your choice within **15 feet** of you must succeed on a **Strength saving throw** or have the **Restrained** condition for 1 minute.\n\nA Restrained creature repeats the save at the end of each of its turns, ending the effect on itself on a success. The save DC is your Paladin spell save DC.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-the-ancients"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-the-ancients",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-the-ancients-aura-of-warding",
+   "category": "subclass-feature",
+   "name": "Aura of Warding",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 7,
+   "summary": "You and your allies have Resistance to Necrotic, Psychic and Radiant damage while in your Aura of Protection.",
+   "fullText": "Ancient magic shields you from harmful energy. While you and your allies are in your **Aura of Protection**, you have **Resistance to Necrotic, Psychic and Radiant damage**.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-the-ancients"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-the-ancients",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-the-ancients-undying-sentinel",
+   "category": "subclass-feature",
+   "name": "Undying Sentinel",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "paladin"
+   ],
+   "level": 15,
+   "summary": "When you drop to 0 HP and aren't killed outright, drop to 1 HP instead and regain HP equal to 3 × your Paladin level. Once per Long Rest. You also stop aging visibly and can't be aged by magic.",
+   "fullText": "When you are reduced to **0 Hit Points** and not killed outright, you can drop to **1 Hit Point** instead, and then you regain Hit Points equal to **three times your Paladin level**. Once you use this benefit, you can't use it again until you finish a Long Rest.\n\nYou also can't be aged magically, and you stop showing signs of age.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-the-ancients"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-the-ancients",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-the-ancients-elder-champion",
+   "category": "subclass-feature",
+   "name": "Elder Champion",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "paladin"
+   ],
+   "level": 20,
+   "summary": "Bonus Action for 1 minute: regain 10 HP each turn, cast action spells as a Bonus Action, and enemies in your aura have Disadvantage on saves against you. Once per Long Rest (or a level 5 slot).",
+   "fullText": "As a **Bonus Action**, you take on the form of an ancient force of nature for **1 minute**. You gain these benefits:\n\n- **Diminish Defiance.** Enemies in your Aura of Protection have **Disadvantage** on saving throws against your spells and your Channel Divinity options.\n- **Regeneration.** At the start of each of your turns, you regain **10 Hit Points**.\n- **Swift Spells.** Whenever you cast a spell that has a casting time of an action, you can cast it using a **Bonus Action** instead.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you expend a **level 5 spell slot** (no action required) to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-the-ancients"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-the-ancients",
+     "level": 20
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-vengeance-spells",
+   "category": "subclass-feature",
+   "name": "Oath of Vengeance Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Bane, Hunter's Mark (3); Hold Person, Misty Step (5); Haste, Protection from Energy (9); Banishment, Dimension Door (13); Hold Monster, Scrying (17).",
+   "fullText": "From the Paladin level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Bane, Hunter's Mark |\n| 5 | Hold Person, Misty Step |\n| 9 | Haste, Protection from Energy |\n| 13 | Banishment, Dimension Door |\n| 17 | Hold Monster, Scrying |",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-vengeance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-vengeance",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-vengeance-vow-of-enmity",
+   "category": "subclass-feature",
+   "name": "Vow of Enmity",
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-paladin-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "When you take the Attack action, spend 1 Channel Divinity: Advantage on attack rolls against a creature within 30 ft for 1 minute. If it drops to 0 HP, move the vow to another creature within 30 ft.",
+   "fullText": "When you take the **Attack** action, you can spend one use of your **Channel Divinity** to swear a vow against one creature you can see within **30 feet** of you. You have **Advantage on attack rolls** against that creature for **1 minute** or until you use this feature again.\n\nIf the creature drops to 0 Hit Points before the vow ends, you can move the vow to a different creature within 30 feet of you (no action required).",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-vengeance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-vengeance",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-vengeance-relentless-avenger",
+   "category": "subclass-feature",
+   "name": "Relentless Avenger",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 7,
+   "summary": "When you hit with an Opportunity Attack, you can drop the target's Speed to 0 this turn, then move up to half your Speed as part of the same Reaction without provoking Opportunity Attacks.",
+   "fullText": "When you hit a creature with an **Opportunity Attack**, you can reduce its **Speed to 0** until the end of the current turn. You can then move up to **half your Speed** as part of the same Reaction. This movement doesn't provoke Opportunity Attacks.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-vengeance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-vengeance",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-vengeance-soul-of-vengeance",
+   "category": "subclass-feature",
+   "name": "Soul of Vengeance",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 15,
+   "summary": "Reaction right after the target of your Vow of Enmity makes an attack roll (hit or miss): make one melee attack against it if it's within reach.",
+   "fullText": "Immediately after a creature under the effect of your **Vow of Enmity** hits or misses with an attack roll, you can take a **Reaction** to make one **melee attack** against that creature if it's within range.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-vengeance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-vengeance",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-oath-of-vengeance-avenging-angel",
+   "category": "subclass-feature",
+   "name": "Avenging Angel",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "paladin"
+   ],
+   "level": 20,
+   "summary": "Bonus Action for 10 minutes: a 60 ft Fly Speed (hover), and enemies starting their turn in your aura save (Wis) or are Frightened, so attacks against them have Advantage. Once per Long Rest (or a level 5 slot).",
+   "fullText": "As a **Bonus Action**, you take on the form of an avenging angel for **10 minutes**. You gain these benefits:\n\n- **Flight.** Spectral wings sprout from your back: you have a **Fly Speed of 60 feet** and can hover.\n- **Frightful Aura.** Whenever an enemy starts its turn in your Aura of Protection, it must succeed on a **Wisdom saving throw** (your spell save DC) or have the **Frightened** condition for 1 minute or until it takes any damage. Attack rolls against a Frightened creature have Advantage.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you expend a **level 5 spell slot** (no action required) to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "oath-of-vengeance"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "oath-of-vengeance",
+     "level": 20
+    }
+   ]
+  },
+  {
    "id": "feature-psi-warrior-psionic-power",
    "category": "subclass-feature",
    "name": "Psionic Power",
@@ -10550,6 +11771,159 @@
      "kind": "subclass",
      "id": "psi-warrior",
      "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-soulknife-psionic-power",
+   "category": "subclass-feature",
+   "name": "Psionic Power",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "5": 6,
+      "9": 8,
+      "13": 10,
+      "17": 12
+     }
+    },
+    "recharge": "long-rest",
+    "regainOnShortRest": 1,
+    "label": "Psionic Energy Dice"
+   },
+   "classes": [
+    "rogue"
+   ],
+   "level": 3,
+   "summary": "Psionic Energy Dice: 4 d6 at Rogue 3 (6 d8 at 5, 8 d8 at 9, 8 d10 at 11, 10 d10 at 13, 12 d12 at 17). A Short Rest gives back 1, a Long Rest all. Psi-Bolstered Knack and Psychic Whispers use them.",
+   "fullText": "You have a pool of **Psionic Energy Dice** that fuel your Soulknife features. You regain **one** spent die on a Short Rest and all of them on a Long Rest.\n\n| Rogue Level | Die | Number |\n| --- | --- | --- |\n| 3 | d6 | 4 |\n| 5 | d8 | 6 |\n| 9 | d8 | 8 |\n| 11 | d10 | 8 |\n| 13 | d10 | 10 |\n| 17 | d12 | 12 |\n\n**Psi-Bolstered Knack.** If you fail an ability check using a skill or tool you're proficient with, you can roll one Psionic Energy Die and add it to the check, possibly turning the failure into a success. The die is spent only if the check then succeeds.\n\n**Psychic Whispers.** As a **Magic action**, choose creatures you can see, up to your Proficiency Bonus, and roll one Psionic Energy Die. For that many **hours**, you and the chosen creatures can speak telepathically with each other while within **1 mile**. The first use after each Long Rest doesn't spend the die; later uses do.",
+   "source": "PHB 2024",
+   "tags": [
+    "soulknife"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "soulknife",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-soulknife-psychic-blades",
+   "category": "subclass-feature",
+   "name": "Psychic Blades",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "rogue"
+   ],
+   "level": 3,
+   "summary": "When you take the Attack action or make an Opportunity Attack, you can attack with a Psychic Blade: Finesse, Thrown (60/120 ft), 1d6 Psychic, Vex mastery. Afterwards, a Bonus Action attack with a second blade (1d4).",
+   "fullText": "Whenever you take the **Attack** action or make an **Opportunity Attack**, you can manifest a **Psychic Blade** in your free hand and make the attack with it.\n\nThe blade is a Simple Melee weapon with the **Finesse** and **Thrown** (range 60/120 feet) properties. It deals **1d6 Psychic damage** + the ability modifier used for the attack, and has the **Vex** mastery property, which you can use. The blade vanishes right after it hits or misses, and leaves no mark.\n\nAfter you attack with the blade on your turn, you can make a melee or ranged attack with a second blade as a **Bonus Action** on the same turn if your other hand is free. Its damage die is a **d4** instead of a d6.",
+   "source": "PHB 2024",
+   "tags": [
+    "soulknife"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "soulknife",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-soulknife-soul-blades",
+   "category": "subclass-feature",
+   "name": "Soul Blades",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-soulknife-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "rogue"
+   ],
+   "level": 9,
+   "summary": "Homing Strikes: if a Psychic Blade attack misses, roll a Psionic Energy Die and add it (spent only if it then hits). Psychic Teleportation: Bonus Action, spend a die and teleport up to 10 × the roll in feet.",
+   "fullText": "Your blades are now an expression of your psyche. You gain these benefits:\n\n- **Homing Strikes.** If you make an attack roll with your Psychic Blade and miss, you can roll one Psionic Energy Die and add it to the roll. If the attack then hits, the die is spent.\n- **Psychic Teleportation.** As a **Bonus Action**, you manifest a blade, spend one Psionic Energy Die and roll it, then throw the blade at an unoccupied space you can see up to **10 × the number rolled** feet away. You teleport to that space, and the blade vanishes.",
+   "source": "PHB 2024",
+   "tags": [
+    "soulknife"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "soulknife",
+     "level": 9
+    }
+   ]
+  },
+  {
+   "id": "feature-soulknife-psychic-veil",
+   "category": "subclass-feature",
+   "name": "Psychic Veil",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "rogue"
+   ],
+   "level": 13,
+   "summary": "Magic action: become Invisible for 1 hour or until you dismiss it. It ends early right after you deal damage or force a saving throw. Once per Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "As a **Magic action**, you gain the **Invisible** condition for **1 hour** or until you dismiss it (no action required). The invisibility ends early immediately after you deal damage to a creature or force a creature to make a saving throw.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend a Psionic Energy Die to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "soulknife"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "soulknife",
+     "level": 13
+    }
+   ]
+  },
+  {
+   "id": "feature-soulknife-rend-mind",
+   "category": "subclass-feature",
+   "name": "Rend Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "rogue"
+   ],
+   "level": 17,
+   "summary": "When a Psychic Blade deals Sneak Attack damage, the target saves (Wis, DC 8 + Dex mod + PB) or is Stunned for 1 minute, saving again each turn. Once per Long Rest, or spend 3 Psionic Energy Dice.",
+   "fullText": "When you use your **Psychic Blades** to deal **Sneak Attack** damage to a creature, you can force that target to make a **Wisdom saving throw** (DC 8 + your Dexterity modifier + your Proficiency Bonus). On a failure, it has the **Stunned** condition for **1 minute**. It repeats the save at the end of each of its turns, ending the effect on itself on a success.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend **three** Psionic Energy Dice to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "soulknife"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "soulknife",
+     "level": 17
     }
    ]
   },

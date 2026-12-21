@@ -2392,7 +2392,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "oath-of-devotion"
+    "oath-of-devotion",
+    "oath-of-glory",
+    "oath-of-the-ancients",
+    "oath-of-vengeance"
    ],
    "resources": [
     {
@@ -2870,7 +2873,10 @@
    },
    "subclassLevel": 3,
    "subclasses": [
-    "hunter"
+    "hunter",
+    "beast-master",
+    "fey-wanderer",
+    "gloom-stalker"
    ],
    "resources": [
     {
@@ -3354,7 +3360,10 @@
    "startingEquipment": "Choose A or B: (A) Leather Armor, 2 Daggers, Shortsword, Shortbow, 20 Arrows, Quiver, Thieves' Tools, Burglar's Pack, and 8 GP; or (B) 100 GP",
    "subclassLevel": 3,
    "subclasses": [
-    "thief"
+    "thief",
+    "arcane-trickster",
+    "assassin",
+    "soulknife"
    ],
    "resources": [
     {
@@ -5198,6 +5207,88 @@
    }
   },
   {
+   "id": "arcane-trickster",
+   "classId": "rogue",
+   "name": "Arcane Trickster",
+   "tagline": "Add arcane spells to your bag of tricks",
+   "description": "Arcane Tricksters mix stealth and agility with Wizard spells, mostly enchantment and illusion. An invisible Mage Hand does their sleight of hand, and later they can steal a spell right out of an enemy's mind.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-arcane-trickster-spellcasting",
+     "feature-arcane-trickster-mage-hand-legerdemain"
+    ],
+    "9": [
+     "feature-arcane-trickster-magical-ambush"
+    ],
+    "13": [
+     "feature-arcane-trickster-versatile-trickster"
+    ],
+    "17": [
+     "feature-arcane-trickster-spell-thief"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-mage-hand"
+    ]
+   },
+   "spellcasting": {
+    "ability": "int",
+    "list": "wizard",
+    "kind": "third",
+    "cantrips": {
+     "3": 2,
+     "10": 3
+    },
+    "prepared": {
+     "3": 3,
+     "4": 4,
+     "7": 5,
+     "8": 6,
+     "10": 7,
+     "11": 8,
+     "13": 9,
+     "14": 10,
+     "16": 11,
+     "19": 12,
+     "20": 13
+    },
+    "spellSlots": {
+     "3": [
+      2
+     ],
+     "4": [
+      3
+     ],
+     "7": [
+      4,
+      2
+     ],
+     "10": [
+      4,
+      3
+     ],
+     "13": [
+      4,
+      3,
+      2
+     ],
+     "16": [
+      4,
+      3,
+      3
+     ],
+     "19": [
+      4,
+      3,
+      3,
+      1
+     ]
+    }
+   }
+  },
+  {
    "id": "archfey-patron",
    "classId": "warlock",
    "name": "Archfey Patron",
@@ -5242,6 +5333,29 @@
    }
   },
   {
+   "id": "assassin",
+   "classId": "rogue",
+   "name": "Assassin",
+   "tagline": "Strike first and strike deadly",
+   "description": "Assassins study ambush, poison and disguise. They act before anyone else, hit hardest in the first moments of a fight and can pass themselves off as someone else.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-assassin-assassinate",
+     "feature-assassin-assassins-tools"
+    ],
+    "9": [
+     "feature-assassin-infiltration-expertise"
+    ],
+    "13": [
+     "feature-assassin-envenom-weapons"
+    ],
+    "17": [
+     "feature-assassin-death-strike"
+    ]
+   }
+  },
+  {
    "id": "battle-master",
    "classId": "fighter",
    "name": "Battle Master",
@@ -5264,6 +5378,28 @@
     ],
     "18": [
      "feature-battle-master-ultimate-combat-superiority"
+    ]
+   }
+  },
+  {
+   "id": "beast-master",
+   "classId": "ranger",
+   "name": "Beast Master",
+   "tagline": "Fight side by side with a primal beast",
+   "description": "Beast Masters share a bond with a beast of primal magic from the land, the sea or the sky. The beast fights on your command, grows stronger as you do and even shares your spells.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-beast-master-primal-companion"
+    ],
+    "7": [
+     "feature-beast-master-exceptional-training"
+    ],
+    "11": [
+     "feature-beast-master-bestial-fury"
+    ],
+    "15": [
+     "feature-beast-master-share-spells"
     ]
    }
   },
@@ -5571,6 +5707,88 @@
    }
   },
   {
+   "id": "fey-wanderer",
+   "classId": "ranger",
+   "name": "Fey Wanderer",
+   "tagline": "Carry the joy and dread of the Feywild",
+   "description": "Fey Wanderers carry a touch of the Feywild with them. Their strikes fill foes with dread, their charm wins over strangers, and later they call fey spirits and blink between places.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-fey-wanderer-dreadful-strikes",
+     "feature-fey-wanderer-spells",
+     "feature-fey-wanderer-otherworldly-glamour"
+    ],
+    "7": [
+     "feature-fey-wanderer-beguiling-twist"
+    ],
+    "11": [
+     "feature-fey-wanderer-fey-reinforcements"
+    ],
+    "15": [
+     "feature-fey-wanderer-misty-wanderer"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-charm-person"
+    ],
+    "5": [
+     "spell-misty-step"
+    ],
+    "9": [
+     "spell-summon-fey"
+    ],
+    "13": [
+     "spell-dimension-door"
+    ],
+    "17": [
+     "spell-mislead"
+    ]
+   }
+  },
+  {
+   "id": "gloom-stalker",
+   "classId": "ranger",
+   "name": "Gloom Stalker",
+   "tagline": "Hunt from the shadows where others fear to go",
+   "description": "Gloom Stalkers are at home in the darkest places. They strike first in every fight, vanish from creatures that see in the dark and leave enemies shaken by dread.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-gloom-stalker-dread-ambusher",
+     "feature-gloom-stalker-spells",
+     "feature-gloom-stalker-umbral-sight"
+    ],
+    "7": [
+     "feature-gloom-stalker-iron-mind"
+    ],
+    "11": [
+     "feature-gloom-stalker-stalkers-flurry"
+    ],
+    "15": [
+     "feature-gloom-stalker-shadowy-dodge"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-disguise-self"
+    ],
+    "5": [
+     "spell-rope-trick"
+    ],
+    "9": [
+     "spell-fear"
+    ],
+    "13": [
+     "spell-greater-invisibility"
+    ],
+    "17": [
+     "spell-seeming"
+    ]
+   }
+  },
+  {
    "id": "great-old-one-patron",
    "classId": "warlock",
    "name": "Great Old One Patron",
@@ -5651,6 +5869,142 @@
    }
   },
   {
+   "id": "oath-of-glory",
+   "classId": "paladin",
+   "name": "Oath of Glory",
+   "tagline": "Strive for heroic deeds worthy of legend",
+   "description": "Paladins of Glory believe they and their companions are destined for great deeds. They train hard, lift up their allies with every smite and move faster than anyone on the field, chasing a legend of their own.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-oath-of-glory-spells",
+     "feature-oath-of-glory-inspiring-smite",
+     "feature-oath-of-glory-peerless-athlete"
+    ],
+    "7": [
+     "feature-oath-of-glory-aura-of-alacrity"
+    ],
+    "15": [
+     "feature-oath-of-glory-glorious-defense"
+    ],
+    "20": [
+     "feature-oath-of-glory-living-legend"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-guiding-bolt",
+     "spell-heroism"
+    ],
+    "5": [
+     "spell-enhance-ability",
+     "spell-magic-weapon"
+    ],
+    "9": [
+     "spell-haste",
+     "spell-protection-from-energy"
+    ],
+    "13": [
+     "spell-compulsion",
+     "spell-freedom-of-movement"
+    ],
+    "17": [
+     "spell-legend-lore",
+     "spell-yolandes-regal-presence"
+    ]
+   }
+  },
+  {
+   "id": "oath-of-the-ancients",
+   "classId": "paladin",
+   "name": "Oath of the Ancients",
+   "tagline": "Guard the light, life and joy of the world",
+   "description": "Paladins of the Ancients swear to protect the green, living world and the joy in it against darkness. Their oath draws on nature: vines that hold foes, an aura that wards off harmful magic, and a body that refuses to fall.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-oath-of-the-ancients-spells",
+     "feature-oath-of-the-ancients-natures-wrath"
+    ],
+    "7": [
+     "feature-oath-of-the-ancients-aura-of-warding"
+    ],
+    "15": [
+     "feature-oath-of-the-ancients-undying-sentinel"
+    ],
+    "20": [
+     "feature-oath-of-the-ancients-elder-champion"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-ensnaring-strike",
+     "spell-speak-with-animals"
+    ],
+    "5": [
+     "spell-misty-step",
+     "spell-moonbeam"
+    ],
+    "9": [
+     "spell-plant-growth",
+     "spell-protection-from-energy"
+    ],
+    "13": [
+     "spell-ice-storm",
+     "spell-stoneskin"
+    ],
+    "17": [
+     "spell-commune-with-nature",
+     "spell-tree-stride"
+    ]
+   }
+  },
+  {
+   "id": "oath-of-vengeance",
+   "classId": "paladin",
+   "name": "Oath of Vengeance",
+   "tagline": "Punish evildoers at any cost",
+   "description": "Paladins of Vengeance swear to hunt down those who commit grave wrongs. They mark a foe with a vow, chase it across the battlefield and strike back the moment it acts.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-oath-of-vengeance-spells",
+     "feature-oath-of-vengeance-vow-of-enmity"
+    ],
+    "7": [
+     "feature-oath-of-vengeance-relentless-avenger"
+    ],
+    "15": [
+     "feature-oath-of-vengeance-soul-of-vengeance"
+    ],
+    "20": [
+     "feature-oath-of-vengeance-avenging-angel"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-bane",
+     "spell-hunters-mark"
+    ],
+    "5": [
+     "spell-hold-person",
+     "spell-misty-step"
+    ],
+    "9": [
+     "spell-haste",
+     "spell-protection-from-energy"
+    ],
+    "13": [
+     "spell-banishment",
+     "spell-dimension-door"
+    ],
+    "17": [
+     "spell-hold-monster",
+     "spell-scrying"
+    ]
+   }
+  },
+  {
    "id": "psi-warrior",
    "classId": "fighter",
    "name": "Psi Warrior",
@@ -5676,6 +6030,29 @@
     ],
     "18": [
      "feature-psi-warrior-telekinetic-master"
+    ]
+   }
+  },
+  {
+   "id": "soulknife",
+   "classId": "rogue",
+   "name": "Soulknife",
+   "tagline": "Strike with blades of psychic energy",
+   "description": "Soulknives turn psionic power into blades of pure thought. Psionic Energy Dice boost their skills, link minds with allies, teleport them across the field and hide them from sight.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-soulknife-psionic-power",
+     "feature-soulknife-psychic-blades"
+    ],
+    "9": [
+     "feature-soulknife-soul-blades"
+    ],
+    "13": [
+     "feature-soulknife-psychic-veil"
+    ],
+    "17": [
+     "feature-soulknife-rend-mind"
     ]
    }
   },
