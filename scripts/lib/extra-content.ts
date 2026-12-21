@@ -4,7 +4,7 @@
 // Every text in those files is our own short summary, never a book's wording.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Card, CardType, ActionCost, Source, Uses } from '../../src/data/cardSchema.ts';
+import type { Card, CardType, ActionCost, Source, Spend, Uses } from '../../src/data/cardSchema.ts';
 import type { BackgroundInfo, RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
 import type { Beast } from '../../src/data/beastSchema.ts';
 
@@ -16,6 +16,10 @@ export interface ExtraFeature {
   actionCost: ActionCost;
   range?: string;
   uses?: Uses;
+  /** #66: pools a use spends from (Wrath of the Sea → Wild Shape, Hand of Harm → Focus Points). */
+  spends?: Spend[];
+  /** #66: how many options of this feature are picked, by class level (Combat Superiority → maneuvers). */
+  optionCount?: Record<string, number>;
   summary: string;
   fullText: string;
 }
@@ -25,6 +29,11 @@ export interface ExtraFile {
   about?: string;
   subclass?: SubclassInfo;
   features?: ExtraFeature[];
+  /**
+   * #66: whole option cards of the subclass's features (Battle Master maneuvers, `optionOf` set),
+   * merged into class-features.json after the features.
+   */
+  options?: Card[];
   spells?: Card[];
   /** Beast stat blocks that are not in the SRD (#71), merged by build-beasts.ts. */
   beasts?: Beast[];
@@ -63,7 +72,10 @@ export function validateExtraFile(file: ExtraFile): string[] {
     if (b.skills.length !== 2) errors.push(`data/extra ${b.id}: needs two skills`);
   }
   for (const c of file.speciesTraits ?? []) if (c.category !== 'species-trait') errors.push(`data/extra ${c.id}: speciesTraits need category "species-trait"`);
-  for (const c of [...(file.spells ?? []), ...(file.feats ?? []), ...(file.speciesTraits ?? [])]) {
+  for (const c of file.options ?? [])
+    if (!c.optionOf?.length || !file.features?.some((f) => c.optionOf!.includes(f.id)))
+      errors.push(`data/extra ${c.id}: options need optionOf naming a feature of this file`);
+  for (const c of [...(file.spells ?? []), ...(file.feats ?? []), ...(file.speciesTraits ?? []), ...(file.options ?? [])]) {
     check(c.id, c.source);
     if (c.id.endsWith('-2014') || c.tags.includes('2014')) errors.push(`data/extra ${c.id}: 2014 cards come from SRD 5.1 only`);
   }
@@ -78,11 +90,11 @@ export function loadExtraFiles(root: string): ExtraFile[] {
     .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as ExtraFile);
 }
 
-/** Feature cards for an extra subclass, in the same shape the SRD subclass cards have. */
+/** Feature cards for an extra subclass, in the same shape the SRD subclass cards have, then its option cards (#66). */
 export function extraFeatureCards(file: ExtraFile): Card[] {
   const sub = file.subclass;
   if (!sub) return [];
-  return (file.features ?? []).map((f) => ({
+  const features: Card[] = (file.features ?? []).map((f) => ({
     id: f.id,
     category: 'subclass-feature',
     name: f.name,
@@ -91,6 +103,8 @@ export function extraFeatureCards(file: ExtraFile): Card[] {
     ...(f.range ? { range: f.range } : {}),
     concentration: false,
     ...(f.uses ? { uses: f.uses } : {}),
+    ...(f.spends ? { spends: f.spends } : {}),
+    ...(f.optionCount ? { optionCount: f.optionCount } : {}),
     classes: [sub.classId],
     level: f.level,
     summary: f.summary,
@@ -99,6 +113,7 @@ export function extraFeatureCards(file: ExtraFile): Card[] {
     tags: [sub.id],
     grantedBy: [{ kind: 'subclass', id: sub.id, level: f.level }],
   }));
+  return [...features, ...(file.options ?? [])];
 }
 
 /** Add the extra subclasses to the rules catalogue and their class's subclass list. */

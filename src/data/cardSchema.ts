@@ -179,6 +179,12 @@ export interface Card {
    * Style features.
    */
   optionOf?: string[];
+  /**
+   * #66: on a feature whose options are picked (Battle Master's Combat Superiority → maneuvers):
+   * how many, by class level ("class level → count from that level on"), e.g. { "3": 3, "7": 5 }.
+   * Without it a feature's options are picked once (Fighting Style).
+   */
+  optionCount?: Record<string, number>;
   /** Prerequisite text for options and feats, e.g. "Level 5+ Warlock". */
   prerequisite?: string;
   /** #61, feats: what the feat asks the player to choose. */

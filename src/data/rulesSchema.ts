@@ -6,8 +6,11 @@
 
 import type { Ability, ClassId, Recharge, Source } from './cardSchema.ts';
 
-/** How a class casts spells: full caster table, half caster table, or Warlock Pact Magic. */
-export const CASTER_KINDS = ['full', 'half', 'pact'] as const;
+/**
+ * How a class casts spells: full caster table, half caster table, or Warlock Pact Magic.
+ * #66: "third" is a subclass's own one-third caster table (Eldritch Knight, Arcane Trickster).
+ */
+export const CASTER_KINDS = ['full', 'half', 'pact', 'third'] as const;
 export type CasterKind = (typeof CASTER_KINDS)[number];
 
 /** One column of a class table that is not spell slots, e.g. Rages or Martial Arts die. */
@@ -78,6 +81,22 @@ export interface SubclassInfo {
    * automatically as an extra spell group (see alwaysPreparedSpells in src/character/rules.ts).
    */
   alwaysPrepared?: Record<string, string[]>;
+  /**
+   * #66: a subclass that casts spells when its class doesn't (Eldritch Knight, Arcane Trickster):
+   * the subclass's own table. Every map is "class level → value from that level on".
+   */
+  spellcasting?: SubclassSpellcasting;
+}
+
+export interface SubclassSpellcasting {
+  ability: Ability;
+  /** Spell list the spells come from, e.g. "wizard". */
+  list: ClassId;
+  kind: 'third';
+  cantrips: Record<string, number>;
+  prepared: Record<string, number>;
+  /** Slots by slot level (index 0 = level 1), e.g. { "3": [2], "7": [4, 2] }. */
+  spellSlots: Record<string, number[]>;
 }
 
 /** A choice made when picking a species, e.g. Elven Lineage → Drow / High Elf / Wood Elf. */

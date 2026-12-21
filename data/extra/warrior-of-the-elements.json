@@ -1,0 +1,91 @@
+{
+ "about": "Warrior of the Elements (Monk subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "warrior-of-the-elements",
+  "classId": "monk",
+  "name": "Warrior of the Elements",
+  "tagline": "Channel the elements through your strikes",
+  "description": "Warriors of the Elements turn their focus into fire, ice, lightning, acid and thunder. Their reach grows, their strikes shove foes around, and later they burst into elemental blasts and ride the wind.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-warrior-of-the-elements-manipulate-elements",
+    "feature-warrior-of-the-elements-elemental-attunement"
+   ],
+   "6": [
+    "feature-warrior-of-the-elements-elemental-burst"
+   ],
+   "11": [
+    "feature-warrior-of-the-elements-stride-of-the-elements"
+   ],
+   "17": [
+    "feature-warrior-of-the-elements-elemental-epitome"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-elementalism"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-warrior-of-the-elements-manipulate-elements",
+   "name": "Manipulate Elements",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You know the Elementalism cantrip, with Wisdom as its spellcasting ability. It is listed with your spells.",
+   "fullText": "You know the *Elementalism* cantrip. **Wisdom** is your spellcasting ability for it. It is always prepared and listed with your spells."
+  },
+  {
+   "id": "feature-warrior-of-the-elements-elemental-attunement",
+   "name": "Elemental Attunement",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "summary": "At the start of your turn, 1 Focus Point: attune for 10 minutes. Reach +10 ft for Unarmed Strikes, which can deal Acid, Cold, Fire, Lightning or Thunder damage and push or pull foes 10 ft on a failed Str save.",
+   "fullText": "At the start of your turn, you can spend **1 Focus Point** to fill yourself with elemental energy for **10 minutes**, or until you have the Incapacitated condition. While attuned:\n\n- **Reach.** Your Unarmed Strikes have **10 feet more reach**, as elemental energy lashes out from you.\n- **Elemental Strikes.** When an Unarmed Strike hits, it can deal **Acid, Cold, Fire, Lightning or Thunder** damage instead of its normal type. You can also force the target to make a **Strength saving throw** (your Focus save DC); on a failure you push it or pull it up to **10 feet** toward or away from you."
+  },
+  {
+   "id": "feature-warrior-of-the-elements-elemental-burst",
+   "name": "Elemental Burst",
+   "level": 6,
+   "type": "action",
+   "actionCost": "action",
+   "range": "120 feet",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 2
+    }
+   ],
+   "summary": "Magic action, 2 Focus Points: a 20-ft-radius sphere within 120 ft. Each creature in it makes a Dex save: three Martial Arts dice of Acid, Cold, Fire, Lightning or Thunder damage (you choose), half on a success.",
+   "fullText": "As a **Magic action**, you can spend **2 Focus Points** to make elemental energy burst in a **20-foot-radius Sphere** centered on a point within **120 feet** of you.\n\nChoose Acid, Cold, Fire, Lightning or Thunder. Each creature in the Sphere makes a **Dexterity saving throw** against your Focus save DC. On a failure it takes damage of the chosen type equal to **three rolls of your Martial Arts die**; on a success, half as much."
+  },
+  {
+   "id": "feature-warrior-of-the-elements-stride-of-the-elements",
+   "name": "Stride of the Elements",
+   "level": 11,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "While Elemental Attunement is active, you have a Fly Speed and a Swim Speed equal to your Speed.",
+   "fullText": "While your **Elemental Attunement** is active, you also have a **Fly Speed** and a **Swim Speed** equal to your Speed."
+  },
+  {
+   "id": "feature-warrior-of-the-elements-elemental-epitome",
+   "name": "Elemental Epitome",
+   "level": 17,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "While attuned: Resistance to one elemental damage type (changeable each turn); Step of the Wind adds Speed and deals a Martial Arts die of damage to foes you pass; once per turn a strike deals an extra Martial Arts die.",
+   "fullText": "While your **Elemental Attunement** is active, you gain these benefits:\n\n- **Damage Resistance.** You have Resistance to one of Acid, Cold, Fire, Lightning or Thunder (your choice). You can change it at the start of each of your turns.\n- **Destructive Stride.** When you use **Step of the Wind**, your Speed increases by **20 feet** until the end of the turn. During that time, any creature of your choice takes damage equal to **one roll of your Martial Arts die** of your chosen elemental type when you enter a space within 5 feet of it (once per creature per turn).\n- **Empowered Strikes.** Once on each of your turns, you can deal **extra damage equal to one roll of your Martial Arts die** to a target you hit with an Unarmed Strike. The extra damage is the same type you chose for Elemental Strikes."
+  }
+ ]
+}

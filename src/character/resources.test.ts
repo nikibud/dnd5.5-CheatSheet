@@ -70,6 +70,7 @@ describe('derivePools', () => {
     expect(poolLabel(get(druid5(data), 'slots:2'))).toBe('Level 2 slots: 3 of 3 left');
     expect(singular('Rages')).toBe('Rage');
     expect(singular('Wild Shape')).toBe('Wild Shape');
+    expect(singular('Superiority Dice')).toBe('Superiority Die'); // #66
   });
 });
 

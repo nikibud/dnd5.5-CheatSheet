@@ -1,0 +1,829 @@
+{
+ "about": "Battle Master (Fighter subclass) and its 20 maneuvers. Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "battle-master",
+  "classId": "fighter",
+  "name": "Battle Master",
+  "tagline": "Master clever combat maneuvers",
+  "description": "Battle Masters study war as a craft. They learn maneuvers fuelled by Superiority Dice to trip, push, disarm and rally, and learn to size up any foe.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-battle-master-combat-superiority",
+    "feature-battle-master-student-of-war"
+   ],
+   "7": [
+    "feature-battle-master-know-your-enemy"
+   ],
+   "10": [
+    "feature-battle-master-improved-combat-superiority"
+   ],
+   "15": [
+    "feature-battle-master-relentless"
+   ],
+   "18": [
+    "feature-battle-master-ultimate-combat-superiority"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-battle-master-combat-superiority",
+   "name": "Combat Superiority",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "7": 5,
+      "15": 6
+     }
+    },
+    "recharge": "short-rest",
+    "label": "Superiority Dice"
+   },
+   "optionCount": {
+    "3": 3,
+    "7": 5,
+    "10": 7,
+    "15": 9
+   },
+   "summary": "Maneuvers: 3 (5 at 7, 7 at 10, 9 at 15). Superiority Dice: 4 (5 at 7, 6 at 15), d8 (d10 at 10, d12 at 18); all return on a Short or Long Rest. Save DC = 8 + Str or Dex mod + Proficiency Bonus.",
+   "fullText": "**Maneuvers.** You learn three maneuvers (pick them in Class choices). You learn two more at Fighter levels 7, 10 and 15. Each time you gain a Fighter level, you can replace one maneuver you know with another.\n\n**Superiority Dice.** You have four Superiority Dice, which are **d8s**. You spend one each time you use a maneuver, and only one per maneuver use. You regain all of them on a **Short or Long Rest**. You gain a fifth die at Fighter level 7 and a sixth at level 15.\n\n**Saving throws.** Maneuver save DC = 8 + your Strength or Dexterity modifier (your choice) + your Proficiency Bonus.\n\n| Fighter Level | Maneuvers | Superiority Dice |\n| --- | --- | --- |\n| 3 | 3 | 4 × d8 |\n| 7 | 5 | 5 × d8 |\n| 10 | 7 | 5 × d10 |\n| 15 | 9 | 6 × d10 |\n| 18 | 9 | 6 × d12 |"
+  },
+  {
+   "id": "feature-battle-master-student-of-war",
+   "name": "Student of War",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain proficiency with one type of Artisan's Tools and one skill of your choice from the Fighter's skill list.",
+   "fullText": "You gain proficiency with one kind of **Artisan's Tools** of your choice, and with one **skill** of your choice from the skills a Fighter can pick at level 1."
+  },
+  {
+   "id": "feature-battle-master-know-your-enemy",
+   "name": "Know Your Enemy",
+   "level": 7,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action: learn a creature's Immunities, Resistances and Vulnerabilities (within 30 ft). Once per Long Rest, or spend a Superiority Die to use it again.",
+   "fullText": "As a **Bonus Action**, you can study a creature you can see within 30 feet. You learn whether it has any Immunities, Resistances or Vulnerabilities, and what they are.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend one Superiority Die to use it again."
+  },
+  {
+   "id": "feature-battle-master-improved-combat-superiority",
+   "name": "Improved Combat Superiority",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Your Superiority Dice become d10s.",
+   "fullText": "Your Superiority Die becomes a **d10**."
+  },
+  {
+   "id": "feature-battle-master-relentless",
+   "name": "Relentless",
+   "level": 15,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Once per turn, when you use a maneuver, you can roll a d8 for it instead of spending a Superiority Die.",
+   "fullText": "Once on each of your turns, when you use a maneuver, you can roll a **d8** and use that number instead of spending a Superiority Die."
+  },
+  {
+   "id": "feature-battle-master-ultimate-combat-superiority",
+   "name": "Ultimate Combat Superiority",
+   "level": 18,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Your Superiority Dice become d12s.",
+   "fullText": "Your Superiority Die becomes a **d12**."
+  }
+ ],
+ "options": [
+  {
+   "id": "feature-battle-master-maneuver-ambush",
+   "category": "subclass-feature",
+   "name": "Ambush",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Add a Superiority Die to a Dexterity (Stealth) check or an Initiative roll (not while Incapacitated).",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you make a Dexterity (Stealth) check or an Initiative roll, you can spend one Superiority Die and add it to the roll, unless you have the Incapacitated condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-bait-and-switch",
+   "category": "subclass-feature",
+   "name": "Bait and Switch",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On your turn, swap places with a willing creature within 5 ft (costs 5 ft of movement, no Opportunity Attacks). You or it adds the die to AC until your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nOn your turn, when you are within 5 feet of a willing creature that doesn't have the Incapacitated condition, you can spend one Superiority Die and at least 5 feet of movement to swap places with it. This movement doesn't provoke Opportunity Attacks.\n\nRoll the die: until the start of your next turn, you or that creature (your choice) adds the number rolled to its AC.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-commanders-strike",
+   "category": "subclass-feature",
+   "name": "Commander's Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Give up one of your attacks: an ally who can see or hear you uses its Reaction to attack, adding your Superiority Die to the damage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you take the Attack action, you can give up one of your attacks to direct an ally. Choose a willing creature that can see or hear you and spend one Superiority Die. It can immediately use its **Reaction** to make one attack with a weapon or an Unarmed Strike, adding the die to the damage on a hit.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-commanding-presence",
+   "category": "subclass-feature",
+   "name": "Commanding Presence",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Add a Superiority Die to a Charisma (Intimidation, Performance or Persuasion) check.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you make a Charisma (Intimidation, Performance or Persuasion) check, you can spend one Superiority Die and add it to the roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-disarming-attack",
+   "category": "subclass-feature",
+   "name": "Disarming Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the target makes a Strength save or drops one object you choose that it holds.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The target makes a **Strength saving throw**; on a failure it drops one object of your choice that it is holding, in its space.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-distracting-strike",
+   "category": "subclass-feature",
+   "name": "Distracting Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the next attack by someone else against the target before your next turn has Advantage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The next attack roll against the target by someone other than you has **Advantage** if it is made before the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-evasive-footwork",
+   "category": "subclass-feature",
+   "name": "Evasive Footwork",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: Disengage and add the Superiority Die to your AC until the start of your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to take the **Disengage** action. Roll the die and add the number to your AC until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-feinting-attack",
+   "category": "subclass-feature",
+   "name": "Feinting Attack",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: feint at a creature within 5 ft for Advantage on your next attack against it this turn; on a hit, add the die to damage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to feint at one creature within 5 feet. You have **Advantage** on your next attack roll against it this turn. If that attack hits, add the die to the damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-goading-attack",
+   "category": "subclass-feature",
+   "name": "Goading Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the target makes a Wisdom save or has Disadvantage on attacks against anyone but you until the end of your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The target makes a **Wisdom saving throw**; on a failure it has Disadvantage on attack rolls against targets other than you until the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-lunging-attack",
+   "category": "subclass-feature",
+   "name": "Lunging Attack",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: Dash. If you then move 5+ ft straight before hitting with a melee attack this turn, add the die to its damage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to take the **Dash** action. If you move at least 5 feet in a straight line right before hitting with a melee attack as part of the Attack action this turn, add the die to that attack's damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-maneuvering-attack",
+   "category": "subclass-feature",
+   "name": "Maneuvering Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; an ally who can see or hear you can use its Reaction to move up to half its Speed without provoking the target.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. Choose a willing creature that can see or hear you: it can use its **Reaction** to move up to half its Speed without provoking Opportunity Attacks from the target.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-menacing-attack",
+   "category": "subclass-feature",
+   "name": "Menacing Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the target makes a Wisdom save or is Frightened of you until the end of your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The target makes a **Wisdom saving throw**; on a failure it has the **Frightened** condition until the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-parry",
+   "category": "subclass-feature",
+   "name": "Parry",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Reaction when a melee attack damages you: reduce the damage by the die roll + your Strength or Dexterity modifier.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen another creature damages you with a melee attack roll, you can take a **Reaction** and spend one Superiority Die to reduce the damage by the number rolled plus your Strength or Dexterity modifier (your choice).",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-precision-attack",
+   "category": "subclass-feature",
+   "name": "Precision Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "When you miss with an attack roll, add the Superiority Die to it, maybe turning the miss into a hit.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you miss with an attack roll, you can spend one Superiority Die, roll it, and add it to the attack roll, possibly making it hit.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-pushing-attack",
+   "category": "subclass-feature",
+   "name": "Pushing Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; a Large or smaller target makes a Strength save or is pushed up to 15 ft away.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. If the target is Large or smaller, it makes a **Strength saving throw**; on a failure you push it up to **15 feet** straight away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-rally",
+   "category": "subclass-feature",
+   "name": "Rally",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: an ally within 30 ft who can see or hear you gains Temporary HP equal to the die roll + half your Fighter level.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to encourage an ally within 30 feet who can see or hear you. It gains **Temporary Hit Points** equal to the die roll plus half your Fighter level (round down).",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-riposte",
+   "category": "subclass-feature",
+   "name": "Riposte",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Reaction when a creature misses you with a melee attack: make a melee attack against it, adding the die to damage on a hit.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen a creature misses you with a melee attack roll, you can take a **Reaction** and spend one Superiority Die to make one melee attack against it with a weapon or an Unarmed Strike. On a hit, add the die to the damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-sweeping-attack",
+   "category": "subclass-feature",
+   "name": "Sweeping Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a melee hit, another creature within 5 ft of the target and in your reach takes the die in damage, if your attack roll would hit it.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with a melee attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die to strike a second creature within 5 feet of the first and within your reach. If the original attack roll would hit it, it takes damage equal to the die roll, of the same type as the original attack.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-tactical-assessment",
+   "category": "subclass-feature",
+   "name": "Tactical Assessment",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Add a Superiority Die to an Intelligence (History or Investigation) or Wisdom (Insight) check.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you make an Intelligence (History or Investigation) or a Wisdom (Insight) check, you can spend one Superiority Die and add it to the roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-trip-attack",
+   "category": "subclass-feature",
+   "name": "Trip Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; a Large or smaller target makes a Strength save or falls Prone.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. If the target is Large or smaller, it makes a **Strength saving throw**; on a failure it has the **Prone** condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  }
+ ]
+}

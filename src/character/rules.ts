@@ -6,7 +6,7 @@
 // for (Warlock: the Pact Magic slot level). Paladins and Rangers know no cantrips.
 
 import type { Card, ClassId } from '../data/cardSchema.ts';
-import type { BackgroundInfo, ClassInfo, RulesFile, SpeciesInfo, SubclassInfo, WeaponInfo } from '../data/rulesSchema.ts';
+import type { BackgroundInfo, CasterKind, ClassInfo, RulesFile, SpeciesInfo, SubclassInfo, WeaponInfo } from '../data/rulesSchema.ts';
 import { masteryCardId } from '../data/rulesSchema.ts';
 import { classLevel, featuresUpTo, findClass, usesMax } from '../data/rules.ts';
 import { isVisible } from '../data/visibility.ts';
@@ -108,7 +108,9 @@ export const ORDER_CHOICES: OrderChoice[] = [
 
 export interface Casting {
   ability: string;
-  kind: 'full' | 'half' | 'pact';
+  kind: CasterKind;
+  /** #66: the spell list the spells come from (the class's own, or Wizard for an Eldritch Knight). */
+  list: ClassId;
   cantrips: number;
   prepared: number;
   /** Highest spell level the character can prepare (0 = cantrips only). */
@@ -117,10 +119,43 @@ export interface Casting {
   slots: { level: number; count: number }[];
 }
 
-/** Spell counts for a class level, or undefined for non-casters. */
-export function casting(rules: RulesFile, classId: ClassId, level: number, choices?: CharacterChoices): Casting | undefined {
+/** #66: the value of a "class level → value from that level on" map at a level, or undefined below its first key. */
+export function fromLevel<T>(map: Record<string, T>, level: number): T | undefined {
+  let value: T | undefined;
+  for (const [lvl, v] of Object.entries(map).sort((a, b) => +a[0] - +b[0])) if (+lvl <= level) value = v;
+  return value;
+}
+
+/**
+ * #66: a subclass's own spellcasting (Eldritch Knight) at a class level, as a Casting, or undefined
+ * when the subclass has none or the level is below its table. Generic, so Arcane Trickster only
+ * needs its own table in the data.
+ */
+export function subclassCasting(rules: RulesFile, classId: ClassId, level: number, subclassId?: string): Casting | undefined {
+  const sub = subclassId ? findSubclass(rules, subclassId) : undefined;
+  const sc = sub?.classId === classId ? sub.spellcasting : undefined;
+  if (!sc) return undefined;
+  const counts = fromLevel(sc.spellSlots, level);
+  if (!counts) return undefined;
+  const slots = counts.map((count, i) => ({ level: i + 1, count })).filter((x) => x.count > 0);
+  return {
+    ability: sc.ability,
+    kind: sc.kind,
+    list: sc.list,
+    cantrips: fromLevel(sc.cantrips, level) ?? 0,
+    prepared: fromLevel(sc.prepared, level) ?? 0,
+    maxSpellLevel: Math.max(0, ...slots.map((x) => x.level)),
+    slots,
+  };
+}
+
+/**
+ * Spell counts for a class level, or undefined for non-casters. #66: a class without Spellcasting
+ * casts through its subclass when that has a table (pass `subclassId`).
+ */
+export function casting(rules: RulesFile, classId: ClassId, level: number, choices?: CharacterChoices, subclassId?: string): Casting | undefined {
   const cls = findClass(rules, classId);
-  if (!cls.spellcasting) return undefined;
+  if (!cls.spellcasting) return needsSubclass(cls, level) ? subclassCasting(rules, classId, level, subclassId) : undefined;
   const row = classLevel(rules, classId, level);
   let slots: { level: number; count: number }[] = [];
   if (row.pactSlots) slots = [{ level: row.pactSlots.level, count: row.pactSlots.count }];
@@ -133,12 +168,17 @@ export function casting(rules: RulesFile, classId: ClassId, level: number, choic
   return {
     ability: cls.spellcasting.ability,
     kind: cls.spellcasting.kind,
+    list: cls.id,
     cantrips: (row.cantripsKnown ?? 0) + extra,
     prepared: row.preparedSpells ?? 0,
     maxSpellLevel: Math.max(0, ...slots.map((s) => s.level)),
     slots,
   };
 }
+
+/** #66: casting() for a draft, with its subclass (only once the draft is at its subclass level). */
+export const draftCasting = (data: RulesData, draft: Draft): Casting | undefined =>
+  draft.classId ? casting(data.rules, draft.classId, draft.level, draft.choices, subclassFor(data, draft)) : undefined;
 
 export interface SpellOptions {
   cantrips: Card[];
@@ -169,7 +209,8 @@ export interface OptionGroup {
 
 const METAMAGIC_COUNT = { 2: 2, 10: 4, 17: 6 };
 
-function optionCount(feature: string, rowResources: Record<string, number | string> | undefined, level: number): number {
+function optionCount(feature: string, rowResources: Record<string, number | string> | undefined, level: number, card?: Card): number {
+  if (card?.optionCount) return fromLevel(card.optionCount, level) ?? 0; // #66: Battle Master maneuvers
   if (feature.endsWith('-eldritch-invocations')) return Number(rowResources?.invocations ?? 0);
   if (feature === 'feature-sorcerer-metamagic') return usesMax({ max: { byLevel: METAMAGIC_COUNT }, recharge: 'long-rest' }, { level }) ?? 0;
   return 1; // Fighting Style, Additional Fighting Style, Epic Boon
@@ -202,7 +243,7 @@ export function optionGroups(data: RulesData, draft: Draft, show2014: boolean): 
       .filter((c) => c.optionOf?.includes(feature) && isVisible(c, show2014))
       .sort((a, b) => (a.source === b.source ? a.name.localeCompare(b.name) : a.source === 'SRD 5.2' ? -1 : 1));
     if (!options.length) continue;
-    const count = optionCount(feature, row.resources, draft.level);
+    const count = optionCount(feature, row.resources, draft.level, data.cards.get(feature));
     if (count > 0) groups.push({ feature, name: data.cards.get(feature)?.name ?? feature, count, options });
   }
   groups.push(...asiGroups(data, draft.classId, draft.level, show2014));
@@ -602,9 +643,9 @@ export function stepProblems(
       break;
     }
     case 'spells': {
-      if (cls?.spellcasting) {
-        const cast = casting(data.rules, cls.id, draft.level, draft.choices)!;
-        const opts = spellOptions(data.spells, cls.id, cast.maxSpellLevel, show2014);
+      const cast = draftCasting(data, draft);
+      if (cast) {
+        const opts = spellOptions(data.spells, cast.list, cast.maxSpellLevel, show2014);
         const okC = draft.spells.cantrips.filter((id) => opts.cantrips.some((s) => s.id === id)).length;
         const okS = draft.spells.prepared.filter((id) => opts.spells.some((s) => s.id === id)).length;
         if (okC !== draft.spells.cantrips.length || okS !== draft.spells.prepared.length)
@@ -651,7 +692,7 @@ export function stepsFor(data: RulesData | undefined, draft: Draft, show2014: bo
   steps.push('background');
   if (data && (orderChoices(data, draft).length || optionGroups(data, draft, show2014).length)) steps.push('choices');
   if (data && cls && masteryCount(data.rules, cls.id, draft.level) > 0) steps.push('weapons');
-  if (data && (cls?.spellcasting || extraSpellSources(data, draft).length)) steps.push('spells');
+  if (data && (draftCasting(data, draft) || extraSpellSources(data, draft).length)) steps.push('spells');
   steps.push('review');
   return steps;
 }
@@ -665,6 +706,7 @@ export function buildRecord(
   opts: { id: string; now: Date },
 ): CharacterRecord {
   const cls = findClass(data.rules, draft.classId!);
+  const cast = draftCasting(data, draft);
   const live = new Set(optionGroups(data, draft, true).map((g) => g.feature));
   const orders = new Set(orderChoices(data, draft).map((o) => o.card));
   const species = findSpecies(data.rules, draft.speciesId)!;
@@ -699,8 +741,8 @@ export function buildRecord(
       ...(Object.keys(featChoices).length > 0 && { featChoices }),
     },
     spells: {
-      cantrips: cls.spellcasting ? [...draft.spells.cantrips] : [],
-      prepared: cls.spellcasting ? [...draft.spells.prepared] : [],
+      cantrips: cast ? [...draft.spells.cantrips] : [],
+      prepared: cast ? [...draft.spells.prepared] : [],
       extra: [
         ...draft.spells.extra
           .filter((e) => extraSources.has(e.source))

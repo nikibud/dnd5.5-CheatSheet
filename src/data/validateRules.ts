@@ -66,6 +66,23 @@ export function validateRulesFile(data: unknown, cards: readonly Card[] = []): s
             err(`${at}: alwaysPrepared level ${lvl} needs spell ids`);
         }
     }
+    // #66: a subclass's own spellcasting table (Eldritch Knight).
+    const sc = s.spellcasting;
+    if (sc !== undefined) {
+      if (!isObj(sc) || !oneOf(ABILITIES, sc.ability) || !oneOf(CLASS_IDS, sc.list) || sc.kind !== 'third')
+        err(`${at}: "spellcasting" needs ability, list and kind "third"`);
+      else
+        for (const key of ['cantrips', 'prepared', 'spellSlots'] as const) {
+          const map = sc[key];
+          const ok =
+            isObj(map) &&
+            Object.keys(map).length > 0 &&
+            Object.entries(map).every(
+              ([lvl, v]) => /^\d+$/.test(lvl) && +lvl >= 1 && +lvl <= 20 && (key === 'spellSlots' ? Array.isArray(v) && v.length <= 9 && v.every(isInt) : isInt(v)),
+            );
+          if (!ok) err(`${at}: spellcasting.${key} must map class levels to ${key === 'spellSlots' ? 'slot counts' : 'numbers'}`);
+        }
+    }
   }
 
   const classIds = new Set<string>();
