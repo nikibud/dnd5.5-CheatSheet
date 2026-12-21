@@ -229,17 +229,17 @@ try {
   await page.getByLabel(/^Enter .*PIN$/).fill(PIN);
   await page.getByRole('tablist', { name: 'Character sections' }).waitFor();
 
-  // 1. Spell Use: Moonbeam (evocation) and Entangle (conjuration).
+  // 1. Spell Use: Moonbeam and Entangle (both glow in the spell border colour).
   await page.locator('#char-tab-spells').click();
-  for (const [name, school, file] of [
-    ['Moonbeam', 'evocation', 'spell-use-moonbeam'],
-    ['Entangle', 'conjuration', 'spell-use-entangle'],
+  for (const [name, file] of [
+    ['Moonbeam', 'spell-use-moonbeam'],
+    ['Entangle', 'spell-use-entangle'],
   ]) {
     const c = card(page, name);
     await centre(page, c);
     const vib = await clip(page, {
       file,
-      title: `Spell Use: ${name} (${school} colour)`,
+      title: `Spell Use: ${name} (spell border colour, purple)`,
       area: c,
       trigger: () => c.getByRole('button', { name: new RegExp(`^Use ${name}`) }).click(),
     });

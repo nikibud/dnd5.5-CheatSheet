@@ -21,7 +21,7 @@ import { druid5, monk5 } from '../character/testCharacters.ts';
 import type { CharacterRecord } from '../character/schema.ts';
 import { PartyTable } from '../party/PartyTable';
 import { EMPTY_NUMBERS, type MemberDoc } from '../party/model';
-import { SCHOOL_COLOURS } from './cardFeedback.ts';
+import { TYPE_COLOURS } from './cardFeedback.ts';
 
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
 let vibrations: unknown[] = [];
@@ -56,11 +56,11 @@ async function open(record: CharacterRecord, query = '') {
 const cardOf = (name: string) => screen.getByRole('heading', { name }).closest('article')!;
 
 describe('card Use feedback on the character page', () => {
-  it('spell Use: the card glows in its school colour with sparks, and the phone vibrates', async () => {
+  it('spell Use: the card glows in its border colour with sparks, and the phone vibrates', async () => {
     await open(druid5(data), '?tab=spells');
     const moon = cardOf('Moonbeam');
     fireEvent.click(within(moon).getByRole('button', { name: /^Use Moonbeam/ }));
-    expect(moon.querySelector<HTMLElement>('.fx-card-glow')!.style.getPropertyValue('--fx-colour')).toBe(SCHOOL_COLOURS.evocation);
+    expect(moon.querySelector<HTMLElement>('.fx-card-glow')!.style.getPropertyValue('--fx-colour')).toBe(TYPE_COLOURS.spell);
     expect(moon.querySelectorAll('.fx-spark')).toHaveLength(12);
     expect(vibrations).toEqual([35]);
 

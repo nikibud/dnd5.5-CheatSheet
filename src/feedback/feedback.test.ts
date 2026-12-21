@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FEEDBACK_PREF_KEYS, getFeedbackPref, setFeedbackPref } from './prefs.ts';
 import { VIBRATION, vibrate } from './vibrate.ts';
 import { hpFeedbackFor, playHpFeedback } from './hpFeedback.ts';
-import { SCHOOL_COLOURS, TYPE_COLOURS, cardColour, playCardUse, sparkPaths } from './cardFeedback.ts';
+import { TYPE_COLOURS, cardColour, playCardUse, sparkPaths } from './cardFeedback.ts';
 
 type Call = { el: Element; keyframes: Keyframe[]; options: KeyframeAnimationOptions };
 let calls: Call[] = [];
@@ -118,13 +118,10 @@ describe('hpFeedbackFor', () => {
 });
 
 describe('cardColour', () => {
-  it('spells glow in their school colour, other cards in their type colour', () => {
-    expect(cardColour({ type: 'action', spell: { school: 'evocation' } })).toBe(SCHOOL_COLOURS.evocation);
+  it('every card glows in its own border (type) colour: spells purple, features by type', () => {
+    expect(cardColour({ type: 'spell' })).toBe(TYPE_COLOURS.spell);
     expect(cardColour({ type: 'bonus-action' })).toBe(TYPE_COLOURS['bonus-action']);
     expect(cardColour({ type: 'passive' })).toBe(TYPE_COLOURS.passive);
-  });
-  it('every school has its own colour', () => {
-    expect(new Set(Object.values(SCHOOL_COLOURS)).size).toBe(8);
   });
 });
 
@@ -149,11 +146,11 @@ describe('playCardUse', () => {
     const nav = { vibrate: vi.fn(() => true) };
     vi.stubGlobal('navigator', nav);
     const { card, button } = cardWithButton();
-    const res = playCardUse(button, { type: 'action', spell: { school: 'necromancy' } });
+    const res = playCardUse(button, { type: 'spell' });
     expect(res).toEqual({ vibrated: true, animated: true, sparks: true });
     expect(nav.vibrate).toHaveBeenCalledWith(35);
     const glow = card.querySelector<HTMLElement>('.fx-card-glow')!;
-    expect(glow.style.getPropertyValue('--fx-colour')).toBe(SCHOOL_COLOURS.necromancy);
+    expect(glow.style.getPropertyValue('--fx-colour')).toBe(TYPE_COLOURS.spell);
     expect(card.querySelectorAll('.fx-spark')).toHaveLength(12);
     for (const c of calls) expect(c.options.duration as number).toBeLessThanOrEqual(650);
     expect(calls.some((c) => JSON.stringify(c.keyframes).includes('translate('))).toBe(true);

@@ -14,23 +14,11 @@
 //     without generating CSS. Card.tsx already flips cards this way.
 // We use B. Only transform/opacity are animated (compositor-friendly); the look (colours,
 // shapes) stays in feedback.css. Reduce motion: no sparks, the glow just fades in and out.
-import type { Card, SpellSchool } from '../data/cardSchema.ts';
+import type { Card } from '../data/cardSchema.ts';
 import { canAnimate, prefersReducedMotion } from './motion.ts';
 import { getFeedbackPref } from './prefs.ts';
 import { VIBRATION, vibrate } from './vibrate.ts';
 import './feedback.css';
-
-/** Our own colour per spell school (the card border shows its type; the glow shows its school). */
-export const SCHOOL_COLOURS: Record<SpellSchool, string> = {
-  abjuration: '#2f7bd0',
-  conjuration: '#d99a12',
-  divination: '#3fa3b8',
-  enchantment: '#d0459a',
-  evocation: '#e2511f',
-  illusion: '#8a5ad6',
-  necromancy: '#6c9a2a',
-  transmutation: '#c27a3a',
-};
 
 /** Same values as the card borders in components/Card.css (--type-*). */
 export const TYPE_COLOURS: Record<string, string> = {
@@ -41,10 +29,8 @@ export const TYPE_COLOURS: Record<string, string> = {
   passive: '#2e6b3c',
 };
 
-/** The glow colour: a spell's school, else the card's type colour. */
-export function cardColour(card: Pick<Card, 'type'> & { spell?: { school?: SpellSchool } }): string {
-  const school = card.spell?.school;
-  if (school && SCHOOL_COLOURS[school]) return SCHOOL_COLOURS[school];
+/** The glow colour: the card's own border (type) colour, for spells and features alike (user's choice on PR 56). */
+export function cardColour(card: Pick<Card, 'type'>): string {
   return TYPE_COLOURS[card.type] ?? TYPE_COLOURS.spell;
 }
 
@@ -137,7 +123,7 @@ function sparks(card: HTMLElement, from: Element, colour: string): Animation[] {
  * Plays the Use feedback for the button `from` (inside its card). Returns what it did, for tests.
  * Vibrates even where nothing can animate; animates even where nothing can vibrate (iPhone).
  */
-export function playCardUse(from: Element | null, card: Pick<Card, 'type'> & { spell?: { school?: SpellSchool } }): { vibrated: boolean; animated: boolean; sparks: boolean } {
+export function playCardUse(from: Element | null, card: Pick<Card, 'type'>): { vibrated: boolean; animated: boolean; sparks: boolean } {
   const vibrated = vibrate(VIBRATION.use);
   const el = from?.closest('article') ?? null;
   if (!getFeedbackPref('animations') || !canAnimate(el) || !from) return { vibrated, animated: false, sparks: false };
