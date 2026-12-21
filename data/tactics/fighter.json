@@ -284,6 +284,607 @@
    "text": "{feature-champion-additional-fighting-style} gives you another Fighting Style feat: Defense is a safe choice if your first one adds damage.",
    "fallbackSummary": "Round out your fighting style",
    "fallback": "If you get another fighting style, pick one that covers a weakness, like more AC."
+  },
+  {
+   "id": "battle-master-open-trip",
+   "group": "opening",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Trip the biggest threat",
+   "text": "Hit the most dangerous foe with {feature-battle-master-maneuver-trip-attack}: if it falls Prone, your melee allies attack it with Advantage and it wastes half its move standing up.",
+   "fallbackSummary": "Knock the biggest threat down",
+   "fallback": "Use an attack trick that knocks the strongest foe Prone so your melee allies get Advantage."
+  },
+  {
+   "id": "battle-master-open-ambush",
+   "group": "opening",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Ambush: go first",
+   "text": "Add a Superiority Die to your Initiative roll with {feature-battle-master-maneuver-ambush}, then reach the enemy caster before it can act.",
+   "fallbackSummary": "Boost your Initiative, go first",
+   "fallback": "Use any bonus to Initiative so you can reach the enemy caster before it acts."
+  },
+  {
+   "id": "battle-master-open-surge",
+   "group": "opening",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Action Surge: a maneuver per hit",
+   "text": "On the turn you use {feature-fighter-action-surge}, put a maneuver on every hit: dice from {feature-battle-master-combat-superiority} come back on a Short Rest, so unspent dice are wasted.",
+   "fallbackSummary": "Burst turn? Spend your dice",
+   "fallback": "On your burst turn, spend your short-rest resources on every hit: they come back after a rest."
+  },
+  {
+   "id": "battle-master-open-commander",
+   "group": "opening",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Commander's Strike for the Rogue",
+   "text": "Give up one attack for {feature-battle-master-maneuver-commanders-strike}: the Rogue attacks with its Reaction, and it gets Sneak Attack again because it's not the Rogue's turn.",
+   "fallbackSummary": "Lend an attack to the Rogue",
+   "fallback": "Give one of your attacks to the ally with the biggest single hit, like a Rogue."
+  },
+  {
+   "id": "battle-master-open-menacing",
+   "group": "opening",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Menacing Attack the charger",
+   "text": "Hit the brute charging your caster with {feature-battle-master-maneuver-menacing-attack}: if it is Frightened, it can't come closer to you and attacks with Disadvantage.",
+   "fallbackSummary": "Scare the foe that charges in",
+   "fallback": "Frighten the enemy rushing your party: it attacks badly and can't close in on you."
+  },
+  {
+   "id": "battle-master-open-know",
+   "group": "opening",
+   "subclass": "battle-master",
+   "minLevel": 7,
+   "summary": "Know Your Enemy before you swing",
+   "text": "Facing something strange? Use {feature-battle-master-know-your-enemy} as a Bonus Action first, so you know if your weapon's damage type is resisted.",
+   "fallbackSummary": "Size up a strange foe first",
+   "fallback": "Before attacking an unknown monster, find out what damage it resists or is weak to."
+  },
+  {
+   "id": "battle-master-turn-precision",
+   "group": "every-turn",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Missed by a little? Precision",
+   "text": "You choose {feature-battle-master-maneuver-precision-attack} after you see the miss, so spend it on near-misses against the foe that matters, not on every miss.",
+   "fallbackSummary": "Near miss? Add a die",
+   "fallback": "Use a bonus you add after the roll to turn a near-miss into a hit."
+  },
+  {
+   "id": "battle-master-turn-riposte",
+   "group": "every-turn",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Missed you? Riposte",
+   "text": "When a foe misses you in melee, {feature-battle-master-maneuver-riposte} hits back with your Reaction, an extra attack every round you stand in front.",
+   "fallbackSummary": "Missed you? Hit back",
+   "fallback": "Use your Reaction to attack a foe that misses you in melee."
+  },
+  {
+   "id": "battle-master-turn-distracting",
+   "group": "every-turn",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Distracting Strike for the next ally",
+   "text": "Hit first with {feature-battle-master-maneuver-distracting-strike} so the ally who attacks next has Advantage: best before a Rogue's or Paladin's big hit.",
+   "fallbackSummary": "Set up the next ally's attack",
+   "fallback": "Use an attack trick that gives the next ally Advantage on your target."
+  },
+  {
+   "id": "battle-master-turn-sweeping",
+   "group": "every-turn",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Sweep through tight groups",
+   "text": "Foes standing side by side? {feature-battle-master-maneuver-sweeping-attack} spills your hit onto a second foe next to the first.",
+   "fallbackSummary": "Hit two foes at once",
+   "fallback": "Against foes standing together, use effects that carry damage to a second target."
+  },
+  {
+   "id": "battle-master-turn-budget",
+   "group": "every-turn",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "About two dice per fight",
+   "text": "{feature-battle-master-combat-superiority} gives you only a few dice per Short Rest, so plan on two per fight and keep one for a Reaction like Riposte or Parry.",
+   "fallbackSummary": "Budget your dice per fight",
+   "fallback": "Plan how many short-rest resources you spend per fight and keep one for a Reaction."
+  },
+  {
+   "id": "battle-master-turn-relentless",
+   "group": "every-turn",
+   "subclass": "battle-master",
+   "minLevel": 15,
+   "summary": "A free maneuver every turn",
+   "text": "{feature-battle-master-relentless} lets you use one maneuver per turn with a d8 instead of a die, so use a maneuver on every turn now.",
+   "fallbackSummary": "Use your free trick every turn",
+   "fallback": "If a feature makes one trick free each turn, use it every turn."
+  },
+  {
+   "id": "battle-master-trouble-goading",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Foe on your caster? Goad it",
+   "text": "A foe hitting your caster? Use {feature-battle-master-maneuver-goading-attack}: if it fails the save, it has Disadvantage on attacks against anyone but you.",
+   "fallbackSummary": "Caster attacked? Draw its fire",
+   "fallback": "Use an effect that makes a foe attack badly unless it attacks you."
+  },
+  {
+   "id": "battle-master-trouble-parry",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Big hit? Parry it",
+   "text": "When a melee hit lands hard, {feature-battle-master-maneuver-parry} cuts the damage by the die plus your Strength or Dexterity modifier.",
+   "fallbackSummary": "Big hit? Cut the damage",
+   "fallback": "Use a Reaction that reduces the damage of a big melee hit."
+  },
+  {
+   "id": "battle-master-trouble-rally",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Ally in danger? Rally them",
+   "text": "Ally about to take a beating? {feature-battle-master-maneuver-rally} gives them Temporary HP with your Bonus Action, from up to 30 feet away.",
+   "fallbackSummary": "Shield an ally with Temp HP",
+   "fallback": "Give an ally who is about to be hit Temporary Hit Points."
+  },
+  {
+   "id": "battle-master-trouble-bait",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Hurt ally? Swap places",
+   "text": "Ally hurt in the front line? Swap places with {feature-battle-master-maneuver-bait-and-switch}, free of Opportunity Attacks, and give them the AC bonus as they pull back.",
+   "fallbackSummary": "Hurt ally? Take their place",
+   "fallback": "Swap places with a hurt ally in melee so they can fall back safely."
+  },
+  {
+   "id": "battle-master-trouble-footwork",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Surrounded? Evasive Footwork",
+   "text": "Surrounded? {feature-battle-master-maneuver-evasive-footwork} lets you Disengage as a Bonus Action and adds the die to your AC while you walk out.",
+   "fallbackSummary": "Surrounded? Slip out safely",
+   "fallback": "Disengage with a Bonus Action and raise your AC while you leave."
+  },
+  {
+   "id": "battle-master-trouble-pushing",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Push the foe off your ally",
+   "text": "Foe standing over a downed ally? {feature-battle-master-maneuver-pushing-attack} shoves it 15 feet away, so your healer can reach them safely.",
+   "fallbackSummary": "Push the foe off your ally",
+   "fallback": "Push the enemy away from a downed ally so a healer can reach them."
+  },
+  {
+   "id": "battle-master-trouble-spend",
+   "group": "trouble",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Losing? Spend every die now",
+   "text": "Fight going badly? Empty your {feature-battle-master-combat-superiority|Superiority Dice} now: they all come back on a Short Rest, and a party that goes down never gets to rest.",
+   "fallbackSummary": "Losing? Spend your resources now",
+   "fallback": "When a fight turns bad, spend resources that return on a Short Rest instead of saving them."
+  },
+  {
+   "id": "battle-master-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Short Rest refills every die",
+   "text": "All your {feature-battle-master-combat-superiority|Superiority Dice} come back on a Short Rest, so ask for one after any fight where you spent most of them.",
+   "fallbackSummary": "Short Rest refills your dice",
+   "fallback": "Ask for a Short Rest when your short-rest resources run low."
+  },
+  {
+   "id": "battle-master-ooc-pick",
+   "group": "out-of-combat",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Pick control, defense and accuracy",
+   "text": "For {feature-battle-master-combat-superiority}, a balanced first pick is one control maneuver (Trip or Menacing), one defense (Riposte or Parry) and Precision Attack.",
+   "fallbackSummary": "Balance your tricks",
+   "fallback": "Pick a mix of tricks: one to control foes, one to protect yourself and one to hit more often."
+  },
+  {
+   "id": "battle-master-ooc-assessment",
+   "group": "out-of-combat",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Tactical Assessment for clues",
+   "text": "Searching for clues, recalling lore or reading a liar? {feature-battle-master-maneuver-tactical-assessment} adds a die to Investigation, History or Insight.",
+   "fallbackSummary": "Add a bonus to clue-finding",
+   "fallback": "Use bonuses to investigation, history or insight checks when the party hunts for clues."
+  },
+  {
+   "id": "battle-master-ooc-presence",
+   "group": "out-of-combat",
+   "subclass": "battle-master",
+   "minLevel": 3,
+   "summary": "Commanding Presence when talking",
+   "text": "Doing the talking? {feature-battle-master-maneuver-commanding-presence} adds a die to Intimidation, Performance or Persuasion, and it comes back on a Short Rest.",
+   "fallbackSummary": "Add a bonus when you talk",
+   "fallback": "Use a bonus to Charisma checks when the party needs to persuade or scare someone."
+  },
+  {
+   "id": "eldritch-knight-open-shield",
+   "group": "opening",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Charge in, keep Shield ready",
+   "text": "Charge the front line on turn one and keep a slot for {spell-shield}: +5 AC as a Reaction until your next turn turns many hits into misses.",
+   "fallbackSummary": "Charge in, keep a defense ready",
+   "fallback": "Charge into melee, but keep a resource for a Reaction that raises your AC."
+  },
+  {
+   "id": "eldritch-knight-open-throw",
+   "group": "opening",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Throw your bonded weapon",
+   "text": "Throw a bonded weapon at a fleeing caster, then call it back to your hand with a Bonus Action through {feature-eldritch-knight-war-bond}.",
+   "fallbackSummary": "Throw, then get your weapon back",
+   "fallback": "Throw a weapon you can recall, so you can attack at range and still fight in melee."
+  },
+  {
+   "id": "eldritch-knight-open-sleep",
+   "group": "opening",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Sleep the pack",
+   "text": "Against a pack of weaker foes, {spell-sleep} can take several out of the fight at once while you wade in.",
+   "fallbackSummary": "Knock out the whole pack",
+   "fallback": "Open with a spell that takes several weak foes out of the fight."
+  },
+  {
+   "id": "eldritch-knight-open-haste",
+   "group": "opening",
+   "subclass": "eldritch-knight",
+   "minLevel": 13,
+   "summary": "Haste yourself, then fight",
+   "text": "Cast {spell-haste} on yourself: +2 AC, double Speed and an extra attack each turn. If it ends you lose a turn, so guard your Concentration.",
+   "fallbackSummary": "Speed yourself up first",
+   "fallback": "Open with a spell that gives you more attacks and AC, then guard your Concentration."
+  },
+  {
+   "id": "eldritch-knight-open-arcane-charge",
+   "group": "opening",
+   "subclass": "eldritch-knight",
+   "minLevel": 15,
+   "summary": "Action Surge and teleport in",
+   "text": "When you use {feature-fighter-action-surge}, {feature-eldritch-knight-arcane-charge} teleports you 30 feet: appear next to the enemy caster and attack it.",
+   "fallbackSummary": "Teleport to the caster",
+   "fallback": "Use any teleport you get to reach the enemy caster at the back."
+  },
+  {
+   "id": "eldritch-knight-turn-war-magic",
+   "group": "every-turn",
+   "subclass": "eldritch-knight",
+   "minLevel": 7,
+   "summary": "Swap an attack for a cantrip",
+   "text": "With {feature-eldritch-knight-war-magic}, replace one attack with a cantrip: Shocking Grasp stops Opportunity Attacks, or hit a flyer with Fire Bolt.",
+   "fallbackSummary": "Mix a cantrip into your attacks",
+   "fallback": "Replace one weapon attack with a cantrip when its effect is worth more than the damage."
+  },
+  {
+   "id": "eldritch-knight-turn-slots",
+   "group": "every-turn",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Swing most turns, cast to save",
+   "text": "You have very few slots, so fight with your weapon most turns and keep them for {spell-shield} or a spell that ends the fight.",
+   "fallbackSummary": "Attack most turns, save slots",
+   "fallback": "With few spell slots, attack most turns and keep slots for defense or a fight-ending spell."
+  },
+  {
+   "id": "eldritch-knight-turn-throw",
+   "group": "every-turn",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Throw and recall each turn",
+   "text": "With a bonded throwing weapon, throw it with your attack and call it back with {feature-eldritch-knight-war-bond} as a Bonus Action, so you never run out.",
+   "fallbackSummary": "Throw, recall, repeat",
+   "fallback": "If you can call a thrown weapon back to your hand, throw it every turn and recall it."
+  },
+  {
+   "id": "eldritch-knight-turn-early-cantrip",
+   "group": "every-turn",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "maxLevel": 6,
+   "summary": "Cantrip only if better than swinging",
+   "text": "Before level 7, a cantrip from {feature-eldritch-knight-spellcasting} takes your whole action, so cast one only when it beats your weapon, like Fire Bolt at a flyer.",
+   "fallbackSummary": "Spell only if better than swinging",
+   "fallback": "When a spell costs your whole action, cast it only when it does more than your weapon attack."
+  },
+  {
+   "id": "eldritch-knight-turn-eldritch-strike",
+   "group": "every-turn",
+   "subclass": "eldritch-knight",
+   "minLevel": 10,
+   "summary": "Hit, then Hold Person",
+   "text": "Hit a humanoid this turn, then cast {spell-hold-person} next turn: {feature-eldritch-knight-eldritch-strike} gives it Disadvantage on the save.",
+   "fallbackSummary": "Hit first, then cast on it",
+   "fallback": "Hit a foe with your weapon before casting a save spell on it, if your hits weaken its saves."
+  },
+  {
+   "id": "eldritch-knight-turn-improved",
+   "group": "every-turn",
+   "subclass": "eldritch-knight",
+   "minLevel": 18,
+   "summary": "Two attacks become a spell",
+   "text": "{feature-eldritch-knight-improved-war-magic} trades two attacks for a level 1 or 2 spell, so you can cast Hold Person and still swing in the same action.",
+   "fallbackSummary": "Cast and attack in one action",
+   "fallback": "If you can swap attacks for a spell, cast it and still make your other attacks."
+  },
+  {
+   "id": "eldritch-knight-trouble-shield",
+   "group": "trouble",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Hit by a big attack? Shield",
+   "text": "Cast {spell-shield} after you see you're hit: +5 AC can turn it into a miss, lasts until your next turn and stops Magic Missile.",
+   "fallbackSummary": "Hit? Raise your AC in reaction",
+   "fallback": "Use a Reaction that raises your AC after an attack hits you; it can turn it into a miss."
+  },
+  {
+   "id": "eldritch-knight-trouble-disarmed",
+   "group": "trouble",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Weapon gone? Call it back",
+   "text": "Weapon dropped or thrown away? {feature-eldritch-knight-war-bond} teleports it back to your hand as a Bonus Action, and nobody can disarm you of it.",
+   "fallbackSummary": "Weapon lost? Get it back fast",
+   "fallback": "Keep a backup weapon, or use a feature that brings your weapon back to your hand."
+  },
+  {
+   "id": "eldritch-knight-trouble-misty",
+   "group": "trouble",
+   "subclass": "eldritch-knight",
+   "minLevel": 7,
+   "summary": "Grabbed? Misty Step out",
+   "text": "Grappled or cornered? {spell-misty-step} teleports you 30 feet with a Bonus Action, and you can still attack with your action.",
+   "fallbackSummary": "Grabbed? Teleport out",
+   "fallback": "Use a Bonus Action teleport to escape a grab and still attack."
+  },
+  {
+   "id": "eldritch-knight-trouble-arcane-charge",
+   "group": "trouble",
+   "subclass": "eldritch-knight",
+   "minLevel": 15,
+   "summary": "Ally down far away? Teleport",
+   "text": "Ally down across the room? {feature-fighter-action-surge} with {feature-eldritch-knight-arcane-charge} teleports you 30 feet to stand over them.",
+   "fallbackSummary": "Ally down far away? Get there",
+   "fallback": "Use your fastest movement to reach and protect a downed ally."
+  },
+  {
+   "id": "eldritch-knight-ooc-bond",
+   "group": "out-of-combat",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Bond a melee and thrown weapon",
+   "text": "Use a Short Rest for the {feature-eldritch-knight-war-bond} ritual: bond your main weapon and a throwing one, like a javelin, that you can always call back.",
+   "fallbackSummary": "Pick weapons for every range",
+   "fallback": "Carry a melee weapon and a throwing weapon so you have an answer at every range."
+  },
+  {
+   "id": "eldritch-knight-ooc-int",
+   "group": "out-of-combat",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Low Intelligence? Pick no-save spells",
+   "text": "Your {feature-eldritch-knight-spellcasting} DC uses Intelligence, which is rarely high: prefer spells with no save, like Shield or Misty Step.",
+   "fallbackSummary": "Low casting stat? Skip save spells",
+   "fallback": "If your casting stat is low, prepare spells that don't depend on it, like defensive or movement spells."
+  },
+  {
+   "id": "eldritch-knight-ooc-alarm",
+   "group": "out-of-combat",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Alarm as a Ritual at camp",
+   "text": "If you have {spell-alarm} prepared, cast it as a Ritual at camp (no slot): it warns you when anything walks in.",
+   "fallbackSummary": "Ward the camp",
+   "fallback": "Use a ritual or a watch rota to make sure nothing reaches the camp unseen."
+  },
+  {
+   "id": "eldritch-knight-ooc-detect",
+   "group": "out-of-combat",
+   "subclass": "eldritch-knight",
+   "minLevel": 3,
+   "summary": "Detect Magic as a Ritual",
+   "text": "Prepared {spell-detect-magic}? Cast it as a Ritual on loot and strange rooms, so it costs no slot.",
+   "fallbackSummary": "Check loot for magic",
+   "fallback": "Look for magic on loot and in strange rooms, using a ritual if you can."
+  },
+  {
+   "id": "psi-warrior-open-strike",
+   "group": "opening",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Psionic Strike the dangerous foe",
+   "text": "Hit the most dangerous foe and add {feature-psi-warrior-psionic-strike}: extra Force damage, and it works with a thrown weapon or a bow within 30 feet.",
+   "fallbackSummary": "Hit the threat with extra damage",
+   "fallback": "Add your extra-damage feature to an early hit on the most dangerous foe."
+  },
+  {
+   "id": "psi-warrior-open-move-ally",
+   "group": "opening",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Throw an ally into position",
+   "text": "Use {feature-psi-warrior-telekinetic-movement} to fly the Rogue 30 feet behind the enemy caster, or lift the Wizard to a safe ledge.",
+   "fallbackSummary": "Move an ally into position",
+   "fallback": "Move an ally where they fight best, behind the enemy caster or somewhere safe."
+  },
+  {
+   "id": "psi-warrior-open-thrust",
+   "group": "opening",
+   "subclass": "psi-warrior",
+   "minLevel": 7,
+   "summary": "Strike and knock them Prone",
+   "text": "On your first {feature-psi-warrior-psionic-strike}, use {feature-psi-warrior-telekinetic-thrust} to knock the target Prone so the party's melee attacks have Advantage.",
+   "fallbackSummary": "Knock the target down",
+   "fallback": "Knock the main target Prone so your melee allies get Advantage."
+  },
+  {
+   "id": "psi-warrior-open-leap",
+   "group": "opening",
+   "subclass": "psi-warrior",
+   "minLevel": 7,
+   "summary": "Leap to the archers",
+   "text": "Archers on a wall or a ledge? {feature-psi-warrior-psi-powered-leap} gives you a Fly Speed of twice your Speed this turn with your Bonus Action.",
+   "fallbackSummary": "Fly up to the archers",
+   "fallback": "Use a flying or jumping feature to reach enemies on high ground."
+  },
+  {
+   "id": "psi-warrior-open-bulwark",
+   "group": "opening",
+   "subclass": "psi-warrior",
+   "minLevel": 15,
+   "summary": "Bulwark of Force on the party",
+   "text": "Start with {feature-psi-warrior-bulwark-of-force}: Half Cover for you and allies for a minute means +2 AC and +2 on Dexterity saves.",
+   "fallbackSummary": "Give the party cover",
+   "fallback": "Give your allies cover early: it raises their AC and Dexterity saves for the whole fight."
+  },
+  {
+   "id": "psi-warrior-open-master",
+   "group": "opening",
+   "subclass": "psi-warrior",
+   "minLevel": 18,
+   "summary": "Telekinesis, then bonus attacks",
+   "text": "Cast Telekinesis through {feature-psi-warrior-telekinetic-master} early: while you hold it, you also get a weapon attack as a Bonus Action each turn.",
+   "fallbackSummary": "Start the spell that adds attacks",
+   "fallback": "Open with the effect that gives you an extra attack each turn while it lasts."
+  },
+  {
+   "id": "psi-warrior-turn-strike-budget",
+   "group": "every-turn",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Psionic Strike when it matters",
+   "text": "{feature-psi-warrior-psionic-strike} is once per turn and your dice are few, so add it to finish a foe or to hurt the boss, not every hit.",
+   "fallbackSummary": "Spend extra damage wisely",
+   "fallback": "Spend your limited dice on hits that finish a foe or hurt the boss."
+  },
+  {
+   "id": "psi-warrior-turn-field-reserve",
+   "group": "every-turn",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Keep one die for Protective Field",
+   "text": "Keep at least one die for {feature-psi-warrior-protective-field}: cutting a big hit on your caster often matters more than extra damage.",
+   "fallbackSummary": "Keep one die for defense",
+   "fallback": "Keep one resource in reserve for a Reaction that protects an ally."
+  },
+  {
+   "id": "psi-warrior-turn-push",
+   "group": "every-turn",
+   "subclass": "psi-warrior",
+   "minLevel": 7,
+   "summary": "Push foes away from casters",
+   "text": "Use {feature-psi-warrior-telekinetic-thrust} to push foes 10 feet away from your casters, or Prone when your melee allies are next to them.",
+   "fallbackSummary": "Push or drop as needed",
+   "fallback": "Push foes away from your casters, or knock them down when your melee allies are close."
+  },
+  {
+   "id": "psi-warrior-turn-master",
+   "group": "every-turn",
+   "subclass": "psi-warrior",
+   "minLevel": 18,
+   "summary": "Telekinesis plus a bonus attack",
+   "text": "While you hold Telekinesis from {feature-psi-warrior-telekinetic-master}, make your Bonus Action attack every turn, and use the spell to hold or move a big foe.",
+   "fallbackSummary": "Use the extra attack every turn",
+   "fallback": "While your extra-attack effect lasts, attack with your Bonus Action each turn."
+  },
+  {
+   "id": "psi-warrior-trouble-field",
+   "group": "trouble",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Ally hit hard? Protective Field",
+   "text": "When you or an ally within 30 feet takes a big hit, use {feature-psi-warrior-protective-field} to cut it by a die plus your Intelligence modifier.",
+   "fallbackSummary": "Ally hit hard? Cut the damage",
+   "fallback": "Use a Reaction that reduces the damage an ally takes."
+  },
+  {
+   "id": "psi-warrior-trouble-rescue",
+   "group": "trouble",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Ally grabbed? Pull them out",
+   "text": "Ally grabbed or surrounded? {feature-psi-warrior-telekinetic-movement} moves them 30 feet away, which also breaks a grapple.",
+   "fallbackSummary": "Ally grabbed? Move them out",
+   "fallback": "Move a grabbed or surrounded ally away from danger."
+  },
+  {
+   "id": "psi-warrior-trouble-thrust",
+   "group": "trouble",
+   "subclass": "psi-warrior",
+   "minLevel": 7,
+   "summary": "Foe on a downed ally? Thrust",
+   "text": "Foe standing over a downed ally? A {feature-psi-warrior-psionic-strike} with {feature-psi-warrior-telekinetic-thrust} shoves it 10 feet away.",
+   "fallbackSummary": "Ally down? Push the foe away",
+   "fallback": "Push the enemy away from a downed ally so a healer can reach them."
+  },
+  {
+   "id": "psi-warrior-trouble-guarded",
+   "group": "trouble",
+   "subclass": "psi-warrior",
+   "minLevel": 10,
+   "summary": "Charmed or scared? Shake it off",
+   "text": "Start your turn Charmed or Frightened? {feature-psi-warrior-guarded-mind} ends it for one die, so you can keep fighting.",
+   "fallbackSummary": "Charmed or scared? Shake it off",
+   "fallback": "Use any feature that ends charm and fear at the start of your turn."
+  },
+  {
+   "id": "psi-warrior-ooc-dice",
+   "group": "out-of-combat",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "One die back per Short Rest",
+   "text": "A Short Rest returns only one die of {feature-psi-warrior-psionic-power}; the rest come back on a Long Rest, so plan for the whole day.",
+   "fallbackSummary": "Pace your dice for the day",
+   "fallback": "If a Short Rest gives back only a little, pace your resources for the whole day."
+  },
+  {
+   "id": "psi-warrior-ooc-int",
+   "group": "out-of-combat",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Raise Intelligence after Strength",
+   "text": "Your Intelligence modifier adds to {feature-psi-warrior-psionic-strike} and {feature-psi-warrior-protective-field}, so raise it once your attack stat is high.",
+   "fallbackSummary": "Raise your power stat next",
+   "fallback": "Raise the ability your class features add, once your attack stat is high."
+  },
+  {
+   "id": "psi-warrior-ooc-movement",
+   "group": "out-of-combat",
+   "subclass": "psi-warrior",
+   "minLevel": 3,
+   "summary": "Fetch the key through the bars",
+   "text": "{feature-psi-warrior-telekinetic-movement} pulls a Tiny object to your hand from 30 feet, moves a Large boulder, or lifts an ally across a gap.",
+   "fallbackSummary": "Move things you can't reach",
+   "fallback": "Use telekinesis to fetch items, move heavy objects or carry an ally across a gap."
+  },
+  {
+   "id": "psi-warrior-ooc-leap",
+   "group": "out-of-combat",
+   "subclass": "psi-warrior",
+   "minLevel": 7,
+   "summary": "Fly up, drop a rope",
+   "text": "Use {feature-psi-warrior-psi-powered-leap} to fly up a cliff or over a chasm, then tie a rope for the others.",
+   "fallbackSummary": "Fly up first, drop a rope",
+   "fallback": "Let whoever can fly or climb best go first and tie a rope for the others."
   }
  ]
 }
