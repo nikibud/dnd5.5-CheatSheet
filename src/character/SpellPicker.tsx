@@ -2,7 +2,8 @@
 // cast are offered (see spellOptions); once a count is reached the other boxes are disabled.
 import { useState } from 'preact/hooks';
 import type { Card } from '../data/cardSchema.ts';
-import { spellLine } from '../components/cardFormat.ts';
+import { sourceTag, spellLine } from '../components/cardFormat.ts';
+import { cardMatches } from '../library/filterCards.ts';
 import { CheckList, type ChoiceItem } from './ChoiceList.tsx';
 
 function spellItem(s: Card, withGroup: boolean): ChoiceItem {
@@ -10,7 +11,7 @@ function spellItem(s: Card, withGroup: boolean): ChoiceItem {
   return {
     value: s.id,
     label: s.name,
-    tag: s.tags.includes('2014') ? '2014 rules' : undefined,
+    tag: sourceTag(s),
     group: withGroup ? (s.level === 0 ? 'Cantrips' : `Level ${s.level}`) : undefined,
     hint: (
       <>
@@ -30,9 +31,9 @@ export function SpellList(props: {
   onChange: (ids: string[]) => void;
   search: string;
 }) {
-  const q = props.search.trim().toLowerCase();
-  // Picked spells always stay visible, so a search never hides what you chose.
-  const shown = props.options.filter((s) => !q || s.name.toLowerCase().includes(q) || props.values.includes(s.id));
+  // Picked spells always stay visible, so a search never hides what you chose. PHB names match
+  // too (#60): "Bigby" finds Arcane Hand.
+  const shown = props.options.filter((s) => cardMatches(s, props.search) || props.values.includes(s.id));
   const grouped = new Set(props.options.map((s) => s.level)).size > 1;
   return (
     <CheckList

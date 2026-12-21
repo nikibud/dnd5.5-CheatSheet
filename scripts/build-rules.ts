@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRules } from './lib/rules.ts';
 import type { CardMeta, OutputName } from './lib/rules.ts';
 import type { RulesSources } from './lib/rules-sources.ts';
-import { addExtraSubclasses, extraFeatureCards, loadExtraFiles } from './lib/extra-content.ts';
+import { addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
 import type { Card } from '../src/data/cardSchema.ts';
 import { validateCardFile } from '../src/data/validateCards.ts';
 import { validateRulesFile } from '../src/data/validateRules.ts';
@@ -89,7 +89,12 @@ const result = buildRules({ sources, summaries, meta });
 // Non-SRD subclasses we summarised ourselves (data/extra/, e.g. Circle of the Moon).
 const extra = loadExtraFiles(root);
 result.errors.push(...addExtraSubclasses(result.rules, extra));
-for (const f of extra) result.files['class-features'].cards.push(...extraFeatureCards(f));
+for (const f of extra) {
+  result.errors.push(...validateExtraFile(f));
+  result.files['class-features'].cards.push(...extraFeatureCards(f));
+  // PHB 2024 feats we summarised ourselves (e.g. the 2024 Dueling and Protection, #60).
+  result.files.feats.cards.push(...(f.feats ?? []));
+}
 const allCards: Card[] = OUTPUTS.flatMap((o) => result.files[o].cards);
 
 if (process.argv.includes('--todo')) {

@@ -7,7 +7,7 @@ export interface ChoiceItem {
   value: string;
   label: string;
   hint?: ComponentChildren;
-  /** Small tag after the label, e.g. "2014 rules". */
+  /** Small tag after the label: "2014 rules", "2022" or "Playtest" (see sourceTag in cardFormat.ts). */
   tag?: string;
   /** Why it can't be picked (shown, and the input is disabled). */
   disabledReason?: string;
@@ -105,7 +105,7 @@ function Row(props: {
       <span class="choice-text">
         <span class="choice-label" id={`${id}-label`}>
           {item.label}
-          {item.tag && <span class="choice-tag"> {item.tag}</span>}
+          {item.tag && <span class={`choice-tag choice-tag--${item.tag.split(' ')[0].toLowerCase()}`}> {item.tag}</span>}
         </span>
         {item.hint && <span class="choice-hint" id={`${id}-hint`}>{item.hint}</span>}
         {item.disabledReason && <span class="choice-why" id={`${id}-why`}>{item.disabledReason}</span>}

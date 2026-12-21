@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import spellsRaw from '../../public/data/spells.json?raw';
+import featuresRaw from '../../public/data/class-features.json?raw';
 import type { Card as CardData, CardFile, CardType } from '../data/cardSchema';
 import { SAMPLE_CARDS } from '../data/sampleCards';
 import { Card } from './Card';
@@ -10,6 +11,8 @@ afterEach(cleanup);
 
 const spells = (JSON.parse(spellsRaw) as CardFile).cards;
 const spell = (id: string) => spells.find((c) => c.id === id) as CardData;
+const features = (JSON.parse(featuresRaw) as CardFile).cards;
+const feature = (id: string) => features.find((c) => c.id === id) as CardData;
 const sample = (id: string) => SAMPLE_CARDS.find((c) => c.id === id) as CardData;
 
 describe('Card', () => {
@@ -92,11 +95,31 @@ describe('Card', () => {
   });
 
   it('shows the 2014 tag on both sides of an SRD 5.1 card', () => {
-    render(<Card card={spell('spell-branding-smite-2014')} />);
+    render(<Card card={feature('feature-warlock-invocation-beast-speech-2014')} />);
     expect(screen.getByText('2014 rules')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Branding Smite' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Beast Speech' }));
     expect(screen.getByText('2014 rules')).toBeTruthy();
     expect(screen.getByText('SRD 5.1 (2014)')).toBeTruthy();
+  });
+
+  it('#60: shows a solid "2022" or "Playtest" tag for other books, and none for PHB 2024', () => {
+    const base = spell('spell-fireball');
+    const { container } = render(<Card card={{ ...base, source: 'MotM 2022' }} />);
+    const tag2022 = container.querySelector('.card-tag')!;
+    expect(tag2022.textContent).toBe('2022');
+    expect(tag2022.classList.contains('card-tag--2022')).toBe(true);
+    cleanup();
+    const playtest = render(<Card card={{ ...base, source: 'UA 2025' }} />).container.querySelector('.card-tag')!;
+    expect(playtest.textContent).toBe('Playtest');
+    expect(playtest.classList.contains('card-tag--playtest')).toBe(true);
+    cleanup();
+    expect(render(<Card card={spell('spell-branding-smite')} />).container.querySelector('.card-tag')).toBeNull();
+  });
+
+  it('#60: lists the PHB name on the back of a spell the SRD renamed', () => {
+    render(<Card card={spell('spell-arcane-hand')} defaultFlipped />);
+    expect(screen.getByText('Also called')).toBeTruthy();
+    expect(screen.getByText("Bigby's Hand")).toBeTruthy();
   });
 
   it('shows the Custom tag and no tag on SRD 5.2 cards', () => {

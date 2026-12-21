@@ -5,7 +5,7 @@ import species from '../../public/data/species.json';
 import backgrounds from '../../public/data/backgrounds.json';
 import feats from '../../public/data/feats.json';
 import type { Card } from '../data/cardSchema';
-import { NO_FILTERS, cardContext, filterCards, indexCards, normalize, titleFromId, type LibraryFilters } from './filterCards';
+import { NO_FILTERS, cardContext, cardMatches, filterCards, indexCards, normalize, titleFromId, type LibraryFilters } from './filterCards';
 
 const all = [spells, classFeatures, species, backgrounds, feats].flatMap((f) => f.cards as Card[]);
 const index = indexCards(all);
@@ -17,19 +17,32 @@ describe('Library filtering', () => {
   it('lists every card except the hidden 2014 ones by default, alphabetically', () => {
     const cards = run({});
     expect(all.length).toBeGreaterThan(650);
-    expect(cards.length).toBe(all.length - 10); // Feeblemind, 2 invocations, 7 Half-Elf/Half-Orc traits
+    expect(cards.length).toBe(all.length - 7); // the 7 Half-Elf/Half-Orc traits
     const keys = cards.map((c) => normalize(c.name));
     expect([...keys].sort((a, b) => a.localeCompare(b))).toEqual(keys);
     // Other 2014 cards are always there (with their tag on the card).
-    expect(ids(cards)).toContain('spell-branding-smite-2014');
+    expect(ids(cards)).toContain('feature-warlock-invocation-beast-speech-2014');
   });
 
-  it('hides replaced and hidden-by-default 2014 cards unless show2014 is on', () => {
-    expect(ids(run({ query: 'feeblemind' }))).toEqual([]);
-    expect(ids(run({ query: 'feeblemind', show2014: true }))).toEqual(['spell-feeblemind-2014']);
+  it('hides hidden-by-default 2014 cards unless show2014 is on; replaced 2014 cards are gone (#60)', () => {
+    expect(ids(run({ query: 'feeblemind', show2014: true }))).toEqual([]);
+    expect(ids(run({ query: 'branding', show2014: true }))).toEqual(['spell-branding-smite']);
+    expect(ids(run({ query: 'dueling', show2014: true }))).toEqual(['feat-dueling']);
     expect(ids(run({ query: 'fey ancestry' }))).not.toContain('species-half-elf-fey-ancestry-2014');
     expect(ids(run({ query: 'fey ancestry', show2014: true }))).toContain('species-half-elf-fey-ancestry-2014');
     expect(run({ show2014: true }).length).toBe(all.length);
+  });
+
+  it('#60: finds spells by their PHB name too ("Bigby" finds Arcane Hand)', () => {
+    expect(ids(run({ query: 'Bigby' }))).toEqual(['spell-arcane-hand']);
+    expect(ids(run({ query: "bigby's hand" }))).toEqual(['spell-arcane-hand']);
+    expect(ids(run({ query: 'leomund' }))).toEqual(['spell-secret-chest', 'spell-tiny-hut']);
+    expect(ids(run({ query: 'Tasha’s' }))).toEqual(['spell-hideous-laughter']);
+    // An alias that starts with the search ranks with names that start with it.
+    expect(ids(run({ query: 'otiluke' }))).toEqual(['spell-freezing-sphere', 'spell-resilient-sphere']);
+    expect(cardMatches({ name: 'Arcane Hand', aliases: ["Bigby's Hand"] }, 'bigby')).toBe(true);
+    expect(cardMatches({ name: 'Arcane Hand' }, 'bigby')).toBe(false);
+    expect(cardMatches({ name: 'Arcane Hand' }, '')).toBe(true);
   });
 
   it('searches by name, ignoring case, punctuation and curly quotes; prefix matches first', () => {

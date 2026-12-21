@@ -24,8 +24,10 @@ describe('npm run data:validate', () => {
   it('passes on the committed data', () => {
     const { code, out } = run();
     expect(code).toBe(0);
-    expect(out).toContain('✓ spells.json: 342 cards valid (339 SRD 5.2, 1 PHB 2024, 2 SRD 5.1 (2014))');
-    expect(out).toContain('✓ class-features.json: 295 cards valid (276 SRD 5.2, 14 SRD 5.1 (2014), 5 PHB 2024)');
+    expect(out).toContain('✓ spells.json: 341 cards valid (339 SRD 5.2, 2 PHB 2024)');
+    expect(out).toContain('✓ class-features.json: 293 cards valid (276 SRD 5.2, 12 SRD 5.1 (2014), 5 PHB 2024)');
+    expect(out).toContain('✓ feats.json: 19 cards valid (17 SRD 5.2, 2 PHB 2024)');
+    expect(out).toContain('✓ 2014 vs 2024: no 2014 card has a 2024 version');
     expect(out).toContain('✓ rules.json: 12 classes, 13 subclasses, 11 species, 4 backgrounds valid');
   });
 
@@ -40,6 +42,20 @@ describe('npm run data:validate', () => {
     expect(code).toBe(1);
     expect(out).toContain('✗ rules.json: 1 problem(s)');
     expect(out).toContain('class druid level 2: unknown card "feature-druid-nope"');
+  });
+
+  it('#60: fails when a 2014 card has a 2024 version, or a replaced id is still a card', () => {
+    const featsPath = fileURLToPath(new URL('../public/data/feats.json', import.meta.url));
+    const data = JSON.parse(readFileSync(featsPath, 'utf8'));
+    const dueling = data.cards.find((c: { id: string }) => c.id === 'feat-dueling');
+    data.cards.push({ ...dueling, id: 'feat-dueling-2014', source: 'SRD 5.1 (2014)', tags: ['2014', 'fighting-style'] });
+    const dir = mkdtempSync(join(tmpdir(), 'cards-'));
+    const broken = join(dir, 'feats.json');
+    writeFileSync(broken, JSON.stringify(data));
+    const { code, out } = run(broken);
+    expect(code).toBe(1);
+    expect(out).toContain('feat-dueling-2014: 2014 card has a 2024 version (feat-dueling)');
+    expect(out).toContain('REPLACED_CARD_IDS: feat-dueling-2014 is still a card');
   });
 
   it('fails with a clear message when a required field is missing', () => {

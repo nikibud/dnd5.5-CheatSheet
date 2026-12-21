@@ -198,6 +198,22 @@
   vertical-align: 2px;
 }
 
+/* #60: same colours as the card tags (Card.css): 2014 dashed, 2022 and Playtest solid. */
+.choice-tag--2014 {
+  background: var(--parchment-light);
+  color: var(--tag-2014);
+  outline: 2px dashed currentColor;
+  outline-offset: -2px;
+}
+
+.choice-tag--2022 {
+  background: var(--tag-2022);
+}
+
+.choice-tag--playtest {
+  background: var(--tag-playtest);
+}
+
 .choice-hint {
   font-size: 1rem;
   color: var(--ink-soft);

@@ -1,0 +1,67 @@
+{
+ "about": "2024 versions of the Dueling and Protection Fighting Style feats and the Branding Smite spell. They are in the 2024 Player's Handbook but not in SRD 5.2.1, so every text here is our own short summary of the rule, not the book's wording. They replace the SRD 5.1 (2014) cards feat-dueling-2014, feat-protection-2014 and spell-branding-smite-2014 (#60); saved characters are moved over by src/data/idMigrations.ts. Merged into public/data by scripts/build-rules.ts (feats) and scripts/build-spells.ts (spells).",
+ "feats": [
+  {
+   "id": "feat-dueling",
+   "category": "feat",
+   "name": "Dueling",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": ["fighter", "paladin", "ranger"],
+   "level": 1,
+   "summary": "Fighting Style: +2 damage with a melee weapon held in one hand while you hold no other weapon.",
+   "fullText": "While you hold a Melee weapon in one hand and no other weapon, your damage rolls with that weapon get a +2 bonus.",
+   "source": "PHB 2024",
+   "tags": ["fighting-style"],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  },
+  {
+   "id": "feat-protection",
+   "category": "feat",
+   "name": "Protection",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": ["fighter", "paladin", "ranger"],
+   "level": 1,
+   "summary": "Fighting Style. Reaction (Shield needed): when someone within 5 feet of you is attacked, that attack and others against them have Disadvantage until your next turn.",
+   "fullText": "You need to be holding a Shield.\n\nWhen a creature you can see attacks a target other than you that is within 5 feet of you, you can take a Reaction to shield that target. The triggering attack roll has Disadvantage, and so does every other attack roll against that target until the start of your next turn, as long as you stay within 5 feet of it.",
+   "source": "PHB 2024",
+   "tags": ["fighting-style"],
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature"
+  }
+ ],
+ "spells": [
+  {
+   "id": "spell-branding-smite",
+   "category": "spell",
+   "name": "Branding Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": ["paladin"],
+   "level": 2,
+   "summary": "Bonus Action right after a melee hit: +2d6 Radiant damage, and the target glows so it can't be Invisible while the spell lasts.",
+   "fullText": "The target you just hit takes an extra 2d6 Radiant damage from the attack.\n\nUntil the spell ends, the target gives off Dim Light in a 5-foot radius and can't benefit from the Invisible condition.\n\n**Using a Higher-Level Spell Slot.** The extra damage increases by 1d6 for each spell slot level above 2.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": { "school": "evocation", "ritual": false, "components": ["V"] }
+  }
+ ]
+}
