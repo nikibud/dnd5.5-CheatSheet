@@ -1,0 +1,352 @@
+{
+ "schemaVersion": 1,
+ "classId": "monk",
+ "tips": [
+  {
+   "id": "monk-open-shove",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Knock them Prone, then strike",
+   "text": "Use your attack to Shove a foe Prone ({feature-monk-martial-arts} lets the DC use Dexterity), then make your Bonus Action Unarmed Strike with Advantage.",
+   "fallbackSummary": "Knock them Prone, then strike",
+   "fallback": "Shove a foe Prone with your attack, then make your bonus attack against it with Advantage."
+  },
+  {
+   "id": "monk-open-backline",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Go for the archer or caster",
+   "text": "Use your mobility to reach the enemy archer or spellcaster early: a back-line foe tied up with you is not hurting your party.",
+   "fallbackSummary": "Go for the archer or caster",
+   "fallback": "Use your mobility to reach the enemy archer or spellcaster early."
+  },
+  {
+   "id": "monk-open-metabolism",
+   "group": "opening",
+   "minLevel": 2,
+   "summary": "Refill Focus as the fight starts",
+   "text": "Spent Focus earlier today? When you roll Initiative, {feature-monk-uncanny-metabolism} refills every Focus Point and heals you, once per Long Rest.",
+   "fallbackSummary": "Refill your points as it starts",
+   "fallback": "If a feature refills your points when a fight starts, use it in the fight where you need them."
+  },
+  {
+   "id": "monk-open-stun",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Stun the biggest threat early",
+   "text": "Hit the most dangerous foe and spend a Focus Point on {feature-monk-stunning-strike}: if it fails the save, it loses its turn and attacks against it have Advantage.",
+   "fallbackSummary": "Shut down the biggest threat",
+   "fallback": "Open with a feature that can make the most dangerous foe lose its turn."
+  },
+  {
+   "id": "monk-turn-bonus-strike",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Attack, then a bonus strike",
+   "text": "Every turn you fight, add the free Bonus Action Unarmed Strike from {feature-monk-martial-arts}; it uses your Martial Arts die and Dexterity.",
+   "fallbackSummary": "Attack, then a bonus strike",
+   "fallback": "Use your Bonus Action every turn: an extra attack is the easiest damage you have."
+  },
+  {
+   "id": "monk-turn-grapple",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Grab the foe that keeps running",
+   "text": "Foe keeps slipping away? Grapple it with a free hand instead of one attack: {feature-monk-martial-arts} lets the DC use Dexterity, and a Grappled foe can't move away.",
+   "fallbackSummary": "Grab the foe that keeps running",
+   "fallback": "Grapple a foe that keeps running away; a Grappled creature can't move away from you."
+  },
+  {
+   "id": "monk-turn-flurry",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Flurry when it counts",
+   "text": "Spend 1 Focus Point on {feature-monk-flurry-of-blows} for two Bonus Action strikes instead of one; your points come back on a Short Rest.",
+   "fallbackSummary": "Spend a point for more strikes",
+   "fallback": "Spend a point on extra strikes when a foe is close to dropping or the hits carry extra effects."
+  },
+  {
+   "id": "monk-turn-hit-and-run",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Strike, then walk away",
+   "text": "Done attacking? {feature-monk-patient-defense} lets you Disengage as a Bonus Action for free, so you can leave melee without Opportunity Attacks.",
+   "fallbackSummary": "Strike, then walk away",
+   "fallback": "After attacking, use a Bonus Action Disengage to leave melee safely."
+  },
+  {
+   "id": "monk-turn-stun-once",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Stunning Strike once per turn",
+   "text": "{feature-monk-stunning-strike} works once per turn: try it on an early hit, and even if the foe saves it is slowed and the next attack on it has Advantage.",
+   "fallbackSummary": "Try your shut-down once a turn",
+   "fallback": "Use your once-a-turn control effect on an early hit, so a failed try still helps the next attack."
+  },
+  {
+   "id": "monk-turn-force",
+   "group": "every-turn",
+   "minLevel": 6,
+   "summary": "Resisted? Hit with Force",
+   "text": "Foe shrugs off your punches? {feature-monk-empowered-strikes} lets your Unarmed Strikes deal Force damage, which very few creatures resist.",
+   "fallbackSummary": "Resisted? Change damage type",
+   "fallback": "Against foes that resist normal hits, use a feature that changes your damage type."
+  },
+  {
+   "id": "monk-turn-heightened",
+   "group": "every-turn",
+   "minLevel": 10,
+   "summary": "Flurry now hits three times",
+   "text": "{feature-monk-heightened-focus} makes {feature-monk-flurry-of-blows} three strikes for the same point, so it is worth spending on most turns.",
+   "fallbackSummary": "Spend points on extra strikes",
+   "fallback": "When an upgrade makes a point buy more, spend points on it most turns."
+  },
+  {
+   "id": "monk-trouble-fall-back",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Hurt early? Disengage and regroup",
+   "text": "Hurt early? Take the Disengage action and fall back behind a tougher ally; you are quick enough to rejoin the fight next turn.",
+   "fallbackSummary": "Hurt early? Disengage and regroup",
+   "fallback": "Take the Disengage action and fall back behind a tougher ally, then rejoin when you are safer."
+  },
+  {
+   "id": "monk-trouble-grappled",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Grabbed? Escape with Acrobatics",
+   "text": "Grappled? Use your action for a Dexterity (Acrobatics) check to escape: your {feature-monk-martial-arts} training makes Dexterity your best stat.",
+   "fallbackSummary": "Grabbed? Escape with Acrobatics",
+   "fallback": "When grappled, escape with a Dexterity (Acrobatics) check if Dexterity is your best stat."
+  },
+  {
+   "id": "monk-trouble-patient",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Swarmed? Patient Defense",
+   "text": "Spend 1 Focus Point on {feature-monk-patient-defense} to Disengage and Dodge as a Bonus Action: attacks against you have Disadvantage and you still attack.",
+   "fallbackSummary": "Swarmed? Dodge with a Bonus Action",
+   "fallback": "Use a Bonus Action Dodge so attacks against you have Disadvantage while you still attack."
+  },
+  {
+   "id": "monk-trouble-deflect",
+   "group": "trouble",
+   "minLevel": 3,
+   "summary": "Big hit? Deflect it",
+   "text": "When an attack hits you with Bludgeoning, Piercing or Slashing damage, use {feature-monk-deflect-attacks} to cut it. If you bring it to 0, spend a Focus Point to throw the force back at a foe.",
+   "fallbackSummary": "Big hit? Cut the damage",
+   "fallback": "Use a Reaction that reduces the damage of a hit."
+  },
+  {
+   "id": "monk-trouble-evasion",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Area blast? Trust Evasion",
+   "text": "With {feature-monk-evasion}, a successful Dexterity save against a blast means no damage, so you can stand in the dragon's breath to hold the line.",
+   "fallbackSummary": "Area blast? Trust your reflexes",
+   "fallback": "If you are good at Dexterity saves against area effects, take the spot that draws them."
+  },
+  {
+   "id": "monk-trouble-self-restoration",
+   "group": "trouble",
+   "minLevel": 10,
+   "summary": "Charmed or scared? It wears off",
+   "text": "Charmed, Frightened or Poisoned? {feature-monk-self-restoration} lets you end one of them at the end of each of your turns.",
+   "fallbackSummary": "Charmed or scared? Shake it off",
+   "fallback": "Use a feature that ends Charmed, Frightened or Poisoned on you."
+  },
+  {
+   "id": "monk-trouble-disciplined",
+   "group": "trouble",
+   "minLevel": 14,
+   "summary": "Failed a save? Spend Focus",
+   "text": "Failed a save? {feature-monk-disciplined-survivor} lets you spend 1 Focus Point to reroll it, so keep a point in reserve for nasty spells.",
+   "fallbackSummary": "Failed a save? Reroll it",
+   "fallback": "Keep a resource in reserve for rerolling a failed save."
+  },
+  {
+   "id": "monk-trouble-superior",
+   "group": "trouble",
+   "minLevel": 18,
+   "summary": "Big fight? Superior Defense",
+   "text": "At the start of your turn, spend 3 Focus Points on {feature-monk-superior-defense} to resist every damage type but Force for a minute.",
+   "fallbackSummary": "Big fight? Resist everything",
+   "fallback": "In a deadly fight, use a feature that gives you Resistance to most damage."
+  },
+  {
+   "id": "monk-ooc-stats",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Raise Dexterity, then Wisdom",
+   "text": "{feature-monk-martial-arts} runs on Dexterity and {feature-monk-unarmored-defense} adds Dexterity and Wisdom to AC, so raise those two first.",
+   "fallbackSummary": "Raise Dexterity, then Wisdom",
+   "fallback": "Raise the ability scores your attacks and AC depend on first."
+  },
+  {
+   "id": "monk-ooc-light-pack",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Travel without armor",
+   "text": "Skip armor and Shields when you shop: {feature-monk-unarmored-defense} already sets your AC, and money is better spent on potions or tools.",
+   "fallbackSummary": "Spend on potions, not armor",
+   "fallback": "If a feature sets your AC without armor, spend your money on potions and tools instead."
+  },
+  {
+   "id": "monk-ooc-short-rest",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Short Rest refills all Focus",
+   "text": "All your {feature-monk-monks-focus|Focus Points} come back on a Short Rest, so spend them freely and ask the party for a Short Rest after a hard fight.",
+   "fallbackSummary": "Rest to refill your points",
+   "fallback": "If your points come back on a Short Rest, spend them freely and ask for a rest after hard fights."
+  },
+  {
+   "id": "monk-ooc-slow-fall",
+   "group": "out-of-combat",
+   "minLevel": 4,
+   "summary": "Drop down safely with Slow Fall",
+   "text": "Need to get down fast? {feature-monk-slow-fall} cuts falling damage by five times your Monk level, so you can jump off a ledge to scout ahead.",
+   "fallbackSummary": "Drop down to scout ahead",
+   "fallback": "Use a feature that reduces falling damage to take shortcuts down cliffs and ledges."
+  },
+  {
+   "id": "monk-ooc-acrobatic",
+   "group": "out-of-combat",
+   "minLevel": 9,
+   "summary": "Run up walls and over water",
+   "text": "{feature-monk-acrobatic-movement} lets you move along walls and across water on your turn, so you can scout routes nobody else can take.",
+   "fallbackSummary": "Scout routes nobody else can",
+   "fallback": "Use special movement to scout walls, ceilings and water nobody else can cross."
+  },
+  {
+   "id": "open-hand-open-topple",
+   "group": "opening",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Flurry and Topple the leader",
+   "text": "Attack, then use {feature-monk-flurry-of-blows}: each Flurry hit can Topple the target with {feature-warrior-of-the-open-hand-open-hand-technique}, giving melee allies Advantage.",
+   "fallbackSummary": "Knock the leader down",
+   "fallback": "Use extra strikes that can knock the target Prone so your melee allies get Advantage."
+  },
+  {
+   "id": "open-hand-open-push",
+   "group": "opening",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Push foes into danger",
+   "text": "Use the Push option of {feature-warrior-of-the-open-hand-open-hand-technique} to send a foe 15 feet into a fire, off a ledge, or into your allies' reach.",
+   "fallbackSummary": "Push foes into danger",
+   "fallback": "Push enemies into hazards or into the reach of your allies."
+  },
+  {
+   "id": "open-hand-open-quivering",
+   "group": "opening",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 17,
+   "summary": "Quivering Palm the boss early",
+   "text": "Set up {feature-warrior-of-the-open-hand-quivering-palm} on the boss with an early hit (4 Focus Points), then end it later by giving up one attack: 10d12 Force damage.",
+   "fallbackSummary": "Set up a big finisher early",
+   "fallback": "Plant a delayed effect on the boss early so you can finish it off later in the fight."
+  },
+  {
+   "id": "open-hand-turn-flurry",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Flurry most turns",
+   "text": "{feature-warrior-of-the-open-hand-open-hand-technique} only works on {feature-monk-flurry-of-blows} hits, so spending the Focus Point is worth it most turns.",
+   "fallbackSummary": "Use your extra strikes most turns",
+   "fallback": "If your best effects ride on your extra strikes, spend points on them most turns."
+  },
+  {
+   "id": "open-hand-turn-addle",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Addle, then walk away",
+   "text": "Use Addle from {feature-warrior-of-the-open-hand-open-hand-technique} on your last Flurry hit: that foe can't make Opportunity Attacks, so you can leave without Disengaging.",
+   "fallbackSummary": "Stop their Opportunity Attacks",
+   "fallback": "Use an effect that stops a foe's Opportunity Attacks, then move away freely."
+  },
+  {
+   "id": "open-hand-turn-fleet-step",
+   "group": "every-turn",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 11,
+   "summary": "Flurry, then Step of the Wind",
+   "text": "With {feature-warrior-of-the-open-hand-fleet-step}, use {feature-monk-step-of-the-wind} right after Flurry of Blows: strike, then Dash or Disengage away in the same turn.",
+   "fallbackSummary": "Strike, then dash away",
+   "fallback": "Combine your Bonus Action strikes with a free dash so you hit and get away in the same turn."
+  },
+  {
+   "id": "open-hand-trouble-protect",
+   "group": "trouble",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Healer in danger? Push the foe",
+   "text": "Foe on your healer or caster? Flurry it and Push it 15 feet away with {feature-warrior-of-the-open-hand-open-hand-technique}, or Topple it so it wastes movement.",
+   "fallbackSummary": "Healer in danger? Push the foe",
+   "fallback": "Push or knock down the foe that is on your healer or caster."
+  },
+  {
+   "id": "open-hand-trouble-no-focus",
+   "group": "trouble",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Out of Focus? Play it safe",
+   "text": "No Focus Points means no Flurry and no {feature-warrior-of-the-open-hand-open-hand-technique}, so use the free Disengage of {feature-monk-patient-defense} to stay safe until a rest.",
+   "fallbackSummary": "Out of points? Play it safe",
+   "fallback": "When your points are gone, fight carefully and use free Disengage until you can rest."
+  },
+  {
+   "id": "open-hand-trouble-wholeness",
+   "group": "trouble",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 6,
+   "summary": "Hurt? Wholeness of Body",
+   "text": "Use {feature-warrior-of-the-open-hand-wholeness-of-body} as a Bonus Action to heal your Martial Arts die + your Wisdom modifier, then keep fighting.",
+   "fallbackSummary": "Hurt? Heal with a Bonus Action",
+   "fallback": "Use a Bonus Action heal so you can still attack in the same turn."
+  },
+  {
+   "id": "open-hand-ooc-terrain",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Look for ledges and pits",
+   "text": "Before a fight, look for ledges, pits, fire and deep water: the Push of {feature-warrior-of-the-open-hand-open-hand-technique} turns them into weapons.",
+   "fallbackSummary": "Look for ledges and pits",
+   "fallback": "Before a fight, look for hazards you could push enemies into."
+  },
+  {
+   "id": "open-hand-ooc-short-rest",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 3,
+   "summary": "Count Focus before you go in",
+   "text": "Your best tricks ride on {feature-monk-flurry-of-blows}, so check your Focus Points before a fight and ask for a Short Rest when you are low.",
+   "fallbackSummary": "Count your points before a fight",
+   "fallback": "Check your points before a fight and ask for a Short Rest when you are low."
+  },
+  {
+   "id": "open-hand-ooc-wholeness",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 6,
+   "summary": "Heal with Wholeness of Body",
+   "text": "Spare uses of {feature-warrior-of-the-open-hand-wholeness-of-body} come back on a Long Rest, so heal with them between fights before spending Hit Dice.",
+   "fallbackSummary": "Heal with your daily uses",
+   "fallback": "Use daily healing between fights before you spend Hit Dice."
+  },
+  {
+   "id": "open-hand-ooc-quivering",
+   "group": "out-of-combat",
+   "subclass": "warrior-of-the-open-hand",
+   "minLevel": 17,
+   "summary": "Plant Quivering Palm in advance",
+   "text": "The vibrations of {feature-warrior-of-the-open-hand-quivering-palm} last for days, so you can set them up with one hit and end them at a moment you choose.",
+   "fallbackSummary": "Set up a finisher in advance",
+   "fallback": "If an effect lasts for days, set it up early and trigger it when the time is right."
+  }
+ ]
+}
