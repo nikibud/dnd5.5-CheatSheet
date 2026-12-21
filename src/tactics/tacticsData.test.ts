@@ -66,6 +66,21 @@ REQUIRED.push(
   { classId: 'cleric', subclass: 'trickery-domain' },
   { classId: 'cleric', subclass: 'war-domain' },
 );
+
+// #75: the PHB 2024 Sorcerer, Warlock and Wizard subclasses (#68), and the playtest Psion (#69).
+REQUIRED.push(
+  { classId: 'sorcerer', subclass: 'aberrant-sorcery' },
+  { classId: 'sorcerer', subclass: 'clockwork-sorcery' },
+  { classId: 'sorcerer', subclass: 'wild-magic-sorcery' },
+  { classId: 'warlock', subclass: 'archfey-patron' },
+  { classId: 'warlock', subclass: 'celestial-patron' },
+  { classId: 'warlock', subclass: 'great-old-one-patron' },
+  { classId: 'wizard', subclass: 'abjurer' },
+  { classId: 'wizard', subclass: 'diviner' },
+  { classId: 'wizard', subclass: 'illusionist' },
+  { classId: 'psion' },
+  { classId: 'psion', subclass: 'psykinetic' },
+);
 const MIN_PER_GROUP = 2;
 
 describe('tips data', () => {
