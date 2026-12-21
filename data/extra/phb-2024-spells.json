@@ -1,0 +1,1440 @@
+{
+ "about": "The 50 spells of the 2024 Player's Handbook that are not in SRD 5.2.1 (issue #63). Every text here is our own short summary of the 2024 rule, never the book's wording; summon stat blocks are condensed. Class lists follow the 2024 Player's Handbook. Merged into public/data/spells.json by scripts/build-spells.ts; data/phb-2024-spell-lists.json and scripts/phb-spell-coverage.test.ts check that every PHB 2024 spell is in the app on the right classes.",
+ "spells": [
+  {
+   "id": "spell-blade-ward",
+   "category": "spell",
+   "name": "Blade Ward",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 0,
+   "summary": "You make yourself harder to hit: every attack roll against you takes a 1d4 penalty while you concentrate.",
+   "fullText": "Until the spell ends, whenever a creature makes an attack roll against you, it rolls a d4 and subtracts the number from its roll.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-friends",
+   "category": "spell",
+   "name": "Friends",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "10 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 0,
+   "summary": "Try to charm one creature you can see (Wisdom save). It fails to work on non-Humanoids, creatures fighting you, or a target you used it on in the last day.",
+   "fullText": "One creature you can see within range makes a Wisdom saving throw. It succeeds automatically if it isn't a Humanoid, if you are fighting it, or if you cast this spell on it in the last 24 hours. On a failed save, it has the Charmed condition until the spell ends.\n\nThe spell ends early if the target takes damage or if you make an attack roll, deal damage or force anyone to make a saving throw. When it ends, the creature knows it was charmed by you.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "S",
+     "M"
+    ],
+    "material": "some makeup"
+   }
+  },
+  {
+   "id": "spell-mind-sliver",
+   "category": "spell",
+   "name": "Mind Sliver",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "1 round",
+   "concentration": false,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 0,
+   "summary": "A psychic jab: Intelligence save or take 1d6 Psychic damage and subtract 1d4 from its next saving throw.",
+   "fullText": "One creature you can see within range makes an Intelligence saving throw. On a failed save, it takes 1d6 Psychic damage, and the next time it makes a saving throw before the end of your next turn, it rolls a d4 and subtracts the number from the save.\n\n**Cantrip Upgrade.** The damage increases by one d6 when you reach levels 5, 11 and 17 (2d6, 3d6, 4d6).",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-thorn-whip",
+   "category": "spell",
+   "name": "Thorn Whip",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "30 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 0,
+   "summary": "A thorny vine lashes a creature: melee spell attack for 1d6 Piercing damage, and a Large or smaller target is pulled up to 10 feet toward you.",
+   "fullText": "Make a melee spell attack against a creature in range. On a hit, the target takes 1d6 Piercing damage, and if it is Large or smaller, you can pull it up to 10 feet closer to you.\n\n**Cantrip Upgrade.** The damage increases by one d6 when you reach levels 5, 11 and 17 (2d6, 3d6, 4d6).",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "the stem of a plant with thorns"
+   }
+  },
+  {
+   "id": "spell-thunderclap",
+   "category": "spell",
+   "name": "Thunderclap",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (5-foot Emanation)",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "bard",
+    "druid",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 0,
+   "summary": "A thunderous boom around you: every other creature within 5 feet makes a Constitution save or takes 1d6 Thunder damage.",
+   "fullText": "Each creature other than you in a 5-foot Emanation originating from you makes a Constitution saving throw, taking 1d6 Thunder damage on a failed save. The boom can be heard up to 100 feet away.\n\n**Cantrip Upgrade.** The damage increases by one d6 when you reach levels 5, 11 and 17 (2d6, 3d6, 4d6).",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-toll-the-dead",
+   "category": "spell",
+   "name": "Toll the Dead",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "cleric",
+    "warlock",
+    "wizard"
+   ],
+   "level": 0,
+   "summary": "A mournful bell rings at a creature: Wisdom save or 1d8 Necrotic damage, or 1d12 if it is already missing Hit Points.",
+   "fullText": "One creature you can see within range makes a Wisdom saving throw. On a failed save, it takes 1d8 Necrotic damage, or 1d12 Necrotic damage if it is missing any of its Hit Points.\n\n**Cantrip Upgrade.** The damage increases by one die when you reach levels 5, 11 and 17.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-word-of-radiance",
+   "category": "spell",
+   "name": "Word of Radiance",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (5-foot Emanation)",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "cleric"
+   ],
+   "level": 0,
+   "summary": "Holy light bursts around you: creatures you choose within 5 feet make a Constitution save or take 1d6 Radiant damage.",
+   "fullText": "Each creature of your choice in a 5-foot Emanation originating from you makes a Constitution saving throw, taking 1d6 Radiant damage on a failed save.\n\n**Cantrip Upgrade.** The damage increases by one d6 when you reach levels 5, 11 and 17 (2d6, 3d6, 4d6).",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "M"
+    ],
+    "material": "a sunburst token"
+   }
+  },
+  {
+   "id": "spell-armor-of-agathys",
+   "category": "spell",
+   "name": "Armor of Agathys",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "1 hour",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 1,
+   "summary": "Frost armour gives you 5 Temporary Hit Points; while they last, anything that hits you in melee takes 5 Cold damage.",
+   "fullText": "You gain 5 Temporary Hit Points for the duration. While you have them, any creature that hits you with a melee attack roll takes 5 Cold damage.\n\n**Using a Higher-Level Spell Slot.** The Temporary Hit Points and the Cold damage both increase by 5 for each spell slot level above 1.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a shard of blue glass"
+   }
+  },
+  {
+   "id": "spell-arms-of-hadar",
+   "category": "spell",
+   "name": "Arms of Hadar",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (10-foot Emanation)",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 1,
+   "summary": "Shadow tendrils lash everything within 10 feet: Strength save, 2d6 Necrotic damage (half on success), and those who fail lose their Reaction.",
+   "fullText": "Each creature in a 10-foot Emanation originating from you makes a Strength saving throw. On a failed save, it takes 2d6 Necrotic damage and can't take Reactions until the start of its next turn. On a successful save, it takes half as much damage only.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each spell slot level above 1.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-compelled-duel",
+   "category": "spell",
+   "name": "Compelled Duel",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "30 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "paladin"
+   ],
+   "level": 1,
+   "summary": "Challenge a creature (Wisdom save): it has Disadvantage attacking anyone but you and can't willingly move more than 30 feet from you.",
+   "fullText": "One creature you can see within range makes a Wisdom saving throw. On a failed save, until the spell ends it has Disadvantage on attack rolls against creatures other than you, and it can't willingly move to a space more than 30 feet away from you.\n\nThe spell ends if you make an attack roll against another creature, cast a spell on an enemy other than the target, an ally of yours damages the target, or you end your turn more than 30 feet from it.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-hail-of-thorns",
+   "category": "spell",
+   "name": "Hail of Thorns",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a creature with a Ranged weapon",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 1,
+   "summary": "Right after a ranged weapon hit, thorns burst around the target: it and everything within 5 feet make a Dexterity save, 1d10 Piercing damage (half on success).",
+   "fullText": "The target you just hit and each creature within 5 feet of it make a Dexterity saving throw, taking 1d10 Piercing damage on a failed save or half as much on a successful one.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d10 for each spell slot level above 1.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-thunderous-smite",
+   "category": "spell",
+   "name": "Thunderous Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 1,
+   "summary": "Right after a melee hit: +2d6 Thunder damage, and the target makes a Strength save or is pushed 10 feet and knocked Prone.",
+   "fullText": "The target you just hit takes an extra 2d6 Thunder damage, and the thunder can be heard up to 300 feet away. The target makes a Strength saving throw; on a failed save, it is pushed 10 feet straight away from you and has the Prone condition.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each spell slot level above 1.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-witch-bolt",
+   "category": "spell",
+   "name": "Witch Bolt",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 1,
+   "summary": "A crackling arc of lightning: ranged spell attack for 2d12 Lightning damage, then 1d12 more each turn as a Bonus Action while you hold the link.",
+   "fullText": "Make a ranged spell attack against a creature in range. On a hit, it takes 2d12 Lightning damage.\n\nOn each of your later turns while the spell lasts, you can take a Bonus Action to deal 1d12 Lightning damage to the target automatically, even if the first attack missed. The spell ends if the target is ever out of range or has Total Cover from you.\n\n**Using a Higher-Level Spell Slot.** The first hit's damage increases by 1d12 for each spell slot level above 1.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a twig struck by lightning"
+   }
+  },
+  {
+   "id": "spell-wrathful-smite",
+   "category": "spell",
+   "name": "Wrathful Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "1 minute",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 1,
+   "summary": "Right after a melee hit: +1d6 Necrotic damage, and the target makes a Wisdom save or is Frightened of you (it can retry at the end of each of its turns).",
+   "fullText": "The target you just hit takes an extra 1d6 Necrotic damage and makes a Wisdom saving throw. On a failed save, it has the Frightened condition until the spell ends. At the end of each of its turns, the Frightened target repeats the save, ending the spell on itself on a success.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each spell slot level above 1.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-arcane-vigor",
+   "category": "spell",
+   "name": "Arcane Vigor",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "sorcerer",
+    "wizard"
+   ],
+   "level": 2,
+   "summary": "Heal yourself by spending one or two Hit Point Dice: roll them and regain that many Hit Points plus your spellcasting modifier.",
+   "fullText": "You spend one or two of your unspent Hit Point Dice, roll them, and regain Hit Points equal to the total plus your spellcasting ability modifier.\n\n**Using a Higher-Level Spell Slot.** You can spend one more Hit Point Die for each spell slot level above 2.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-beast-sense",
+   "category": "spell",
+   "name": "Beast Sense",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Touch",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "druid",
+    "ranger"
+   ],
+   "level": 2,
+   "summary": "Ritual. Touch a willing Beast and see and hear through its senses for up to an hour.",
+   "fullText": "You touch a willing Beast. Until the spell ends, you can perceive through its senses as well as your own. While you use its senses, you benefit from any special senses the Beast has.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "divination",
+    "ritual": true,
+    "components": [
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-cloud-of-daggers",
+   "category": "spell",
+   "name": "Cloud of Daggers",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 2,
+   "summary": "Fill a 5-foot cube with spinning blades: a creature takes 4d4 Slashing damage when the cube appears on it, when it enters, or when it ends its turn there.",
+   "fullText": "Spinning daggers fill a 5-foot Cube centred on a point in range. A creature takes 4d4 Slashing damage when the Cube appears in its space, when it enters the Cube for the first time on a turn, or when it ends its turn there. A creature takes this damage only once per turn.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 2d4 for each spell slot level above 2.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a sliver of glass"
+   }
+  },
+  {
+   "id": "spell-cordon-of-arrows",
+   "category": "spell",
+   "name": "Cordon of Arrows",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "5 feet",
+   "duration": "8 hours",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 2,
+   "summary": "Plant four arrows or bolts in the ground: each one shoots at an intruder who comes within 30 feet (Dexterity save, 2d4 Piercing damage).",
+   "fullText": "You plant four pieces of nonmagical ammunition in the ground within range. Whenever a creature other than you comes within 30 feet of the ammunition for the first time on a turn or ends its turn there, one piece flies at it: the creature makes a Dexterity saving throw or takes 2d4 Piercing damage. That piece is then destroyed. The spell ends when no ammunition is left.\n\nWhen you cast the spell, you can name any creatures you want it to ignore.\n\n**Using a Higher-Level Spell Slot.** Two more pieces of ammunition can be planted for each spell slot level above 2.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "four or more arrows or bolts"
+   }
+  },
+  {
+   "id": "spell-crown-of-madness",
+   "category": "spell",
+   "name": "Crown of Madness",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 2,
+   "summary": "Charm a Humanoid (Wisdom save) and make it attack a creature of your choice next to it each turn; it retries the save at the end of its turns.",
+   "fullText": "One creature you can see within range makes a Wisdom saving throw or has the Charmed condition for the duration. At the start of each of its turns, before it moves, the charmed creature must make a melee attack against a creature other than itself that you choose mentally; if there is none within its reach, it can act normally.\n\nOn each of your turns, you must take the Magic action to keep control, or the spell ends. The target repeats the save at the end of each of its turns, ending the spell on a success.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-summon-beast",
+   "category": "spell",
+   "name": "Summon Beast",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "druid",
+    "ranger"
+   ],
+   "level": 2,
+   "summary": "Call a bestial spirit (Air, Land or Water) that fights for you on your turn. It gets tougher with the spell slot level you use.",
+   "fullText": "**Bestial Spirit.** A Small Beast that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 11 + the spell's level. **HP** 20 (Air) or 30 (Land, Water) + 5 for each spell level above 2.\n- **Speed** 30 ft.; Air also flies 60 ft. and doesn't provoke Opportunity Attacks when it flies out of reach; Land climbs 30 ft.; Water swims 30 ft. and breathes water.\n- **Pack Tactics** (Land, Water): Advantage on attacks if an ally is within 5 feet of the target.\n- **Rend:** melee attack using your spell attack modifier, 1d8 + 4 + the spell's level Piercing damage. It makes a number of Rend attacks equal to half the spell's level (round down).\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a feather, a tuft of fur and a fish tail inside a gilded acorn worth 200+ GP"
+   }
+  },
+  {
+   "id": "spell-aura-of-vitality",
+   "category": "spell",
+   "name": "Aura of Vitality",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (30-foot Emanation)",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "cleric",
+    "druid",
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "A healing aura around you: when you cast it and as a Bonus Action each turn, one creature in the aura (you included) regains 2d6 Hit Points.",
+   "fullText": "Healing energy radiates from you in a 30-foot Emanation for the duration. When you create it and as a Bonus Action on each of your later turns, you can restore 2d6 Hit Points to one creature in the aura (you included).\n\n**Using a Higher-Level Spell Slot.** The healing increases by 1d6 for each spell slot level above 3.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-blinding-smite",
+   "category": "spell",
+   "name": "Blinding Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "Right after a melee hit: +3d8 Radiant damage and the target is Blinded; it makes a Constitution save at the end of each of its turns to end it.",
+   "fullText": "The target you just hit takes an extra 3d8 Radiant damage and has the Blinded condition until the spell ends. At the end of each of its turns, the Blinded target makes a Constitution saving throw, ending the spell on itself on a success.\n\n**Using a Higher-Level Spell Slot.** The extra damage increases by 1d8 for each spell slot level above 3.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-conjure-barrage",
+   "category": "spell",
+   "name": "Conjure Barrage",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (60-foot Cone)",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Your weapon is copied into a storm of blades: everything in a 60-foot cone makes a Dexterity save, 5d8 Force damage (half on success).",
+   "fullText": "You brandish the weapon used to cast the spell and conjure copies of it that fly forward. Each creature of your choice in a 60-foot Cone makes a Dexterity saving throw, taking 5d8 Force damage on a failed save or half as much on a successful one.\n\n**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a Melee or Ranged weapon worth at least 1 CP"
+   }
+  },
+  {
+   "id": "spell-crusaders-mantle",
+   "category": "spell",
+   "name": "Crusader's Mantle",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (30-foot Emanation)",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "paladin"
+   ],
+   "level": 3,
+   "summary": "A holy aura: you and your allies within 30 feet deal an extra 1d4 Radiant damage with every weapon or Unarmed Strike hit.",
+   "fullText": "For the duration, you radiate a 30-foot Emanation. While in it, you and your allies deal an extra 1d4 Radiant damage when hitting with a weapon or an Unarmed Strike.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-elemental-weapon",
+   "category": "spell",
+   "name": "Elemental Weapon",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Touch",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "druid",
+    "paladin",
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Touch a nonmagical weapon: it gets +1 to attack rolls and deals an extra 1d4 Acid, Cold, Fire, Lightning or Thunder damage (your choice).",
+   "fullText": "A nonmagical weapon you touch becomes a magic weapon for the duration. Choose Acid, Cold, Fire, Lightning or Thunder: the weapon gets a +1 bonus to attack rolls and deals an extra 1d4 damage of that type when it hits.\n\n**Using a Higher-Level Spell Slot.** With a level 5–6 slot the bonus is +2 and the extra damage 2d4; with a level 7+ slot, +3 and 3d4.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-feign-death",
+   "category": "spell",
+   "name": "Feign Death",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Touch",
+   "duration": "1 hour",
+   "concentration": false,
+   "classes": [
+    "bard",
+    "cleric",
+    "druid",
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Ritual. A willing creature looks dead to every test; it is Blinded and Incapacitated but resists all damage except Psychic.",
+   "fullText": "You touch a willing creature and put it into a cataleptic state that is indistinguishable from death. For the duration, the target appears dead to outward inspection and to spells that determine its status. It has the Blinded and Incapacitated conditions and a Speed of 0, and it has Resistance to all damage except Psychic damage. Diseases and poisons on it have no effect until the spell ends.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": true,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a pinch of graveyard dirt"
+   }
+  },
+  {
+   "id": "spell-hunger-of-hadar",
+   "category": "spell",
+   "name": "Hunger of Hadar",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "150 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Open a 20-foot sphere of freezing darkness: Difficult Terrain, 2d6 Cold damage to anyone starting a turn inside, and 2d6 Acid (Dexterity save) to anyone ending a turn there.",
+   "fullText": "A 20-foot-radius Sphere of magical Darkness and cold appears at a point in range for the duration. No light can illuminate it, and its area is Difficult Terrain. A creature that starts its turn in the Sphere takes 2d6 Cold damage. A creature that ends its turn there makes a Dexterity saving throw or takes 2d6 Acid damage.\n\n**Using a Higher-Level Spell Slot.** The Cold or Acid damage (your choice) increases by 1d6 for each spell slot level above 3.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a pickled tentacle"
+   }
+  },
+  {
+   "id": "spell-lightning-arrow",
+   "category": "spell",
+   "name": "Lightning Arrow",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "ranger"
+   ],
+   "level": 3,
+   "summary": "Your next ranged weapon attack becomes a lightning bolt: 4d8 Lightning damage on a hit (half on a miss), plus 2d8 Lightning to everything within 10 feet (Dexterity save for half).",
+   "fullText": "The next time you make an attack roll with a Ranged weapon or a Thrown weapon before the spell ends, the ammunition or weapon turns into lightning. Instead of the weapon's damage, the target takes 4d8 Lightning damage on a hit, or half as much on a miss. Whether you hit or miss, each creature within 10 feet of the target then makes a Dexterity saving throw, taking 2d8 Lightning damage on a failed save or half as much on a successful one. The ammunition or weapon then returns to normal.\n\n**Using a Higher-Level Spell Slot.** Both damage rolls increase by 1d8 for each spell slot level above 3.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-spirit-shroud",
+   "category": "spell",
+   "name": "Spirit Shroud",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "cleric",
+    "paladin",
+    "warlock",
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Spirits swirl around you: your attacks against creatures within 10 feet deal +1d8 Radiant, Necrotic or Cold damage and stop healing, and nearby foes are slowed.",
+   "fullText": "Choose Cold, Necrotic or Radiant damage. Until the spell ends, your attacks that hit a creature within 10 feet of you deal an extra 1d8 damage of that type, and the creature can't regain Hit Points until the start of your next turn. Also, any creature of your choice that starts its turn within 10 feet of you has its Speed reduced by 10 feet until the start of your next turn.\n\n**Using a Higher-Level Spell Slot.** The extra damage increases by 1d8 for every two spell slot levels above 3.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-summon-fey",
+   "category": "spell",
+   "name": "Summon Fey",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "druid",
+    "ranger",
+    "warlock",
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Call a fey spirit (Fuming, Mirthful or Tricksy) that fights with a force blade and can teleport. It gets tougher with the spell slot level you use.",
+   "fullText": "**Fey Spirit.** A Small Fey that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 12 + the spell's level. **HP** 30 + 10 for each spell level above 3. **Speed** 30 ft., Fly 30 ft.\n- **Fey Blade:** melee attack using your spell attack modifier, 2d6 + 3 + the spell's level Force damage. It attacks a number of times equal to half the spell's level (round down).\n- **Fey Step (Bonus Action):** teleports up to 30 feet, with a mood effect: Fuming gets Advantage on its next attack; Mirthful can charm a creature it sees (Wisdom save); Tricksy fills a 5-foot cube around its old space with darkness.\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a gilded flower worth 300+ GP"
+   }
+  },
+  {
+   "id": "spell-summon-undead",
+   "category": "spell",
+   "name": "Summon Undead",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Call an undead spirit (Ghostly, Putrid or Skeletal) that frightens, poisons or shoots your foes. It gets tougher with the spell slot level you use.",
+   "fullText": "**Undead Spirit.** A Medium Undead that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 11 + the spell's level. **HP** 30 (Ghostly, Putrid) or 20 (Skeletal) + 10 for each spell level above 3. **Speed** 30 ft.; Ghostly flies 40 ft. and passes through creatures and objects.\n- **Ghostly — Deathly Touch:** melee, 1d8 + 3 + the spell's level Necrotic damage, and the target makes a Wisdom save or is Frightened.\n- **Putrid — Festering Aura and Rotting Claw:** creatures near it can be Poisoned (Constitution save); its claw deals 1d6 + 3 + the spell's level Slashing damage and Paralyzes a Poisoned target.\n- **Skeletal — Grave Bolt:** ranged (150 ft.), 2d4 + 3 + the spell's level Necrotic damage.\n- Attacks use your spell attack modifier; it makes a number of attacks equal to half the spell's level (round down).\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "necromancy",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a gilded skull worth 300+ GP"
+   }
+  },
+  {
+   "id": "spell-aura-of-purity",
+   "category": "spell",
+   "name": "Aura of Purity",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (30-foot Emanation)",
+   "duration": "Concentration, up to 10 minutes",
+   "concentration": true,
+   "classes": [
+    "cleric",
+    "paladin"
+   ],
+   "level": 4,
+   "summary": "A protective aura: you and your allies within 30 feet resist Poison damage and have Advantage on saves against a long list of conditions.",
+   "fullText": "For the duration, you radiate a 30-foot Emanation. You and your allies in it have Resistance to Poison damage and Advantage on saving throws to avoid or end effects that include the Blinded, Charmed, Deafened, Frightened, Paralyzed, Poisoned or Stunned condition.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-grasping-vine",
+   "category": "spell",
+   "name": "Grasping Vine",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "60 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "druid",
+    "ranger"
+   ],
+   "level": 4,
+   "summary": "A vine sprouts from the ground and lashes out: 4d8 Bludgeoning damage, pulls the target 30 feet toward it and can grapple it. Repeat as a Bonus Action.",
+   "fullText": "A vine sprouts from a surface in an unoccupied space in range and lasts for the duration. Make a melee spell attack against a creature within 30 feet of the vine. On a hit, the target takes 4d8 Bludgeoning damage and is pulled up to 30 feet toward the vine; if it is Large or smaller, it has the Grappled condition (escape DC equals your spell save DC). You can attack again with the vine as a Bonus Action on each of your later turns.\n\n**Using a Higher-Level Spell Slot.** The vine can grapple one more creature for each spell slot level above 4.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-staggering-smite",
+   "category": "spell",
+   "name": "Staggering Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 4,
+   "summary": "Right after a melee hit: +4d6 Psychic damage, and the target makes a Wisdom save or is Stunned until the end of your next turn.",
+   "fullText": "The target you just hit takes an extra 4d6 Psychic damage and makes a Wisdom saving throw. On a failed save, it has the Stunned condition until the end of your next turn.\n\n**Using a Higher-Level Spell Slot.** The extra damage increases by 1d6 for each spell slot level above 4.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-summon-aberration",
+   "category": "spell",
+   "name": "Summon Aberration",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "level": 4,
+   "summary": "Call an aberrant spirit (Beholderkin, Mind Flayer or Slaad) that fights for you. It gets tougher with the spell slot level you use.",
+   "fullText": "**Aberrant Spirit.** A Medium Aberration that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 11 + the spell's level. **HP** 40 + 10 for each spell level above 4. **Speed** 30 ft.; Beholderkin flies 30 ft. and hovers.\n- **Beholderkin — Eye Ray:** ranged (150 ft.), 1d8 + 3 + the spell's level Psychic damage.\n- **Mind Flayer — Psychic Slam:** melee, 1d8 + 3 + the spell's level Psychic damage; creatures near it take Psychic damage from its whispering aura.\n- **Slaad — Claws:** melee, 1d10 + 3 + the spell's level Slashing damage, and the target can't regain Hit Points until the start of the spirit's next turn; it regenerates 5 Hit Points each turn.\n- Attacks use your spell attack modifier; it makes a number of attacks equal to half the spell's level (round down).\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a pickled tentacle and an eyeball in a platinum-inlaid vial worth 400+ GP"
+   }
+  },
+  {
+   "id": "spell-summon-construct",
+   "category": "spell",
+   "name": "Summon Construct",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "wizard"
+   ],
+   "level": 4,
+   "summary": "Call a construct spirit (Clay, Metal or Stone) that slams your foes and guards you. It gets tougher with the spell slot level you use.",
+   "fullText": "**Construct Spirit.** A Medium Construct that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 13 + the spell's level. **HP** 40 + 15 for each spell level above 4. **Speed** 30 ft.\n- **Slam:** melee attack using your spell attack modifier, 1d8 + 4 + the spell's level Bludgeoning damage. It makes a number of Slams equal to half the spell's level (round down).\n- **Clay:** a Reaction to strike back when it is damaged. **Metal:** its heated body burns creatures that hit it. **Stone:** creatures near it are slowed.\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a lockbox worth 400+ GP"
+   }
+  },
+  {
+   "id": "spell-summon-elemental",
+   "category": "spell",
+   "name": "Summon Elemental",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "druid",
+    "ranger",
+    "wizard"
+   ],
+   "level": 4,
+   "summary": "Call an elemental spirit (Air, Earth, Fire or Water) that slams your foes. It gets tougher with the spell slot level you use.",
+   "fullText": "**Elemental Spirit.** A Large Elemental that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 11 + the spell's level. **HP** 50 + 10 for each spell level above 4. **Speed** 40 ft.; Air flies, Earth burrows, Water swims.\n- **Slam:** melee attack using your spell attack modifier, 1d10 + 4 + the spell's level damage (Bludgeoning, or Fire for the Fire spirit). It makes a number of Slams equal to half the spell's level (round down).\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "air, a pebble, ash and water inside a gold-inlaid vial worth 400+ GP"
+   }
+  },
+  {
+   "id": "spell-banishing-smite",
+   "category": "spell",
+   "name": "Banishing Smite",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "paladin"
+   ],
+   "level": 5,
+   "summary": "Right after a melee hit: +5d10 Force damage, and the target makes a Charisma save or is sent to a harmless demiplane, Incapacitated, until the spell ends.",
+   "fullText": "The target you just hit takes an extra 5d10 Force damage and makes a Charisma saving throw. On a failed save, it is transported to a harmless demiplane for the duration, where it has the Incapacitated condition. When the spell ends, it reappears in the space it left or the nearest unoccupied space.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-circle-of-power",
+   "category": "spell",
+   "name": "Circle of Power",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (30-foot Emanation)",
+   "duration": "Concentration, up to 10 minutes",
+   "concentration": true,
+   "classes": [
+    "cleric",
+    "paladin",
+    "wizard"
+   ],
+   "level": 5,
+   "summary": "An aura against magic: you and your allies within 30 feet have Advantage on saves against spells, and take no damage on a successful half-damage save.",
+   "fullText": "For the duration, you radiate a 30-foot Emanation. You and your allies in it have Advantage on saving throws against spells and other magical effects. When an affected creature succeeds on a save against a spell or magical effect that deals half damage on a success, it takes no damage instead.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "abjuration",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-conjure-volley",
+   "category": "spell",
+   "name": "Conjure Volley",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "150 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "ranger"
+   ],
+   "level": 5,
+   "summary": "Rain copies of your weapon on an area: everything in a 40-foot-radius cylinder makes a Dexterity save, 8d8 Force damage (half on success).",
+   "fullText": "You brandish the weapon used to cast the spell and choose a point in range. Copies of the weapon rain down in a 40-foot-radius, 20-foot-high Cylinder centred there. Each creature in it makes a Dexterity saving throw, taking 8d8 Force damage on a failed save or half as much on a successful one.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a Melee or Ranged weapon worth at least 1 CP"
+   }
+  },
+  {
+   "id": "spell-destructive-wave",
+   "category": "spell",
+   "name": "Destructive Wave",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (30-foot Emanation)",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "paladin"
+   ],
+   "level": 5,
+   "summary": "You strike the ground and a wave bursts out 30 feet: chosen creatures make a Constitution save, 5d6 Thunder plus 5d6 Radiant or Necrotic damage and fall Prone (half and stay standing on success).",
+   "fullText": "Destructive energy ripples outward from you in a 30-foot Emanation. Each creature you choose in it makes a Constitution saving throw. On a failed save, it takes 5d6 Thunder damage plus 5d6 Radiant or Necrotic damage (your choice) and has the Prone condition. On a successful save, it takes half as much damage only.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  },
+  {
+   "id": "spell-jallarzis-storm-of-radiance",
+   "category": "spell",
+   "name": "Jallarzi's Storm of Radiance",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "level": 5,
+   "summary": "A 10-foot-wide column of searing light and thunder: creatures inside are Blinded and Deafened, can't cast spells with a Verbal component, and take 2d10 Radiant + 2d10 Thunder damage (Constitution save for half).",
+   "fullText": "A 10-foot-radius, 40-foot-high Cylinder of radiance and thunder appears at a point in range for the duration. The area is Bright Light, and a creature in it has the Blinded and Deafened conditions and can't cast spells with a Verbal component.\n\nWhen the Cylinder appears, each creature in it makes a Constitution saving throw, taking 2d10 Radiant and 2d10 Thunder damage on a failed save or half as much on a successful one. A creature also makes this save when it enters the area for the first time on a turn or ends its turn there (only once per turn).\n\n**Using a Higher-Level Spell Slot.** The Radiant and Thunder damage each increase by 1d10 for each spell slot level above 5.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "evocation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a pinch of phosphorus"
+   }
+  },
+  {
+   "id": "spell-synaptic-static",
+   "category": "spell",
+   "name": "Synaptic Static",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "120 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "bard",
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 5,
+   "summary": "A psychic blast in a 20-foot sphere: Intelligence save, 8d6 Psychic damage (half on success), and those who fail are muddled, taking -1d6 on attacks, checks and concentration saves.",
+   "fullText": "Each creature in a 20-foot-radius Sphere centred on a point you choose in range makes an Intelligence saving throw, taking 8d6 Psychic damage on a failed save or half as much on a successful one.\n\nOn a failed save, a creature also has muddled thoughts for 1 minute: it subtracts 1d6 from its attack rolls and ability checks, and from Constitution saving throws to maintain Concentration. It repeats the Intelligence save at the end of each of its turns, ending the effect on itself on a success.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-summon-celestial",
+   "category": "spell",
+   "name": "Summon Celestial",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "cleric",
+    "paladin"
+   ],
+   "level": 5,
+   "summary": "Call a celestial spirit (Avenger with a radiant bow, or Defender with a radiant mace) that can also heal once. It gets tougher with the spell slot level you use.",
+   "fullText": "**Celestial Spirit.** A Large Celestial that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 11 + the spell's level (Defender +2). **HP** 40 + 10 for each spell level above 5. **Speed** 30 ft., Fly 40 ft.\n- **Avenger — Radiant Bow:** ranged (150/600 ft.), 2d6 + 2 + the spell's level Radiant damage.\n- **Defender — Radiant Mace:** melee, 1d10 + 3 + the spell's level Radiant damage, and a creature it chooses near it gains 1d10 Temporary Hit Points.\n- **Healing Touch (once):** touches a creature to restore 2d8 + the spell's level Hit Points.\n- Attacks use your spell attack modifier; it makes a number of attacks equal to half the spell's level (round down).\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a golden reliquary worth 500+ GP"
+   }
+  },
+  {
+   "id": "spell-swift-quiver",
+   "category": "spell",
+   "name": "Swift Quiver",
+   "type": "spell",
+   "actionCost": "bonus-action",
+   "castingTime": "Bonus Action",
+   "range": "Self",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "ranger"
+   ],
+   "level": 5,
+   "summary": "Your quiver never runs dry: when you cast it and as a Bonus Action each turn, make two attacks with a bow or crossbow.",
+   "fullText": "Your quiver magically produces nonmagical ammunition for the duration. When you cast the spell, and as a Bonus Action on each of your later turns until it ends, you can make two attacks with a weapon that fires Arrows or Bolts. Ammunition the quiver creates disappears when it hits or misses.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "transmutation",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a quiver worth at least 1 GP"
+   }
+  },
+  {
+   "id": "spell-yolandes-regal-presence",
+   "category": "spell",
+   "name": "Yolande's Regal Presence",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "Self (10-foot Emanation)",
+   "duration": "Concentration, up to 1 minute",
+   "concentration": true,
+   "classes": [
+    "bard",
+    "wizard"
+   ],
+   "level": 5,
+   "summary": "Royal majesty radiates 10 feet around you: chosen creatures make a Wisdom save or take 4d6 Psychic damage and are pushed 10 feet and knocked Prone (half damage on success).",
+   "fullText": "For the duration, you radiate a 10-foot Emanation of majesty. When you cast the spell, each creature of your choice in it makes a Wisdom saving throw. On a failed save, it takes 4d6 Psychic damage, is pushed 10 feet straight away from you and has the Prone condition. On a successful save, it takes half as much damage only. A creature also makes this save when it enters the area for the first time on a turn or ends its turn there (only once per turn).",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a miniature tiara"
+   }
+  },
+  {
+   "id": "spell-arcane-gate",
+   "category": "spell",
+   "name": "Arcane Gate",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "500 feet",
+   "duration": "Concentration, up to 10 minutes",
+   "concentration": true,
+   "classes": [
+    "sorcerer",
+    "warlock",
+    "wizard"
+   ],
+   "level": 6,
+   "summary": "Open two linked teleportation portals up to 500 feet apart; anyone stepping into one comes out the other.",
+   "fullText": "You create two linked teleportation portals: one in an unoccupied space you can see within 10 feet of you, and one in an unoccupied space you can see within range. Each is a circle 10 feet across that faces a direction of your choice.\n\nA creature or object entering a portal exits from the other one as if the two were next to each other. A portal is open only on its front side. As a Bonus Action, you can turn the portals to face new directions.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "spell-summon-fiend",
+   "category": "spell",
+   "name": "Summon Fiend",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "90 feet",
+   "duration": "Concentration, up to 1 hour",
+   "concentration": true,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "level": 6,
+   "summary": "Call a fiendish spirit (Demon, Devil or Yugoloth) that bites, hurls fire or claws and teleports. It gets tougher with the spell slot level you use.",
+   "fullText": "**Fiendish Spirit.** A Large Fiend that is your ally; it acts right after you and obeys your mental commands (if you give none, it takes the Dodge action). It vanishes at 0 Hit Points or when the spell ends.\n\n- **AC** 12 + the spell's level. **HP** 50 (Demon), 40 (Devil) or 60 (Yugoloth) + 15 for each spell level above 6. **Speed** 40 ft.; Devil flies 60 ft.\n- **Demon — Bite:** melee, 1d12 + 3 + the spell's level Necrotic damage; it explodes when it dies.\n- **Devil — Hurl Flame:** ranged (150 ft.), 2d6 + 3 + the spell's level Fire damage.\n- **Yugoloth — Claws:** melee, 1d8 + 3 + the spell's level Slashing damage, then it can teleport 30 feet.\n- Attacks use your spell attack modifier; it makes a number of attacks equal to half the spell's level (round down).\n\n**Using a Higher-Level Spell Slot.** Use the spell slot's level for the spell's level in the stat block.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a bloody vial worth 600+ GP"
+   }
+  },
+  {
+   "id": "spell-tashas-bubbling-cauldron",
+   "category": "spell",
+   "name": "Tasha's Bubbling Cauldron",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "5 feet",
+   "duration": "10 minutes",
+   "concentration": false,
+   "classes": [
+    "warlock",
+    "wizard"
+   ],
+   "level": 6,
+   "summary": "Conjure a cauldron that brews copies of a Common or Uncommon potion you know; pull one out as a Bonus Action.",
+   "fullText": "A claw-footed cauldron appears in an unoccupied space within range. It fills with a liquid that copies a Common or Uncommon potion of your choice that you have experienced. The cauldron holds a number of potions equal to your spellcasting ability modifier (minimum 1). As a Bonus Action, you or a creature next to it can take a potion out.\n\nWhen the spell ends, the cauldron and any potions still in it disappear; potions taken out last until used or 1 hour.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "V",
+     "S",
+     "M"
+    ],
+    "material": "a gilded ladle worth 500+ GP"
+   }
+  },
+  {
+   "id": "spell-power-word-fortify",
+   "category": "spell",
+   "name": "Power Word Fortify",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "60 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "bard",
+    "cleric"
+   ],
+   "level": 7,
+   "summary": "One word shares 120 Temporary Hit Points among up to six creatures you can see.",
+   "fullText": "Choose up to six creatures you can see within range. Divide 120 Temporary Hit Points among them as you like.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "enchantment",
+    "ritual": false,
+    "components": [
+     "V"
+    ]
+   }
+  }
+ ]
+}
