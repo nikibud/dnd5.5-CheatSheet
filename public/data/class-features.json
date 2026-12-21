@@ -7624,6 +7624,898 @@
    "prerequisite": "Level 15+ Warlock, Pact of the Chain Invocation"
   },
   {
+   "id": "feature-battle-master-combat-superiority",
+   "category": "subclass-feature",
+   "name": "Combat Superiority",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "7": 5,
+      "15": 6
+     }
+    },
+    "recharge": "short-rest",
+    "label": "Superiority Dice"
+   },
+   "optionCount": {
+    "3": 3,
+    "7": 5,
+    "10": 7,
+    "15": 9
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Maneuvers: 3 (5 at 7, 7 at 10, 9 at 15). Superiority Dice: 4 (5 at 7, 6 at 15), d8 (d10 at 10, d12 at 18); all return on a Short or Long Rest. Save DC = 8 + Str or Dex mod + Proficiency Bonus.",
+   "fullText": "**Maneuvers.** You learn three maneuvers (pick them in Class choices). You learn two more at Fighter levels 7, 10 and 15. Each time you gain a Fighter level, you can replace one maneuver you know with another.\n\n**Superiority Dice.** You have four Superiority Dice, which are **d8s**. You spend one each time you use a maneuver, and only one per maneuver use. You regain all of them on a **Short or Long Rest**. You gain a fifth die at Fighter level 7 and a sixth at level 15.\n\n**Saving throws.** Maneuver save DC = 8 + your Strength or Dexterity modifier (your choice) + your Proficiency Bonus.\n\n| Fighter Level | Maneuvers | Superiority Dice |\n| --- | --- | --- |\n| 3 | 3 | 4 × d8 |\n| 7 | 5 | 5 × d8 |\n| 10 | 7 | 5 × d10 |\n| 15 | 9 | 6 × d10 |\n| 18 | 9 | 6 × d12 |",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-student-of-war",
+   "category": "subclass-feature",
+   "name": "Student of War",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "You gain proficiency with one type of Artisan's Tools and one skill of your choice from the Fighter's skill list.",
+   "fullText": "You gain proficiency with one kind of **Artisan's Tools** of your choice, and with one **skill** of your choice from the skills a Fighter can pick at level 1.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-know-your-enemy",
+   "category": "subclass-feature",
+   "name": "Know Your Enemy",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 7,
+   "summary": "Bonus Action: learn a creature's Immunities, Resistances and Vulnerabilities (within 30 ft). Once per Long Rest, or spend a Superiority Die to use it again.",
+   "fullText": "As a **Bonus Action**, you can study a creature you can see within 30 feet. You learn whether it has any Immunities, Resistances or Vulnerabilities, and what they are.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend one Superiority Die to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-improved-combat-superiority",
+   "category": "subclass-feature",
+   "name": "Improved Combat Superiority",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 10,
+   "summary": "Your Superiority Dice become d10s.",
+   "fullText": "Your Superiority Die becomes a **d10**.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-relentless",
+   "category": "subclass-feature",
+   "name": "Relentless",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 15,
+   "summary": "Once per turn, when you use a maneuver, you can roll a d8 for it instead of spending a Superiority Die.",
+   "fullText": "Once on each of your turns, when you use a maneuver, you can roll a **d8** and use that number instead of spending a Superiority Die.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-ultimate-combat-superiority",
+   "category": "subclass-feature",
+   "name": "Ultimate Combat Superiority",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 18,
+   "summary": "Your Superiority Dice become d12s.",
+   "fullText": "Your Superiority Die becomes a **d12**.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-ambush",
+   "category": "subclass-feature",
+   "name": "Ambush",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Add a Superiority Die to a Dexterity (Stealth) check or an Initiative roll (not while Incapacitated).",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you make a Dexterity (Stealth) check or an Initiative roll, you can spend one Superiority Die and add it to the roll, unless you have the Incapacitated condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-bait-and-switch",
+   "category": "subclass-feature",
+   "name": "Bait and Switch",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On your turn, swap places with a willing creature within 5 ft (costs 5 ft of movement, no Opportunity Attacks). You or it adds the die to AC until your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nOn your turn, when you are within 5 feet of a willing creature that doesn't have the Incapacitated condition, you can spend one Superiority Die and at least 5 feet of movement to swap places with it. This movement doesn't provoke Opportunity Attacks.\n\nRoll the die: until the start of your next turn, you or that creature (your choice) adds the number rolled to its AC.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-commanders-strike",
+   "category": "subclass-feature",
+   "name": "Commander's Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Give up one of your attacks: an ally who can see or hear you uses its Reaction to attack, adding your Superiority Die to the damage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you take the Attack action, you can give up one of your attacks to direct an ally. Choose a willing creature that can see or hear you and spend one Superiority Die. It can immediately use its **Reaction** to make one attack with a weapon or an Unarmed Strike, adding the die to the damage on a hit.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-commanding-presence",
+   "category": "subclass-feature",
+   "name": "Commanding Presence",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Add a Superiority Die to a Charisma (Intimidation, Performance or Persuasion) check.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you make a Charisma (Intimidation, Performance or Persuasion) check, you can spend one Superiority Die and add it to the roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-disarming-attack",
+   "category": "subclass-feature",
+   "name": "Disarming Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the target makes a Strength save or drops one object you choose that it holds.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The target makes a **Strength saving throw**; on a failure it drops one object of your choice that it is holding, in its space.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-distracting-strike",
+   "category": "subclass-feature",
+   "name": "Distracting Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the next attack by someone else against the target before your next turn has Advantage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The next attack roll against the target by someone other than you has **Advantage** if it is made before the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-evasive-footwork",
+   "category": "subclass-feature",
+   "name": "Evasive Footwork",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: Disengage and add the Superiority Die to your AC until the start of your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to take the **Disengage** action. Roll the die and add the number to your AC until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-feinting-attack",
+   "category": "subclass-feature",
+   "name": "Feinting Attack",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: feint at a creature within 5 ft for Advantage on your next attack against it this turn; on a hit, add the die to damage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to feint at one creature within 5 feet. You have **Advantage** on your next attack roll against it this turn. If that attack hits, add the die to the damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-goading-attack",
+   "category": "subclass-feature",
+   "name": "Goading Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the target makes a Wisdom save or has Disadvantage on attacks against anyone but you until the end of your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The target makes a **Wisdom saving throw**; on a failure it has Disadvantage on attack rolls against targets other than you until the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-lunging-attack",
+   "category": "subclass-feature",
+   "name": "Lunging Attack",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: Dash. If you then move 5+ ft straight before hitting with a melee attack this turn, add the die to its damage.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to take the **Dash** action. If you move at least 5 feet in a straight line right before hitting with a melee attack as part of the Attack action this turn, add the die to that attack's damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-maneuvering-attack",
+   "category": "subclass-feature",
+   "name": "Maneuvering Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; an ally who can see or hear you can use its Reaction to move up to half its Speed without provoking the target.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. Choose a willing creature that can see or hear you: it can use its **Reaction** to move up to half its Speed without provoking Opportunity Attacks from the target.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-menacing-attack",
+   "category": "subclass-feature",
+   "name": "Menacing Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; the target makes a Wisdom save or is Frightened of you until the end of your next turn.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. The target makes a **Wisdom saving throw**; on a failure it has the **Frightened** condition until the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-parry",
+   "category": "subclass-feature",
+   "name": "Parry",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Reaction when a melee attack damages you: reduce the damage by the die roll + your Strength or Dexterity modifier.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen another creature damages you with a melee attack roll, you can take a **Reaction** and spend one Superiority Die to reduce the damage by the number rolled plus your Strength or Dexterity modifier (your choice).",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-precision-attack",
+   "category": "subclass-feature",
+   "name": "Precision Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "When you miss with an attack roll, add the Superiority Die to it, maybe turning the miss into a hit.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you miss with an attack roll, you can spend one Superiority Die, roll it, and add it to the attack roll, possibly making it hit.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-pushing-attack",
+   "category": "subclass-feature",
+   "name": "Pushing Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; a Large or smaller target makes a Strength save or is pushed up to 15 ft away.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. If the target is Large or smaller, it makes a **Strength saving throw**; on a failure you push it up to **15 feet** straight away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-rally",
+   "category": "subclass-feature",
+   "name": "Rally",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: an ally within 30 ft who can see or hear you gains Temporary HP equal to the die roll + half your Fighter level.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nAs a **Bonus Action**, you can spend one Superiority Die to encourage an ally within 30 feet who can see or hear you. It gains **Temporary Hit Points** equal to the die roll plus half your Fighter level (round down).",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-riposte",
+   "category": "subclass-feature",
+   "name": "Riposte",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Reaction when a creature misses you with a melee attack: make a melee attack against it, adding the die to damage on a hit.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen a creature misses you with a melee attack roll, you can take a **Reaction** and spend one Superiority Die to make one melee attack against it with a weapon or an Unarmed Strike. On a hit, add the die to the damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-sweeping-attack",
+   "category": "subclass-feature",
+   "name": "Sweeping Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a melee hit, another creature within 5 ft of the target and in your reach takes the die in damage, if your attack roll would hit it.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with a melee attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die to strike a second creature within 5 feet of the first and within your reach. If the original attack roll would hit it, it takes damage equal to the die roll, of the same type as the original attack.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-tactical-assessment",
+   "category": "subclass-feature",
+   "name": "Tactical Assessment",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Add a Superiority Die to an Intelligence (History or Investigation) or Wisdom (Insight) check.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you make an Intelligence (History or Investigation) or a Wisdom (Insight) check, you can spend one Superiority Die and add it to the roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-battle-master-maneuver-trip-attack",
+   "category": "subclass-feature",
+   "name": "Trip Attack",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "On a hit, add the die to damage; a Large or smaller target makes a Strength save or falls Prone.",
+   "fullText": "_Cost: 1 Superiority Die_\n\nWhen you hit a creature with an attack roll using a weapon or an Unarmed Strike, you can spend one Superiority Die and add it to the attack's damage roll. If the target is Large or smaller, it makes a **Strength saving throw**; on a failure it has the **Prone** condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "battle-master",
+    "option",
+    "maneuver"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "battle-master",
+     "level": 3
+    }
+   ],
+   "optionOf": [
+    "feature-battle-master-combat-superiority"
+   ],
+   "spends": [
+    {
+     "card": "feature-battle-master-combat-superiority",
+     "amount": 1
+    }
+   ]
+  },
+  {
    "id": "feature-circle-of-the-moon-circle-forms",
    "category": "subclass-feature",
    "name": "Circle Forms",
@@ -7753,6 +8645,1202 @@
      "kind": "subclass",
      "id": "circle-of-the-moon",
      "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-sea-spells",
+   "category": "subclass-feature",
+   "name": "Circle of the Sea Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 3,
+   "summary": "Always prepared (free): Fog Cloud, Gust of Wind, Ray of Frost, Shatter, Thunderwave (3), Lightning Bolt, Water Breathing (5), Control Water, Ice Storm (7), Conjure Elemental, Hold Monster (9).",
+   "fullText": "From the Druid level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Druid Level | Spells |\n| --- | --- |\n| 3 | Fog Cloud, Gust of Wind, Ray of Frost, Shatter, Thunderwave |\n| 5 | Lightning Bolt, Water Breathing |\n| 7 | Control Water, Ice Storm |\n| 9 | Conjure Elemental, Hold Monster |",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-sea"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-sea",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-sea-wrath-of-the-sea",
+   "category": "subclass-feature",
+   "name": "Wrath of the Sea",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "Self (5-foot Emanation)",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-druid-wild-shape",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "druid"
+   ],
+   "level": 3,
+   "summary": "Bonus Action, 1 Wild Shape use: a 5-ft aura of ocean spray for 10 minutes. Now and as a Bonus Action later, one creature in it makes a Con save or takes (Wis mod, min 1) d6 Cold and is pushed up to 15 ft.",
+   "fullText": "As a **Bonus Action**, you can spend one use of **Wild Shape** to surround yourself with a **5-foot Emanation** of icy ocean spray for **10 minutes**. It ends early if you dismiss it (no action), use this feature again, or have the Incapacitated condition.\n\nWhen it appears, and as a Bonus Action on your later turns while it lasts, choose another creature you can see in the Emanation. It makes a **Constitution saving throw** against your spell save DC. On a failure it takes **Cold damage** of a number of d6s equal to your Wisdom modifier (minimum 1d6), and if it is Large or smaller it is pushed up to **15 feet** away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-sea"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-sea",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-sea-aquatic-affinity",
+   "category": "subclass-feature",
+   "name": "Aquatic Affinity",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 6,
+   "summary": "Wrath of the Sea's Emanation grows to 10 feet, and you gain a Swim Speed equal to your Speed.",
+   "fullText": "The Emanation of **Wrath of the Sea** becomes **10 feet**.\n\nYou also gain a **Swim Speed** equal to your Speed.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-sea"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-sea",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-sea-stormborn",
+   "category": "subclass-feature",
+   "name": "Stormborn",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 10,
+   "summary": "While Wrath of the Sea is active, you have a Fly Speed equal to your Speed and Resistance to Cold, Lightning and Thunder damage.",
+   "fullText": "While your **Wrath of the Sea** is active:\n\n**Flight.** You have a Fly Speed equal to your Speed.\n\n**Resistance.** You have Resistance to Cold, Lightning and Thunder damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-sea"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-sea",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-sea-oceanic-gift",
+   "category": "subclass-feature",
+   "name": "Oceanic Gift",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 14,
+   "summary": "You can put Wrath of the Sea around a willing creature within 60 ft instead of yourself (it uses your DC and Wisdom), or spend 2 Wild Shape uses to give it to both of you.",
+   "fullText": "When you use **Wrath of the Sea**, you can make the Emanation surround one **willing creature within 60 feet** instead of you. That creature gets all its benefits and uses your spell save DC and Wisdom modifier for it.\n\nIf you spend **two uses** of Wild Shape instead of one, the Emanation surrounds both that creature and you.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-sea"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-sea",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-stars-star-map",
+   "category": "subclass-feature",
+   "name": "Star Map",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "free Guiding Bolts"
+   },
+   "classes": [
+    "druid"
+   ],
+   "level": 3,
+   "summary": "Guidance and Guiding Bolt are always prepared. Cast Guiding Bolt without a spell slot Wis mod times (min 1) per Long Rest. Your star chart can be your spellcasting focus.",
+   "fullText": "You have made a **star chart** (a Tiny object, e.g. a scroll or a carved disk). It can be your spellcasting focus. If you lose it, a 1-hour ritual during a rest makes a new one.\n\nWhile you hold it, you always have **Guidance** and **Guiding Bolt** prepared, and you can cast **Guiding Bolt** without spending a spell slot a number of times equal to your **Wisdom modifier** (minimum once). You regain those uses on a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-stars"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-stars",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-stars-starry-form",
+   "category": "subclass-feature",
+   "name": "Starry Form",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-druid-wild-shape",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "druid"
+   ],
+   "level": 3,
+   "summary": "Bonus Action, 1 Wild Shape use: starry form, 10 min. Archer: BA spell attack, 1d8 + Wis Radiant. Chalice: slot healing also heals another 1d8 + Wis. Dragon: d20 of 9 or less = 10 on Int/Wis checks, Concentration.",
+   "fullText": "As a **Bonus Action**, you can spend one use of **Wild Shape** to take on a starry form instead of a beast form. You keep your own statistics. You shed Bright Light in a 10-foot radius and Dim Light 10 feet beyond. The form lasts **10 minutes**, and ends early if you dismiss it (no action), have the Incapacitated condition, or use this feature again.\n\nEach time, choose a constellation:\n\n**Archer.** When you take the form, and as a Bonus Action on later turns, make a ranged spell attack at one creature within 60 feet: **1d8 + Wisdom modifier** Radiant damage on a hit.\n\n**Chalice.** When you cast a spell with a spell slot that restores Hit Points, you or another creature within 30 feet also regains **1d8 + Wisdom modifier** Hit Points.\n\n**Dragon.** When you make an Intelligence or Wisdom check, or a Constitution save to keep Concentration, a d20 roll of 9 or lower counts as a **10**.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-stars"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-stars",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-stars-cosmic-omen",
+   "category": "subclass-feature",
+   "name": "Cosmic Omen",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "druid"
+   ],
+   "level": 6,
+   "summary": "After each Long Rest, roll any die: even = Weal, odd = Woe. Reaction when a creature you can see within 30 ft is about to make a D20 Test: Weal adds 1d6, Woe subtracts 1d6. Wisdom modifier (min 1) uses per Long Rest.",
+   "fullText": "When you finish a Long Rest, roll a die. Until your next Long Rest you get one of these Reactions:\n\n**Weal (even).** When a creature you can see within 30 feet is about to make a D20 Test, roll **1d6** and add it to the total.\n\n**Woe (odd).** When a creature you can see within 30 feet is about to make a D20 Test, roll **1d6** and subtract it from the total.\n\nYou can use this Reaction a number of times equal to your **Wisdom modifier** (minimum once); uses come back on a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-stars"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-stars",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-stars-twinkling-constellations",
+   "category": "subclass-feature",
+   "name": "Twinkling Constellations",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 10,
+   "summary": "Starry Form gets stronger: Archer and Chalice deal or heal 2d8 instead of 1d8, Dragon also gives a 20-ft Fly Speed with hover, and you can switch constellation at the start of each of your turns.",
+   "fullText": "Your starry form improves:\n\n- The **1d8** of the Archer and the Chalice becomes **2d8**.\n- While the **Dragon** is active, you have a Fly Speed of 20 feet and can hover.\n- At the start of each of your turns while in the form, you can change which constellation glimmers on your body.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-stars"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-stars",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-circle-of-the-stars-full-of-stars",
+   "category": "subclass-feature",
+   "name": "Full of Stars",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "druid"
+   ],
+   "level": 14,
+   "summary": "While in Starry Form, you have Resistance to Bludgeoning, Piercing and Slashing damage.",
+   "fullText": "While you are in your **starry form**, you become partly incorporeal: you have **Resistance** to Bludgeoning, Piercing and Slashing damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "circle-of-the-stars"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "circle-of-the-stars",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-eldritch-knight-spellcasting",
+   "category": "subclass-feature",
+   "name": "Spellcasting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "You cast Wizard spells with Intelligence: 2 cantrips (3 at level 10) and a few prepared spells, with your own small table of spell slots (up to level 4 slots at Fighter 19).",
+   "fullText": "You learn to cast spells from the Wizard list, using **Intelligence** as your spellcasting ability (spell save DC = 8 + Intelligence modifier + Proficiency Bonus; spell attack = Intelligence modifier + Proficiency Bonus). An Arcane Focus can be your spellcasting focus.\n\n**Cantrips.** You know two Wizard cantrips, and a third at Fighter level 10. When you gain a Fighter level, you can swap one cantrip for another Wizard cantrip.\n\n**Prepared spells.** You prepare Wizard spells of levels you have slots for. When you gain a Fighter level, you can swap one prepared spell for another.\n\n**Spell slots.** You regain all expended slots on a Long Rest.\n\n| Fighter Level | Cantrips | Prepared | Slots (by level) |\n| --- | --- | --- | --- |\n| 3 | 2 | 3 | 2 |\n| 4–6 | 2 | 4 | 3 |\n| 7 | 2 | 5 | 4, 2 |\n| 8–9 | 2 | 6 | 4, 2 |\n| 10 | 3 | 7 | 4, 3 |\n| 11–12 | 3 | 8 | 4, 3 |\n| 13 | 3 | 9 | 4, 3, 2 |\n| 14–15 | 3 | 10 | 4, 3, 2 |\n| 16–18 | 3 | 11 | 4, 3, 3 |\n| 19 | 3 | 12 | 4, 3, 3, 1 |\n| 20 | 3 | 13 | 4, 3, 3, 1 |",
+   "source": "PHB 2024",
+   "tags": [
+    "eldritch-knight"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "eldritch-knight",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-eldritch-knight-war-bond",
+   "category": "subclass-feature",
+   "name": "War Bond",
+   "type": "passive",
+   "actionCost": "longer",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Bond with up to two weapons in a 1-hour ritual. You can't be disarmed of them, and a Bonus Action teleports a bonded weapon on the same plane to your hand.",
+   "fullText": "You can perform a ritual over **1 hour** (it can be done during a Short Rest) to bond with one weapon you are proficient with and are holding. You can bond with up to **two** weapons; bonding a third ends the bond with one of the others.\n\nWhile bonded, you can't be disarmed of the weapon unless you have the Incapacitated condition. If the weapon is on the same plane of existence as you, you can take a **Bonus Action** to teleport it into your hand.",
+   "source": "PHB 2024",
+   "tags": [
+    "eldritch-knight"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "eldritch-knight",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-eldritch-knight-war-magic",
+   "category": "subclass-feature",
+   "name": "War Magic",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 7,
+   "summary": "When you take the Attack action, you can replace one of the attacks with casting a Wizard cantrip that takes an action.",
+   "fullText": "When you take the **Attack** action on your turn, you can replace one of its attacks with casting one of your Wizard cantrips that has a casting time of an action.",
+   "source": "PHB 2024",
+   "tags": [
+    "eldritch-knight"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "eldritch-knight",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-eldritch-knight-eldritch-strike",
+   "category": "subclass-feature",
+   "name": "Eldritch Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 10,
+   "summary": "When you hit a creature with a weapon attack, it has Disadvantage on its next save against a spell you cast before the end of your next turn.",
+   "fullText": "When you hit a creature with an attack using a weapon, that creature has **Disadvantage** on the next saving throw it makes against a spell you cast before the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "eldritch-knight"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "eldritch-knight",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-eldritch-knight-arcane-charge",
+   "category": "subclass-feature",
+   "name": "Arcane Charge",
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 15,
+   "summary": "When you use Action Surge, you can also teleport up to 30 feet to an unoccupied space you can see, before or after the extra action.",
+   "fullText": "When you use **Action Surge**, you can teleport up to **30 feet** to an unoccupied space you can see. You can teleport before or after the additional action.",
+   "source": "PHB 2024",
+   "tags": [
+    "eldritch-knight"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "eldritch-knight",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-eldritch-knight-improved-war-magic",
+   "category": "subclass-feature",
+   "name": "Improved War Magic",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 18,
+   "summary": "When you take the Attack action, you can replace two of the attacks with casting one level 1 or 2 Wizard spell that takes an action.",
+   "fullText": "When you take the **Attack** action on your turn, you can replace **two** of its attacks with casting one of your level 1 or level 2 Wizard spells that has a casting time of an action.",
+   "source": "PHB 2024",
+   "tags": [
+    "eldritch-knight"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "eldritch-knight",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-psionic-power",
+   "category": "subclass-feature",
+   "name": "Psionic Power",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "5": 6,
+      "9": 8,
+      "13": 10,
+      "17": 12
+     }
+    },
+    "recharge": "long-rest",
+    "regainOnShortRest": 1,
+    "label": "Psionic Energy Dice"
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Psionic Energy Dice fuel your psionic features: 4 at level 3 (6 at 5, 8 at 9, 10 at 13, 12 at 17), d6 (d8 at 5, d10 at 11, d12 at 17). A Short Rest gives back 1, a Long Rest all.",
+   "fullText": "You have a pool of **Psionic Energy Dice** that fuel Protective Field, Psionic Strike, Telekinetic Movement and your later Psi Warrior features. You regain **one** spent die on a Short Rest and all of them on a Long Rest.\n\n| Fighter Level | Die | Number |\n| --- | --- | --- |\n| 3 | d6 | 4 |\n| 5 | d8 | 6 |\n| 9 | d8 | 8 |\n| 11 | d10 | 8 |\n| 13 | d10 | 10 |\n| 17 | d12 | 12 |",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-protective-field",
+   "category": "subclass-feature",
+   "name": "Protective Field",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psi-warrior-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Reaction when you or a creature you can see within 30 ft takes damage: spend 1 Psionic Energy Die and reduce the damage by the roll + your Intelligence modifier (minimum 1).",
+   "fullText": "When you or another creature you can see within 30 feet takes damage, you can take a **Reaction** and spend one Psionic Energy Die. Roll it: the damage is reduced by the number rolled plus your **Intelligence modifier** (minimum reduction of 1).",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-psionic-strike",
+   "category": "subclass-feature",
+   "name": "Psionic Strike",
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psi-warrior-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Once per turn, right after you hit a target within 30 ft with a weapon attack and deal damage, spend 1 Psionic Energy Die: extra Force damage = the roll + your Intelligence modifier.",
+   "fullText": "Once on each of your turns, immediately after you hit a target within 30 feet with an attack using a weapon and deal damage to it, you can spend one Psionic Energy Die. The target takes extra **Force damage** equal to the number rolled plus your **Intelligence modifier**.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-telekinetic-movement",
+   "category": "subclass-feature",
+   "name": "Telekinetic Movement",
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 3,
+   "summary": "Magic action: move a loose Large or smaller object or one willing creature other than you within 30 ft up to 30 ft. Once per Short or Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "As a **Magic action**, choose one loose object that is Large or smaller, or one willing creature other than you, within 30 feet. You move it up to **30 feet** to an unoccupied space you can see. A Tiny object can also be moved to or from your hand.\n\nOnce you use this feature, you can't use it again until you finish a Short or Long Rest, unless you spend a Psionic Energy Die to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-psi-powered-leap",
+   "category": "subclass-feature",
+   "name": "Psi-Powered Leap",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 7,
+   "summary": "Telekinetic Adept. Bonus Action: gain a Fly Speed equal to twice your Speed until the end of the turn. Once per Short or Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "Part of **Telekinetic Adept**. As a **Bonus Action**, you gain a **Fly Speed** equal to twice your Speed until the end of the current turn.\n\nOnce you use this feature, you can't use it again until you finish a Short or Long Rest, unless you spend a Psionic Energy Die to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-telekinetic-thrust",
+   "category": "subclass-feature",
+   "name": "Telekinetic Thrust",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "fighter"
+   ],
+   "level": 7,
+   "summary": "Telekinetic Adept. When Psionic Strike deals damage, the target makes a Strength save (DC 8 + Int mod + Proficiency Bonus) or you knock it Prone or push it up to 10 ft.",
+   "fullText": "Part of **Telekinetic Adept**. When you deal damage to a target with **Psionic Strike**, you can force it to make a **Strength saving throw** (DC 8 + your Intelligence modifier + your Proficiency Bonus). On a failure, you either give it the **Prone** condition or push it up to **10 feet** horizontally away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-guarded-mind",
+   "category": "subclass-feature",
+   "name": "Guarded Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psi-warrior-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "fighter"
+   ],
+   "level": 10,
+   "summary": "You have Resistance to Psychic damage. If you start your turn Charmed or Frightened, you can spend a Psionic Energy Die to end every effect causing those conditions on you.",
+   "fullText": "You have **Resistance to Psychic damage**. Also, if you start your turn with the Charmed or Frightened condition, you can spend one Psionic Energy Die to end every effect on you that is causing those conditions.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-bulwark-of-force",
+   "category": "subclass-feature",
+   "name": "Bulwark of Force",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 15,
+   "summary": "Bonus Action: up to your Intelligence modifier (min 1) creatures within 30 ft, you included, have Half Cover for 1 minute. Once per Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "As a **Bonus Action**, choose creatures you can see within 30 feet, up to your **Intelligence modifier** (minimum one); you can include yourself. Each has **Half Cover** for 1 minute or until you have the Incapacitated condition.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend a Psionic Energy Die to use it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "feature-psi-warrior-telekinetic-master",
+   "category": "subclass-feature",
+   "name": "Telekinetic Master",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "fighter"
+   ],
+   "level": 18,
+   "summary": "Cast Telekinesis with no components (Intelligence). While you concentrate on it, you can make one attack as a Bonus Action each turn. Once per Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "You always have the **Telekinesis** spell prepared. You can cast it without a spell slot or components, using Intelligence as your spellcasting ability. While you concentrate on it, you can make one attack with a weapon or an Unarmed Strike as a **Bonus Action** on each of your turns.\n\nOnce you cast it this way, you can't do so again until you finish a Long Rest, unless you spend a Psionic Energy Die to cast it again.",
+   "source": "PHB 2024",
+   "tags": [
+    "psi-warrior"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psi-warrior",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-mercy-hand-of-harm",
+   "category": "subclass-feature",
+   "name": "Hand of Harm",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "Once per turn, when your Unarmed Strike hits, spend 1 Focus Point to add Necrotic damage equal to one Martial Arts die + Wis mod.",
+   "fullText": "Once per turn, when you hit a creature with an **Unarmed Strike** and deal damage, you can spend **1 Focus Point** to deal extra **Necrotic damage** equal to one roll of your **Martial Arts die + your Wisdom modifier**.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-mercy"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-mercy",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-mercy-hand-of-healing",
+   "category": "subclass-feature",
+   "name": "Hand of Healing",
+   "type": "action",
+   "actionCost": "action",
+   "range": "Touch",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "Magic action, 1 Focus Point: touch a creature and restore HP equal to one Martial Arts die + Wis mod. You can swap one Flurry of Blows strike for this without spending the point.",
+   "fullText": "As a **Magic action**, you can spend **1 Focus Point** to touch a creature and restore Hit Points equal to one roll of your **Martial Arts die + your Wisdom modifier**.\n\nWhen you use **Flurry of Blows**, you can replace one of its Unarmed Strikes with a use of this feature without spending a Focus Point for the healing.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-mercy"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-mercy",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-mercy-implements-of-mercy",
+   "category": "subclass-feature",
+   "name": "Implements of Mercy",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "You gain proficiency in Insight and Medicine and with the Herbalism Kit.",
+   "fullText": "You gain proficiency in the **Insight** and **Medicine** skills and with the **Herbalism Kit**.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-mercy"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-mercy",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-mercy-physicians-touch",
+   "category": "subclass-feature",
+   "name": "Physician's Touch",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 6,
+   "summary": "Hand of Harm can also give the target the Poisoned condition until the end of your next turn. Hand of Healing can also end Blinded, Deafened, Paralyzed, Poisoned or Stunned on the creature.",
+   "fullText": "**Hand of Harm.** When you use it on a creature, you can also give it the **Poisoned** condition until the end of your next turn.\n\n**Hand of Healing.** When you use it, you can also end one of these conditions on the creature: **Blinded, Deafened, Paralyzed, Poisoned** or **Stunned**.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-mercy"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-mercy",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-mercy-flurry-of-healing-and-harm",
+   "category": "subclass-feature",
+   "name": "Flurry of Healing and Harm",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "monk"
+   ],
+   "level": 11,
+   "summary": "With Flurry of Blows, swap each strike for a free Hand of Healing, or add a free Hand of Harm to a strike that hits (still once per turn). Uses = Wis mod (min 1) per Long Rest.",
+   "fullText": "When you use **Flurry of Blows**, you can replace each of its Unarmed Strikes with a use of **Hand of Healing** without spending Focus Points.\n\nAlso, when a Flurry of Blows strike hits and deals damage, you can use **Hand of Harm** with it without spending a Focus Point. Hand of Harm is still once per turn.\n\nYou can use these free benefits a number of times equal to your **Wisdom modifier (minimum once)**, and you regain all uses when you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-mercy"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-mercy",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-mercy-hand-of-ultimate-mercy",
+   "category": "subclass-feature",
+   "name": "Hand of Ultimate Mercy",
+   "type": "action",
+   "actionCost": "action",
+   "range": "Touch",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 5
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 17,
+   "summary": "Magic action, 5 Focus Points, once per Long Rest: touch a creature that died in the last 24 hours. It comes back to life with 4d10 + Wis mod HP, cured of several conditions.",
+   "fullText": "As a **Magic action**, you can spend **5 Focus Points** to touch the corpse of a creature that died within the past **24 hours**. It returns to life with Hit Points equal to **4d10 + your Wisdom modifier**. If it had any of these conditions, they end: Blinded, Deafened, Paralyzed, Poisoned, Stunned.\n\nOnce you use this feature, you can't use it again until you finish a **Long Rest**.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-mercy"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-mercy",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-shadow-shadow-arts",
+   "category": "subclass-feature",
+   "name": "Shadow Arts",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "Three shadow tricks: cast Darkness for 1 Focus Point, gain or extend Darkvision by 60 ft, and know the Minor Illusion cantrip (Wisdom).",
+   "fullText": "You learn to use your focus on shadows. Shadow Arts gives you three benefits, each on its own card:\n\n- **Darkness**: cast the *Darkness* spell for 1 Focus Point (see the Darkness card).\n- **Darkvision**: gain Darkvision 60 ft, or add 60 ft to the Darkvision you already have (see the Darkvision card).\n- **Shadowy Figments**: you know the *Minor Illusion* cantrip, with **Wisdom** as its spellcasting ability.\n\nDarkness and Minor Illusion are listed with your spells. They are always prepared.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-shadow"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-shadow",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-shadow-darkness",
+   "category": "subclass-feature",
+   "name": "Shadow Arts: Darkness",
+   "type": "action",
+   "actionCost": "action",
+   "range": "60 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "Magic action, 1 Focus Point: cast Darkness with no components. You can see inside it, and at the start of each of your turns you can move its area to a space within 60 ft of you.",
+   "fullText": "You can spend **1 Focus Point** to cast the *Darkness* spell (Concentration, up to 10 minutes) without any spell components.\n\nYou can see within the spell's area. While it lasts, at the start of each of your turns you can move the area of Darkness to a space within **60 feet** of you.\n\nOrdinary Darkvision can't see through it, so warn allies before you drop it on them.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-shadow"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-shadow",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-shadow-darkvision",
+   "category": "subclass-feature",
+   "name": "Shadow Arts: Darkvision",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "You gain Darkvision 60 ft. If you already have Darkvision, its range grows by 60 ft (e.g. 60 ft → 120 ft).",
+   "fullText": "You gain **Darkvision** with a range of **60 feet**. If you already have Darkvision (from your species, for example), its range increases by **60 feet** instead.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-shadow"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-shadow",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-shadow-shadow-step",
+   "category": "subclass-feature",
+   "name": "Shadow Step",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 6,
+   "summary": "Bonus Action, while in Dim Light or Darkness: teleport up to 60 ft to a space you can see that is also in Dim Light or Darkness. Your next melee attack this turn has Advantage.",
+   "fullText": "While you are entirely within **Dim Light or Darkness**, you can take a **Bonus Action** to teleport up to **60 feet** to an unoccupied space you can see that is also in Dim Light or Darkness.\n\nYou then have **Advantage** on the next melee attack you make before the end of this turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-shadow"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-shadow",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-shadow-improved-shadow-step",
+   "category": "subclass-feature",
+   "name": "Improved Shadow Step",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 11,
+   "summary": "When you use Shadow Step, you can spend 1 Focus Point to ignore its light and darkness requirements. Right after teleporting, you can make one Unarmed Strike.",
+   "fullText": "You can draw on your Shadow Plane connection to improve Shadow Step. When you use it, you can spend **1 Focus Point** to ignore its requirement that the start and end spaces be in Dim Light or Darkness.\n\nAs part of that Bonus Action, you can make **one Unarmed Strike** immediately after you teleport.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-shadow"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-shadow",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-shadow-cloak-of-shadows",
+   "category": "subclass-feature",
+   "name": "Cloak of Shadows",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 3
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 17,
+   "summary": "Magic action, 3 Focus Points, while in Dim Light or Darkness: for 1 minute you are Invisible, can move through creatures (Difficult Terrain), and Flurry of Blows costs no Focus Point.",
+   "fullText": "As a **Magic action** while entirely within **Dim Light or Darkness**, you can spend **3 Focus Points** to wrap yourself in shadow for **1 minute**. It ends early if you have the Incapacitated condition or end your turn in Bright Light. While it lasts:\n\n- **Invisibility.** You have the Invisible condition.\n- **Partially Incorporeal.** You can move through occupied spaces as if they were Difficult Terrain. If you end your turn in such a space, you are moved to the last unoccupied space you were in.\n- **Shadow Flurry.** You can use Flurry of Blows without spending a Focus Point.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-shadow"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-shadow",
+     "level": 17
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-the-elements-manipulate-elements",
+   "category": "subclass-feature",
+   "name": "Manipulate Elements",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "You know the Elementalism cantrip, with Wisdom as its spellcasting ability. It is listed with your spells.",
+   "fullText": "You know the *Elementalism* cantrip. **Wisdom** is your spellcasting ability for it. It is always prepared and listed with your spells.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-the-elements"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-the-elements",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-the-elements-elemental-attunement",
+   "category": "subclass-feature",
+   "name": "Elemental Attunement",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 3,
+   "summary": "At the start of your turn, 1 Focus Point: attune for 10 minutes. Reach +10 ft for Unarmed Strikes, which can deal Acid, Cold, Fire, Lightning or Thunder damage and push or pull foes 10 ft on a failed Str save.",
+   "fullText": "At the start of your turn, you can spend **1 Focus Point** to fill yourself with elemental energy for **10 minutes**, or until you have the Incapacitated condition. While attuned:\n\n- **Reach.** Your Unarmed Strikes have **10 feet more reach**, as elemental energy lashes out from you.\n- **Elemental Strikes.** When an Unarmed Strike hits, it can deal **Acid, Cold, Fire, Lightning or Thunder** damage instead of its normal type. You can also force the target to make a **Strength saving throw** (your Focus save DC); on a failure you push it or pull it up to **10 feet** toward or away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-the-elements"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-the-elements",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-the-elements-elemental-burst",
+   "category": "subclass-feature",
+   "name": "Elemental Burst",
+   "type": "action",
+   "actionCost": "action",
+   "range": "120 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 2
+    }
+   ],
+   "classes": [
+    "monk"
+   ],
+   "level": 6,
+   "summary": "Magic action, 2 Focus Points: a 20-ft-radius sphere within 120 ft. Each creature in it makes a Dex save: three Martial Arts dice of Acid, Cold, Fire, Lightning or Thunder damage (you choose), half on a success.",
+   "fullText": "As a **Magic action**, you can spend **2 Focus Points** to make elemental energy burst in a **20-foot-radius Sphere** centered on a point within **120 feet** of you.\n\nChoose Acid, Cold, Fire, Lightning or Thunder. Each creature in the Sphere makes a **Dexterity saving throw** against your Focus save DC. On a failure it takes damage of the chosen type equal to **three rolls of your Martial Arts die**; on a success, half as much.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-the-elements"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-the-elements",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-the-elements-stride-of-the-elements",
+   "category": "subclass-feature",
+   "name": "Stride of the Elements",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 11,
+   "summary": "While Elemental Attunement is active, you have a Fly Speed and a Swim Speed equal to your Speed.",
+   "fullText": "While your **Elemental Attunement** is active, you also have a **Fly Speed** and a **Swim Speed** equal to your Speed.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-the-elements"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-the-elements",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "id": "feature-warrior-of-the-elements-elemental-epitome",
+   "category": "subclass-feature",
+   "name": "Elemental Epitome",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "monk"
+   ],
+   "level": 17,
+   "summary": "While attuned: Resistance to one elemental damage type (changeable each turn); Step of the Wind adds Speed and deals a Martial Arts die of damage to foes you pass; once per turn a strike deals an extra Martial Arts die.",
+   "fullText": "While your **Elemental Attunement** is active, you gain these benefits:\n\n- **Damage Resistance.** You have Resistance to one of Acid, Cold, Fire, Lightning or Thunder (your choice). You can change it at the start of each of your turns.\n- **Destructive Stride.** When you use **Step of the Wind**, your Speed increases by **20 feet** until the end of the turn. During that time, any creature of your choice takes damage equal to **one roll of your Martial Arts die** of your chosen elemental type when you enter a space within 5 feet of it (once per creature per turn).\n- **Empowered Strikes.** Once on each of your turns, you can deal **extra damage equal to one roll of your Martial Arts die** to a target you hit with an Unarmed Strike. The extra damage is the same type you chose for Elemental Strikes.",
+   "source": "PHB 2024",
+   "tags": [
+    "warrior-of-the-elements"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "warrior-of-the-elements",
+     "level": 17
     }
    ]
   }
