@@ -311,3 +311,10 @@ Existing app (Vite + React + TS, GitHub Pages). No new services.
 - [2026-12-21] 💡 (#71) Later: mark a druid's known forms (adds tracking, kept out of #71).
 - [2026-12-21] 💡 (#70) #76 should reuse WeaponPicker with masteryWeapons/masteryCount from rules.ts. Add the Level Up weapons step to the level-up screenshot script.
 - [2026-12-21] 💡 (#60) #61, #63, #64 should use the card `aliases` field for other PHB name changes. Swap the 2022/Playtest preview samples for real Tabaxi/Psion cards once #64/#69 land. A smaller tag would keep "Playtest" on one line with the Bonus Action pill.
+- [2026-12-21] 💡 (#63) Check against the book: Lightning Arrow casting time/Concentration, Wrathful Smite without Concentration, Aura of Vitality on Cleric+Druid, Crusader's Mantle Paladin-only, Grasping Vine range.
+- [2026-12-21] 💡 (#63) Summon spells' stat blocks are shortened; a structured stat block like the beast cards would read better.
+- [2026-12-21] 💡 (#61/#63/#64) Replace hard-coded card counts in Library.test.tsx and validate-data.test.ts with values computed from the data, so parallel content PRs stop conflicting.
+- [2026-12-21] 💡 (#61) Not tracked yet: Ritual Caster spell picks, Skilled/Crafter/Musician tool and skill picks, Elemental Adept same-type twice, free once-per-Long-Rest casts of feat spells (could reuse #64's generic free-cast pool).
+- [2026-12-21] 💡 (#62) Reuse FeatPicker/FeatChoices with BACKGROUND_SLOT; featSlots already reads the background feat (Farmer → Tough).
+- [2026-12-21] 💡 (#76) Rebuild with buildRecord and apply HP with withFeatHp/withLevelFields so adding/removing Tough moves max HP.
+- [2026-12-21] 💡 (#64) Feline Agility has no counter (recharge is per turn, not per rest); a "per turn" recharge type could come later. The Githzerai Int/Wis/Cha choice is recorded only, since the app stores no ability scores.
