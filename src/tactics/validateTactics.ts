@@ -55,6 +55,11 @@ export function earliestLevel(cardId: string, classId: ClassId, subclass: string
   const classRow = cls.levels.find((l) => l.features.includes(cardId));
   if (classRow) return classRow.level;
 
+  // A picked option (Eldritch Invocation, Metamagic option): the later of the level of the class
+  // feature that offers it and the option's own level (its "Level N+" prerequisite).
+  const parentRow = card.optionOf && cls.levels.find((l) => l.features.some((f) => card.optionOf!.includes(f)));
+  if (parentRow) return Math.max(parentRow.level, card.level);
+
   const subLevel = (s: (typeof subs)[number], field: 'features' | 'alwaysPrepared') =>
     Object.entries(s[field] ?? {})
       .filter(([, ids]) => ids.includes(cardId))

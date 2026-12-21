@@ -106,6 +106,9 @@ The validation reports an error when any of these is true:
   spells use the first level with a slot of that spell level, and cantrips use level 1. For
   example, a tip naming Wild Shape needs `minLevel` 2, and one naming Call Lightning needs 5.
   This rule is what keeps a level 1 Druid from seeing Wild Shape tips.
+  Picked options (Eldritch Invocations, Metamagic options) use the later of the level of the
+  feature that offers them and their own "Level N+" prerequisite: Agonizing Blast needs 2,
+  Thirsting Blade needs 5.
 
 The coverage test (`src/tactics/tacticsData.test.ts`) also checks that every class with a file has
 at least **2 tips per group at level 1**. Every subclass with tips needs at least 2 per group at

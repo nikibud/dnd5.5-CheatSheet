@@ -1,0 +1,360 @@
+{
+ "schemaVersion": 1,
+ "classId": "bard",
+ "tips": [
+  {
+   "id": "lore-open-keep-a-die",
+   "group": "opening",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Save a die for Cutting Words",
+   "text": "Start the fight with at least one {feature-bard-bardic-inspiration} use unspent. {feature-college-of-lore-cutting-words} can turn an enemy's hit on your friend into a miss.",
+   "fallbackSummary": "Keep a Reaction resource ready",
+   "fallback": "Start the fight with a Reaction resource saved, so you can spoil an enemy's big hit."
+  },
+  {
+   "id": "lore-open-hold-person",
+   "group": "opening",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Hold Person, then guard with words",
+   "text": "Lock the toughest Humanoid down with {spell-hold-person}, then keep your Reaction for {feature-college-of-lore-cutting-words} against whoever still swings at your friends.",
+   "fallbackSummary": "Hold one foe, guard the rest",
+   "fallback": "Take the strongest enemy out of the fight with a spell, and save your Reaction to blunt the others' attacks."
+  },
+  {
+   "id": "lore-turn-barely-hit",
+   "group": "every-turn",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Cut the hit that barely landed",
+   "text": "Use {feature-college-of-lore-cutting-words} after an enemy's attack roll hits by only a little: subtracting your die often turns it into a miss.",
+   "fallbackSummary": "Spoil an attack that barely hits",
+   "fallback": "Use a Reaction that lowers an enemy's roll on an attack that only just hit."
+  },
+  {
+   "id": "lore-turn-reaction-free",
+   "group": "every-turn",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Keep your Reaction free",
+   "text": "Don't spend your Reaction on Opportunity Attacks. {feature-college-of-lore-cutting-words} on a big hit or a big damage roll usually saves far more Hit Points.",
+   "fallbackSummary": "Keep your Reaction for defense",
+   "fallback": "Save your Reaction for a feature that protects your party instead of a weak Opportunity Attack."
+  },
+  {
+   "id": "lore-turn-discoveries",
+   "group": "every-turn",
+   "subclass": "college-of-lore",
+   "minLevel": 6,
+   "summary": "Use your borrowed spells",
+   "text": "Your {feature-college-of-lore-magical-discoveries} spells are always prepared, so cast them like your own: they fill gaps the Bard list has, such as Revivify or Counterspell.",
+   "fallbackSummary": "Use spells from other lists",
+   "fallback": "Make the most of spells you borrowed from other classes, since they fill gaps in your own list."
+  },
+  {
+   "id": "lore-trouble-big-damage",
+   "group": "trouble",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Ally nearly down? Cut the damage",
+   "text": "When an enemy rolls damage against an ally who is nearly down, {feature-college-of-lore-cutting-words} subtracts your die from the damage and can keep them standing.",
+   "fallbackSummary": "Ally nearly down? Shrink the hit",
+   "fallback": "When a hit would drop an ally, use a Reaction that lowers the damage roll."
+  },
+  {
+   "id": "lore-trouble-break-free",
+   "group": "trouble",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Foe broke free? Cut the check",
+   "text": "An enemy just passed a check to break out of your web or another hold? {feature-college-of-lore-cutting-words} can drop that success back into a failure.",
+   "fallbackSummary": "Foe breaking free? Spoil the check",
+   "fallback": "When an enemy passes a check to escape your control spell, lower its roll with a Reaction."
+  },
+  {
+   "id": "lore-trouble-peerless",
+   "group": "trouble",
+   "subclass": "college-of-lore",
+   "minLevel": 14,
+   "summary": "Failed a key roll? Peerless Skill",
+   "text": "Missed an attack or failed a check that matters? {feature-college-of-lore-peerless-skill} adds your Bardic die, and if it still fails you keep the use.",
+   "fallbackSummary": "Failed a key roll? Boost it",
+   "fallback": "When your own important attack or check fails, use a feature that adds a die to it."
+  },
+  {
+   "id": "lore-ooc-skills",
+   "group": "out-of-combat",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "summary": "Fill the party's skill gaps",
+   "text": "Pick your three {feature-college-of-lore-bonus-proficiencies} skills where the party is weakest, such as Perception, Insight or Stealth.",
+   "fallbackSummary": "Fill the party's skill gaps",
+   "fallback": "Choose new skills where your party is weakest."
+  },
+  {
+   "id": "lore-ooc-dice-budget",
+   "group": "out-of-combat",
+   "subclass": "college-of-lore",
+   "minLevel": 3,
+   "maxLevel": 4,
+   "summary": "Budget dice until level 5",
+   "text": "Until level 5 your {feature-bard-bardic-inspiration} uses only come back on a Long Rest, so split them between inspiring and {feature-college-of-lore-cutting-words} for the whole day.",
+   "fallbackSummary": "Budget your dice for the day",
+   "fallback": "Plan how many uses of your limited dice you spend on each fight before the next Long Rest."
+  },
+  {
+   "id": "lore-ooc-discoveries-pick",
+   "group": "out-of-combat",
+   "subclass": "college-of-lore",
+   "minLevel": 6,
+   "summary": "Pick discoveries the party lacks",
+   "text": "Choose {feature-college-of-lore-magical-discoveries} spells your party is missing, like a Cleric's Revivify or a Wizard's Counterspell or Fireball.",
+   "fallbackSummary": "Borrow spells the party lacks",
+   "fallback": "When you can borrow spells from other lists, pick what your party is missing."
+  },
+  {
+   "id": "bard-open-inspire",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Inspire the big hitter first",
+   "text": "Give {feature-bard-bardic-inspiration} to the ally about to make the most important rolls. They add it only after a d20 Test fails, so it is never wasted on a success.",
+   "fallbackSummary": "Boost your best ally first",
+   "fallback": "Give your strongest ally a bonus die they can add to a failed roll."
+  },
+  {
+   "id": "bard-open-faerie-fire",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Faerie Fire for Advantage",
+   "text": "Light up a group of enemies with {spell-faerie-fire}. Every glowing target gives your whole party Advantage on attacks against it.",
+   "fallbackSummary": "Make enemies easy to hit",
+   "fallback": "Open with a spell that makes enemies easier for your party to hit."
+  },
+  {
+   "id": "bard-open-sleep",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Sleep the front of the pack",
+   "text": "Drop {spell-sleep} on enemies bunched together before they reach you. Those who fail twice fall Unconscious, but any damage wakes them up.",
+   "fallbackSummary": "Put enemies out of the fight",
+   "fallback": "Open with a spell that takes several enemies out of the fight for a while."
+  },
+  {
+   "id": "bard-open-silence",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Silence the enemy caster",
+   "text": "Put the enemy spellcaster inside {spell-silence}. Nobody inside can cast spells with a Verbal component, which shuts down most of them.",
+   "fallbackSummary": "Shut down the enemy caster",
+   "fallback": "Open with a spell that stops the enemy caster from casting."
+  },
+  {
+   "id": "bard-open-hypnotic-pattern",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Hypnotic Pattern on the crowd",
+   "text": "Catch as many enemies as you can in {spell-hypnotic-pattern}. Tell the party not to hit them: damage wakes them, so beat the rest first.",
+   "fallbackSummary": "Stop a whole crowd at once",
+   "fallback": "Open with a spell that stops a whole group of enemies, then fight the ones it missed."
+  },
+  {
+   "id": "bard-open-greater-invisibility",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Greater Invisibility on the fighter",
+   "text": "Cast {spell-greater-invisibility} on your best fighter. Unlike plain Invisibility it doesn't end when they attack, so they keep Advantage all fight.",
+   "fallbackSummary": "Make your fighter invisible",
+   "fallback": "Make your best fighter invisible in a way that lasts while they attack."
+  },
+  {
+   "id": "bard-open-hold-monster",
+   "group": "opening",
+   "minLevel": 9,
+   "summary": "Hold Monster the big threat",
+   "text": "{spell-hold-monster} works on any creature, not just Humanoids. Attacks on a Paralyzed foe have Advantage, and hits from within 5 feet are Critical Hits.",
+   "fallbackSummary": "Paralyze the biggest threat",
+   "fallback": "Open with a spell that paralyzes the biggest enemy."
+  },
+  {
+   "id": "bard-turn-mockery",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Vicious Mockery the hardest hitter",
+   "text": "Aim {spell-vicious-mockery} at the enemy who hits hardest: besides the damage, it has Disadvantage on its next attack.",
+   "fallbackSummary": "Weaken the hardest hitter",
+   "fallback": "Use a cantrip that weakens the next attack of the most dangerous enemy."
+  },
+  {
+   "id": "bard-turn-bonus-inspire",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Spare Bonus Action? Inspire",
+   "text": "Your Bonus Action is often free, so use it on {feature-bard-bardic-inspiration} to keep a die in a friend's hand. Each creature can hold only one die.",
+   "fallbackSummary": "Spare Bonus Action? Help an ally",
+   "fallback": "Use your free Bonus Action on a feature that helps an ally."
+  },
+  {
+   "id": "bard-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "You can hold only one Concentration spell at a time, and casting another ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "Keep your best Concentration spell going and fill the other turns with cantrips."
+  },
+  {
+   "id": "bard-turn-starry-wisp",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Starry Wisp at range",
+   "text": "{spell-starry-wisp} is a solid ranged attack, and until the end of your next turn its target glows and can't benefit from being Invisible.",
+   "fallbackSummary": "Ranged cantrip, no slot",
+   "fallback": "Keep a ranged damage cantrip for turns when you don't want to spend a slot."
+  },
+  {
+   "id": "bard-turn-heat-metal",
+   "group": "every-turn",
+   "minLevel": 3,
+   "summary": "Heat Metal on armored foes",
+   "text": "Cast {spell-heat-metal} on a foe's metal armor or weapon, then burn it again each turn with a Bonus Action and no new slot.",
+   "fallbackSummary": "Damage again each Bonus Action",
+   "fallback": "Use a spell you can keep re-using with your Bonus Action, against an armored foe."
+  },
+  {
+   "id": "bard-turn-font",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Out of dice? Spend a slot",
+   "text": "Out of inspiration? {feature-bard-font-of-inspiration} turns a spare spell slot into one use, with no action needed.",
+   "fallbackSummary": "Out of dice? Trade a slot",
+   "fallback": "When your support uses run out, trade a spell slot for another one."
+  },
+  {
+   "id": "bard-trouble-healing-word",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Ally down? Healing Word",
+   "text": "When an ally drops to 0 HP, {spell-healing-word} gets them up from 60 feet away as a Bonus Action. You can't cast another slot spell that turn, so use a cantrip.",
+   "fallbackSummary": "Ally down? Bonus Action heal",
+   "fallback": "Get a fallen ally back up with a Bonus Action healing spell."
+  },
+  {
+   "id": "bard-trouble-dissonant-whispers",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Foe on you? Dissonant Whispers",
+   "text": "Enemy in your face? If it fails against {spell-dissonant-whispers}, it uses its Reaction to run from you, which can draw Opportunity Attacks from your friends.",
+   "fallbackSummary": "Foe on you? Make it flee",
+   "fallback": "When an enemy is next to you, use a spell that makes it run away."
+  },
+  {
+   "id": "bard-trouble-thunderwave",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Crowded? Thunderwave",
+   "text": "Crowded? {spell-thunderwave} blasts a 15-foot cube next to you, and enemies that fail the save are pushed 10 feet back.",
+   "fallbackSummary": "Crowded? Push them away",
+   "fallback": "When enemies crowd you, use a spell that pushes them away."
+  },
+  {
+   "id": "bard-trouble-lesser-restoration",
+   "group": "trouble",
+   "minLevel": 3,
+   "summary": "Lesser Restoration ends a condition",
+   "text": "An ally Paralyzed or Poisoned? {spell-lesser-restoration} ends it with a touch and only a Bonus Action.",
+   "fallbackSummary": "End a condition on an ally",
+   "fallback": "Use a spell that ends harmful conditions on an ally."
+  },
+  {
+   "id": "bard-trouble-mass-healing-word",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Party hurt? Mass Healing Word",
+   "text": "Several allies low or down? {spell-mass-healing-word} heals up to six of them with a Bonus Action, so you can still use a cantrip.",
+   "fallbackSummary": "Party hurt? Heal many at once",
+   "fallback": "When several allies are hurt, use a healing spell that reaches many at once."
+  },
+  {
+   "id": "bard-trouble-countercharm",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Ally charmed or scared? Countercharm",
+   "text": "When you or an ally within 30 feet fails a save against Charmed or Frightened, use {feature-bard-countercharm} to reroll it with Advantage.",
+   "fallbackSummary": "Charmed or scared? Reroll it",
+   "fallback": "Use a Reaction that lets an ally reroll a failed save against fear or charm."
+  },
+  {
+   "id": "bard-trouble-dimension-door",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Escape with Dimension Door",
+   "text": "When it goes badly, {spell-dimension-door} takes you and one willing friend up to 500 feet away.",
+   "fallbackSummary": "Teleport out with a friend",
+   "fallback": "When a fight turns against you, teleport away and take an ally with you."
+  },
+  {
+   "id": "bard-ooc-charm-person",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Charm Person for a friendly talk",
+   "text": "Need a guard or merchant on your side? {spell-charm-person} makes them friendly for an hour, but they know afterwards, so pick your moment.",
+   "fallbackSummary": "Make someone friendly for a talk",
+   "fallback": "Use a spell that makes someone friendly for a conversation, knowing they may find out."
+  },
+  {
+   "id": "bard-ooc-detect-magic",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Detect Magic as a Ritual",
+   "text": "Cast {spell-detect-magic} as a Ritual (10 extra minutes, no slot) on loot and suspicious rooms.",
+   "fallbackSummary": "Cast Rituals to save slots",
+   "fallback": "Cast spells as Rituals when you have the time, to save slots."
+  },
+  {
+   "id": "bard-ooc-minor-illusion",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Minor Illusion for distractions",
+   "text": "A sound from {spell-minor-illusion} around the corner pulls guards away, and an illusory crate can cover a door you want to keep hidden.",
+   "fallbackSummary": "Distract with an illusion",
+   "fallback": "Use a small illusion to distract guards or make a hiding place."
+  },
+  {
+   "id": "bard-ooc-expertise",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Expertise on your best talk skill",
+   "text": "Put {feature-bard-expertise} on the skill you use most, often Persuasion or Deception, so you can be the party's voice.",
+   "fallbackSummary": "Double up on your main skill",
+   "fallback": "Pick the skill you use most and make it even better."
+  },
+  {
+   "id": "bard-ooc-jack",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Jack of All Trades: try anything",
+   "text": "Thanks to {feature-bard-jack-of-all-trades} you add half your Proficiency Bonus to checks you aren't trained in, so step up when nobody else can.",
+   "fallbackSummary": "Try checks nobody else can",
+   "fallback": "Use your bonus to untrained checks to help when nobody in the party is trained."
+  },
+  {
+   "id": "bard-ooc-short-rest",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Short Rest refills inspiration",
+   "text": "From level 5, {feature-bard-font-of-inspiration} gives all your inspiration back on a Short Rest, so spend it freely and ask for a breather after.",
+   "fallbackSummary": "Short Rest to refill your dice",
+   "fallback": "Ask for a Short Rest when your support uses run low."
+  },
+  {
+   "id": "bard-ooc-tiny-hut",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Tiny Hut for a safe rest",
+   "text": "Cast {spell-tiny-hut} as a Ritual before resting in the wild: nothing gets in, and spells of level 3 or lower can't reach inside.",
+   "fallbackSummary": "Make a safe place to rest",
+   "fallback": "Use a spell that keeps enemies out while your party rests."
+  }
+ ]
+}
