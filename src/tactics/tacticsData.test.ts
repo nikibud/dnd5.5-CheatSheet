@@ -54,6 +54,19 @@ REQUIRED.push(
   { classId: 'monk', subclass: 'warrior-of-shadow' },
   { classId: 'monk', subclass: 'warrior-of-the-elements' },
 );
+// #74: the PHB 2024 Paladin, Ranger and Rogue subclasses (#67).
+REQUIRED.push(
+  { classId: 'paladin', subclass: 'oath-of-glory' },
+  { classId: 'paladin', subclass: 'oath-of-the-ancients' },
+  { classId: 'paladin', subclass: 'oath-of-vengeance' },
+  { classId: 'ranger', subclass: 'beast-master' },
+  { classId: 'ranger', subclass: 'fey-wanderer' },
+  { classId: 'ranger', subclass: 'gloom-stalker' },
+  { classId: 'rogue', subclass: 'arcane-trickster' },
+  { classId: 'rogue', subclass: 'assassin' },
+  { classId: 'rogue', subclass: 'soulknife' },
+);
+
 // #72: the PHB 2024 Barbarian, Bard and Cleric subclasses (#65).
 REQUIRED.push(
   { classId: 'barbarian', subclass: 'path-of-the-wild-heart' },
