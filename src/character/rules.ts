@@ -464,6 +464,24 @@ export function alwaysPreparedSpells(data: RulesData, draft: Draft): ExtraSpells
   return [{ source, list: sub.classId, cantrips: ids.filter(isCantrip), spells: ids.filter((id) => !isCantrip(id)) }];
 }
 
+/** #64: spell list recorded for a species spell group, by the spellcasting ability picked for it. */
+const LIST_BY_ABILITY: Record<string, ClassId> = { Intelligence: 'wizard', Wisdom: 'cleric', Charisma: 'sorcerer' };
+
+/**
+ * #64: the spells a species trait gives up to the draft's level (Githzerai Psionics: Mage Hand,
+ * Shield at 3, Detect Thoughts at 5), as one extra spell group whose source is that trait card.
+ * Like alwaysPreparedSpells, buildRecord adds it, so a Level Up refreshes it.
+ */
+export function speciesSpells(data: RulesData, draft: Pick<Draft, 'speciesId' | 'level' | 'choices'>): ExtraSpells[] {
+  const species = findSpecies(data.rules, draft.speciesId);
+  if (!species?.spells || !species.spellsFrom) return [];
+  const ids = species.spells.filter((s) => s.level <= draft.level && data.cards.has(s.spell)).map((s) => s.spell);
+  if (ids.length === 0) return [];
+  const ability = draft.choices.species[species.spellsFrom];
+  const isCantrip = (id: string) => data.cards.get(id)?.level === 0;
+  return [{ source: species.spellsFrom, list: LIST_BY_ABILITY[ability] ?? 'wizard', cantrips: ids.filter(isCantrip), spells: ids.filter((id) => !isCantrip(id)) }];
+}
+
 export function extraFor(draft: Draft, source: string): ExtraSpells | undefined {
   return draft.spells.extra.find((e) => e.source === source);
 }
@@ -689,6 +707,7 @@ export function buildRecord(
           .map((e) => ({ ...e, list: extraSources.get(e.source)!.list ?? e.list })),
         ...alwaysPreparedSpells(data, draft),
         ...featSpellGroups(slots, draft.choices.featChoices, cls.id, data.cards),
+        ...speciesSpells(data, draft),
       ],
     },
     features,

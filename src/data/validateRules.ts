@@ -2,7 +2,7 @@
 // validateCards.ts, so it runs in scripts, Vitest and (later) the browser.
 
 import type { Card } from './cardSchema.ts';
-import { ABILITIES, CLASS_IDS, SCHEMA_VERSION, SOURCES } from './cardSchema.ts';
+import { ABILITIES, CLASS_IDS, RECHARGES, SCHEMA_VERSION, SOURCES } from './cardSchema.ts';
 import { CASTER_KINDS, MASTERY_PROPERTIES, masteryCardId } from './rulesSchema.ts';
 import { usesMax } from './rules.ts';
 
@@ -202,8 +202,20 @@ export function validateRulesFile(data: unknown, cards: readonly Card[] = []): s
           needCard(`${at} choice ${ch.name}`, ch.card);
           if (isStrList(s.traits) && !s.traits.includes(ch.card as string))
             err(`${at}: choice card "${String(ch.card)}" is not one of its traits`);
+          if (ch.detail !== undefined && typeof ch.detail !== 'boolean') err(`${at}: choice "detail" must be true or false`);
         }
       }
+    // #64: spells a trait gives (Githzerai Psionics).
+    if (s.spells !== undefined) {
+      if (!Array.isArray(s.spells) || s.spells.length === 0) err(`${at}: "spells" must be a non-empty array`);
+      else
+        for (const sp of s.spells as unknown[]) {
+          if (!isObj(sp) || !isStr(sp.spell) || !sp.spell.startsWith('spell-')) err(`${at}: spells need a spell id`);
+          else if (!isInt(sp.level) || sp.level < 1 || sp.level > 20) err(`${at}: spell ${sp.spell} needs a level 1–20`);
+          else if (sp.freeCast !== undefined && !oneOf(RECHARGES, sp.freeCast)) err(`${at}: spell ${sp.spell} has a bad "freeCast"`);
+        }
+      if (!isStrList(s.traits) || !s.traits.includes(s.spellsFrom as string)) err(`${at}: "spellsFrom" must be one of its traits`);
+    }
   }
   for (const s of data.species as Obj[]) {
     if (isStr(s.replacedBy) && !speciesIds.has(s.replacedBy))

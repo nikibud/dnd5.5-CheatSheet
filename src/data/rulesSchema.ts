@@ -4,7 +4,7 @@
 // Focus Points…). Used by character creation (#6), use tracking (#9) and Level Up (#10).
 // Documented in docs/card-schema.md → "Rules catalogue". Plain erasable TypeScript (see cardSchema.ts).
 
-import type { Ability, ClassId, Source } from './cardSchema.ts';
+import type { Ability, ClassId, Recharge, Source } from './cardSchema.ts';
 
 /** How a class casts spells: full caster table, half caster table, or Warlock Pact Magic. */
 export const CASTER_KINDS = ['full', 'half', 'pact'] as const;
@@ -86,6 +86,24 @@ export interface SpeciesChoice {
   card: string;
   name: string;
   options: string[];
+  /**
+   * #64: a detail of the species (Tabaxi size, Githzerai spellcasting ability), not a lineage:
+   * the character header keeps showing the species name instead of this option.
+   */
+  detail?: boolean;
+}
+
+/**
+ * #64: a spell a species trait gives (Githzerai Psionics), added to the character automatically
+ * as an extra spell group from that character level on (see speciesSpells in src/character/rules.ts).
+ */
+export interface SpeciesSpell {
+  /** Spell card id. */
+  spell: string;
+  /** Character level the spell is gained at. */
+  level: number;
+  /** One free cast that comes back on this rest (a counter on the spell card); slots work too. */
+  freeCast?: Recharge;
 }
 
 export interface SpeciesInfo {
@@ -105,6 +123,9 @@ export interface SpeciesInfo {
   hiddenByDefault?: boolean;
   /** Extra guidance, e.g. how to use a 2014 species with the 2024 rules. */
   notes?: string;
+  /** #64: spells from a trait; `spellsFrom` is the trait card that grants them. */
+  spells?: SpeciesSpell[];
+  spellsFrom?: string;
 }
 
 export interface BackgroundInfo {

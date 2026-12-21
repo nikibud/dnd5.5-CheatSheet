@@ -2,7 +2,7 @@
 // ResourceTracker.tsx, saving in store.ts (updateResources).
 //
 // What is stored: only the *spent* count of each pool, in record.resources (keys: a card id,
-// "slots:<level>" or "pact-slots"), so the maximum always comes from the rules data for the
+// "slots:<level>", "pact-slots" or "free-cast:<spell id>" (#64)), so the maximum always comes from the rules data for the
 // character's current level. Level Up (#10) changes the maximum and the counter stays right; a
 // spent count above a smaller maximum is clamped when read.
 //
@@ -30,7 +30,7 @@ import type { CharacterRecord } from './schema.ts';
 export type Counters = CharacterRecord['resources'];
 
 export interface Pool {
-  /** Key in record.resources: a card id, "slots:<level>" or "pact-slots". */
+  /** Key in record.resources: a card id, "slots:<level>", "pact-slots" or "free-cast:<spell id>". */
   key: string;
   kind: 'slots' | 'pact' | 'card';
   /** Row title: "Level 2 slots", "Pact slots (level 3)", or the card name. */
@@ -155,8 +155,34 @@ export function derivePools(record: CharacterRecord, data: RulesData, counters: 
       ),
     );
   }
+
+  // #64: free casts of species spells (Githzerai Psionics: Shield, Detect Thoughts, once per Long Rest).
+  const species = data.rules.species.find((s) => s.id === record.speciesId);
+  const known = new Set(record.spells.extra.flatMap((e) => e.spells));
+  for (const sp of species?.spells ?? []) {
+    const card = data.cards.get(sp.spell);
+    if (!sp.freeCast || !card || sp.level > record.level || !known.has(sp.spell)) continue;
+    out.push(
+      pool(
+        {
+          key: freeCastKey(sp.spell),
+          kind: 'card',
+          title: `${card.name} (free cast)`,
+          unit: 'free casts',
+          unitOne: 'free cast',
+          cardId: card.id,
+          max: 1,
+          shortRest: sp.freeCast === 'short-rest' ? 1 : 0,
+        },
+        counters,
+      ),
+    );
+  }
   return out;
 }
+
+/** #64: counter key of a spell's free cast from a species trait. */
+export const freeCastKey = (spellId: string) => `free-cast:${spellId}`;
 
 export const findPool = (pools: Pool[], key: string) => pools.find((p) => p.key === key);
 

@@ -273,7 +273,12 @@ function CharacterHeader({ record, data }: { record: CharacterRecord; data: Rule
   const cls = findClass(data.rules, record.classId);
   const sub = findSubclass(data.rules, record.subclassId ?? undefined);
   const species = findSpecies(data.rules, record.speciesId);
-  const lineage = Object.values(record.choices.species).join(', ');
+  // #64: a "detail" choice (Tabaxi size, Githzerai spellcasting ability) is not a lineage name.
+  const details = new Set(species?.choices.filter((c) => c.detail).map((c) => c.card));
+  const lineage = Object.entries(record.choices.species)
+    .filter(([card]) => !details.has(card))
+    .map(([, v]) => v)
+    .join(', ');
   const background = findBackground(data.rules, record.backgroundId);
   const numbers = [{ label: 'Proficiency Bonus', value: `+${proficiencyBonus(record.level)}` }, ...tableNumbers(data.rules, record.classId, record.level)];
   return (

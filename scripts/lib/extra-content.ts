@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Card, CardType, ActionCost, Source, Uses } from '../../src/data/cardSchema.ts';
-import type { RulesFile, SubclassInfo } from '../../src/data/rulesSchema.ts';
+import type { RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
 import type { Beast } from '../../src/data/beastSchema.ts';
 
 export interface ExtraFeature {
@@ -30,6 +30,9 @@ export interface ExtraFile {
   beasts?: Beast[];
   /** Whole feat cards, merged into public/data/feats.json. */
   feats?: Card[];
+  /** #64: whole species (rules.json entries) and their trait cards (species.json). */
+  species?: SpeciesInfo[];
+  speciesTraits?: Card[];
 }
 
 /** Sources a data/extra/ file may use: never an SRD (that text comes from the SRD builds). */
@@ -42,7 +45,13 @@ export function validateExtraFile(file: ExtraFile): string[] {
     if (!EXTRA_SOURCES.includes(source)) errors.push(`data/extra ${what}: source must be one of ${EXTRA_SOURCES.join(', ')}, not "${source}"`);
   };
   if (file.subclass) check(file.subclass.id, file.subclass.source);
-  for (const c of [...(file.spells ?? []), ...(file.feats ?? [])]) {
+  for (const sp of file.species ?? []) {
+    check(sp.id, sp.source);
+    for (const t of sp.traits)
+      if (!file.speciesTraits?.some((c) => c.id === t)) errors.push(`data/extra ${sp.id}: trait card ${t} is not in this file`);
+  }
+  for (const c of file.speciesTraits ?? []) if (c.category !== 'species-trait') errors.push(`data/extra ${c.id}: speciesTraits need category "species-trait"`);
+  for (const c of [...(file.spells ?? []), ...(file.feats ?? []), ...(file.speciesTraits ?? [])]) {
     check(c.id, c.source);
     if (c.id.endsWith('-2014') || c.tags.includes('2014')) errors.push(`data/extra ${c.id}: 2014 cards come from SRD 5.1 only`);
   }
@@ -96,6 +105,16 @@ export function addExtraSubclasses(rules: RulesFile, files: ExtraFile[]): string
       errors.push(`${subclass.id}: feature levels ${levels.join()} differ from the ${cls.id} table (${tableLevels.join()})`);
     rules.subclasses.push(subclass);
     cls.subclasses.push(subclass.id);
+  }
+  return errors;
+}
+
+/** #64: add the extra species (e.g. Tabaxi, Githzerai) to the rules catalogue, after the SRD ones. */
+export function addExtraSpecies(rules: RulesFile, files: ExtraFile[]): string[] {
+  const errors: string[] = [];
+  for (const sp of files.flatMap((f) => f.species ?? [])) {
+    if (rules.species.some((s) => s.id === sp.id)) errors.push(`${sp.id}: species already exists`);
+    rules.species.push(sp);
   }
   return errors;
 }

@@ -152,6 +152,11 @@ Not cards: the choices a character makes and the numbers that change by level. T
                 "notes": "…" }],                             // notes: e.g. how to use a 2014 species with 2024 rules
                                                              // hiddenByDefault: true on 2014-only species (Half-Elf, Half-Orc);
                                                              // they and their trait cards (tag "hidden-by-default") show only with "show 2014"
+                                                             // #64, optional: choices[].detail: true = not a lineage (Tabaxi size,
+                                                             // Githzerai spellcasting ability), the header keeps the species name;
+                                                             // spells: [{ "spell": "spell-shield", "level": 3, "freeCast": "long-rest" }]
+                                                             // + spellsFrom (the trait card): spells from that character level,
+                                                             // added as one extra spell group; freeCast = a free-cast counter
   "backgrounds": [{ "id": "acolyte", "name": "Acolyte", "source": "SRD 5.2", "card": "background-acolyte",
                     "abilityScores": ["int", "wis", "cha"], "feat": { "card": "feat-magic-initiate", "note": "Cleric" },
                     "skills": ["Insight", "Religion"], "tool": "…", "equipment": "…" }],
@@ -205,5 +210,6 @@ A few things players asked for are not in either SRD. They live in hand-written 
 
 - **Circle of the Moon** (Druid, `circle-of-the-moon`): Circle Forms, Circle of the Moon Spells, Improved Circle Forms, Moonlight Step and Lunar Form. Its always-prepared spells are in `alwaysPrepared`.
 - **Fount of Moonlight** (level 4 spell), which Circle of the Moon prepares at level 7.
+- **Tabaxi** and **Githzerai** (`motm-2022-species.json`, `MotM 2022`, "2022" tag, #64): whole species (`species`, merged into `rules.json`) and their trait cards (`speciesTraits`, merged into `species.json`), played with 2024 ability scores from the background. Githzerai Psionics gives Mage Hand, Shield (level 3) and Detect Thoughts (level 5) through `spells`, each leveled one with a free cast per Long Rest.
 - **Dueling** and **Protection** Fighting Style feats and the **Branding Smite** spell (`phb-2024-fighting-styles-and-smites.json`), the 2024 versions that replace the old 2014 cards.
 - **Every other PHB 2024 spell** (`phb-2024-spells.json`, #63): the 50 spells of the 2024 Player's Handbook that SRD 5.2.1 leaves out (Thorn Whip, Mind Sliver, the Summon spells, the smites, Synaptic Static…), so the app has all 391. Summon spells carry a condensed stat block. `data/phb-2024-spell-lists.json` lists each class's PHB 2024 spells by name, and `scripts/phb-spell-coverage.test.ts` fails if any is missing from (or extra on) a class list.
