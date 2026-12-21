@@ -319,6 +319,576 @@
    "text": "Questioning a prisoner? Your {feature-oath-of-devotion-spells|Oath spells} include Zone of Truth: creatures that fail a Charisma save can't knowingly lie.",
    "fallbackSummary": "Make them tell the truth",
    "fallback": "Use magic that stops creatures from lying when you question them."
+  },
+  {
+   "id": "glory-open-heroism",
+   "group": "opening",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Heroism on your front-liner",
+   "text": "Before the clash, cast {spell-heroism} on the ally who will take the hits: they are immune to Frightened and gain Temporary Hit Points at the start of each of their turns.",
+   "fallbackSummary": "Boost your front-liner's courage",
+   "fallback": "Before the clash, cast a spell that keeps your front-liner brave and refills their Temporary Hit Points each turn."
+  },
+  {
+   "id": "glory-open-guiding-bolt",
+   "group": "opening",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Can't reach yet? Guiding Bolt",
+   "text": "If the enemy is still out of reach, cast {spell-guiding-bolt}: 4d6 Radiant damage, and the next attack roll against that target has Advantage.",
+   "fallbackSummary": "Out of reach? Set up Advantage",
+   "fallback": "If the enemy is out of reach, use a ranged spell that also gives Advantage to the next attack against it."
+  },
+  {
+   "id": "glory-open-alacrity",
+   "group": "opening",
+   "subclass": "oath-of-glory",
+   "minLevel": 7,
+   "summary": "Charge in together, faster",
+   "text": "{feature-oath-of-glory-aura-of-alacrity} adds 10 feet to your Speed and to allies who start their turn in your aura: advance with your melee allies so you all reach the enemy at once.",
+   "fallbackSummary": "Advance as a group",
+   "fallback": "Keep your melee allies close as you advance, so a speed boost you share gets everyone there together."
+  },
+  {
+   "id": "glory-open-haste",
+   "group": "opening",
+   "subclass": "oath-of-glory",
+   "minLevel": 9,
+   "summary": "Haste your best attacker",
+   "text": "{spell-haste} is always prepared: cast it on yourself or the party's best attacker for +2 AC, double Speed and an extra action each turn that can be one more attack.",
+   "fallbackSummary": "Speed up your best attacker",
+   "fallback": "Cast a spell that gives your best attacker extra AC, Speed and an extra action each turn."
+  },
+  {
+   "id": "glory-open-legend",
+   "group": "opening",
+   "subclass": "oath-of-glory",
+   "minLevel": 20,
+   "summary": "Become a Living Legend",
+   "text": "Start a hard fight with {feature-oath-of-glory-living-legend} as a Bonus Action: once per turn a missed weapon attack hits instead, and you can reroll a failed save.",
+   "fallbackSummary": "Use your big transformation early",
+   "fallback": "Start a hard fight with your once-a-day transformation, so it covers every round."
+  },
+  {
+   "id": "glory-turn-inspiring-smite",
+   "group": "every-turn",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Smite, then share Temp HP",
+   "text": "Right after {feature-paladin-paladins-smite|Divine Smite}, spend a use of Channel Divinity on {feature-oath-of-glory-inspiring-smite}: split 2d8 + your Paladin level Temporary Hit Points among creatures within 30 feet.",
+   "fallbackSummary": "Turn a big hit into shields",
+   "fallback": "After a big smite, use a feature that shares Temporary Hit Points with nearby allies."
+  },
+  {
+   "id": "glory-turn-split",
+   "group": "every-turn",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Give Temp HP to the target",
+   "text": "You choose how {feature-oath-of-glory-inspiring-smite} splits: give most to the ally the enemies focus on, and skip anyone who already has more Temporary Hit Points (they don't stack).",
+   "fallbackSummary": "Shield whoever is focused",
+   "fallback": "When you hand out Temporary Hit Points, give most to the ally the enemies focus on; they don't stack with ones they already have."
+  },
+  {
+   "id": "glory-turn-smite-when-hurt",
+   "group": "every-turn",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Smite on the turn allies hurt",
+   "text": "Save {feature-paladin-paladins-smite|Divine Smite} for a turn when allies are hurt, so the {feature-oath-of-glory-inspiring-smite} that follows it protects them as well as dealing damage.",
+   "fallbackSummary": "Time your big hit for shields",
+   "fallback": "Save your biggest hit for a turn when allies are hurt, so the shield that comes with it does the most good."
+  },
+  {
+   "id": "glory-turn-backline",
+   "group": "every-turn",
+   "subclass": "oath-of-glory",
+   "minLevel": 7,
+   "summary": "Run past them to the casters",
+   "text": "{feature-oath-of-glory-aura-of-alacrity} gives you 10 extra feet each turn: use it to reach enemy archers or casters behind their front line instead of the closest brute.",
+   "fallbackSummary": "Speed past to the back line",
+   "fallback": "Use your extra speed to reach enemy archers and casters behind their front line."
+  },
+  {
+   "id": "glory-turn-legend-hit",
+   "group": "every-turn",
+   "subclass": "oath-of-glory",
+   "minLevel": 20,
+   "summary": "Missed the smite? Make it hit",
+   "text": "While {feature-oath-of-glory-living-legend} lasts, turn your one missed attack each turn into a hit, ideally the attack you planned to smite with.",
+   "fallbackSummary": "Use sure hits on smites",
+   "fallback": "When a feature lets you turn a miss into a hit, use it on the attack you meant to smite with."
+  },
+  {
+   "id": "glory-trouble-ally-low",
+   "group": "trouble",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Ally low? Smite for Temp HP",
+   "text": "When an ally is close to falling, a {feature-paladin-paladins-smite|Divine Smite} plus {feature-oath-of-glory-inspiring-smite} shields them with Temporary Hit Points while you still deal damage.",
+   "fallbackSummary": "Deal damage and shield an ally",
+   "fallback": "When an ally is close to falling, use a feature that hits an enemy and shields allies at the same time."
+  },
+  {
+   "id": "glory-trouble-grappled",
+   "group": "trouble",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Grappled? Peerless Athlete",
+   "text": "Spend Channel Divinity on {feature-oath-of-glory-peerless-athlete} as a Bonus Action: Advantage on Athletics and Acrobatics checks makes escaping a grapple or shoving a foe much easier.",
+   "fallbackSummary": "Grappled? Boost your escape checks",
+   "fallback": "Use a feature that gives Advantage on Athletics or Acrobatics checks to escape a grapple or shove a foe away."
+  },
+  {
+   "id": "glory-trouble-glorious-defense",
+   "group": "trouble",
+   "subclass": "oath-of-glory",
+   "minLevel": 15,
+   "summary": "Ally hit? Glorious Defense",
+   "text": "When you or an ally within 10 feet is hit, use {feature-oath-of-glory-glorious-defense} to add your Charisma modifier to AC; if that turns it into a miss, attack the attacker.",
+   "fallbackSummary": "Block a hit, then strike back",
+   "fallback": "Use your Reaction to make a hit against an ally miss, then strike back at the attacker."
+  },
+  {
+   "id": "glory-trouble-freedom",
+   "group": "trouble",
+   "subclass": "oath-of-glory",
+   "minLevel": 13,
+   "summary": "Held or slowed? Free them",
+   "text": "{spell-freedom-of-movement} lets you or an ally ignore Difficult Terrain, and magic can no longer reduce their Speed or make them Paralyzed or Restrained, for an hour.",
+   "fallbackSummary": "Held or slowed? Free them",
+   "fallback": "Cast a spell that stops magic from slowing, paralyzing or restraining an ally."
+  },
+  {
+   "id": "glory-ooc-athlete",
+   "group": "out-of-combat",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Climb and jump with Peerless Athlete",
+   "text": "Before a cliff, chasm or chase, use {feature-oath-of-glory-peerless-athlete}: for an hour you have Advantage on Athletics and Acrobatics checks and jump 10 feet farther.",
+   "fallbackSummary": "Boost your climbing and jumping",
+   "fallback": "Before a cliff, chasm or chase, use a feature that boosts your Athletics checks and jumps."
+  },
+  {
+   "id": "glory-ooc-channel",
+   "group": "out-of-combat",
+   "subclass": "oath-of-glory",
+   "minLevel": 3,
+   "summary": "Keep a Channel Divinity for fights",
+   "text": "{feature-oath-of-glory-peerless-athlete} and {feature-oath-of-glory-inspiring-smite} share your {feature-paladin-channel-divinity} uses, so keep one for a fight unless a Short Rest, which gives one back, is coming.",
+   "fallbackSummary": "Keep a resource for the fight",
+   "fallback": "Your subclass tricks share one pool of uses: keep one for a fight unless a rest is coming."
+  },
+  {
+   "id": "glory-ooc-magic-weapon",
+   "group": "out-of-combat",
+   "subclass": "oath-of-glory",
+   "minLevel": 5,
+   "summary": "Magic Weapon before the door",
+   "text": "Cast {spell-magic-weapon} before you open the door: it lasts an hour without Concentration, and in combat it would use up your one spell slot for that turn.",
+   "fallbackSummary": "Buff your weapon before the fight",
+   "fallback": "Cast a long weapon buff before the fight, so it doesn't use up your spell slot for a turn in combat."
+  },
+  {
+   "id": "glory-ooc-enhance",
+   "group": "out-of-combat",
+   "subclass": "oath-of-glory",
+   "minLevel": 5,
+   "summary": "Enhance Ability for the big check",
+   "text": "{spell-enhance-ability} gives Advantage on checks with one ability for up to an hour: cast it on the party's talker before a negotiation or the climber before a wall.",
+   "fallbackSummary": "Give Advantage for the big check",
+   "fallback": "Before a negotiation or a climb, cast a spell that gives Advantage on checks with one ability."
+  },
+  {
+   "id": "ancients-open-natures-wrath",
+   "group": "opening",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Nature's Wrath on the crowd",
+   "text": "Step next to several enemies and spend Channel Divinity on {feature-oath-of-the-ancients-natures-wrath}: each enemy you choose within 15 feet makes a Strength save or is Restrained.",
+   "fallbackSummary": "Hold a crowd in place",
+   "fallback": "Move next to several enemies and use a feature that holds them all in place."
+  },
+  {
+   "id": "ancients-open-ensnaring",
+   "group": "opening",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Ensnaring Strike on your first hit",
+   "text": "When your first attack hits, cast {spell-ensnaring-strike} as a Bonus Action: on a failed Strength save the target is Restrained, so attacks against it have Advantage.",
+   "fallbackSummary": "Pin your first target",
+   "fallback": "When your first attack hits, use a Bonus Action spell that holds the target in place."
+  },
+  {
+   "id": "ancients-open-misty-wrath",
+   "group": "opening",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 5,
+   "summary": "Misty Step in, then vines",
+   "text": "Cast {spell-misty-step} as a Bonus Action to land among the enemies, then use {feature-oath-of-the-ancients-natures-wrath} with your action in the same turn.",
+   "fallbackSummary": "Teleport in, then hold them",
+   "fallback": "Teleport into the middle of the enemies, then use a feature that holds everyone around you."
+  },
+  {
+   "id": "ancients-open-plant-growth",
+   "group": "opening",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 9,
+   "summary": "Plant Growth slows the charge",
+   "text": "{spell-plant-growth} turns a 100-foot circle into thick undergrowth where every foot of movement costs 4 feet, with no Concentration: drop it between you and a charging horde.",
+   "fallbackSummary": "Slow a charging horde",
+   "fallback": "Cast a spell that makes the ground in front of a charging horde very hard to cross."
+  },
+  {
+   "id": "ancients-open-elder",
+   "group": "opening",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 20,
+   "summary": "Become the Elder Champion",
+   "text": "Use {feature-oath-of-the-ancients-elder-champion} on round one: you regain 10 Hit Points each turn, and enemies in your aura save against your spells with Disadvantage.",
+   "fallbackSummary": "Use your big transformation early",
+   "fallback": "Start a hard fight with your once-a-day transformation, so it covers every round."
+  },
+  {
+   "id": "ancients-turn-hit-restrained",
+   "group": "every-turn",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Focus the Restrained foes",
+   "text": "Creatures Restrained by {feature-oath-of-the-ancients-natures-wrath} are hit with Advantage and attack with Disadvantage: tell your allies to focus them first.",
+   "fallbackSummary": "Focus the foes you held",
+   "fallback": "Tell your allies to focus the enemies you held in place: they are easy to hit and fight badly."
+  },
+  {
+   "id": "ancients-turn-re-ensnare",
+   "group": "every-turn",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Broke free? Ensnare it again",
+   "text": "Restrained creatures repeat the save each turn, so when a key enemy breaks free of the vines, hit it and hold it again with {spell-ensnaring-strike}.",
+   "fallbackSummary": "Re-hold the one that broke free",
+   "fallback": "When an important enemy breaks free, hit it and hold it again with a Bonus Action spell."
+  },
+  {
+   "id": "ancients-turn-moonbeam",
+   "group": "every-turn",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 5,
+   "summary": "Moonbeam on Restrained foes",
+   "text": "Place {spell-moonbeam} on enemies Restrained by your vines: with a Speed of 0 they can't leave the beam, and they take 2d10 Radiant damage at the start of each of their turns.",
+   "fallbackSummary": "Burn the foes you held",
+   "fallback": "Put a damaging area spell on enemies who are held in place and can't walk out of it."
+  },
+  {
+   "id": "ancients-turn-warding",
+   "group": "every-turn",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 7,
+   "summary": "Keep allies close vs. casters",
+   "text": "{feature-oath-of-the-ancients-aura-of-warding} gives you and allies in your aura Resistance to Necrotic, Psychic and Radiant damage: stay close together against casters and undead.",
+   "fallbackSummary": "Huddle near you against magic",
+   "fallback": "Against casters and undead, keep your allies within your protective aura."
+  },
+  {
+   "id": "ancients-turn-swift-spells",
+   "group": "every-turn",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 20,
+   "summary": "Cast and attack in one turn",
+   "text": "While {feature-oath-of-the-ancients-elder-champion} lasts, cast an action spell as a Bonus Action and still take the Attack action; it is still one spell slot per turn.",
+   "fallbackSummary": "Cast and attack together",
+   "fallback": "When a feature lets you cast action spells as a Bonus Action, cast one and still attack."
+  },
+  {
+   "id": "ancients-trouble-surrounded",
+   "group": "trouble",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Surrounded? Vines all around",
+   "text": "{feature-oath-of-the-ancients-natures-wrath} affects only the creatures you choose, so use it when enemies close in on all sides even if allies stand next to you.",
+   "fallbackSummary": "Surrounded? Hold them all",
+   "fallback": "When enemies close in on all sides, use a feature that holds only the enemies around you."
+  },
+  {
+   "id": "ancients-trouble-runner",
+   "group": "trouble",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Enemy fleeing? Pin it",
+   "text": "{spell-ensnaring-strike} stops a fleeing enemy or a caster backing away: a Restrained creature has a Speed of 0 until it breaks free.",
+   "fallbackSummary": "Stop the runner",
+   "fallback": "Hit a fleeing enemy with a spell that holds it in place."
+  },
+  {
+   "id": "ancients-trouble-necrotic",
+   "group": "trouble",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 7,
+   "summary": "Necrotic blasts? Group up",
+   "text": "Against a necromancer, a psychic blast or radiant spells, pull hurt allies into your aura: {feature-oath-of-the-ancients-aura-of-warding} halves those damage types.",
+   "fallbackSummary": "Magic blasts? Pull allies close",
+   "fallback": "Against magic that deals necrotic, psychic or radiant damage, pull hurt allies into your aura."
+  },
+  {
+   "id": "ancients-trouble-stoneskin",
+   "group": "trouble",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 13,
+   "summary": "Heavy hits? Stoneskin",
+   "text": "{spell-stoneskin} gives Resistance to Bludgeoning, Piercing and Slashing damage for up to an hour, so you can hold the front line far longer.",
+   "fallbackSummary": "Heavy hits? Resist weapon damage",
+   "fallback": "Cast a spell that gives you Resistance to weapon damage."
+  },
+  {
+   "id": "ancients-trouble-sentinel",
+   "group": "trouble",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 15,
+   "summary": "About to drop? You won't",
+   "text": "{feature-oath-of-the-ancients-undying-sentinel} keeps you at 1 Hit Point and heals three times your Paladin level once per Long Rest, so you can stay in front when the fight turns.",
+   "fallbackSummary": "Trust your last stand",
+   "fallback": "Rely on a feature that stops you from falling once a day, and keep holding the front line."
+  },
+  {
+   "id": "ancients-ooc-speak",
+   "group": "out-of-combat",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Ask the local animals",
+   "text": "{spell-speak-with-animals} is always prepared: ask birds and squirrels what passed by, where the camp is or what lies ahead.",
+   "fallbackSummary": "Ask the local wildlife",
+   "fallback": "Use magic to ask animals what they have seen nearby."
+  },
+  {
+   "id": "ancients-ooc-channel",
+   "group": "out-of-combat",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 3,
+   "summary": "Keep a use for Nature's Wrath",
+   "text": "Keep at least one {feature-paladin-channel-divinity} use for {feature-oath-of-the-ancients-natures-wrath} going into a fight; a Short Rest gives one back.",
+   "fallbackSummary": "Keep a resource for the fight",
+   "fallback": "Keep at least one use of your crowd control feature for the next fight."
+  },
+  {
+   "id": "ancients-ooc-plant-road",
+   "group": "out-of-combat",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 9,
+   "summary": "Overgrow the road behind you",
+   "text": "Escaping pursuers? Cast {spell-plant-growth} on the path behind you, and they crawl through it at a quarter of their Speed.",
+   "fallbackSummary": "Slow down pursuers",
+   "fallback": "Cast a spell that makes the road behind you very hard to cross."
+  },
+  {
+   "id": "ancients-ooc-protection",
+   "group": "out-of-combat",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 9,
+   "summary": "Ward against the dragon",
+   "text": "Before facing a dragon or a fire mage, cast {spell-protection-from-energy} on the ally most at risk: Resistance to that damage type for up to an hour.",
+   "fallbackSummary": "Ward against a known element",
+   "fallback": "Before a fight with a known element, cast a spell that gives an ally Resistance to it."
+  },
+  {
+   "id": "ancients-ooc-tree-stride",
+   "group": "out-of-combat",
+   "subclass": "oath-of-the-ancients",
+   "minLevel": 17,
+   "summary": "Travel through trees",
+   "text": "{spell-tree-stride} lets you step into one tree and out of another up to 500 feet away, once per turn: scout a forest or slip away fast.",
+   "fallbackSummary": "Travel through the forest fast",
+   "fallback": "In a forest, use magic to step from tree to tree for scouting or a quick escape."
+  },
+  {
+   "id": "vengeance-open-vow",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Vow of Enmity on the boss",
+   "text": "When you take the Attack action, spend Channel Divinity on {feature-oath-of-vengeance-vow-of-enmity} against the most dangerous foe within 30 feet: Advantage on every attack against it for a minute.",
+   "fallbackSummary": "Mark the boss, hit it hard",
+   "fallback": "Use a feature that gives you Advantage against the most dangerous enemy for the whole fight."
+  },
+  {
+   "id": "vengeance-open-bane",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Bane against a group",
+   "text": "{spell-bane} makes up to three enemies subtract 1d4 from attack rolls and saves, so they miss more and every ally's spells land more often.",
+   "fallbackSummary": "Weaken a group's attacks",
+   "fallback": "Open with a spell that makes several enemies worse at attacks and saving throws."
+  },
+  {
+   "id": "vengeance-open-mark",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Hunter's Mark your vowed foe",
+   "text": "Cast {spell-hunters-mark} as a Bonus Action on the target of your vow: with Advantage on every attack, the extra 1d6 Force damage adds up fast.",
+   "fallbackSummary": "Mark the foe you focus",
+   "fallback": "Use a Bonus Action spell that adds damage to every hit on the foe you focus."
+  },
+  {
+   "id": "vengeance-open-misty",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 5,
+   "summary": "Misty Step to your quarry",
+   "text": "If your target is out of reach, {spell-misty-step} as a Bonus Action puts you next to it, and you still take the Attack action.",
+   "fallbackSummary": "Teleport next to your target",
+   "fallback": "Use a Bonus Action teleport to reach your target, then attack."
+  },
+  {
+   "id": "vengeance-open-hold",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 5,
+   "summary": "Hold Person, then crit",
+   "text": "{spell-hold-person} Paralyzes a humanoid on a failed save, and your melee hits from 5 feet on it are critical hits: next turn, a smite on it rolls double dice.",
+   "fallbackSummary": "Paralyze, then strike for crits",
+   "fallback": "Paralyze a humanoid with a spell: melee hits against a paralyzed creature are critical hits."
+  },
+  {
+   "id": "vengeance-open-haste",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 9,
+   "summary": "Haste yourself, then hunt",
+   "text": "{spell-haste} is always prepared: on yourself it gives +2 AC, double Speed and an extra action each turn that can be one more attack on your quarry.",
+   "fallbackSummary": "Speed yourself up",
+   "fallback": "Cast a spell on yourself that gives extra AC, Speed and an extra action each turn."
+  },
+  {
+   "id": "vengeance-open-angel",
+   "group": "opening",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 20,
+   "summary": "Avenging Angel from round one",
+   "text": "Use {feature-oath-of-vengeance-avenging-angel} at the start: you fly at 60 feet, and enemies starting their turn in your aura may become Frightened, so attacks against them have Advantage.",
+   "fallbackSummary": "Use your big transformation early",
+   "fallback": "Start a hard fight with your once-a-day transformation, so it covers every round."
+  },
+  {
+   "id": "vengeance-turn-move-vow",
+   "group": "every-turn",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Target down? Move the vow",
+   "text": "When the creature under {feature-oath-of-vengeance-vow-of-enmity} drops to 0 Hit Points, move the vow to another creature within 30 feet for free and keep your Advantage.",
+   "fallbackSummary": "Shift your focus when it drops",
+   "fallback": "When your marked foe drops, move the mark to the next one at no cost."
+  },
+  {
+   "id": "vengeance-turn-smite",
+   "group": "every-turn",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Smite once you see the hit",
+   "text": "Advantage from {feature-oath-of-vengeance-vow-of-enmity} almost doubles your critical hits: decide on {feature-paladin-paladins-smite|Divine Smite} after you see the roll, and smite on every crit.",
+   "fallbackSummary": "Smite when the odds are best",
+   "fallback": "Decide on a smite after you see the attack roll, and always smite on a critical hit."
+  },
+  {
+   "id": "vengeance-turn-concentration",
+   "group": "every-turn",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Bane or Hunter's Mark, not both",
+   "text": "{spell-bane} and {spell-hunters-mark} both need Concentration: pick Bane against several foes and Hunter's Mark against one big target.",
+   "fallbackSummary": "Pick one Concentration spell",
+   "fallback": "You can hold only one Concentration spell: pick the group spell against many foes, the single-target one against a boss."
+  },
+  {
+   "id": "vengeance-turn-relentless",
+   "group": "every-turn",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 7,
+   "summary": "Leaving? Stop it cold",
+   "text": "When your quarry tries to walk away, hit it with an Opportunity Attack: {feature-oath-of-vengeance-relentless-avenger} drops its Speed to 0 and lets you move half your Speed.",
+   "fallbackSummary": "Punish enemies that leave",
+   "fallback": "Use your Opportunity Attack to stop a foe that walks away, and follow it."
+  },
+  {
+   "id": "vengeance-turn-soul",
+   "group": "every-turn",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 15,
+   "summary": "It attacks? You strike back",
+   "text": "Right after the creature under your vow attacks, hit or miss, use your Reaction on {feature-oath-of-vengeance-soul-of-vengeance} to make a melee attack against it.",
+   "fallbackSummary": "Counter when your target attacks",
+   "fallback": "Use your Reaction to hit your marked foe right after it attacks."
+  },
+  {
+   "id": "vengeance-trouble-missing",
+   "group": "trouble",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Can't land hits? Swear the vow",
+   "text": "Against a high-AC foe, {feature-oath-of-vengeance-vow-of-enmity} gives Advantage for a whole minute, which matters more than any extra damage.",
+   "fallbackSummary": "Can't hit? Get Advantage first",
+   "fallback": "Against a hard-to-hit enemy, use a feature that gives Advantage on your attacks first."
+  },
+  {
+   "id": "vengeance-trouble-fled",
+   "group": "trouble",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Boss fled? Hunter's Mark finds it",
+   "text": "{spell-hunters-mark} gives Advantage on Perception and Survival checks to find the marked creature, so a fleeing boss can't lose you easily.",
+   "fallbackSummary": "Boss fled? Track it with magic",
+   "fallback": "Mark a fleeing enemy with a spell that helps you find it again."
+  },
+  {
+   "id": "vengeance-trouble-banish",
+   "group": "trouble",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 13,
+   "summary": "Two big threats? Banish one",
+   "text": "{spell-banishment} sends one creature away for up to a minute on a failed Charisma save, so you can finish the other with your vow.",
+   "fallbackSummary": "Too many threats? Remove one",
+   "fallback": "Remove one big threat from the fight with a spell, and finish the other first."
+  },
+  {
+   "id": "vengeance-trouble-door",
+   "group": "trouble",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 13,
+   "summary": "Cornered? Dimension Door out",
+   "text": "{spell-dimension-door} teleports you up to 500 feet and can bring one willing ally next to you: get a cornered friend out.",
+   "fallbackSummary": "Cornered? Teleport out with an ally",
+   "fallback": "Use a long-range teleport that can take an ally with you."
+  },
+  {
+   "id": "vengeance-ooc-channel",
+   "group": "out-of-combat",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Keep a use for your vow",
+   "text": "Go into each fight with at least one {feature-paladin-channel-divinity} use left for {feature-oath-of-vengeance-vow-of-enmity}; a Short Rest gives one back.",
+   "fallbackSummary": "Keep a resource for the fight",
+   "fallback": "Keep at least one use of your best combat feature for the next fight."
+  },
+  {
+   "id": "vengeance-ooc-pick-target",
+   "group": "out-of-combat",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 3,
+   "summary": "Agree on the first target",
+   "text": "Before the doors open, agree with the party who the priority target is, so your {feature-oath-of-vengeance-vow-of-enmity} and their attacks land on it from round one.",
+   "fallbackSummary": "Agree on the first target",
+   "fallback": "Before the fight, agree with the party which enemy everyone focuses first."
+  },
+  {
+   "id": "vengeance-ooc-scrying",
+   "group": "out-of-combat",
+   "subclass": "oath-of-vengeance",
+   "minLevel": 17,
+   "summary": "Scry on your quarry",
+   "text": "{spell-scrying} lets you watch a villain from far away for up to 10 minutes (easier if you know them well): plan the ambush around what you see.",
+   "fallbackSummary": "Spy on your quarry first",
+   "fallback": "Use magic to watch your target from afar, and plan the attack around what you see."
   }
  ]
 }

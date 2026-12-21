@@ -319,6 +319,586 @@
    "text": "After a rest, set {feature-hunter-defensive-tactics} to Escape the Horde if you often move past foes, or Multiattack Defense for one big hitter.",
    "fallbackSummary": "Pick your defense for tomorrow",
    "fallback": "After a rest, choose the defensive option that suits the foes you expect."
+  },
+  {
+   "id": "beast-open-front",
+   "group": "opening",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Send your beast in first",
+   "text": "On turn one, move {feature-beast-master-primal-companion|your beast} up in front of you: even when you don't command it, it takes the Dodge action, so foes must get past a hard target.",
+   "fallbackSummary": "Send your companion in first",
+   "fallback": "Move your companion in front of you on turn one, so enemies have to get past it."
+  },
+  {
+   "id": "beast-open-land-charge",
+   "group": "opening",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Charge in with your beast",
+   "text": "Have {feature-beast-master-beast-of-the-land|your Beast of the Land} move 20 feet straight at a foe before it strikes: +1d6 damage, and a Large or smaller target falls Prone.",
+   "fallbackSummary": "Charge your companion in",
+   "fallback": "Have your companion charge a foe in a straight line to knock it down."
+  },
+  {
+   "id": "beast-open-sea-grab",
+   "group": "opening",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Sea beast grabs the caster",
+   "text": "Command {feature-beast-master-beast-of-the-sea|your Beast of the Sea} to strike an enemy caster or archer: every hit also Grapples it, so it can't walk away.",
+   "fallbackSummary": "Have your companion grab a foe",
+   "fallback": "Have your companion grab an enemy caster or archer so it can't get away."
+  },
+  {
+   "id": "beast-open-sky-backline",
+   "group": "opening",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Sky beast hits the back line",
+   "text": "{feature-beast-master-beast-of-the-sky|Your Beast of the Sky} flies 60 feet over the melee to strike an archer or caster, then flies off without provoking Opportunity Attacks.",
+   "fallbackSummary": "Fly your companion to the back",
+   "fallback": "Send a flying companion over the melee to strike enemy archers and casters."
+  },
+  {
+   "id": "beast-turn-mark-or-command",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Mark first, then command",
+   "text": "Your Bonus Action either commands {feature-beast-master-primal-companion|your beast} or casts Hunter's Mark from {feature-ranger-favored-enemy}: mark on turn one, then command the beast each turn after.",
+   "fallbackSummary": "Mark first, then command",
+   "fallback": "Your Bonus Action can do only one thing: cast your mark spell first, then command your companion."
+  },
+  {
+   "id": "beast-turn-trade-attack",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 5,
+   "summary": "Give one attack to your beast",
+   "text": "With {feature-ranger-extra-attack}, take the Attack action, attack once yourself and give your other attack to {feature-beast-master-primal-companion|your beast} for Beast's Strike, keeping your Bonus Action free.",
+   "fallbackSummary": "Share attacks with your companion",
+   "fallback": "Trade one of your attacks for a companion attack, and keep your Bonus Action for something else."
+  },
+  {
+   "id": "beast-turn-idle-dodge",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Idle beast? Park it nearby",
+   "text": "Without a command, {feature-beast-master-primal-companion|your beast} takes the Dodge action but can still make Opportunity Attacks: park it next to a foe to tie it up.",
+   "fallbackSummary": "Park your companion on a foe",
+   "fallback": "Leave your companion next to a foe: it is hard to hit and punishes the foe for leaving."
+  },
+  {
+   "id": "beast-turn-land-prone",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Prone foe? Attack up close",
+   "text": "After {feature-beast-master-beast-of-the-land|your beast}'s charge knocks a foe Prone, your melee attacks have Advantage; ranged attacks against it have Disadvantage.",
+   "fallbackSummary": "Knocked down? Hit it in melee",
+   "fallback": "When a foe is knocked Prone, attack it in melee for Advantage, not from range."
+  },
+  {
+   "id": "beast-turn-sea-hold",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Keep hitting the grabbed foe",
+   "text": "A foe Grappled by {feature-beast-master-beast-of-the-sea|your beast} can't move away and has Disadvantage on attacks against anyone but the beast: focus it down.",
+   "fallbackSummary": "Focus the foe your pet holds",
+   "fallback": "Focus the enemy your companion is holding: it can't leave and fights others badly."
+  },
+  {
+   "id": "beast-turn-sky-flyby",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Strike, then fly out of reach",
+   "text": "Each turn have {feature-beast-master-beast-of-the-sky|your Beast of the Sky} strike, then fly back up out of reach: Flyby means it provokes no Opportunity Attacks as it goes.",
+   "fallbackSummary": "Hit and fly off",
+   "fallback": "Have a flying companion strike and fly out of reach each turn."
+  },
+  {
+   "id": "beast-turn-help",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 7,
+   "summary": "Strike and Help in one command",
+   "text": "With {feature-beast-master-exceptional-training}, the Bonus Action that commands your beast also lets it Dash, Disengage, Dodge or Help: Help gives an ally's next attack Advantage.",
+   "fallbackSummary": "Let your companion help too",
+   "fallback": "When your companion can take a second action, have it Help so an ally's next attack has Advantage."
+  },
+  {
+   "id": "beast-turn-force",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 7,
+   "summary": "Resistant foe? Deal Force",
+   "text": "{feature-beast-master-exceptional-training} lets your beast deal Force damage instead of its normal type: switch against skeletons, golems and anything that resists physical hits.",
+   "fallbackSummary": "Resistant foe? Switch damage type",
+   "fallback": "Against a foe that resists physical damage, switch your companion to a damage type it doesn't resist."
+  },
+  {
+   "id": "beast-turn-fury",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 11,
+   "summary": "Beast bites your marked foe",
+   "text": "With {feature-beast-master-bestial-fury} your beast strikes twice, and its first hit each turn on your target of Hunter's Mark from {feature-ranger-favored-enemy} adds the mark's damage.",
+   "fallbackSummary": "Send your companion at the mark",
+   "fallback": "Send your companion at the foe you marked, so its hits deal extra damage too."
+  },
+  {
+   "id": "beast-turn-share-spells",
+   "group": "every-turn",
+   "subclass": "beast-master",
+   "minLevel": 15,
+   "summary": "Share your self buffs",
+   "text": "With {feature-beast-master-share-spells}, a spell you cast that targets only yourself also affects your beast if it is within 30 feet: one slot, two buffed fighters.",
+   "fallbackSummary": "Buff yourself and your companion",
+   "fallback": "Cast spells on yourself while your companion is close, so it gets the benefit too."
+  },
+  {
+   "id": "beast-trouble-hurt",
+   "group": "trouble",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Beast hurt? Pull it back",
+   "text": "{feature-beast-master-primal-companion|Your beast} has few Hit Points: when it is badly hurt, use your Bonus Action to command it to Disengage and fall back, then let it Dodge.",
+   "fallbackSummary": "Companion hurt? Pull it back",
+   "fallback": "When your companion is badly hurt, command it to Disengage and fall back."
+  },
+  {
+   "id": "beast-trouble-revive",
+   "group": "trouble",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Beast died? Bring it back",
+   "text": "If {feature-beast-master-primal-companion|your beast} died in the last hour, touch it with a Magic action and spend a spell slot: it returns with all its Hit Points after a minute.",
+   "fallbackSummary": "Lost your companion? Revive it",
+   "fallback": "If your companion died in the last hour, use magic and a spell slot to bring it back."
+  },
+  {
+   "id": "beast-trouble-sea-land",
+   "group": "trouble",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Sea beast stuck on land?",
+   "text": "On land {feature-beast-master-beast-of-the-sea|your Beast of the Sea} walks only 5 feet: keep the fight near water, or call a different beast at your next Long Rest.",
+   "fallbackSummary": "Companion slow on land?",
+   "fallback": "If your companion is slow on land, fight near water or pick a different one at your next Long Rest."
+  },
+  {
+   "id": "beast-trouble-land-climb",
+   "group": "trouble",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Archer on a ledge? Climb",
+   "text": "{feature-beast-master-beast-of-the-land|Your Beast of the Land} climbs at 40 feet: send it up walls and ledges after archers who think they are out of reach.",
+   "fallbackSummary": "Archer up high? Send your pet",
+   "fallback": "Send a climbing companion up walls and ledges after enemy archers."
+  },
+  {
+   "id": "beast-ooc-scout",
+   "group": "out-of-combat",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Send your beast to scout",
+   "text": "{feature-beast-master-primal-companion|Your beast} has Darkvision and adds your Proficiency Bonus to every check: post it as a lookout while the party rests.",
+   "fallbackSummary": "Use your companion as a lookout",
+   "fallback": "Post your companion as a lookout while the party rests."
+  },
+  {
+   "id": "beast-ooc-pick",
+   "group": "out-of-combat",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Pick tomorrow's beast",
+   "text": "On a Long Rest you can call a different beast with {feature-beast-master-primal-companion}: sea for rivers and coasts, sky for cliffs and open ground, land for most dungeons.",
+   "fallbackSummary": "Pick tomorrow's companion",
+   "fallback": "If you can swap your companion on a rest, pick the one that fits the next day's ground."
+  },
+  {
+   "id": "beast-ooc-sky-scout",
+   "group": "out-of-combat",
+   "subclass": "beast-master",
+   "minLevel": 3,
+   "summary": "Fly ahead and look",
+   "text": "{feature-beast-master-beast-of-the-sky|Your Beast of the Sky} flies 60 feet a turn and sees in the dark: send it over walls and treetops to spot camps and ambushes.",
+   "fallbackSummary": "Fly your companion ahead",
+   "fallback": "Send a flying companion over walls and treetops to spot camps and ambushes."
+  },
+  {
+   "id": "fey-open-mark",
+   "group": "opening",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Hunter's Mark, then Dreadful Strikes",
+   "text": "Cast Hunter's Mark with {feature-ranger-favored-enemy}, then attack: each hit adds 1d6 Force, and the first hit also adds {feature-fey-wanderer-dreadful-strikes|1d4 Psychic}.",
+   "fallbackSummary": "Mark your target, then attack",
+   "fallback": "Use a Bonus Action spell that marks a foe for extra damage, then attack it."
+  },
+  {
+   "id": "fey-open-charm",
+   "group": "opening",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Charm the leader before blades",
+   "text": "Before anyone draws steel, cast {spell-charm-person} on the leader: a Charmed humanoid is Friendly to you, which can stop the fight before it starts.",
+   "fallbackSummary": "Charm the leader first",
+   "fallback": "Before a fight starts, use a charm spell on the enemy leader and try to talk it down."
+  },
+  {
+   "id": "fey-open-misty",
+   "group": "opening",
+   "subclass": "fey-wanderer",
+   "minLevel": 5,
+   "summary": "Misty Step to a vantage point",
+   "text": "Use {spell-misty-step} as a Bonus Action to reach high ground or flank a foe, then attack in the same turn.",
+   "fallbackSummary": "Teleport to a better spot",
+   "fallback": "Use a Bonus Action teleport to reach high ground or flank, then attack."
+  },
+  {
+   "id": "fey-open-summon",
+   "group": "opening",
+   "subclass": "fey-wanderer",
+   "minLevel": 9,
+   "summary": "Summon Fey to flank",
+   "text": "Open with {spell-summon-fey}: the fey spirit adds an attacker every turn, and its Fey Step teleport gets it to the back line.",
+   "fallbackSummary": "Summon an ally to flank",
+   "fallback": "Open with a summoning spell, so you have an extra attacker from round one."
+  },
+  {
+   "id": "fey-open-reinforcements",
+   "group": "opening",
+   "subclass": "fey-wanderer",
+   "minLevel": 11,
+   "summary": "Free fey, no Concentration",
+   "text": "With {feature-fey-wanderer-fey-reinforcements}, cast {spell-summon-fey} once without a slot and without Concentration (1 minute), so your Hunter's Mark stays up.",
+   "fallbackSummary": "Summon without losing your mark",
+   "fallback": "Use a feature that lets you summon without Concentration, so your other spell stays up."
+  },
+  {
+   "id": "fey-turn-every-hit",
+   "group": "every-turn",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "First hit each turn adds Psychic",
+   "text": "{feature-fey-wanderer-dreadful-strikes} adds 1d4 Psychic damage to your first weapon hit on each creature each turn, bows included: a steady boost that costs nothing.",
+   "fallbackSummary": "Keep attacking every turn",
+   "fallback": "Attack every turn: your extra damage on hits costs no resources."
+  },
+  {
+   "id": "fey-turn-no-charm",
+   "group": "every-turn",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Don't Charm mid-fight",
+   "text": "A creature you are already fighting saves against {spell-charm-person} with Advantage, and any damage ends it: attack in combat and save the spell for talks.",
+   "fallbackSummary": "Don't charm in a fight",
+   "fallback": "Charm spells are weak against creatures you are already fighting: attack instead and save them for talks."
+  },
+  {
+   "id": "fey-turn-split",
+   "group": "every-turn",
+   "subclass": "fey-wanderer",
+   "minLevel": 5,
+   "summary": "Split attacks for more Psychic",
+   "text": "{feature-fey-wanderer-dreadful-strikes} works once per turn on each creature, so with {feature-ranger-extra-attack} hit two different foes when both are worth hitting.",
+   "fallbackSummary": "Spread your hits",
+   "fallback": "If your bonus damage works once per creature, spread your attacks between two foes."
+  },
+  {
+   "id": "fey-turn-misty-ally",
+   "group": "every-turn",
+   "subclass": "fey-wanderer",
+   "minLevel": 15,
+   "summary": "Misty Step with an ally",
+   "text": "{feature-fey-wanderer-misty-wanderer} gives you free Misty Steps each day, and each one can bring a willing ally within 5 feet along.",
+   "fallbackSummary": "Teleport an ally with you",
+   "fallback": "Use a teleport that can bring an ally with you, to rescue them or flank together."
+  },
+  {
+   "id": "fey-trouble-twist",
+   "group": "trouble",
+   "subclass": "fey-wanderer",
+   "minLevel": 7,
+   "summary": "Ally shrugs off fear? Twist it",
+   "text": "When you or an ally within 120 feet succeeds on a save against Charmed or Frightened, use {feature-fey-wanderer-beguiling-twist} to make another creature save or be Charmed or Frightened.",
+   "fallbackSummary": "Turn a saved charm back",
+   "fallback": "When you or an ally resists a charm or fear effect, use your Reaction to turn it on an enemy."
+  },
+  {
+   "id": "fey-trouble-fear-front",
+   "group": "trouble",
+   "subclass": "fey-wanderer",
+   "minLevel": 7,
+   "summary": "Dragon roars? Stand in front",
+   "text": "{feature-fey-wanderer-beguiling-twist} gives you Advantage on saves against Charmed and Frightened: stand in front against dragons, vampires and enchanters.",
+   "fallbackSummary": "Fear magic? Lead the way",
+   "fallback": "If you are hard to charm or frighten, stand in front against creatures that use fear."
+  },
+  {
+   "id": "fey-trouble-parley",
+   "group": "trouble",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Losing? Talk your way out",
+   "text": "When a fight turns bad, try to talk: {feature-fey-wanderer-otherworldly-glamour} adds your Wisdom modifier to Charisma checks, so Persuasion or Deception to end it often works.",
+   "fallbackSummary": "Losing? Talk your way out",
+   "fallback": "When a fight goes badly, try Persuasion or Deception to end it."
+  },
+  {
+   "id": "fey-trouble-caught",
+   "group": "trouble",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Caught by guards? Charm",
+   "text": "If guards catch you before swords are out, {spell-charm-person} on their leader makes them Friendly for up to an hour (they know it afterwards).",
+   "fallbackSummary": "Caught? Charm the leader",
+   "fallback": "If you are caught before a fight starts, use a charm spell on the leader."
+  },
+  {
+   "id": "fey-trouble-misty",
+   "group": "trouble",
+   "subclass": "fey-wanderer",
+   "minLevel": 5,
+   "summary": "Grappled? Misty Step free",
+   "text": "{spell-misty-step} teleports you 30 feet as a Bonus Action, which also gets you out of a grapple or a ring of enemies.",
+   "fallbackSummary": "Grabbed? Teleport out",
+   "fallback": "Use a Bonus Action teleport to escape a grapple or a ring of enemies."
+  },
+  {
+   "id": "fey-trouble-door",
+   "group": "trouble",
+   "subclass": "fey-wanderer",
+   "minLevel": 13,
+   "summary": "Party in trouble? Dimension Door",
+   "text": "{spell-dimension-door} teleports you up to 500 feet and can bring one willing ally next to you: get the downed or cornered friend out.",
+   "fallbackSummary": "Cornered? Teleport out with an ally",
+   "fallback": "Use a long-range teleport that can take an ally with you."
+  },
+  {
+   "id": "fey-ooc-face",
+   "group": "out-of-combat",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Be the party's face",
+   "text": "{feature-fey-wanderer-otherworldly-glamour} adds your Wisdom modifier to every Charisma check: do the talking, lying and performing for the party.",
+   "fallbackSummary": "Be the party's face",
+   "fallback": "If your Charisma checks are strong, do the talking for the party."
+  },
+  {
+   "id": "fey-ooc-witness",
+   "group": "out-of-combat",
+   "subclass": "fey-wanderer",
+   "minLevel": 3,
+   "summary": "Charm a reluctant witness",
+   "text": "Cast {spell-charm-person} on a reluctant witness to get answers; it knows it was charmed when the spell ends, so part on good terms or leave town.",
+   "fallbackSummary": "Charm a reluctant witness",
+   "fallback": "Use a charm spell to get answers from a reluctant witness, and mind how it ends."
+  },
+  {
+   "id": "fey-ooc-mislead",
+   "group": "out-of-combat",
+   "subclass": "fey-wanderer",
+   "minLevel": 17,
+   "summary": "Send a double to scout",
+   "text": "{spell-mislead} makes you Invisible and leaves an illusory double that you can see and hear through: send it ahead to scout or to talk.",
+   "fallbackSummary": "Send an illusion to scout",
+   "fallback": "Use an illusion of yourself to scout or talk while you stay hidden."
+  },
+  {
+   "id": "gloom-open-first",
+   "group": "opening",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Act first, close fast",
+   "text": "{feature-gloom-stalker-dread-ambusher} adds your Wisdom modifier to Initiative and 10 feet of Speed on your first turn: close in and hit before enemies move.",
+   "fallbackSummary": "Act first and close fast",
+   "fallback": "Use your Initiative bonus to act early and reach a foe before it moves."
+  },
+  {
+   "id": "gloom-open-dreadful",
+   "group": "opening",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Dreadful Strike on turn one",
+   "text": "Spend a {feature-gloom-stalker-dread-ambusher|Dreadful Strike} (2d6 Psychic) on your first hit, when it can drop or soften a dangerous foe before it acts.",
+   "fallbackSummary": "Spend extra damage early",
+   "fallback": "Use your limited extra damage on your first hit, before a dangerous foe can act."
+  },
+  {
+   "id": "gloom-open-dark",
+   "group": "opening",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Fight from the darkness",
+   "text": "Stay in Darkness: to creatures that rely on Darkvision, {feature-gloom-stalker-umbral-sight} makes you Invisible, so your attacks have Advantage and theirs have Disadvantage.",
+   "fallbackSummary": "Fight from the dark",
+   "fallback": "Stand in darkness where enemies relying on darkvision struggle to see you."
+  },
+  {
+   "id": "gloom-open-mark",
+   "group": "opening",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Mark, then Dreadful Strike",
+   "text": "Cast Hunter's Mark with {feature-ranger-favored-enemy}, then attack: your first hit can add 1d6 Force plus a 2d6 Psychic {feature-gloom-stalker-dread-ambusher|Dreadful Strike}.",
+   "fallbackSummary": "Mark your target, then attack",
+   "fallback": "Use a Bonus Action spell that marks a foe for extra damage, then attack it."
+  },
+  {
+   "id": "gloom-open-fear",
+   "group": "opening",
+   "subclass": "gloom-stalker",
+   "minLevel": 9,
+   "summary": "Fear before they reach you",
+   "text": "{spell-fear} hits a 30-foot cone: on a failed Wisdom save, enemies drop what they hold and spend their turns running away from you.",
+   "fallbackSummary": "Scare a group away",
+   "fallback": "Cast a spell that makes a group of enemies drop their weapons and run."
+  },
+  {
+   "id": "gloom-open-invisibility",
+   "group": "opening",
+   "subclass": "gloom-stalker",
+   "minLevel": 13,
+   "summary": "Greater Invisibility, then attack",
+   "text": "{spell-greater-invisibility} keeps you Invisible even while you attack, for up to a minute: Advantage on your attacks, Disadvantage on theirs.",
+   "fallbackSummary": "Turn invisible, then attack",
+   "fallback": "Cast a spell that keeps you invisible while you attack."
+  },
+  {
+   "id": "gloom-turn-dark",
+   "group": "every-turn",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Move from shadow to shadow",
+   "text": "{feature-gloom-stalker-umbral-sight} only works while you are entirely in Darkness, and only against creatures seeing by Darkvision: end each move in the dark.",
+   "fallbackSummary": "End each move in the dark",
+   "fallback": "End each move in darkness, where enemies relying on darkvision can't see you."
+  },
+  {
+   "id": "gloom-turn-budget",
+   "group": "every-turn",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Save Dreadful Strikes for big foes",
+   "text": "{feature-gloom-stalker-dread-ambusher} gives only a few Dreadful Strikes per Long Rest: spend them to finish a wounded foe or hurt the most dangerous one, not on minions.",
+   "fallbackSummary": "Spend extra damage wisely",
+   "fallback": "Use limited extra damage to finish a wounded foe or hurt the most dangerous one."
+  },
+  {
+   "id": "gloom-turn-extra-attack",
+   "group": "every-turn",
+   "subclass": "gloom-stalker",
+   "minLevel": 5,
+   "summary": "Dreadful Strike on the first hit",
+   "text": "Dreadful Strike works once per turn, so with {feature-ranger-extra-attack} add it to whichever attack hits your main target first.",
+   "fallbackSummary": "Bonus damage on the first hit",
+   "fallback": "Add your once-per-turn bonus damage to the first attack that hits your main target."
+  },
+  {
+   "id": "gloom-turn-sudden",
+   "group": "every-turn",
+   "subclass": "gloom-stalker",
+   "minLevel": 11,
+   "summary": "Sudden Strike a second foe",
+   "text": "When you use Dreadful Strike, {feature-gloom-stalker-stalkers-flurry} lets you make another attack with the same weapon on a creature within 5 feet of the target.",
+   "fallbackSummary": "Hit a second foe",
+   "fallback": "Use a feature that gives you an extra attack on a foe standing next to your target."
+  },
+  {
+   "id": "gloom-turn-mass-fear",
+   "group": "every-turn",
+   "subclass": "gloom-stalker",
+   "minLevel": 11,
+   "summary": "Mass Fear a cluster",
+   "text": "Against a group, pick Mass Fear with {feature-gloom-stalker-stalkers-flurry}: the target and each creature within 10 feet save or are Frightened until your next turn.",
+   "fallbackSummary": "Frighten a whole group",
+   "fallback": "Against a group, use a feature that frightens your target and the foes around it."
+  },
+  {
+   "id": "gloom-trouble-light",
+   "group": "trouble",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Enemy brings light? Douse it",
+   "text": "{feature-gloom-stalker-umbral-sight} does nothing in light: hit the torchbearer first or put out the light, and you vanish again.",
+   "fallbackSummary": "Enemy brings light? Douse it",
+   "fallback": "If you rely on darkness, take out the enemy's light source first."
+  },
+  {
+   "id": "gloom-trouble-retreat",
+   "group": "trouble",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Losing? Fade into darkness",
+   "text": "Step out of the light into Darkness: creatures relying on Darkvision can't see you there thanks to {feature-gloom-stalker-umbral-sight}, so you can fall back or Hide.",
+   "fallbackSummary": "Losing? Fade into darkness",
+   "fallback": "Step into darkness to fall back or hide from enemies that rely on darkvision."
+  },
+  {
+   "id": "gloom-trouble-rope-trick",
+   "group": "trouble",
+   "subclass": "gloom-stalker",
+   "minLevel": 5,
+   "summary": "Party hurt? Hide in Rope Trick",
+   "text": "{spell-rope-trick} opens a hidden space for up to eight creatures for an hour: climb in to escape pursuers or take a Short Rest.",
+   "fallbackSummary": "Party hurt? Hide away",
+   "fallback": "Use a spell that hides the party in a safe space to escape or rest."
+  },
+  {
+   "id": "gloom-trouble-mind",
+   "group": "trouble",
+   "subclass": "gloom-stalker",
+   "minLevel": 7,
+   "summary": "Mind magic? Take the lead",
+   "text": "{feature-gloom-stalker-iron-mind} gives you proficiency in Wisdom saves: go after the enemy enchanter while allies with weaker saves stay back.",
+   "fallbackSummary": "Mind magic? Take the lead",
+   "fallback": "If your Wisdom saves are strong, go after the enemy enchanter yourself."
+  },
+  {
+   "id": "gloom-trouble-dodge",
+   "group": "trouble",
+   "subclass": "gloom-stalker",
+   "minLevel": 15,
+   "summary": "Hit coming? Shadowy Dodge",
+   "text": "When a creature attacks you, use {feature-gloom-stalker-shadowy-dodge} to give it Disadvantage, then teleport up to 30 feet, ideally into darkness.",
+   "fallbackSummary": "Dodge and teleport away",
+   "fallback": "Use your Reaction to make an attack harder, then teleport away."
+  },
+  {
+   "id": "gloom-ooc-disguise",
+   "group": "out-of-combat",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Disguise Self to blend in",
+   "text": "{spell-disguise-self} lets you look like a local or a guard for an hour: walk in, look around and walk out.",
+   "fallbackSummary": "Change your look to blend in",
+   "fallback": "Use magic to look like a local or a guard while you scout."
+  },
+  {
+   "id": "gloom-ooc-scout",
+   "group": "out-of-combat",
+   "subclass": "gloom-stalker",
+   "minLevel": 3,
+   "summary": "Scout in the dark",
+   "text": "With {feature-gloom-stalker-umbral-sight} you see far in the dark and darkvision watchers can't see you in Darkness: scout ahead without a light.",
+   "fallbackSummary": "Scout ahead without a light",
+   "fallback": "Scout ahead in the dark without a light, where you see and are not seen."
+  },
+  {
+   "id": "gloom-ooc-seeming",
+   "group": "out-of-combat",
+   "subclass": "gloom-stalker",
+   "minLevel": 17,
+   "summary": "Disguise the whole party",
+   "text": "{spell-seeming} changes how any number of creatures you can see look for 8 hours: walk the party through a gate as somebody else.",
+   "fallbackSummary": "Disguise the whole party",
+   "fallback": "Use magic to disguise the whole party for a day of infiltration."
   }
  ]
 }

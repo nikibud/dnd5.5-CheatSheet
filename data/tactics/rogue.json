@@ -301,6 +301,546 @@
    "text": "{feature-thief-use-magic-device} lets you attune to four magic items and sometimes use charges for free, so ask for the party's spare wands.",
    "fallbackSummary": "Carry the spare magic items",
    "fallback": "Take the party's spare magic items if you can use them well."
+  },
+  {
+   "id": "trickster-open-sleep",
+   "group": "opening",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Sleep a pair of guards",
+   "text": "Open with {spell-sleep} on two or three foes standing close: they are Incapacitated, and any that fail again fall Unconscious, so your melee hits on them are critical hits.",
+   "fallbackSummary": "Knock foes out first",
+   "fallback": "Open with a spell that knocks foes out: melee hits on an unconscious creature are critical hits."
+  },
+  {
+   "id": "trickster-open-mage-hand",
+   "group": "opening",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Mage Hand pulls the lever",
+   "text": "Before the fight, send an Invisible {spell-mage-hand} with {feature-arcane-trickster-mage-hand-legerdemain} to open a cage, lift a key or knock over a lamp.",
+   "fallbackSummary": "Set up with an unseen hand",
+   "fallback": "Before the fight, use an unseen magic hand to open, steal or knock over something useful."
+  },
+  {
+   "id": "trickster-open-invisible",
+   "group": "opening",
+   "subclass": "arcane-trickster",
+   "minLevel": 7,
+   "summary": "Start Invisible, strike first",
+   "text": "Cast {spell-invisibility} on yourself before the fight: your first attack has Advantage, which turns on {feature-rogue-sneak-attack}, and only then does the spell end.",
+   "fallbackSummary": "Start invisible, strike first",
+   "fallback": "Turn invisible before the fight, so your first attack has Advantage."
+  },
+  {
+   "id": "trickster-open-hide-cast",
+   "group": "opening",
+   "subclass": "arcane-trickster",
+   "minLevel": 9,
+   "summary": "Hide, then cast your spell",
+   "text": "Hide with {feature-rogue-cunning-action}, then cast your spell while still Invisible: {feature-arcane-trickster-magical-ambush} gives the target Disadvantage on its save.",
+   "fallbackSummary": "Hide, then cast",
+   "fallback": "Hide first, then cast a spell from hiding, so the target is less likely to resist."
+  },
+  {
+   "id": "trickster-open-pattern",
+   "group": "opening",
+   "subclass": "arcane-trickster",
+   "minLevel": 13,
+   "summary": "Hypnotic Pattern from hiding",
+   "text": "Cast {spell-hypnotic-pattern} while Invisible: with {feature-arcane-trickster-magical-ambush} every enemy in the cube saves with Disadvantage or is Charmed and Incapacitated.",
+   "fallbackSummary": "Charm a group from hiding",
+   "fallback": "Cast a spell that charms a group while you are hidden, so it is harder to resist."
+  },
+  {
+   "id": "trickster-turn-familiar",
+   "group": "every-turn",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Familiar Helps, you Sneak",
+   "text": "Have your {spell-find-familiar|familiar} take the Help action next to your target: your next attack has Advantage, which turns on {feature-rogue-sneak-attack}.",
+   "fallbackSummary": "Get help for your big hit",
+   "fallback": "Have a familiar or ally take the Help action, so your next attack has Advantage."
+  },
+  {
+   "id": "trickster-turn-hand-bonus",
+   "group": "every-turn",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Mage Hand as a Bonus Action",
+   "text": "{feature-arcane-trickster-mage-hand-legerdemain} casts and moves {spell-mage-hand} as a Bonus Action, so you can grab an item or pull a lever and still attack.",
+   "fallbackSummary": "Use the hand and still attack",
+   "fallback": "Use a Bonus Action magic hand to grab or pull things and still attack."
+  },
+  {
+   "id": "trickster-turn-weapon-first",
+   "group": "every-turn",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Weapon first, spells second",
+   "text": "Your {feature-rogue-sneak-attack} dice outdo your few spell slots: attack every turn, and save {feature-arcane-trickster-spellcasting|your spells} for control and escape.",
+   "fallbackSummary": "Attack first, spells second",
+   "fallback": "Attack every turn and save your few spells for control and escape."
+  },
+  {
+   "id": "trickster-turn-trip-two",
+   "group": "every-turn",
+   "subclass": "arcane-trickster",
+   "minLevel": 13,
+   "summary": "Trip two foes with Mage Hand",
+   "text": "With {feature-arcane-trickster-versatile-trickster}, a Trip from {feature-rogue-cunning-strike} also hits a creature within 5 feet of your Mage Hand: knock two foes Prone.",
+   "fallbackSummary": "Knock down two foes",
+   "fallback": "Use a feature that lets one trip knock down a second foe too."
+  },
+  {
+   "id": "trickster-trouble-shield",
+   "group": "trouble",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Hit coming? Cast Shield",
+   "text": "When an attack would hit you, cast {spell-shield} as a Reaction for +5 AC until the start of your next turn, often turning the hit into a miss.",
+   "fallbackSummary": "Hit coming? Raise your AC",
+   "fallback": "Use a Reaction spell that raises your AC to turn a hit into a miss."
+  },
+  {
+   "id": "trickster-trouble-sleep",
+   "group": "trouble",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Too many foes? Sleep them",
+   "text": "When too many foes rush you, {spell-sleep} can take several out of the fight at once; creatures that don't sleep, like elves, ignore it.",
+   "fallbackSummary": "Too many foes? Knock some out",
+   "fallback": "When outnumbered, use a spell that knocks several foes out of the fight."
+  },
+  {
+   "id": "trickster-trouble-mirror",
+   "group": "trouble",
+   "subclass": "arcane-trickster",
+   "minLevel": 7,
+   "summary": "Focused? Mirror Image",
+   "text": "{spell-mirror-image} gives you three duplicates that can take hits for you, with no Concentration, so you can keep fighting up close.",
+   "fallbackSummary": "Focused? Make decoys",
+   "fallback": "Cast a spell that makes decoys of you to soak up hits."
+  },
+  {
+   "id": "trickster-trouble-vanish",
+   "group": "trouble",
+   "subclass": "arcane-trickster",
+   "minLevel": 7,
+   "summary": "Need to escape? Go Invisible",
+   "text": "{spell-invisibility} lets you slip away from a fight that has gone wrong, or you can make a hurt ally vanish instead.",
+   "fallbackSummary": "Need to escape? Go invisible",
+   "fallback": "Cast an invisibility spell on yourself or a hurt ally to slip away."
+  },
+  {
+   "id": "trickster-trouble-steal",
+   "group": "trouble",
+   "subclass": "arcane-trickster",
+   "minLevel": 17,
+   "summary": "Big spell coming? Steal it",
+   "text": "When a spell targets you or catches you in its area, use {feature-arcane-trickster-spell-thief}: on a failed save it doesn't affect you, and you steal it for 8 hours.",
+   "fallbackSummary": "Big spell? Turn it aside",
+   "fallback": "Use your Reaction to stop a spell from affecting you."
+  },
+  {
+   "id": "trickster-ooc-pickpocket",
+   "group": "out-of-combat",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Pick a pocket from 30 feet",
+   "text": "With {feature-arcane-trickster-mage-hand-legerdemain}, your Invisible {spell-mage-hand} can lift a key or plant an item with a Sleight of Hand check from up to 30 feet away.",
+   "fallbackSummary": "Steal from a safe distance",
+   "fallback": "Use an unseen magic hand to lift or plant small items from a distance."
+  },
+  {
+   "id": "trickster-ooc-traps",
+   "group": "out-of-combat",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Open chests with Mage Hand",
+   "text": "Use {spell-mage-hand} to open suspicious chests and doors and pull levers from 30 feet away, so a trap goes off far from you.",
+   "fallbackSummary": "Trigger traps from far away",
+   "fallback": "Open suspicious chests and doors from a distance, so traps go off far from you."
+  },
+  {
+   "id": "trickster-ooc-familiar",
+   "group": "out-of-combat",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Scout with your familiar",
+   "text": "Send your {spell-find-familiar|familiar} ahead and see through its eyes with a Bonus Action: check the next room before you open the door.",
+   "fallbackSummary": "Scout with a familiar",
+   "fallback": "Send a familiar or other scout ahead to look at the next room."
+  },
+  {
+   "id": "trickster-ooc-spell-mix",
+   "group": "out-of-combat",
+   "subclass": "arcane-trickster",
+   "minLevel": 3,
+   "summary": "Prepare a mix of spells",
+   "text": "With {feature-arcane-trickster-spellcasting} you swap spells only when you gain a level, so keep a mix: one defense, one control and one utility spell.",
+   "fallbackSummary": "Keep a mix of spells",
+   "fallback": "Keep a mix of defensive, control and utility spells ready."
+  },
+  {
+   "id": "assassin-open-first-round",
+   "group": "opening",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Strike before they act",
+   "text": "{feature-assassin-assassinate} gives Advantage on Initiative, then Advantage in round one against any foe that hasn't taken a turn yet: pick one that comes after you.",
+   "fallbackSummary": "Strike before they act",
+   "fallback": "Act early and attack a foe that hasn't taken its turn yet."
+  },
+  {
+   "id": "assassin-open-leader",
+   "group": "opening",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Round-one Sneak Attack on the leader",
+   "text": "A round-one {feature-rogue-sneak-attack} also deals damage equal to your Rogue level from {feature-assassin-assassinate}: aim it at the caster or leader.",
+   "fallbackSummary": "Hit the leader first",
+   "fallback": "Aim your opening strike at the enemy caster or leader."
+  },
+  {
+   "id": "assassin-open-range",
+   "group": "opening",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Shoot from range in round one",
+   "text": "Use a bow or crossbow in round one: you get the Advantage and extra damage of {feature-assassin-assassinate} without stepping into the enemies' reach.",
+   "fallbackSummary": "Open from range",
+   "fallback": "Make your opening attack from range, so you don't end up in enemy reach."
+  },
+  {
+   "id": "assassin-open-roving-aim",
+   "group": "opening",
+   "subclass": "assassin",
+   "minLevel": 9,
+   "summary": "Aim, shoot, then move",
+   "text": "With {feature-assassin-infiltration-expertise}, {feature-rogue-steady-aim} no longer drops your Speed to 0: aim before you move, shoot, then walk back into cover.",
+   "fallbackSummary": "Aim, shoot and get to cover",
+   "fallback": "Use a feature that lets you aim and still move, and end your turn in cover."
+  },
+  {
+   "id": "assassin-open-death-strike",
+   "group": "opening",
+   "subclass": "assassin",
+   "minLevel": 17,
+   "summary": "Death Strike the boss",
+   "text": "On round one, a Sneak Attack hit triggers {feature-assassin-death-strike}: the target makes a Constitution save or takes double damage.",
+   "fallbackSummary": "Open on the boss",
+   "fallback": "Save your strongest opening strike for the most dangerous enemy."
+  },
+  {
+   "id": "assassin-turn-check-order",
+   "group": "every-turn",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Check who hasn't acted",
+   "text": "In round one, look at the Initiative order: {feature-assassin-assassinate} only gives Advantage against creatures that haven't had their turn yet.",
+   "fallbackSummary": "Check the Initiative order",
+   "fallback": "In round one, attack a foe that hasn't acted yet."
+  },
+  {
+   "id": "assassin-turn-hide-after",
+   "group": "every-turn",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Strike, then vanish",
+   "text": "After your round-one strike, use {feature-rogue-cunning-action} to Hide or back off before the enemies get their turn; {feature-assassin-assassinate} has done its job.",
+   "fallbackSummary": "Strike, then get out",
+   "fallback": "After your opening strike, hide or back off before the enemies act."
+  },
+  {
+   "id": "assassin-turn-later-rounds",
+   "group": "every-turn",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "After round one, play rogue",
+   "text": "After round one, get {feature-rogue-sneak-attack} from an ally next to your target or {feature-rogue-steady-aim}, because {feature-assassin-assassinate} only covers the first round.",
+   "fallbackSummary": "After round one, find Advantage",
+   "fallback": "After the first round, set up Advantage the normal way: an ally next to your target, or aiming."
+  },
+  {
+   "id": "assassin-turn-trip",
+   "group": "every-turn",
+   "subclass": "assassin",
+   "minLevel": 5,
+   "summary": "Trip on your round-one hit",
+   "text": "On your round-one hit, use Trip from {feature-rogue-cunning-strike}: the Prone target gives your allies' melee attacks Advantage before it can even stand.",
+   "fallbackSummary": "Knock it down first",
+   "fallback": "On your first hit, knock the foe Prone so your allies attack it with Advantage."
+  },
+  {
+   "id": "assassin-turn-envenom",
+   "group": "every-turn",
+   "subclass": "assassin",
+   "minLevel": 13,
+   "summary": "Poison with every strike",
+   "text": "Use the Poison option of {feature-rogue-cunning-strike}: with {feature-assassin-envenom-weapons}, each failed save also deals 2d6 Poison damage that ignores Resistance.",
+   "fallbackSummary": "Poison your target",
+   "fallback": "Use a strike option that poisons the target and keeps hurting it each time it fails a save."
+  },
+  {
+   "id": "assassin-trouble-spotted",
+   "group": "trouble",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Ambush spotted? Still go first",
+   "text": "Even when the ambush fails, Advantage on Initiative from {feature-assassin-assassinate} usually puts you before most enemies, so round one still counts.",
+   "fallbackSummary": "Spotted? Still act early",
+   "fallback": "Even if the ambush fails, you can still act early in round one."
+  },
+  {
+   "id": "assassin-trouble-leave",
+   "group": "trouble",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Going badly? Disengage",
+   "text": "When the fight goes badly, use {feature-rogue-cunning-action} to Disengage and get out of sight; plan a new ambush so {feature-assassin-assassinate} counts again.",
+   "fallbackSummary": "Going badly? Leave and regroup",
+   "fallback": "When a fight goes badly, disengage, get out of sight and plan a new ambush."
+  },
+  {
+   "id": "assassin-trouble-resist",
+   "group": "trouble",
+   "subclass": "assassin",
+   "minLevel": 13,
+   "summary": "Resists poison? Envenom anyway",
+   "text": "{feature-assassin-envenom-weapons} damage ignores Resistance to Poison damage (not Immunity), so keep using the Poison option on tough foes.",
+   "fallbackSummary": "Resists poison? Keep poisoning",
+   "fallback": "If your poison damage ignores Resistance, keep using it on tough foes."
+  },
+  {
+   "id": "assassin-trouble-knock-out",
+   "group": "trouble",
+   "subclass": "assassin",
+   "minLevel": 14,
+   "summary": "Need a prisoner? Knock Out",
+   "text": "With {feature-rogue-devious-strikes}, the Knock Out option leaves a target Unconscious for a minute on a failed save: tie it up before anyone hits it.",
+   "fallbackSummary": "Need a prisoner? Knock it out",
+   "fallback": "Use a strike option that knocks a target unconscious, and tie it up."
+  },
+  {
+   "id": "assassin-ooc-disguise",
+   "group": "out-of-combat",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Use your Disguise Kit",
+   "text": "{feature-assassin-assassins-tools} gives you a Disguise Kit: take a servant's or guard's look to get close to the target before the fight starts.",
+   "fallbackSummary": "Get close in disguise",
+   "fallback": "Use a disguise to get close to the target before the fight starts."
+  },
+  {
+   "id": "assassin-ooc-poisoner",
+   "group": "out-of-combat",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Use the Poisoner's Kit",
+   "text": "The Poisoner's Kit from {feature-assassin-assassins-tools} lets you spot and handle poisons; ask your DM about making poison during downtime.",
+   "fallbackSummary": "Handle poisons safely",
+   "fallback": "Use your poisoner's tools to spot poisons, and ask about making them in downtime."
+  },
+  {
+   "id": "assassin-ooc-ambush",
+   "group": "out-of-combat",
+   "subclass": "assassin",
+   "minLevel": 3,
+   "summary": "Set up the ambush",
+   "text": "{feature-assassin-assassinate} rewards going before the enemy: scout first, pick the moment and start the fight from hiding.",
+   "fallbackSummary": "Set up the ambush",
+   "fallback": "Scout first and start the fight on your terms, from hiding."
+  },
+  {
+   "id": "assassin-ooc-mimic",
+   "group": "out-of-combat",
+   "subclass": "assassin",
+   "minLevel": 9,
+   "summary": "Mimic a voice or letter",
+   "text": "{feature-assassin-infiltration-expertise} lets you copy a person's voice or handwriting after an hour of study: forge orders or bluff past guards.",
+   "fallbackSummary": "Forge orders or bluff guards",
+   "fallback": "Copy someone's voice or handwriting to forge orders or bluff past guards."
+  },
+  {
+   "id": "soulknife-open-throw",
+   "group": "opening",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Throw a blade from 60 feet",
+   "text": "{feature-soulknife-psychic-blades} can be thrown 60 feet: open from range, and you still get Sneak Attack when an ally is next to the target.",
+   "fallbackSummary": "Open with a thrown attack",
+   "fallback": "Open with a thrown or ranged attack on a foe that an ally is next to."
+  },
+  {
+   "id": "soulknife-open-whispers",
+   "group": "opening",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Link minds before the fight",
+   "text": "Use Psychic Whispers from {feature-soulknife-psionic-power} before the doors open, so the party can plan in silence during the fight.",
+   "fallbackSummary": "Link minds before the fight",
+   "fallback": "Set up silent communication with the party before a fight."
+  },
+  {
+   "id": "soulknife-open-teleport",
+   "group": "opening",
+   "subclass": "soulknife",
+   "minLevel": 9,
+   "summary": "Teleport next to the caster",
+   "text": "Use Psychic Teleportation from {feature-soulknife-soul-blades} as a Bonus Action to appear next to the enemy caster, then attack with your blade.",
+   "fallbackSummary": "Teleport to the caster",
+   "fallback": "Use a Bonus Action teleport to reach the enemy caster, then attack."
+  },
+  {
+   "id": "soulknife-open-veil",
+   "group": "opening",
+   "subclass": "soulknife",
+   "minLevel": 13,
+   "summary": "Start Invisible with Psychic Veil",
+   "text": "Before the fight, use {feature-soulknife-psychic-veil} to turn Invisible for up to an hour: your first attack has Advantage, then the veil ends.",
+   "fallbackSummary": "Start invisible, strike first",
+   "fallback": "Turn invisible before the fight, so your first attack has Advantage."
+  },
+  {
+   "id": "soulknife-open-rend",
+   "group": "opening",
+   "subclass": "soulknife",
+   "minLevel": 17,
+   "summary": "Rend Mind the boss",
+   "text": "When your blade's Sneak Attack lands on the boss, use {feature-soulknife-rend-mind}: on a failed Wisdom save it is Stunned for up to a minute.",
+   "fallbackSummary": "Stun the boss",
+   "fallback": "Use a feature that stuns the boss when your big hit lands."
+  },
+  {
+   "id": "soulknife-turn-vex",
+   "group": "every-turn",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "First blade Vexes, second Sneaks",
+   "text": "If your first {feature-soulknife-psychic-blades|Psychic Blade} hits without Sneak Attack, its Vex mastery gives your second blade Advantage, which turns on {feature-rogue-sneak-attack}.",
+   "fallbackSummary": "First hit sets up the second",
+   "fallback": "Use an attack with the Vex mastery to give your next attack Advantage."
+  },
+  {
+   "id": "soulknife-turn-free-hand",
+   "group": "every-turn",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Keep your off hand free",
+   "text": "The second blade of {feature-soulknife-psychic-blades} needs your other hand free: skip the shield and torch, and let an ally carry the light.",
+   "fallbackSummary": "Keep a hand free",
+   "fallback": "Keep your off hand free for a second attack."
+  },
+  {
+   "id": "soulknife-turn-bonus",
+   "group": "every-turn",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Second blade or Cunning Action",
+   "text": "The second blade and {feature-rogue-cunning-action} both use your Bonus Action: throw the blade when you are safe, Disengage or Hide when a foe is next to you.",
+   "fallbackSummary": "Attack or reposition?",
+   "fallback": "Your Bonus Action is either a second attack or a getaway: attack when safe, move when threatened."
+  },
+  {
+   "id": "soulknife-turn-homing",
+   "group": "every-turn",
+   "subclass": "soulknife",
+   "minLevel": 9,
+   "summary": "Missed? Add a Psionic die",
+   "text": "{feature-soulknife-soul-blades} lets you add a Psionic Energy Die to a missed blade attack, and the die is spent only if it then hits: use it on Sneak Attack swings.",
+   "fallbackSummary": "Missed? Push the roll up",
+   "fallback": "Use a feature that boosts a missed attack roll, and save it for your big hits."
+  },
+  {
+   "id": "soulknife-trouble-disarmed",
+   "group": "trouble",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Disarmed? Blades remain",
+   "text": "{feature-soulknife-psychic-blades} appear in your hand whenever you attack, so being disarmed or stripped of weapons doesn't stop you.",
+   "fallbackSummary": "Disarmed? Fight on",
+   "fallback": "If you can make weapons from nothing, being disarmed doesn't stop you."
+  },
+  {
+   "id": "soulknife-trouble-grapple",
+   "group": "trouble",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Failed to escape? Add a die",
+   "text": "If an Acrobatics or Athletics check to escape a grapple fails, Psi-Bolstered Knack from {feature-soulknife-psionic-power} adds a Psionic Energy Die, spent only on a success.",
+   "fallbackSummary": "Failed to escape? Boost the roll",
+   "fallback": "If a check to escape a grapple fails, use a feature that boosts the roll."
+  },
+  {
+   "id": "soulknife-trouble-teleport",
+   "group": "trouble",
+   "subclass": "soulknife",
+   "minLevel": 9,
+   "summary": "Surrounded? Teleport out",
+   "text": "Psychic Teleportation from {feature-soulknife-soul-blades} moves you 10 feet per point you roll, and teleporting provokes no Opportunity Attacks.",
+   "fallbackSummary": "Surrounded? Teleport out",
+   "fallback": "Use a Bonus Action teleport to get away without provoking attacks."
+  },
+  {
+   "id": "soulknife-trouble-veil",
+   "group": "trouble",
+   "subclass": "soulknife",
+   "minLevel": 13,
+   "summary": "Need to vanish? Psychic Veil",
+   "text": "Use {feature-soulknife-psychic-veil} as a Magic action and walk away Invisible; it lasts while you don't deal damage or force saves.",
+   "fallbackSummary": "Need to vanish? Turn invisible",
+   "fallback": "Turn invisible to escape or get into a better position."
+  },
+  {
+   "id": "soulknife-ooc-whispers",
+   "group": "out-of-combat",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Talk silently while scouting",
+   "text": "Psychic Whispers from {feature-soulknife-psionic-power} lets chosen allies talk telepathically for hours within a mile: split up to scout without losing touch.",
+   "fallbackSummary": "Talk silently while scouting",
+   "fallback": "Set up silent communication before the party splits up to scout."
+  },
+  {
+   "id": "soulknife-ooc-knack",
+   "group": "out-of-combat",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Failed a check? Add a die",
+   "text": "When a check with a skill you are proficient in fails, add a Psionic Energy Die with {feature-soulknife-psionic-power}; it is spent only if the check then succeeds.",
+   "fallbackSummary": "Failed a check? Boost it",
+   "fallback": "Use a feature that boosts a failed skill check, spent only on success."
+  },
+  {
+   "id": "soulknife-ooc-unarmed",
+   "group": "out-of-combat",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Walk in unarmed",
+   "text": "Guards can't take what they can't find: leave your weapons outside a party or audience and rely on {feature-soulknife-psychic-blades}.",
+   "fallbackSummary": "Walk in unarmed",
+   "fallback": "If you can make weapons from nothing, leave yours outside a party or audience."
+  },
+  {
+   "id": "soulknife-ooc-dice",
+   "group": "out-of-combat",
+   "subclass": "soulknife",
+   "minLevel": 3,
+   "summary": "Mind your Psionic dice",
+   "text": "{feature-soulknife-psionic-power} gives back only one Psionic Energy Die on a Short Rest: keep most for fights, and spend one freely just before you rest.",
+   "fallbackSummary": "Mind your limited dice",
+   "fallback": "You get few dice back on a Short Rest: keep most for fights."
+  },
+  {
+   "id": "soulknife-ooc-veil",
+   "group": "out-of-combat",
+   "subclass": "soulknife",
+   "minLevel": 13,
+   "summary": "Scout with Psychic Veil",
+   "text": "{feature-soulknife-psychic-veil} keeps you Invisible for an hour if you avoid damage and saves: scout an enemy camp or slip past the guards.",
+   "fallbackSummary": "Scout while invisible",
+   "fallback": "Turn invisible to scout an enemy camp or slip past guards."
   }
  ]
 }
