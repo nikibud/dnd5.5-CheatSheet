@@ -5,6 +5,7 @@ Every rules card in the app uses one JSON shape. That includes SRD spells (#2), 
 - TypeScript types: [`src/data/cardSchema.ts`](../src/data/cardSchema.ts)
 - Validator: [`src/data/validateCards.ts`](../src/data/validateCards.ts). Run it with `npm run data:validate`.
 - Spell data: [`public/data/spells.json`](../public/data/spells.json). This file is generated; don't edit it by hand (see [Building the spell data](#building-the-spell-data)).
+- Weapon mastery property cards (#70): `public/data/weapon-mastery.json`, eight cards `weapon-mastery-<property>` (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex), category `other`, tag `weapon-mastery`, type `action` with action cost `none` (they ride on an attack, so they sit on the Actions tab), and a `castingTime` line saying when they apply ("When you miss").
 - Class, subclass, species, background and feat cards: `public/data/class-features.json`, `species.json`, `backgrounds.json`, `feats.json`. The rules catalogue with the level tables is `public/data/rules.json` ([Rules catalogue](#rules-catalogue-rulesjson)). All of these are generated too (see [Building the rules data](#building-the-rules-data)).
 
 ## Data file
@@ -137,9 +138,14 @@ Not cards: the choices a character makes and the numbers that change by level. T
                                                              // they and their trait cards (tag "hidden-by-default") show only with "show 2014"
   "backgrounds": [{ "id": "acolyte", "name": "Acolyte", "source": "SRD 5.2", "card": "background-acolyte",
                     "abilityScores": ["int", "wis", "cha"], "feat": { "card": "feat-magic-initiate", "note": "Cleric" },
-                    "skills": ["Insight", "Religion"], "tool": "…", "equipment": "…" }]
+                    "skills": ["Insight", "Religion"], "tool": "…", "equipment": "…" }],
+  "weapons": [{ "id": "greatsword", "name": "Greatsword", "category": "martial", "kind": "melee", // #70, optional
+                "damage": "2d6", "damageType": "Slashing", "properties": ["Heavy", "Two-Handed"],
+                "mastery": "graze" }]                        // card: weapon-mastery-<mastery>
 }
 ```
+
+`weapons` (#70) is the SRD 5.2.1 weapons table, 38 rows. Property details are printed in brackets: `"Versatile (1d10)"`, `"Thrown (Range 20/60)"`, `"Ammunition (Range 80/320; Arrow)"`. It is optional so older files and test fixtures still load; without it no class gets the Weapon Mastery step.
 
 `features` lists a feature again at every level that grants it again (Ability Score Improvement at 4/8/12/16, Fighter also 6/14, Rogue also 10). Resource ids: Barbarian `rages`, `rageDamage`, `weaponMastery`; Bard `bardicDie`; Cleric and Paladin `channelDivinity`; Druid `wildShape`; Fighter `secondWind`, `weaponMastery`; Monk `martialArts`, `focusPoints`, `unarmoredMovement`; Ranger `favoredEnemy`; Rogue `sneakAttack`; Sorcerer `sorceryPoints`; Warlock `invocations`. Zero values are left out.
 
@@ -159,11 +165,12 @@ npm run data:show -- monk 1-5 # print a class's level table and cards (add a sub
 | open5e/open5e-api `srd-2024/` ClassFeature, ClassFeatureItem, CharacterClass, SpeciesTrait, Background(Benefit), Feat(Benefit) | Card **text** (already Markdown: bold run-ins, tables, lists), the Metamagic and Eldritch Invocation option lists, class core-traits tables | MIT (code), SRD text CC-BY-4.0 |
 | 5e-bits/5e-srd-api `src/2024/en/` Levels, Features, Subclasses, Classes, Species, Backgrounds, Feats | **Structure**: which feature at which level, the class tables, hit dice, saving throws, skill lists, subspecies | MIT (data), SRD text CC-BY-4.0 |
 | 5e-bits `src/2014/en/` Races, Traits, Features + Open5e `srd-2014/` SpeciesTrait | SRD 5.1 fallback | same |
+| 5e-bits 2024 Equipment, Weapon-Mastery-Properties + Open5e `srd-2024/` Weapon, WeaponProperty, WeaponPropertyAssignment | #70 weapons table and mastery cards ([`scripts/lib/weapons.ts`](../scripts/lib/weapons.ts)); Simple/Martial, damage, properties, mastery and the mastery text are cross-checked | same |
 
 The build cross-checks the two 2024 sources and fails on any disagreement: feature names, the levels each feature appears at, every table column (slots, cantrips, prepared spells, resources), hit dice, species speeds and sizes, background skills and ability scores, and the whole text of every feature and feat (similar wording and exactly the same numbers). Known source errors are listed, with the reason, in [`scripts/lib/rules-config.ts`](../scripts/lib/rules-config.ts) (`O5E_LEVEL_ERRORS`, `TEXT_SOURCE`, `O5E_TEXT_FIXES`); an entry that stops applying also fails the build.
 
 Hand-written inputs:
-- `data/summaries/class-features.json`, `species.json`, `backgrounds.json`, `feats.json`: summaries keyed by card id. The build fails if a card has no summary or a summary has no card.
+- `data/summaries/class-features.json`, `species.json`, `backgrounds.json`, `feats.json`, `weapon-mastery.json`: summaries keyed by card id. The build fails if a card has no summary or a summary has no card.
 - `data/card-meta.json`: per card `type`, `actionCost`, `uses` (`max`, or `table` to take it from a class column, or `{ "perLevel": 5 }` for 5 × level), `spends`, `range`, `duration`, `level`. Cards default to `passive`. The build fails if a card's text mentions a Bonus Action, Reaction or Magic action but it has no explicit `type`.
 
 ### 2014 fallback for classes, species and backgrounds

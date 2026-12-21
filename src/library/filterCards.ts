@@ -117,6 +117,9 @@ export function cardContext(card: Card, names: ReadonlyMap<string, string> = new
       return 'Background';
     case 'feat':
       return FEAT_KINDS.find(([tag]) => card.tags.includes(tag))?.[1] ?? 'Feat';
+    case 'other':
+      // #70: "Weapon Mastery property", so "Slow" or "Push" isn't mistaken for a condition.
+      return card.tags.includes('weapon-mastery') ? 'Weapon Mastery property' : undefined;
     default:
       return undefined;
   }

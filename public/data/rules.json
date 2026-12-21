@@ -5472,5 +5472,492 @@
    "tool": "Choose one kind of Gaming Set",
    "equipment": "Choose A or B: (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer's Kit, Quiver, Traveler's Clothes, 14 GP; or (B) 50 GP"
   }
+ ],
+ "weapons": [
+  {
+   "id": "battleaxe",
+   "name": "Battleaxe",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Slashing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "topple"
+  },
+  {
+   "id": "blowgun",
+   "name": "Blowgun",
+   "category": "martial",
+   "kind": "ranged",
+   "damage": "1",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 25/100; Needle)",
+    "Loading"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "club",
+   "name": "Club",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d4",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "slow"
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d4",
+   "damageType": "Piercing",
+   "properties": [
+    "Finesse",
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "nick"
+  },
+  {
+   "id": "dart",
+   "name": "Dart",
+   "category": "simple",
+   "kind": "ranged",
+   "damage": "1d4",
+   "damageType": "Piercing",
+   "properties": [
+    "Finesse",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Bludgeoning",
+   "properties": [],
+   "mastery": "sap"
+  },
+  {
+   "id": "glaive",
+   "name": "Glaive",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d10",
+   "damageType": "Slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "graze"
+  },
+  {
+   "id": "greataxe",
+   "name": "Greataxe",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d12",
+   "damageType": "Slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "cleave"
+  },
+  {
+   "id": "greatclub",
+   "name": "Greatclub",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Two-Handed"
+   ],
+   "mastery": "push"
+  },
+  {
+   "id": "greatsword",
+   "name": "Greatsword",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "2d6",
+   "damageType": "Slashing",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "graze"
+  },
+  {
+   "id": "halberd",
+   "name": "Halberd",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d10",
+   "damageType": "Slashing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "cleave"
+  },
+  {
+   "id": "hand-crossbow",
+   "name": "Hand Crossbow",
+   "category": "martial",
+   "kind": "ranged",
+   "damage": "1d6",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 30/120; Bolt)",
+    "Light",
+    "Loading"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "handaxe",
+   "name": "Handaxe",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Slashing",
+   "properties": [
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "heavy-crossbow",
+   "name": "Heavy Crossbow",
+   "category": "martial",
+   "kind": "ranged",
+   "damage": "1d10",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 100/400; Bolt)",
+    "Heavy",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "push"
+  },
+  {
+   "id": "javelin",
+   "name": "Javelin",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Piercing",
+   "properties": [
+    "Thrown (Range 30/120)"
+   ],
+   "mastery": "slow"
+  },
+  {
+   "id": "lance",
+   "name": "Lance",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d10",
+   "damageType": "Piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed (unless mounted)"
+   ],
+   "mastery": "topple"
+  },
+  {
+   "id": "light-crossbow",
+   "name": "Light Crossbow",
+   "category": "simple",
+   "kind": "ranged",
+   "damage": "1d8",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 80/320; Bolt)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "slow"
+  },
+  {
+   "id": "light-hammer",
+   "name": "Light Hammer",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d4",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Light",
+    "Thrown (Range 20/60)"
+   ],
+   "mastery": "nick"
+  },
+  {
+   "id": "longbow",
+   "name": "Longbow",
+   "category": "martial",
+   "kind": "ranged",
+   "damage": "1d8",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 150/600; Arrow)",
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "slow"
+  },
+  {
+   "id": "longsword",
+   "name": "Longsword",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Slashing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "sap"
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Bludgeoning",
+   "properties": [],
+   "mastery": "sap"
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "2d6",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Heavy",
+    "Two-Handed"
+   ],
+   "mastery": "topple"
+  },
+  {
+   "id": "morningstar",
+   "name": "Morningstar",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Piercing",
+   "properties": [],
+   "mastery": "sap"
+  },
+  {
+   "id": "musket",
+   "name": "Musket",
+   "category": "martial",
+   "kind": "ranged",
+   "damage": "1d12",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 40/120; Bullet)",
+    "Loading",
+    "Two-Handed"
+   ],
+   "mastery": "slow"
+  },
+  {
+   "id": "pike",
+   "name": "Pike",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d10",
+   "damageType": "Piercing",
+   "properties": [
+    "Heavy",
+    "Reach",
+    "Two-Handed"
+   ],
+   "mastery": "push"
+  },
+  {
+   "id": "pistol",
+   "name": "Pistol",
+   "category": "martial",
+   "kind": "ranged",
+   "damage": "1d10",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 30/90; Bullet)",
+    "Loading"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "quarterstaff",
+   "name": "Quarterstaff",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Versatile (1d8)"
+   ],
+   "mastery": "topple"
+  },
+  {
+   "id": "rapier",
+   "name": "Rapier",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Piercing",
+   "properties": [
+    "Finesse"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "scimitar",
+   "name": "Scimitar",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Slashing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "nick"
+  },
+  {
+   "id": "shortbow",
+   "name": "Shortbow",
+   "category": "simple",
+   "kind": "ranged",
+   "damage": "1d6",
+   "damageType": "Piercing",
+   "properties": [
+    "Ammunition (Range 80/320; Arrow)",
+    "Two-Handed"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "shortsword",
+   "name": "Shortsword",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Piercing",
+   "properties": [
+    "Finesse",
+    "Light"
+   ],
+   "mastery": "vex"
+  },
+  {
+   "id": "sickle",
+   "name": "Sickle",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d4",
+   "damageType": "Slashing",
+   "properties": [
+    "Light"
+   ],
+   "mastery": "nick"
+  },
+  {
+   "id": "sling",
+   "name": "Sling",
+   "category": "simple",
+   "kind": "ranged",
+   "damage": "1d4",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Ammunition (Range 30/120; Bullet)"
+   ],
+   "mastery": "slow"
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "category": "simple",
+   "kind": "melee",
+   "damage": "1d6",
+   "damageType": "Piercing",
+   "properties": [
+    "Thrown (Range 20/60)",
+    "Versatile (1d8)"
+   ],
+   "mastery": "sap"
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Piercing",
+   "properties": [
+    "Thrown (Range 20/60)",
+    "Versatile (1d10)"
+   ],
+   "mastery": "topple"
+  },
+  {
+   "id": "war-pick",
+   "name": "War Pick",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Piercing",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "sap"
+  },
+  {
+   "id": "warhammer",
+   "name": "Warhammer",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d8",
+   "damageType": "Bludgeoning",
+   "properties": [
+    "Versatile (1d10)"
+   ],
+   "mastery": "push"
+  },
+  {
+   "id": "whip",
+   "name": "Whip",
+   "category": "martial",
+   "kind": "melee",
+   "damage": "1d4",
+   "damageType": "Slashing",
+   "properties": [
+    "Finesse",
+    "Reach"
+   ],
+   "mastery": "slow"
+  }
  ]
 }

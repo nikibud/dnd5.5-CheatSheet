@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "attribution": [
+  "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "Changes: text reformatted into cards; \"summary\" fields and the \"Use\" lines are new plain-English text written for this app.",
+  "Rules data prepared from open5e/open5e-api (MIT License, Copyright (c) 2018 Ean Moody) and 5e-bits/5e-srd-api (MIT License, Copyright (c) 2018-2020 Adrian Padua, Christopher Ward), cross-checked against each other."
+ ],
+ "cards": [
+  {
+   "id": "weapon-mastery-cleave",
+   "category": "other",
+   "name": "Cleave",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you hit in melee",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "Hit a creature in melee? Make one more attack against a second creature within 5 feet of it. That hit adds no ability modifier to damage. Once per turn.",
+   "fullText": "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon's damage, but don't add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn.\n\n**Weapons with Cleave:** Greataxe, Halberd.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-graze",
+   "category": "other",
+   "name": "Graze",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you miss",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "Even when you miss, the target takes damage equal to the ability modifier you attacked with, of the weapon's damage type.",
+   "fullText": "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier.\n\n**Weapons with Graze:** Glaive, Greatsword.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-nick",
+   "category": "other",
+   "name": "Nick",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "Extra attack of a Light weapon",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "The extra attack from fighting with two Light weapons happens as part of your Attack action, so your Bonus Action stays free. Once per turn.",
+   "fullText": "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn.\n\n**Weapons with Nick:** Dagger, Light Hammer, Scimitar, Sickle.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-push",
+   "category": "other",
+   "name": "Push",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you hit",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "On a hit, shove a Large or smaller creature up to 10 feet straight away from you.",
+   "fullText": "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller.\n\n**Weapons with Push:** Greatclub, Heavy Crossbow, Pike, Warhammer.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-sap",
+   "category": "other",
+   "name": "Sap",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you hit",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "On a hit, the creature has Disadvantage on its next attack roll before your next turn starts.",
+   "fullText": "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn.\n\n**Weapons with Sap:** Flail, Longsword, Mace, Morningstar, Spear, War Pick.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-slow",
+   "category": "other",
+   "name": "Slow",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you hit and deal damage",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "Hit and deal damage: the creature's Speed drops by 10 feet until your next turn starts. Several hits still slow it by only 10 feet.",
+   "fullText": "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn't exceed 10 feet.\n\n**Weapons with Slow:** Club, Javelin, Light Crossbow, Longbow, Musket, Sling, Whip.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-topple",
+   "category": "other",
+   "name": "Topple",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you hit",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "On a hit, the creature makes a Constitution save (DC 8 + your attack's ability modifier + Proficiency Bonus) or falls Prone.",
+   "fullText": "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition.\n\n**Weapons with Topple:** Battleaxe, Lance, Maul, Quarterstaff, Trident.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  },
+  {
+   "id": "weapon-mastery-vex",
+   "category": "other",
+   "name": "Vex",
+   "type": "action",
+   "actionCost": "none",
+   "castingTime": "When you hit and deal damage",
+   "concentration": false,
+   "classes": [
+    "barbarian",
+    "fighter",
+    "paladin",
+    "ranger",
+    "rogue"
+   ],
+   "level": 1,
+   "summary": "Hit and deal damage: you have Advantage on your next attack roll against that creature before the end of your next turn.",
+   "fullText": "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn.\n\n**Weapons with Vex:** Blowgun, Dart, Hand Crossbow, Handaxe, Pistol, Rapier, Shortbow, Shortsword.",
+   "source": "SRD 5.2",
+   "tags": [
+    "weapon-mastery"
+   ]
+  }
+ ]
+}

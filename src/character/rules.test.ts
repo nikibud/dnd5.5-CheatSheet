@@ -6,6 +6,9 @@ import {
   casting,
   emptyDraft,
   extraSpellSources,
+  masteryCardIds,
+  masteryCount,
+  masteryWeapons,
   optionGroups,
   spellOptions,
   stepProblems,
@@ -199,5 +202,66 @@ describe('Circle of the Moon always-prepared spells', () => {
     expect(next.spells.extra).toHaveLength(1);
     expect(next.spells.extra[0].spells).toContain('spell-fount-of-moonlight');
     expect(next.levelHistory.at(-1)!.gained).toContain('spell-fount-of-moonlight');
+  });
+});
+
+describe('#70 Weapon Mastery', () => {
+  const counts = (classId: Parameters<typeof masteryCount>[1]) =>
+    Array.from({ length: 20 }, (_, i) => masteryCount(rules, classId, i + 1));
+
+  it('counts per class and level follow the SRD class tables', () => {
+    expect(counts('fighter')).toEqual([3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6]);
+    expect(counts('barbarian')).toEqual([2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]);
+    for (const c of ['paladin', 'ranger', 'rogue'] as const) expect(counts(c), c).toEqual(Array(20).fill(2));
+    for (const c of ['bard', 'cleric', 'druid', 'monk', 'sorcerer', 'warlock', 'wizard'] as const) expect(counts(c), c).toEqual(Array(20).fill(0));
+  });
+
+  it('has the 38 SRD weapons, each with a mastery card', () => {
+    expect(rules.weapons).toHaveLength(38);
+    const greatsword = rules.weapons!.find((w) => w.id === 'greatsword')!;
+    expect(greatsword).toMatchObject({ category: 'martial', kind: 'melee', damage: '2d6', damageType: 'Slashing', mastery: 'graze' });
+    for (const w of rules.weapons!) expect(data.cards.has(`weapon-mastery-${w.mastery}`), w.id).toBe(true);
+  });
+
+  it('limits the weapons a Barbarian (melee) and a Rogue (Simple, Finesse or Light) can pick', () => {
+    const ids = (c: Parameters<typeof masteryWeapons>[1]) => masteryWeapons(rules, c).map((w) => w.id);
+    expect(ids('fighter')).toHaveLength(38);
+    expect(ids('barbarian')).toContain('greataxe');
+    expect(ids('barbarian')).not.toContain('longbow');
+    expect(ids('rogue')).toEqual(expect.arrayContaining(['rapier', 'shortsword', 'hand-crossbow', 'shortbow', 'dagger']));
+    expect(ids('rogue')).not.toContain('greatsword');
+    expect(ids('rogue')).not.toContain('longbow');
+  });
+
+  it('two weapons with the same property give one card; picks outside the list are dropped', () => {
+    const d: Draft = {
+      ...emptyDraft(),
+      classId: 'fighter',
+      level: 1,
+      choices: { ...emptyDraft().choices, weaponMasteries: ['greatsword', 'glaive', 'handaxe'] },
+    };
+    expect(masteryCardIds(data, d)).toEqual(['weapon-mastery-graze', 'weapon-mastery-vex']);
+    expect(stepProblems('weapons', data, d, false)).toEqual([]);
+    expect(stepProblems('weapons', data, { ...d, choices: { ...d.choices, weaponMasteries: ['greatsword'] } }, false)).toEqual(['Pick 2 more weapons.']);
+    const barb: Draft = { ...d, classId: 'barbarian', choices: { ...d.choices, weaponMasteries: ['greataxe', 'longbow'] } };
+    expect(stepProblems('weapons', data, barb, false)).toContain('Some picked weapons can’t be mastered by a Barbarian. Remove them.');
+    expect(masteryCardIds(data, barb)).toEqual(['weapon-mastery-cleave']);
+  });
+
+  it('Tactical Master adds Push, Sap and Slow from Fighter level 9', () => {
+    const d: Draft = { ...emptyDraft(), classId: 'fighter', level: 9, choices: { ...emptyDraft().choices, weaponMasteries: ['greatsword'] } };
+    expect(masteryCardIds(data, d)).toEqual(['weapon-mastery-graze', 'weapon-mastery-push', 'weapon-mastery-sap', 'weapon-mastery-slow']);
+    expect(masteryCardIds(data, { ...d, level: 8 })).toEqual(['weapon-mastery-graze']);
+  });
+
+  it('the step shows only for classes with Weapon Mastery; the record keeps the picks only for them', () => {
+    const base: Draft = { ...emptyDraft(), name: 'W', speciesId: 'human', backgroundId: 'soldier', level: 1 };
+    expect(stepsFor(data, { ...base, classId: 'fighter' }, false)).toContain('weapons');
+    expect(stepsFor(data, { ...base, classId: 'wizard' }, false)).not.toContain('weapons');
+    const wiz = buildRecord(data, { ...base, classId: 'wizard', choices: { ...base.choices, weaponMasteries: ['dagger'] } }, { id: 'w', now: new Date() });
+    expect(wiz.choices.weaponMasteries).toBeUndefined();
+    const rogue = buildRecord(data, { ...base, classId: 'rogue', choices: { ...base.choices, weaponMasteries: ['rapier', 'dagger'] } }, { id: 'r', now: new Date() });
+    expect(rogue.choices.weaponMasteries).toEqual(['rapier', 'dagger']);
+    expect(rogue.features).toEqual(expect.arrayContaining(['weapon-mastery-vex', 'weapon-mastery-nick']));
   });
 });

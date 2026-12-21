@@ -59,6 +59,7 @@ describe('which tab a card goes in', () => {
       const tab = tabFor(c);
       if (c.category === 'spell') expect(tab).toBe('spells');
       else if (c.id === 'feature-fighter-action-surge') expect(tab).toBe('actions'); // gives an action, costs none
+      else if (c.tags.includes('weapon-mastery')) expect(tab).toBe('actions'); // #70: part of an attack, costs none
       else expect(tab, c.id).toBe({ action: 'actions', 'bonus-action': 'bonus', reaction: 'reactions' }[c.actionCost as string] ?? 'features');
     }
   });

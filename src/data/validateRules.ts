@@ -3,7 +3,7 @@
 
 import type { Card } from './cardSchema.ts';
 import { ABILITIES, CLASS_IDS, SCHEMA_VERSION, SOURCES } from './cardSchema.ts';
-import { CASTER_KINDS } from './rulesSchema.ts';
+import { CASTER_KINDS, MASTERY_PROPERTIES, masteryCardId } from './rulesSchema.ts';
 import { usesMax } from './rules.ts';
 
 type Obj = Record<string, unknown>;
@@ -230,6 +230,29 @@ export function validateRulesFile(data: unknown, cards: readonly Card[] = []): s
     if (!isObj(b.feat)) err(`${at}: missing "feat"`);
     else needCard(`${at} feat`, b.feat.card);
     if (!isStrList(b.skills) || b.skills.length !== 2) err(`${at}: "skills" must list two skills`);
+  }
+
+  // #70: optional weapons table; each weapon's mastery property must have its card.
+  if (data.weapons !== undefined) {
+    if (!Array.isArray(data.weapons)) err('"weapons" must be an array');
+    else {
+      const weaponIds = new Set<string>();
+      for (const w of data.weapons as unknown[]) {
+        if (!isObj(w) || !isStr(w.id)) {
+          err('weapon entries need an id');
+          continue;
+        }
+        const at = `weapon ${w.id}`;
+        if (weaponIds.has(w.id)) err(`${at}: duplicate id`);
+        weaponIds.add(w.id);
+        for (const k of ['name', 'damage', 'damageType']) if (!isStr(w[k])) err(`${at}: missing "${k}"`);
+        if (!oneOf(['simple', 'martial'], w.category)) err(`${at}: "category" must be simple or martial`);
+        if (!oneOf(['melee', 'ranged'], w.kind)) err(`${at}: "kind" must be melee or ranged`);
+        if (!Array.isArray(w.properties) || !w.properties.every(isStr)) err(`${at}: "properties" must be a list of strings`);
+        if (!oneOf(MASTERY_PROPERTIES, w.mastery)) err(`${at}: unknown mastery "${String(w.mastery)}"`);
+        else needCard(at, masteryCardId(w.mastery as string));
+      }
+    }
   }
   return errors;
 }

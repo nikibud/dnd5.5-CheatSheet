@@ -7,7 +7,7 @@ import { Card } from '../components/Card.tsx';
 import { findClass } from '../data/rules.ts';
 import { getShow2014 } from '../data/visibility.ts';
 import { asiKey, casting, findSubclass, optionGroups, type Draft, type RulesData } from './rules.ts';
-import { ChoicesStep, SpellsStep, SubclassStep, type Update } from './Wizard.tsx';
+import { ChoicesStep, SpellsStep, SubclassStep, WeaponMasteryStep, type Update } from './Wizard.tsx';
 import {
   applyLevelUp,
   canLevelUp,
@@ -18,6 +18,7 @@ import {
   levelUpDraft,
   levelUpProblems,
   levelUpSteps,
+  masteryChange,
   numberChanges,
   REPLACEABLE_ON_LEVEL_UP,
   swapLimits,
@@ -32,6 +33,7 @@ import './levelUp.css';
 const STEP_TITLES: Record<LevelUpStep, string> = {
   subclass: 'Pick your subclass',
   choices: 'New choices',
+  weapons: 'Weapon Mastery',
   spells: 'Spells',
   review: 'Check and level up',
 };
@@ -228,6 +230,7 @@ export function LevelUpFlow(props: {
 
       {step === 'subclass' && <SubclassStep data={data} draft={draft} update={update} />}
       {step === 'choices' && <LevelUpChoices data={data} before={before} draft={draft} update={update} show2014={show2014} />}
+      {step === 'weapons' && <LevelUpWeapons data={data} before={before} draft={draft} update={update} show2014={show2014} />}
       {step === 'spells' && <LevelUpSpells data={data} before={before} draft={draft} update={update} show2014={show2014} />}
       {step === 'review' && <LevelUpReview data={data} record={record} before={before} draft={draft} />}
 
@@ -293,6 +296,28 @@ function LevelUpChoices({ data, before, draft, update, show2014 }: StepProps) {
       <ChoicesStep data={data} draft={draft} update={update} show2014={show2014} only={only} />
       {canReplace && <p class="muted note">You may also replace one earlier pick here (Eldritch Invocations, Metamagic or Fighting Style).</p>}
     </>
+  );
+}
+
+function LevelUpWeapons({ data, before, draft, update }: StepProps) {
+  const m = masteryChange(data, before, draft);
+  const more = m.to - m.picked;
+  return (
+    <WeaponMasteryStep
+      data={data}
+      draft={draft}
+      update={update}
+      intro={
+        <div class="panel level-up-news">
+          <p>
+            <strong>New at level {draft.level}:</strong>{' '}
+            {m.to > m.from ? `you master ${m.to} kinds of weapons (was ${m.from}).` : `you master ${m.to} kinds of weapons.`}
+            {more > 0 && ` Pick ${more} more.`}
+          </p>
+          <p class="muted">You may also swap one of your earlier weapons.</p>
+        </div>
+      }
+    />
   );
 }
 

@@ -13,6 +13,8 @@ export const DATA_FILES = {
   species: 'data/species.json',
   backgrounds: 'data/backgrounds.json',
   feats: 'data/feats.json',
+  /** #70: the eight weapon mastery property cards. */
+  weaponMastery: 'data/weapon-mastery.json',
 } as const;
 export type DataSet = keyof typeof DATA_FILES;
 export const RULES_FILE = 'data/rules.json';

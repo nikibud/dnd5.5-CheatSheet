@@ -19,6 +19,7 @@ const files = {
   feats: read<CardFile>('feats.json'),
 };
 const spells = read<CardFile>('spells.json');
+const weaponMastery = read<CardFile>('weapon-mastery.json');
 const rules = read<RulesFile>('rules.json');
 const all: Card[] = Object.values(files).flatMap((f) => f.cards);
 const card = (id: string): Card => {
@@ -31,9 +32,9 @@ const names = (classId: (typeof CLASS_IDS)[number], level: number, sub?: string)
 
 describe('rules data files', () => {
   it('pass schema validation, including links between files', () => {
-    const known = new Set([...all, ...spells.cards].map((c) => c.id));
-    for (const f of Object.values(files)) expect(validateCardFile(f, known)).toEqual([]);
-    expect(validateRulesFile(rules, all)).toEqual([]);
+    const known = new Set([...all, ...spells.cards, ...weaponMastery.cards].map((c) => c.id));
+    for (const f of [...Object.values(files), weaponMastery]) expect(validateCardFile(f, known)).toEqual([]);
+    expect(validateRulesFile(rules, [...all, ...weaponMastery.cards])).toEqual([]);
   });
 
   it('give every card a summary that is not copied from the rules text', () => {

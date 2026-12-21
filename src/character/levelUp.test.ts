@@ -226,3 +226,59 @@ describe('history, undo and export', () => {
     expect(canLevelUp(character('barbarian', 20, { subclassId: 'path-of-the-berserker' }))).toBe(false);
   });
 });
+
+describe('#70 Weapon Mastery on Level Up', () => {
+  const masteries = (r: CharacterRecord) => r.choices.weaponMasteries ?? [];
+
+  it('Fighter 3 → 4 asks for a 4th weapon and allows one swap', () => {
+    const r = character('fighter', 3, { subclassId: 'champion' });
+    expect(masteries(r)).toHaveLength(3);
+    const { before, after } = plan(r);
+    const steps = levelUpSteps(data, before, after, false);
+    expect(steps).toContain('weapons');
+    expect(levelUpProblems('weapons', data, before, after, false)).toEqual(['Pick 1 more weapon.']);
+    const add = (d: typeof after, ids: string[]) => ({ ...d, choices: { ...d.choices, weaponMasteries: ids } });
+    const four = add(after, [...masteries(r), 'greatsword']);
+    expect(levelUpProblems('weapons', data, before, four, false)).toEqual([]);
+    // One swap is fine…
+    const swapOne = add(after, [...masteries(r).slice(1), 'greatsword', 'longsword']);
+    expect(levelUpProblems('weapons', data, before, swapOne, false)).toEqual([]);
+    // …two are not.
+    const swapTwo = add(after, [masteries(r)[2], 'greatsword', 'longsword', 'maul']);
+    expect(levelUpProblems('weapons', data, before, swapTwo, false)).toContain(
+      'You can swap only one of your weapons when you gain a level. Put the others back.',
+    );
+    const next = applyLevelUp(data, r, four, NOW);
+    expect(next.choices.weaponMasteries).toEqual([...masteries(r), 'greatsword']);
+    expect(next.features).toContain('weapon-mastery-graze');
+    expect(next.levelHistory.at(-1)!.gained).toContain('weapon-mastery-graze');
+    expect(numberChanges(data, before, four)).toContainEqual({ label: 'Weapon Mastery', from: '3', to: '4' });
+    const back = undoLevelUp(next, NOW)!;
+    expect(back.choices.weaponMasteries).toEqual(masteries(r));
+    expect(back.features).not.toContain('weapon-mastery-graze');
+  });
+
+  it('no Weapon Mastery step when the count stays the same (Fighter 4 → 5, Paladin 1 → 2)', () => {
+    for (const r of [character('fighter', 4, { subclassId: 'champion' }), character('paladin', 1)]) {
+      const { before, after } = plan(r);
+      expect(levelUpSteps(data, before, after, false), r.classId).not.toContain('weapons');
+    }
+  });
+
+  it('a character saved before #70 (no picks) is asked for all its weapons', () => {
+    const r = character('rogue', 1);
+    const legacy: CharacterRecord = { ...r, choices: { ...r.choices, weaponMasteries: undefined } };
+    const { before, after } = plan(legacy);
+    expect(levelUpSteps(data, before, after, false)).toContain('weapons');
+    expect(levelUpProblems('weapons', data, before, after, false)).toEqual(['Pick 2 more weapons.']);
+  });
+
+  it('classes without Weapon Mastery never get the step', () => {
+    for (const cls of ['wizard', 'monk', 'druid', 'bard'] as const) {
+      const r = character(cls, 3, { subclassId: undefined });
+      const { before, after } = plan(r);
+      expect(levelUpSteps(data, before, after, false), cls).not.toContain('weapons');
+      expect(r.choices.weaponMasteries).toBeUndefined();
+    }
+  });
+});

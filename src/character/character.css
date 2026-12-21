@@ -879,3 +879,9 @@ button.menu-button {
   font-size: 1.15rem;
   margin: 0 0 6px;
 }
+
+/* #70: the mastery property in a weapon row ("Graze · 2d6 Slashing · Heavy, Two-Handed"). */
+.weapon-mastery-name {
+  font-weight: bold;
+  color: var(--oxblood);
+}

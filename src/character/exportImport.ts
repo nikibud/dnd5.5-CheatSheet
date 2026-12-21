@@ -186,8 +186,14 @@ function checkChoices(c: Checker, v: unknown): CharacterChoices | undefined {
       return c.bad('choices.abilityBoosts.bonuses', 'unknown ability');
     abilityBoosts = { mode: b.mode, bonuses };
   }
+  // #70: optional; absent in files from before Weapon Mastery.
+  let weaponMasteries: string[] | undefined;
+  if (v.weaponMasteries !== undefined) {
+    weaponMasteries = c.strings(v.weaponMasteries, 'choices.weaponMasteries');
+    if (!weaponMasteries) return undefined;
+  }
   if (!species || !classOrders || !classOptions || !speciesFeats) return undefined;
-  return { species, ...(abilityBoosts ? { abilityBoosts } : {}), classOrders, classOptions, speciesFeats };
+  return { species, ...(abilityBoosts ? { abilityBoosts } : {}), classOrders, classOptions, speciesFeats, ...(weaponMasteries ? { weaponMasteries } : {}) };
 }
 
 function checkSpells(c: Checker, v: unknown): CharacterSpells | undefined {
@@ -410,6 +416,7 @@ export function unknownIds(record: CharacterRecord, data: RulesData): string[] {
   if (!has(data.rules.species, record.speciesId)) missing.add(record.speciesId);
   if (!has(data.rules.backgrounds, record.backgroundId)) missing.add(record.backgroundId);
   if (record.subclassId && !has(data.rules.subclasses, record.subclassId)) missing.add(record.subclassId);
+  for (const w of record.choices.weaponMasteries ?? []) if (!has(data.rules.weapons ?? [], w)) missing.add(w);
   return [...missing];
 }
 

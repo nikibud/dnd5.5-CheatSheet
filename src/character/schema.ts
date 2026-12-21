@@ -35,6 +35,12 @@ export interface CharacterChoices {
   classOptions: Record<string, string[]>;
   /** Origin feat chosen through a species trait (Human → Versatile): trait card id → feat card id. */
   speciesFeats: Record<string, string>;
+  /**
+   * #70: Weapon Mastery: the kinds of weapons whose mastery property the character can use, as
+   * weapon ids from rules.json `weapons` (e.g. ["greatsword", "handaxe"]). Optional, no
+   * schemaVersion bump: absent for classes without Weapon Mastery and for records saved before #70.
+   */
+  weaponMasteries?: string[];
 }
 
 export interface CharacterSpells {

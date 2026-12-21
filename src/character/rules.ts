@@ -6,7 +6,8 @@
 // for (Warlock: the Pact Magic slot level). Paladins and Rangers know no cantrips.
 
 import type { Card, ClassId } from '../data/cardSchema.ts';
-import type { BackgroundInfo, ClassInfo, RulesFile, SpeciesInfo, SubclassInfo } from '../data/rulesSchema.ts';
+import type { BackgroundInfo, ClassInfo, RulesFile, SpeciesInfo, SubclassInfo, WeaponInfo } from '../data/rulesSchema.ts';
+import { masteryCardId } from '../data/rulesSchema.ts';
 import { classLevel, featuresUpTo, findClass, usesMax } from '../data/rules.ts';
 import { isVisible } from '../data/visibility.ts';
 import { CHARACTER_SCHEMA_VERSION, cleanName, normalizeName } from './schema.ts';
@@ -227,6 +228,64 @@ export function orderChoices(data: RulesData, draft: Draft): OrderChoice[] {
   return ORDER_CHOICES.filter((o) => features.includes(o.card));
 }
 
+// ---------- Weapon Mastery (#70) ----------
+//
+// SRD 5.2.1 (the classes' Weapon Mastery feature text): Barbarian 2/3/4 kinds at levels 1/4/10 and
+// Fighter 3/4/5/6 at 1/4/10/16 come from the class table's Weapon Mastery column; Paladin,
+// Ranger and Rogue have two kinds at every level ("two kinds of weapons of your choice").
+// Barbarian: Simple or Martial Melee weapons only. Rogue: weapons it is proficient with
+// (Simple, and Martial with Finesse or Light). Fighter, Paladin, Ranger: any Simple or Martial.
+// Fighter's Tactical Master (level 9) can swap a weapon's property for Push, Sap or Slow on an
+// attack, so those three cards are added from then on.
+
+/** Paladin, Ranger and Rogue: two kinds of weapons (no table column). */
+export const DEFAULT_MASTERY_COUNT = 2;
+const TACTICAL_MASTER = 'feature-fighter-tactical-master';
+export const TACTICAL_MASTER_PROPERTIES = ['push', 'sap', 'slow'];
+
+/** The class's Weapon Mastery feature card id, when it has one at this level. */
+export function masteryFeature(rules: RulesFile, classId: ClassId, level: number): string | undefined {
+  return featuresUpTo(rules, classId, level).find((id) => id.endsWith('-weapon-mastery'));
+}
+
+/** How many kinds of weapons the character masters at this class level (0 = no Weapon Mastery). */
+export function masteryCount(rules: RulesFile, classId: ClassId, level: number): number {
+  if (!rules.weapons?.length || !masteryFeature(rules, classId, level)) return 0;
+  const column = classLevel(rules, classId, level).resources?.weaponMastery;
+  return typeof column === 'number' ? column : DEFAULT_MASTERY_COUNT;
+}
+
+/** "Finesse" matches "Finesse" and "Versatile (1d10)" matches "Versatile". */
+export const hasWeaponProperty = (w: WeaponInfo, name: string): boolean =>
+  w.properties.some((p) => p === name || p.startsWith(`${name} (`));
+
+/** The weapons this class may pick for Weapon Mastery, in table (alphabetical) order. */
+export function masteryWeapons(rules: RulesFile, classId: ClassId): WeaponInfo[] {
+  const all = rules.weapons ?? [];
+  if (classId === 'barbarian') return all.filter((w) => w.kind === 'melee');
+  if (classId === 'rogue') return all.filter((w) => w.category === 'simple' || hasWeaponProperty(w, 'Finesse') || hasWeaponProperty(w, 'Light'));
+  return all;
+}
+
+/** The draft's mastered weapons that are still allowed for its class (no repeats). */
+export function pickedWeapons(rules: RulesFile, draft: Pick<Draft, 'classId' | 'level' | 'choices'>): WeaponInfo[] {
+  if (!draft.classId || masteryCount(rules, draft.classId, draft.level) === 0) return [];
+  const allowed = masteryWeapons(rules, draft.classId);
+  return [...new Set(draft.choices.weaponMasteries ?? [])].map((id) => allowed.find((w) => w.id === id)).filter((w) => !!w);
+}
+
+/**
+ * The mastery property cards the character has: one per property its weapons give (two
+ * weapons with the same property give one card), plus Push, Sap and Slow with Tactical Master.
+ */
+export function masteryCardIds(data: RulesData, draft: Pick<Draft, 'classId' | 'level' | 'choices'>): string[] {
+  if (!draft.classId) return [];
+  const ids = new Set(pickedWeapons(data.rules, draft).map((w) => masteryCardId(w.mastery)));
+  if (featuresUpTo(data.rules, draft.classId, draft.level).includes(TACTICAL_MASTER) && masteryCount(data.rules, draft.classId, draft.level) > 0)
+    for (const p of TACTICAL_MASTER_PROPERTIES) ids.add(masteryCardId(p));
+  return [...ids].filter((id) => data.cards.has(id));
+}
+
 // ---------- Origin feats and extra spells ----------
 
 export const MAGIC_INITIATE = 'feat-magic-initiate';
@@ -322,6 +381,7 @@ export function assembleFeatures(data: RulesData, draft: Draft): string[] {
   }
   const live = new Set(optionGroups(data, draft, true).map((g) => g.feature));
   for (const [feature, picked] of Object.entries(draft.choices.classOptions)) if (live.has(feature)) for (const p of picked) ids.add(p);
+  for (const id of masteryCardIds(data, draft)) ids.add(id);
   return [...ids].filter((id) => data.cards.has(id));
 }
 
@@ -341,7 +401,7 @@ export function tableNumbers(rules: RulesFile, classId: ClassId, level: number):
 
 // ---------- Checks per step ----------
 
-export type StepId = 'name' | 'pin' | 'species' | 'class' | 'subclass' | 'background' | 'choices' | 'spells' | 'review';
+export type StepId = 'name' | 'pin' | 'species' | 'class' | 'subclass' | 'background' | 'choices' | 'weapons' | 'spells' | 'review';
 
 /** What still needs doing on a step (plain English), empty when the step is complete. */
 export function stepProblems(
@@ -397,6 +457,15 @@ export function stepProblems(
       }
       break;
     }
+    case 'weapons': {
+      const count = cls ? masteryCount(data.rules, cls.id, draft.level) : 0;
+      if (!cls || count === 0) break;
+      const picks = [...new Set(draft.choices.weaponMasteries ?? [])];
+      const allowed = new Set(masteryWeapons(data.rules, cls.id).map((w) => w.id));
+      if (picks.some((id) => !allowed.has(id))) p.push(`Some picked weapons can’t be mastered by a ${cls.name}. Remove them.`);
+      if (picks.length !== count) p.push(countText(count - picks.length, 'weapon'));
+      break;
+    }
     case 'spells': {
       if (cls?.spellcasting) {
         const cast = casting(data.rules, cls.id, draft.level, draft.choices)!;
@@ -446,6 +515,7 @@ export function stepsFor(data: RulesData | undefined, draft: Draft, show2014: bo
   if (cls && needsSubclass(cls, draft.level)) steps.push('subclass');
   steps.push('background');
   if (data && (orderChoices(data, draft).length || optionGroups(data, draft, show2014).length)) steps.push('choices');
+  if (data && cls && masteryCount(data.rules, cls.id, draft.level) > 0) steps.push('weapons');
   if (data && (cls?.spellcasting || extraSpellSources(data, draft).length)) steps.push('spells');
   steps.push('review');
   return steps;
@@ -465,6 +535,7 @@ export function buildRecord(
   const species = findSpecies(data.rules, draft.speciesId)!;
   const extraSources = new Map(extraSpellSources(data, draft).map((s) => [s.source, s]));
   const features = assembleFeatures(data, draft);
+  const weaponMasteries = pickedWeapons(data.rules, draft).map((w) => w.id);
   const at = opts.now.toISOString();
   return {
     schemaVersion: CHARACTER_SCHEMA_VERSION,
@@ -485,6 +556,7 @@ export function buildRecord(
       classOrders: Object.fromEntries(Object.entries(draft.choices.classOrders).filter(([k]) => orders.has(k))),
       classOptions: Object.fromEntries(Object.entries(draft.choices.classOptions).filter(([k]) => live.has(k))),
       speciesFeats: Object.fromEntries(Object.entries(draft.choices.speciesFeats).filter(([k]) => species.traits.includes(k))),
+      ...(weaponMasteries.length > 0 && { weaponMasteries }),
     },
     spells: {
       cantrips: cls.spellcasting ? [...draft.spells.cantrips] : [],

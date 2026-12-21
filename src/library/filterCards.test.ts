@@ -4,10 +4,11 @@ import classFeatures from '../../public/data/class-features.json';
 import species from '../../public/data/species.json';
 import backgrounds from '../../public/data/backgrounds.json';
 import feats from '../../public/data/feats.json';
+import weaponMastery from '../../public/data/weapon-mastery.json';
 import type { Card } from '../data/cardSchema';
 import { NO_FILTERS, cardContext, filterCards, indexCards, normalize, titleFromId, type LibraryFilters } from './filterCards';
 
-const all = [spells, classFeatures, species, backgrounds, feats].flatMap((f) => f.cards as Card[]);
+const all = [spells, classFeatures, species, backgrounds, feats, weaponMastery].flatMap((f) => f.cards as Card[]);
 const index = indexCards(all);
 const names = new Map(all.map((c) => [c.id, c.name]));
 const run = (f: Partial<LibraryFilters>) => filterCards(index, { ...NO_FILTERS, show2014: false, ...f });
@@ -70,6 +71,7 @@ describe('cardContext', () => {
     expect(cardContext(byId('spell-fireball'), names)).toBeUndefined();
     expect(cardContext(byId('feature-druid-wild-shape'), names)).toBe('Druid · level 2');
     expect(cardContext(byId('species-elf-darkvision'), names)).toBe('Elf trait');
+    expect(cardContext(byId('weapon-mastery-graze'), names)).toBe('Weapon Mastery property');
     expect(cardContext(byId('species-half-orc-darkvision-2014'), names)).toBe('Half-Orc trait');
     const careful = all.find((c) => c.name === 'Careful Spell')!;
     expect(cardContext(careful, names)).toBe('Metamagic option · Sorcerer');

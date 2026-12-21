@@ -8,7 +8,8 @@
 //   character-page tab"): action → Actions, bonus-action → Bonus Actions, reaction → Reactions,
 //   passive → Features. `type` equals the action cost for all but one card: Fighter's Action
 //   Surge (actionCost "none" — it costs nothing, it *gives* an action) is typed "action" so it
-//   sits with the actions it is used for.
+//   sits with the actions it is used for. Weapon mastery property cards (#70, Graze, Topple…)
+//   are the same: they cost nothing and are typed "action" so they sit next to the attacks.
 
 import type { Card } from '../data/cardSchema.ts';
 import type { RulesData } from './rules.ts';
