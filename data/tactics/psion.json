@@ -1,0 +1,533 @@
+{
+ "schemaVersion": 1,
+ "classId": "psion",
+ "tips": [
+  {
+   "id": "psyk-open-daggers-propel",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Cloud of Daggers, then shove",
+   "text": "Cast {spell-cloud-of-daggers} next to a foe, then {feature-psion-telekinetic-propel} it in with your Bonus Action: it takes 4d4 on entering and again if its turn ends there.",
+   "fallbackSummary": "Make a hazard, push them in",
+   "fallback": "Create a damaging area, then push an enemy into it with your Bonus Action."
+  },
+  {
+   "id": "psyk-open-levitate-brute",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Levitate the brute",
+   "text": "Lift the melee brute 20 feet up with {spell-levitate}: if it fails a Constitution save, it hangs there unable to reach anyone.",
+   "fallbackSummary": "Lift the brute out of reach",
+   "fallback": "Use a spell that lifts a melee enemy into the air so it can't reach anyone."
+  },
+  {
+   "id": "psyk-open-crush",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 5,
+   "summary": "Telekinetic Crush the cluster",
+   "text": "{spell-telekinetic-crush} knocks enemies in a 30-foot cube Prone: your fighters get Advantage, but warn archers, who get Disadvantage.",
+   "fallbackSummary": "Knock the group down",
+   "fallback": "Use an area spell that knocks enemies Prone, then let your melee friends attack."
+  },
+  {
+   "id": "psyk-open-slow",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 5,
+   "summary": "Slow the pack",
+   "text": "{spell-slow} hits up to six enemies: half Speed, −2 AC, no Reactions, and only an action or a Bonus Action each turn.",
+   "fallbackSummary": "Hinder the whole pack",
+   "fallback": "Use a spell that slows several enemies and takes away part of their turn."
+  },
+  {
+   "id": "psyk-open-trance",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 6,
+   "summary": "Destructive Trance on turn one",
+   "text": "Start your first turn with {feature-psykinetic-destructive-trance}: for 10 minutes you fly and hover, and every slot spell adds a free Psionic Energy Die of damage.",
+   "fallbackSummary": "Enter your battle trance first",
+   "fallback": "At the start of the fight, enter a long-lasting state that adds damage and lets you fly."
+  },
+  {
+   "id": "psyk-open-wall",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 9,
+   "summary": "Wall of Force splits the fight",
+   "text": "Use {spell-wall-of-force} to cut the enemy in half, or seal the boss in a dome, and beat the rest first.",
+   "fallbackSummary": "Split the enemy with a wall",
+   "fallback": "Use a wall nothing can cross to split the enemy, then beat one half at a time."
+  },
+  {
+   "id": "psyk-open-enhanced-crush",
+   "group": "opening",
+   "subclass": "psykinetic",
+   "minLevel": 10,
+   "summary": "Crush and halve their Speed",
+   "text": "Add a die to {spell-telekinetic-crush} with {feature-psykinetic-enhanced-telekinetic-crush}: everyone in the cube has half Speed, even if they pass.",
+   "fallbackSummary": "Slow everyone you hit",
+   "fallback": "Use a feature that adds damage to your area spell and slows everyone in it."
+  },
+  {
+   "id": "psyk-turn-bolt",
+   "group": "every-turn",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Free d4 Propel with a bolt",
+   "text": "{feature-psykinetic-telekinetic-techniques}: roll a free d4 for {feature-psion-telekinetic-propel}, and if the foe fails, add Telekinetic Bolt for Force damage equal to the d4.",
+   "fallbackSummary": "Free Bonus Action damage",
+   "fallback": "Use your free Bonus Action push every turn and add its damage option."
+  },
+  {
+   "id": "psyk-turn-disorient",
+   "group": "every-turn",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Disorient the foe on your friend",
+   "text": "Friend stuck in melee? {feature-psion-telekinetic-propel} the enemy with Disorient from {feature-psykinetic-telekinetic-techniques}: it can't make Opportunity Attacks, so your friend walks away.",
+   "fallbackSummary": "Free a friend from melee",
+   "fallback": "Use your push on the enemy next to a friend so it can't stop them from leaving."
+  },
+  {
+   "id": "psyk-turn-d4-or-die",
+   "group": "every-turn",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Free d4 for small pushes",
+   "text": "Use the free d4 from {feature-psykinetic-telekinetic-techniques} for routine pushes. Roll a real Psionic Energy Die only when the distance matters, like off a ledge.",
+   "fallbackSummary": "Save dice for the big shove",
+   "fallback": "Use the free option for small pushes and spend resources only when distance really matters."
+  },
+  {
+   "id": "psyk-turn-trance-damage",
+   "group": "every-turn",
+   "subclass": "psykinetic",
+   "minLevel": 6,
+   "summary": "In trance, cast with slots",
+   "text": "While {feature-psykinetic-destructive-trance} lasts, every Psion spell you cast with a slot adds a Psionic Energy Die to one damage roll, and the die isn't spent.",
+   "fallbackSummary": "Cast your damage spells now",
+   "fallback": "While a damage boost is active, use your strongest damage spells."
+  },
+  {
+   "id": "psyk-turn-heightened-tk",
+   "group": "every-turn",
+   "subclass": "psykinetic",
+   "minLevel": 14,
+   "summary": "Telekinesis plus a second spell",
+   "text": "Cast Telekinesis with 4 dice through {feature-psykinetic-heightened-telekinesis}: no Concentration, so keep {spell-slow} running too.",
+   "fallbackSummary": "Two big spells at once",
+   "fallback": "When a feature lets a spell skip Concentration, keep another Concentration spell running too."
+  },
+  {
+   "id": "psyk-trouble-shield",
+   "group": "trouble",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Shield is always ready",
+   "text": "{spell-shield} is always prepared for you: when an attack would hit, +5 AC until your next turn.",
+   "fallbackSummary": "About to be hit? Block it",
+   "fallback": "Use a Reaction spell that raises your AC when an attack would hit you."
+  },
+  {
+   "id": "psyk-trouble-thunderwave",
+   "group": "trouble",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Mobbed? Thunderwave, then Propel",
+   "text": "{spell-thunderwave} pushes everyone around you 10 feet back, then {feature-psion-telekinetic-propel} the one that held its ground.",
+   "fallbackSummary": "Mobbed? Push them all back",
+   "fallback": "Use an area push, then a Bonus Action push for the enemy who resisted it."
+  },
+  {
+   "id": "psyk-trouble-gith-shield",
+   "group": "trouble",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Githzerai? Free Shield first",
+   "text": "{species-githzerai-githzerai-psionics} gives one free {spell-shield} a day: use it before spending a slot.",
+   "fallbackSummary": "Free casts before slots",
+   "fallback": "Use a free daily cast of a spell before spending a slot on it."
+  },
+  {
+   "id": "psyk-trouble-rebound",
+   "group": "trouble",
+   "subclass": "psykinetic",
+   "minLevel": 6,
+   "summary": "Shield makes them miss? Rebound",
+   "text": "When {spell-shield} turns a hit into a miss, add {feature-psykinetic-rebounding-field}: the attacker takes Force damage and you gain that much Temporary HP.",
+   "fallbackSummary": "Block, hit back, gain a buffer",
+   "fallback": "When your defensive Reaction makes an attack miss, use a feature that hurts the attacker and protects you."
+  },
+  {
+   "id": "psyk-trouble-fly-up",
+   "group": "trouble",
+   "subclass": "psykinetic",
+   "minLevel": 6,
+   "summary": "In melee? Fly out of reach",
+   "text": "In {feature-psykinetic-destructive-trance} you fly at 20 feet and hover: rise above the melee brutes, who can't reach you up there.",
+   "fallbackSummary": "Fly above the melee",
+   "fallback": "Use flight to get above enemies that can only hit in melee."
+  },
+  {
+   "id": "psyk-trouble-sphere",
+   "group": "trouble",
+   "subclass": "psykinetic",
+   "minLevel": 7,
+   "summary": "Resilient Sphere the boss",
+   "text": "Trap the boss in {spell-resilient-sphere} on a failed save, or shelter a dying friend inside one: nothing gets through.",
+   "fallbackSummary": "Seal away the boss or friend",
+   "fallback": "Use a spell that traps the boss, or protects a dying friend, in a sphere nothing can pass."
+  },
+  {
+   "id": "psyk-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Don't prepare your free spells",
+   "text": "Your {feature-psykinetic-psykinetic-spells} include Shield and Thunderwave and don't count, so spend your picks on other spells.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "psyk-ooc-mage-hand",
+   "group": "out-of-combat",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Mage Hand reaches 60 feet",
+   "text": "{feature-psykinetic-stronger-telekinesis} lets {spell-mage-hand} reach 30 feet farther and carry 20 pounds: pull levers or grab keys from a safe distance.",
+   "fallbackSummary": "Handle things from far away",
+   "fallback": "Use a spell that moves objects from a distance, to trigger traps or grab things safely."
+  },
+  {
+   "id": "psyk-ooc-levitate-friend",
+   "group": "out-of-combat",
+   "subclass": "psykinetic",
+   "minLevel": 3,
+   "summary": "Levitate a friend up the wall",
+   "text": "Lift a friend with {spell-levitate} to reach a window, a ledge or the top of a wall, or to float across a pit.",
+   "fallbackSummary": "Lift a friend up",
+   "fallback": "Use a spell that lifts a friend to reach high places."
+  },
+  {
+   "id": "psyk-ooc-trance-travel",
+   "group": "out-of-combat",
+   "subclass": "psykinetic",
+   "minLevel": 6,
+   "summary": "Trance to fly across",
+   "text": "{feature-psykinetic-destructive-trance} lasts 10 minutes, so spend one die to fly over a chasm or scout a cliff top.",
+   "fallbackSummary": "Fly over obstacles",
+   "fallback": "Use your flying feature to cross a chasm or reach a high place."
+  },
+  {
+   "id": "psyk-ooc-stone-shape",
+   "group": "out-of-combat",
+   "subclass": "psykinetic",
+   "minLevel": 7,
+   "summary": "Stone Shape a new door",
+   "text": "{spell-stone-shape} turns a stone wall into a doorway, or seals a passage behind you.",
+   "fallbackSummary": "Make your own door",
+   "fallback": "Use a spell that reshapes stone to open a way or close one behind you."
+  },
+  {
+   "id": "psion-open-sleep",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Sleep the front of the pack",
+   "text": "Drop {spell-sleep} on enemies bunched together. Those who fail twice fall Unconscious, but any damage wakes them up.",
+   "fallbackSummary": "Knock out the pack",
+   "fallback": "Open with a spell that knocks out a group of enemies standing close together."
+  },
+  {
+   "id": "psion-open-propel-off-friend",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Pull the brute off your friend",
+   "text": "As a Bonus Action, {feature-psion-telekinetic-propel} pushes or pulls a Large or smaller foe that fails a Strength save. Roll a Psionic Energy Die to move it 5 feet per pip.",
+   "fallbackSummary": "Move the brute away",
+   "fallback": "Use a Bonus Action push or pull to move an enemy away from a friend."
+  },
+  {
+   "id": "psion-open-command",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Command: Grovel or Drop",
+   "text": "{spell-command} the leader: Grovel leaves it Prone, Drop makes it let go of its weapon, if it fails a Wisdom save.",
+   "fallbackSummary": "Give the leader an order",
+   "fallback": "Open with a one-word order spell that knocks the leader down or disarms it."
+  },
+  {
+   "id": "psion-open-id-hold",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Id Insinuation on Hold Person",
+   "text": "Cast {spell-hold-person} on the boss and add {feature-psion-discipline-id-insinuation}: it subtracts half your Psionic Energy Die from its save.",
+   "fallbackSummary": "Weaken the save, then control",
+   "fallback": "Add a feature that lowers the target's save to your most important control spell."
+  },
+  {
+   "id": "psion-open-mind-whip",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Mind Whip the boss",
+   "text": "{spell-tashas-mind-whip} on a failed Intelligence save leaves the boss with only a move, an action or a Bonus Action next turn, and no Opportunity Attacks.",
+   "fallbackSummary": "Cut the boss's next turn short",
+   "fallback": "Use a spell that limits what the strongest enemy can do on its next turn."
+  },
+  {
+   "id": "psion-open-hypnotic",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Hypnotic Pattern on the crowd",
+   "text": "Catch as many enemies as you can in {spell-hypnotic-pattern}. Tell the party not to hit them: damage wakes them, so beat the rest first.",
+   "fallbackSummary": "Freeze the crowd",
+   "fallback": "Use an area spell that stops a crowd of enemies, and fight the ones outside it first."
+  },
+  {
+   "id": "psion-open-lance",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Psychic Lance the caster",
+   "text": "{spell-raulothims-psychic-lance} can hit a caster you name even if you can't see it: on a failed save it is Incapacitated until your next turn.",
+   "fallbackSummary": "Shut down the enemy caster",
+   "fallback": "Open with a spell that leaves the enemy caster unable to act for a round."
+  },
+  {
+   "id": "psion-turn-fling",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Telekinetic Fling every turn",
+   "text": "{spell-telekinetic-fling} hurls a loose object 60 feet for 1d10 Force damage, which few enemies resist: your steady attack.",
+   "fallbackSummary": "Steady ranged cantrip",
+   "fallback": "Use a ranged attack cantrip on turns when you save your slots."
+  },
+  {
+   "id": "psion-turn-mind-sliver",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Mind Sliver before a save spell",
+   "text": "{spell-mind-sliver} takes 1d4 off the target's next save, so a friend's spell, or your own next turn, lands more often.",
+   "fallbackSummary": "Weaken their next save",
+   "fallback": "Use a cantrip that lowers a save, then follow up with a spell that needs that enemy to fail."
+  },
+  {
+   "id": "psion-turn-propel-free",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Propel each turn: it's free",
+   "text": "The basic 5-foot {feature-psion-telekinetic-propel} costs nothing, so use your Bonus Action every turn to keep a foe out of reach. Forced movement draws no Opportunity Attacks.",
+   "fallbackSummary": "Push a foe every turn",
+   "fallback": "Use a free Bonus Action push every turn to keep enemies out of reach."
+  },
+  {
+   "id": "psion-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "You can hold only one Concentration spell at a time, and casting another ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "You can hold only one Concentration spell at a time. Keep the one doing the most work and use cantrips around it."
+  },
+  {
+   "id": "psion-turn-one-discipline",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "One discipline per turn",
+   "text": "You can use only one {feature-psion-psionic-discipline} per turn, so don't spend it early if a better trigger may still come this turn.",
+   "fallbackSummary": "Pick the turn's best trigger",
+   "fallback": "When you can use a feature only once per turn, wait for the trigger that matters most."
+  },
+  {
+   "id": "psion-turn-inerrant",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Missed? Inerrant Aim",
+   "text": "Missed with {spell-telekinetic-fling}? {feature-psion-discipline-inerrant-aim} adds a Psionic Energy Die to the roll, and the die is spent only if you then hit.",
+   "fallbackSummary": "Missed? Add a die to hit",
+   "fallback": "When an attack misses, use a feature that adds to the roll and costs nothing unless it works."
+  },
+  {
+   "id": "psion-turn-destructive",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Destructive Thoughts on a save",
+   "text": "Cast {spell-thunderwave} with a slot and add {feature-psion-discipline-destructive-thoughts}: one target takes extra Psychic damage even if it passes.",
+   "fallbackSummary": "Sure damage on a save spell",
+   "fallback": "Add damage that lands whatever the save, to your area spells."
+  },
+  {
+   "id": "psion-turn-sharpened",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Psychic resisted? Sharpened Mind",
+   "text": "Facing foes that resist Psychic damage? Start your turn with {feature-psion-discipline-sharpened-mind}: for a minute your Psion spells ignore that Resistance.",
+   "fallbackSummary": "Get past Psychic Resistance",
+   "fallback": "Against enemies that resist your damage, use a feature that ignores their Resistance."
+  },
+  {
+   "id": "psion-turn-surge",
+   "group": "every-turn",
+   "minLevel": 7,
+   "summary": "Bad roll? Psionic Surge",
+   "text": "Rolled 1s and 2s on Psionic Energy Dice that matter? {feature-psion-psionic-surge} spends one Hit Point Die to make every 1, 2 or 3 a 4.",
+   "fallbackSummary": "Fix low rolls when it matters",
+   "fallback": "When low rolls ruin an important effect, use a feature that raises them."
+  },
+  {
+   "id": "psion-trouble-shield",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "About to be hit? Shield",
+   "text": "When an attack hits you, {spell-shield} adds 5 to your AC until your next turn, often turning that hit and the next ones into misses.",
+   "fallbackSummary": "About to be hit? Block it",
+   "fallback": "Use a Reaction spell that raises your AC when an attack would hit you."
+  },
+  {
+   "id": "psion-trouble-propel-away",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Enemy next to you? Propel it",
+   "text": "Shove the enemy next to you away with {feature-psion-telekinetic-propel}, then walk off: once it's out of reach, leaving draws no Opportunity Attack.",
+   "fallbackSummary": "Push the enemy off you",
+   "fallback": "Push the enemy next to you away with a Bonus Action, then move off without provoking."
+  },
+  {
+   "id": "psion-trouble-thunderwave",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Crowded? Thunderwave",
+   "text": "Crowded? {spell-thunderwave} blasts a 15-foot cube next to you, and enemies that fail the save are pushed 10 feet back.",
+   "fallbackSummary": "Crowded? Blast them back",
+   "fallback": "Use an area spell that pushes nearby enemies away from you."
+  },
+  {
+   "id": "psion-trouble-backlash",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Hit hard? Psionic Backlash",
+   "text": "When a creature hits you, {feature-psion-discipline-psionic-backlash} cuts the damage by twice your die plus Intelligence, and on a failed save the attacker takes as much.",
+   "fallbackSummary": "Cut the damage, hit back",
+   "fallback": "Use a Reaction that reduces the damage of a hit and can hurt the attacker."
+  },
+  {
+   "id": "psion-trouble-guards",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Charmed or Frightened? Guards",
+   "text": "Start your turn with {feature-psion-discipline-psionic-guards}: a Charm or Fear on you ends, and you can't get either again until your next turn.",
+   "fallbackSummary": "Break a charm or fear",
+   "fallback": "At the start of your turn, use a feature that ends Charmed or Frightened on you."
+  },
+  {
+   "id": "psion-trouble-fortress",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Mind attacks? Intellect Fortress",
+   "text": "Facing a mind-blasting foe? {spell-intellect-fortress} gives a friend Resistance to Psychic damage and Advantage on Intelligence, Wisdom and Charisma saves.",
+   "fallbackSummary": "Protect a friend's mind",
+   "fallback": "Against enemies that attack minds, give a friend better mental saves."
+  },
+  {
+   "id": "psion-trouble-dimension-door",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Escape with Dimension Door",
+   "text": "When it goes badly, {spell-dimension-door} takes you and one willing friend up to 500 feet away.",
+   "fallbackSummary": "Teleport far away",
+   "fallback": "Use a long-range teleport to get yourself and a friend out."
+  },
+  {
+   "id": "psion-trouble-reserves",
+   "group": "trouble",
+   "minLevel": 18,
+   "summary": "Out of dice? Reserves refill",
+   "text": "Spent your dice? {feature-psion-psionic-reserves} brings you back to four when you roll Initiative, so spend freely in the fight before.",
+   "fallbackSummary": "Spend dice freely",
+   "fallback": "When a feature refills some dice at the start of each fight, don't hoard them."
+  },
+  {
+   "id": "psion-ooc-telepathy",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Telepathy for silent plans",
+   "text": "{feature-psion-telepathic-connection} lets you talk mind to mind within 30 feet, and the first range boost each day costs no die.",
+   "fallbackSummary": "Talk without a sound",
+   "fallback": "Use a silent way to talk to friends while sneaking or during a parley."
+  },
+  {
+   "id": "psion-ooc-mage-hand",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "An invisible Mage Hand",
+   "text": "{feature-psion-subtle-telekinesis}: your {spell-mage-hand} can be Invisible and needs no gestures, so nobody sees you lift the key from the guard's table.",
+   "fallbackSummary": "Move things unseen",
+   "fallback": "Use a spell that moves small things from a distance, without being noticed."
+  },
+  {
+   "id": "psion-ooc-silent-casting",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Cast without a word",
+   "text": "{feature-psion-spellcasting}: your Psion spells need no words or materials, so you can cast them while gagged or without being heard.",
+   "fallbackSummary": "Cast quietly",
+   "fallback": "Prefer spells you can cast without speaking when you need to stay quiet."
+  },
+  {
+   "id": "psion-ooc-rituals",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Rituals save your slots",
+   "text": "Prepare {spell-detect-magic} and cast it as a Ritual: 10 minutes longer, but no slot spent.",
+   "fallbackSummary": "Cast rituals, save slots",
+   "fallback": "Cast utility spells as rituals when you have time, so your slots stay free."
+  },
+  {
+   "id": "psion-ooc-mage-armor",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Mage Armor before you set out",
+   "text": "You have no armor training, so cast {spell-mage-armor} in the morning: AC 13 + Dexterity for 8 hours.",
+   "fallbackSummary": "Protect yourself before leaving",
+   "fallback": "With no armor, cast a long-lasting AC spell before you set out."
+  },
+  {
+   "id": "psion-ooc-dice",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Short Rest: only one die back",
+   "text": "{feature-psion-psionic-power}: a Short Rest returns only one Psionic Energy Die, so save dice for moments that change a fight.",
+   "fallbackSummary": "Spend your pool wisely",
+   "fallback": "Your pool barely refills on a Short Rest, so save it for big moments."
+  },
+  {
+   "id": "psion-ooc-checks",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Free die on Study checks",
+   "text": "{feature-psion-discipline-observant-mind} adds a Psionic Energy Die to Study checks, and it's spent only if it turns a failure into a success, so always roll it.",
+   "fallbackSummary": "Add a die to knowledge checks",
+   "fallback": "Use a feature that adds to checks and costs nothing unless it changes the result."
+  },
+  {
+   "id": "psion-ooc-githzerai",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Githzerai? Skip Psionic Guards",
+   "text": "{species-githzerai-mental-discipline} already gives Advantage against Charm and Fear, so pick disciplines other than Psionic Guards.",
+   "fallbackSummary": "Don't double up on defenses",
+   "fallback": "If your species already protects your mind, pick other options."
+  },
+  {
+   "id": "psion-ooc-restoration",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Meditate the dice back",
+   "text": "Low on dice before a big fight? {feature-psion-psionic-restoration} gives them all back after a minute of meditation, once per Long Rest.",
+   "fallbackSummary": "Refill your pool before the boss",
+   "fallback": "Use your once-a-day refill right before the hardest fight."
+  }
+ ]
+}
