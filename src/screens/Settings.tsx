@@ -1,9 +1,11 @@
-// DM master PIN (#7): one PIN per phone that opens any character on it.
+// Settings: Vibration and Animations switches (#51), then the DM master PIN (#7): one PIN per
+// phone that opens any character on it.
 import { useState } from 'preact/hooks';
 import { Screen } from '../components/Screen';
 import { NewPinFields, PinField, emptyNewPin, newPinProblems } from '../character/PinField';
 import { changeMasterPin, hasMasterPin, recordWrongPin, waitSecondsLeft, clearWrongPins } from '../character/lock';
 import { NOT_SECURITY_TEXT } from '../character/PinGate';
+import { FeedbackSettings } from '../settings/FeedbackSettings';
 import '../character/character.css';
 
 const ATTEMPTS_ID = 'master-pin';
@@ -50,8 +52,11 @@ export function Settings() {
   };
 
   return (
-    <Screen title="DM master PIN" back>
+    <Screen title="Settings" back>
+      <FeedbackSettings />
+
       <div class="panel">
+        <h2 class="pin-title">DM master PIN</h2>
         <p>
           A master PIN lets the Dungeon Master open <strong>any</strong> character on this phone, for example when a player
           forgets their PIN. It works only on this phone and is never part of an exported character.

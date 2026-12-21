@@ -1,0 +1,122 @@
+/* Settings › Vibration and Animations switches (#51). Parchment theme, like the rest of Settings. */
+.fx-settings {
+  margin-bottom: 16px;
+}
+
+.fx-settings-title {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+}
+
+.fx-settings-note {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.fx-reduce-note {
+  margin: 12px 0 0;
+}
+
+.fx-setting + .fx-setting {
+  border-top: 1px solid var(--gold-light);
+}
+
+.fx-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.fx-switch-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.fx-switch-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.fx-switch-hint {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+/* The real checkbox covers the track (still tappable and focusable), but is invisible. */
+.fx-switch-input {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 56px;
+  height: 32px;
+  margin: 0;
+  transform: translateY(-50%);
+  opacity: 0;
+  cursor: pointer;
+  /* Above the drawn track, so a tap on the track lands on the checkbox itself. */
+  z-index: 1;
+}
+
+.fx-switch-track {
+  flex: none;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--parchment-dark);
+  border: 2px solid var(--ink-soft);
+  transition: background-color 0.15s ease;
+}
+
+.fx-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--parchment-light);
+  border: 2px solid var(--ink-soft);
+  transition: transform 0.15s ease;
+}
+
+.fx-switch-input:checked + .fx-switch-track {
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+.fx-switch-input:checked + .fx-switch-track .fx-switch-thumb {
+  transform: translateX(24px);
+  border-color: var(--gold);
+}
+
+/* On / off is not colour alone: the thumb moves, and an "I" mark shows when on. */
+.fx-switch-input:checked + .fx-switch-track::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 7px;
+  width: 2px;
+  height: 14px;
+  background: var(--parchment-light);
+  border-radius: 1px;
+}
+
+.fx-switch-input:focus-visible + .fx-switch-track {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-switch-track,
+  .fx-switch-thumb {
+    transition: none;
+  }
+}

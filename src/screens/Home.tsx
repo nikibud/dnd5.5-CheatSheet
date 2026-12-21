@@ -57,7 +57,7 @@ export function Home() {
           {offline === 'checking' && 'Saving app for offline use…'}
           {offline === 'unsupported' && 'This browser cannot save the app for offline use'}
         </p>
-        <a href={href('settings')}>DM master PIN</a>
+        <a href={href('settings')}>Settings</a>
         <a href={href('about')}>About &amp; credits</a>
       </footer>
     </section>
