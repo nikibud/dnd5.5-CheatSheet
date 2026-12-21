@@ -42,6 +42,7 @@ import type { Tracker } from './useTracker.ts';
 import { PartyJoinPanel } from '../party/PartyJoinPanel.tsx';
 import { TacticsTab } from '../tactics/TacticsTab.tsx';
 import { hasTactics } from '../tactics/loadTactics.ts';
+import { useReturnToPage } from '../feedback/useReturnToPage.ts';
 import './character.css';
 
 export function CharacterView() {
@@ -142,15 +143,17 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
     return () => window.removeEventListener('hashchange', onHash);
   }, [shownKey]);
 
-  const select = (t: TabId) => {
+  const select = (t: TabId, keepScroll = false) => {
     setActive(t);
     rememberTab(record.id, t);
     // replaceState: no hashchange (the router would jump to the top) and no history entry per tab.
     history.replaceState(history.state, '', hashWithTab(location.hash || `#/character/${record.id}`, t));
     // Coming from far down a long tab: show the new tab from its start.
     const top = panelsRef.current?.getBoundingClientRect().top;
-    if (top !== undefined && top < 0) window.scrollTo(0, window.scrollY + top - 8);
+    if (!keepScroll && top !== undefined && top < 0) window.scrollTo(0, window.scrollY + top - 8);
   };
+  // #50: after a Use, bring the changed counter into view (from the Tactics sheet: its tab too).
+  const afterUse = useReturnToPage(panelsRef, (t) => select(t, true));
 
   const counts: Partial<Record<TabId, number>> = {
     actions: tabs.actions.length,
@@ -246,7 +249,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
         </CharacterTabPanel>
         {shown.includes('tactics') && (
           <CharacterTabPanel tab="tactics" active={active}>
-            <TacticsTab record={record} data={data} stats={stats} cardAction={(c) => <CardUseButtons card={c} tracker={tracker} />} />
+            <TacticsTab record={record} data={data} stats={stats} cardAction={(c) => <CardUseButtons card={c} tracker={tracker} />} afterUse={afterUse} />
           </CharacterTabPanel>
         )}
         <CharacterTabPanel tab="inventory" active={active}>
