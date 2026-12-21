@@ -52,8 +52,9 @@ describe('class features, levels 1–20', () => {
       expect(c.levels.map((l) => l.level)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
       expect(c.levels[0].features.length, c.id).toBeGreaterThan(0);
       expect(c.levels[19].features.length + (c.levels[19].subclassFeature ? 1 : 0), c.id).toBeGreaterThan(0);
-      // One SRD subclass each, then the PHB 2024 subclasses from data/extra/ (#66 and others).
-      expect(rules.subclasses.find((s) => s.id === c.subclasses[0])?.source, c.id).toBe('SRD 5.2');
+      // One SRD subclass each, then the PHB 2024 subclasses from data/extra/ (#66 and others);
+      // #69: the playtest Psion has only its playtest Psykinetic.
+      expect(rules.subclasses.find((s) => s.id === c.subclasses[0])?.source, c.id).toBe(c.id === 'psion' ? 'UA 2025' : 'SRD 5.2');
       for (const id of c.subclasses) expect(rules.subclasses.find((s) => s.id === id)?.classId, id).toBe(c.id);
     }
     const extra = (id: string) => rules.classes.find((c) => c.id === id)!.subclasses.slice(1);
@@ -251,7 +252,8 @@ describe('2014 fallback', () => {
     expect(inv.map((c) => c.id)).not.toContain('feature-warlock-invocation-book-of-ancient-secrets-2014');
     expect(inv).toHaveLength(12);
     for (const c of all) expect(c.replacedBy, c.id).toBeUndefined();
-    expect(rules.subclasses.filter((s) => s.source !== 'PHB 2024').every((s) => s.source === 'SRD 5.2')).toBe(true);
+    expect(rules.subclasses.filter((s) => s.source !== 'PHB 2024' && s.source !== 'UA 2025').every((s) => s.source === 'SRD 5.2')).toBe(true);
+    expect(rules.subclasses.filter((s) => s.source === 'UA 2025').map((s) => s.id)).toEqual(['psykinetic']);
   });
 });
 

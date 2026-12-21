@@ -131,6 +131,8 @@ Not cards: the choices a character makes and the numbers that change by level. T
     "spellcasting": { "ability": "wis", "kind": "full" },   // full | half | pact; absent for non-casters
     "subclassLevel": 3, "subclasses": ["warrior-of-the-open-hand"],
     "resources": [{ "id": "focusPoints", "label": "Focus Points", "card": "feature-monk-monks-focus" }, …],
+    "alwaysPrepared": { "1": ["spell-mage-hand"] },          // optional (#69, Psion): spells the class always has
+    "alwaysPreparedFrom": "feature-psion-subtle-telekinesis", // prepared, and the feature that grants them
     "levels": [                                              // always 20 rows
       { "level": 2, "proficiencyBonus": 2,
         "features": ["feature-monk-monks-focus", "feature-monk-flurry-of-blows", …],
@@ -212,4 +214,5 @@ A few things players asked for are not in either SRD. They live in hand-written 
 - **Fount of Moonlight** (level 4 spell), which Circle of the Moon prepares at level 7.
 - **Tabaxi** and **Githzerai** (`motm-2022-species.json`, `MotM 2022`, "2022" tag, #64): whole species (`species`, merged into `rules.json`) and their trait cards (`speciesTraits`, merged into `species.json`), played with 2024 ability scores from the background. Githzerai Psionics gives Mage Hand, Shield (level 3) and Detect Thoughts (level 5) through `spells`, each leveled one with a free cast per Long Rest.
 - **Dueling** and **Protection** Fighting Style feats and the **Branding Smite** spell (`phb-2024-fighting-styles-and-smites.json`), the 2024 versions that replace the old 2014 cards.
+- **Psion** (`psion.json`, `UA 2025`, "Playtest" tag, #69): the October 2025 playtest class as a whole `class` entry (merged into `rules.json` as the 13th class), its `classFeatures`, the 11 Psionic Disciplines as `options` (picked 2/3/4/5/6 at levels 2/5/10/13/17 through the Psionic Discipline card's `optionCount`, spending the Psionic Energy Dice pool), its 18 playtest `spells`, and its `spellList` (spell names by level): `npm run data:spells` adds `psion` to the `classes` of every listed spell. The **Psykinetic** subclass is in `psykinetic.json`.
 - **Every other PHB 2024 spell** (`phb-2024-spells.json`, #63): the 50 spells of the 2024 Player's Handbook that SRD 5.2.1 leaves out (Thorn Whip, Mind Sliver, the Summon spells, the smites, Synaptic Static…), so the app has all 391. Summon spells carry a condensed stat block. `data/phb-2024-spell-lists.json` lists each class's PHB 2024 spells by name, and `scripts/phb-spell-coverage.test.ts` fails if any is missing from (or extra on) a class list.

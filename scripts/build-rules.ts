@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRules } from './lib/rules.ts';
 import type { CardMeta, OutputName } from './lib/rules.ts';
 import type { RulesSources } from './lib/rules-sources.ts';
-import { addExtraBackgrounds, addExtraSpecies, addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
+import { addExtraBackgrounds, addExtraClasses, addExtraSpecies, addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
 import { buildWeapons } from './lib/weapons.ts';
 import type { WeaponSources } from './lib/weapons.ts';
 import type { Card } from '../src/data/cardSchema.ts';
@@ -99,15 +99,18 @@ const meta = await readJson<Record<string, CardMeta>>(join(root, 'data', 'card-m
 
 const result = buildRules({ sources, summaries, meta });
 // Non-SRD subclasses we summarised ourselves (data/extra/, e.g. Circle of the Moon).
+// PHB 2024 feats we summarised ourselves (e.g. the 2024 Dueling and Protection, #60) are pushed
+// before the classes, so a new class's Epic Boon feature reaches the extra boons too.
 const extra = loadExtraFiles(root);
+// #69: whole non-SRD classes (the Psion playtest) first, so their subclasses can join them.
+for (const f of extra) result.files.feats.cards.push(...(f.feats ?? []));
+result.errors.push(...addExtraClasses(result.rules, extra, result.files.feats.cards));
 result.errors.push(...addExtraSubclasses(result.rules, extra));
 // MotM 2022 species we summarised ourselves (Tabaxi, Githzerai, #64).
 result.errors.push(...addExtraSpecies(result.rules, extra));
 for (const f of extra) {
   result.errors.push(...validateExtraFile(f));
   result.files['class-features'].cards.push(...extraFeatureCards(f));
-  // PHB 2024 feats we summarised ourselves (e.g. the 2024 Dueling and Protection, #60).
-  result.files.feats.cards.push(...(f.feats ?? []));
   result.files.species.cards.push(...(f.speciesTraits ?? []));
 }
 // PHB 2024 backgrounds we summarised ourselves (#62), after the feats so Farmer → Tough links up.
