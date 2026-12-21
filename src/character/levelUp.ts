@@ -14,6 +14,9 @@
 //   Ranger after a Long Rest); Cleric, Druid and Wizard may change every prepared spell after
 //   any Long Rest, so they are not limited. One Eldritch Invocation, one Metamagic option, or the
 //   Fighter's Fighting Style can be replaced.
+// - #70 Weapon Mastery: the step appears when the number of mastered weapons goes up (Fighter
+//   4/10/16, Barbarian 4/10) or the character has fewer picks than it should (made before #70).
+//   The new picks are added and one earlier weapon may be swapped.
 // - Not tracked: the Wizard's spellbook (prepared spells come from the whole Wizard list, as in
 //   creation), ability scores and Hit Points.
 
@@ -23,7 +26,9 @@ import {
   buildRecord,
   casting,
   extraSpellSources,
+  masteryCount,
   needsSubclass,
+  pickedWeapons,
   optionGroups,
   orderChoices,
   stepProblems,
@@ -52,6 +57,7 @@ export function draftFromRecord(record: CharacterRecord): Draft {
       classOrders: { ...c.classOrders },
       classOptions: Object.fromEntries(Object.entries(c.classOptions).map(([k, v]) => [k, [...v]])),
       speciesFeats: { ...c.speciesFeats },
+      ...(c.weaponMasteries && { weaponMasteries: [...c.weaponMasteries] }),
     },
     spells: {
       cantrips: [...record.spells.cantrips],
@@ -66,7 +72,19 @@ export function levelUpDraft(record: CharacterRecord): Draft {
   return { ...draftFromRecord(record), level: Math.min(MAX_LEVEL, record.level + 1) };
 }
 
-export type LevelUpStep = Extract<StepId, 'subclass' | 'choices' | 'spells' | 'review'>;
+export type LevelUpStep = Extract<StepId, 'subclass' | 'choices' | 'weapons' | 'spells' | 'review'>;
+
+/** #70: how many earlier mastered weapons a Level Up may swap. */
+export const MASTERY_SWAPS = 1;
+
+/** #70: mastered weapons before and after this Level Up ({ from: 3, to: 4 } for a level 4 Fighter). */
+export function masteryChange(data: RulesData, before: Draft, after: Draft): { from: number; to: number; picked: number } {
+  return {
+    from: masteryCount(data.rules, before.classId!, before.level),
+    to: masteryCount(data.rules, after.classId!, after.level),
+    picked: pickedWeapons(data.rules, before).length,
+  };
+}
 
 /** Option groups whose picks can be changed when you gain a level (card text: "you can replace one…"). */
 export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style'];
@@ -113,6 +131,8 @@ export function levelUpSteps(data: RulesData, before: Draft, after: Draft, show2
   if (needsSubclass(cls, after.level) && !hadSubclass) steps.push('subclass');
   const only = levelUpChoiceFilter(data, before, after, show2014);
   if (hasNewChoices(data, before, after, show2014) || optionGroups(data, after, show2014).some((g) => only(g.feature))) steps.push('choices');
+  const m = masteryChange(data, before, after);
+  if (m.to > 0 && (m.to > m.from || m.picked < m.to)) steps.push('weapons');
   if (cls.spellcasting || extraSpellSources(data, after).length > extraSpellSources(data, before).length) steps.push('spells');
   steps.push('review');
   return steps;
@@ -141,6 +161,8 @@ export function levelUpProblems(step: LevelUpStep, data: RulesData, before: Draf
     return p;
   }
   const p = stepProblems(step, data, after, show2014);
+  if (step === 'weapons' && removed(before.choices.weaponMasteries ?? [], after.choices.weaponMasteries ?? []) > MASTERY_SWAPS)
+    p.push('You can swap only one of your weapons when you gain a level. Put the others back.');
   if (step === 'spells' && after.classId) {
     const limit = swapLimits(after.classId);
     if (removed(before.spells.cantrips, after.spells.cantrips) > limit.cantrips)

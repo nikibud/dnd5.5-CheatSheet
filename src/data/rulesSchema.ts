@@ -122,6 +122,29 @@ export interface BackgroundInfo {
   equipment: string;
 }
 
+/** #70: the eight 2024 weapon mastery properties, lowercase ids. */
+export const MASTERY_PROPERTIES = ['cleave', 'graze', 'nick', 'push', 'sap', 'slow', 'topple', 'vex'] as const;
+export type MasteryProperty = (typeof MASTERY_PROPERTIES)[number];
+
+/** Card id of a mastery property card (public/data/weapon-mastery.json), e.g. "weapon-mastery-graze". */
+export const masteryCardId = (property: string): string => `weapon-mastery-${property}`;
+
+/** #70: one row of the SRD 5.2 weapons table. */
+export interface WeaponInfo {
+  /** e.g. "greatsword", "hand-crossbow". Stored in a character's choices.weaponMasteries. */
+  id: string;
+  name: string;
+  category: 'simple' | 'martial';
+  kind: 'melee' | 'ranged';
+  /** e.g. "2d6"; "1" for the Blowgun. */
+  damage: string;
+  /** e.g. "Slashing". */
+  damageType: string;
+  /** As printed, with details in brackets, e.g. ["Thrown (Range 20/60)", "Versatile (1d8)"]. */
+  properties: string[];
+  mastery: MasteryProperty;
+}
+
 export interface RulesFile {
   schemaVersion: number;
   attribution: string[];
@@ -129,4 +152,6 @@ export interface RulesFile {
   subclasses: SubclassInfo[];
   species: SpeciesInfo[];
   backgrounds: BackgroundInfo[];
+  /** #70: the weapons table. Optional so rules files and test fixtures from before #70 still load. */
+  weapons?: WeaponInfo[];
 }

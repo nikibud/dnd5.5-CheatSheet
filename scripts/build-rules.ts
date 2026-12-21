@@ -1,12 +1,13 @@
 // Builds the class/subclass/species/background/feat cards and the rules catalogue:
 //   public/data/class-features.json, species.json, backgrounds.json, feats.json (cards)
-//   public/data/rules.json (classes with level tables, subclasses, species, backgrounds)
+//   public/data/rules.json (classes with level tables, subclasses, species, backgrounds, weapons)
+//   public/data/weapon-mastery.json (the eight weapon mastery property cards, #70)
 //
 //   npm run data:rules            # download (cached in .cache/srd/), convert, validate, write
 //   npm run data:rules -- --check # same, but fail if a committed file is out of date
 //   npm run data:rules -- --todo  # list cards that still need a summary, with their text
 //
-// Hand-written inputs: data/summaries/{class-features,species,backgrounds,feats}.json,
+// Hand-written inputs: data/summaries/{class-features,species,backgrounds,feats,weapon-mastery}.json,
 // data/extra/*.json (non-SRD subclasses, our own summaries) and
 // data/card-meta.json (type, uses, spends…). Configuration: scripts/lib/rules-config.ts.
 
@@ -18,6 +19,8 @@ import { buildRules } from './lib/rules.ts';
 import type { CardMeta, OutputName } from './lib/rules.ts';
 import type { RulesSources } from './lib/rules-sources.ts';
 import { addExtraSubclasses, extraFeatureCards, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
+import { buildWeapons } from './lib/weapons.ts';
+import type { WeaponSources } from './lib/weapons.ts';
 import type { Card } from '../src/data/cardSchema.ts';
 import { validateCardFile } from '../src/data/validateCards.ts';
 import { validateRulesFile } from '../src/data/validateRules.ts';
@@ -77,6 +80,15 @@ const sources: RulesSources = {
   },
 };
 
+// #70: weapons table and weapon mastery cards.
+const weaponSources: WeaponSources = {
+  bitsEquipment: await bits('2024', 'Equipment'),
+  bitsMastery: await bits('2024', 'Weapon-Mastery-Properties'),
+  o5eWeapons: await o5e('srd-2024', 'Weapon'),
+  o5eAssignments: await o5e('srd-2024', 'WeaponPropertyAssignment'),
+  o5eProperties: await o5e('srd-2024', 'WeaponProperty'),
+};
+
 const OUTPUTS: OutputName[] = ['class-features', 'species', 'backgrounds', 'feats'];
 const readJson = async <T>(path: string, fallback: T): Promise<T> =>
   existsSync(path) ? (JSON.parse(await readFile(path, 'utf8')) as T) : fallback;
@@ -95,7 +107,10 @@ for (const f of extra) {
   // PHB 2024 feats we summarised ourselves (e.g. the 2024 Dueling and Protection, #60).
   result.files.feats.cards.push(...(f.feats ?? []));
 }
-const allCards: Card[] = OUTPUTS.flatMap((o) => result.files[o].cards);
+const weapons = buildWeapons(weaponSources, await readJson(join(root, 'data', 'summaries', 'weapon-mastery.json'), {}));
+result.errors.push(...weapons.errors);
+result.rules.weapons = weapons.weapons;
+const allCards: Card[] = [...OUTPUTS.flatMap((o) => result.files[o].cards), ...weapons.file.cards];
 
 if (process.argv.includes('--todo')) {
   for (const c of allCards.filter((x) => !x.summary))
@@ -109,6 +124,7 @@ const spellIds = new Set<string>(
 const known = new Set([...allCards.map((c) => c.id), ...spellIds]);
 const problems = [...result.errors];
 for (const o of OUTPUTS) problems.push(...validateCardFile(result.files[o], known).map((e) => `${o}.json: ${e}`));
+problems.push(...validateCardFile(weapons.file, known).map((e) => `weapon-mastery.json: ${e}`));
 problems.push(...validateRulesFile(result.rules, allCards).map((e) => `rules.json: ${e}`));
 problems.push(...result.unused.map((u) => `${u} has no matching card`));
 
@@ -117,7 +133,8 @@ for (const o of OUTPUTS)
   console.log(`${o}: ${result.files[o].cards.length} cards (${count(o, 'SRD 5.2')} SRD 5.2, ${count(o, 'SRD 5.1 (2014)')} SRD 5.1 (2014))`);
 console.log(
   `rules: ${result.rules.classes.length} classes, ${result.rules.subclasses.length} subclasses, ` +
-    `${result.rules.species.length} species, ${result.rules.backgrounds.length} backgrounds`,
+    `${result.rules.species.length} species, ${result.rules.backgrounds.length} backgrounds, ` +
+    `${weapons.weapons.length} weapons, ${weapons.file.cards.length} mastery cards`,
 );
 if (problems.length) {
   // Set exitCode instead of calling process.exit() so a long list is not cut off in a pipe.
@@ -129,6 +146,7 @@ async function writeOutputs() {
   const outputs: [string, unknown][] = [
     ...OUTPUTS.map((o): [string, unknown] => [`${o}.json`, result.files[o]]),
     ['rules.json', result.rules],
+    ['weapon-mastery.json', weapons.file],
   ];
   let stale = false;
   for (const [name, data] of outputs) {

@@ -5,12 +5,13 @@ import classFeatures from '../../public/data/class-features.json';
 import species from '../../public/data/species.json';
 import backgrounds from '../../public/data/backgrounds.json';
 import feats from '../../public/data/feats.json';
+import weaponMastery from '../../public/data/weapon-mastery.json';
 import type { Card } from '../data/cardSchema.ts';
 import type { RulesFile } from '../data/rulesSchema.ts';
 import { makeRulesData } from './rules.ts';
 
 export const rules = rulesJson as unknown as RulesFile;
-const files = { spells, classFeatures, species, backgrounds, feats };
+const files = { spells, classFeatures, species, backgrounds, feats, weaponMastery };
 export const cardLists = Object.values(files).map((f) => (f as unknown as { cards: Card[] }).cards);
 export const data = makeRulesData(rules, cardLists);
 
@@ -23,6 +24,7 @@ export function dataFetch(): typeof fetch {
     'species.json': species,
     'backgrounds.json': backgrounds,
     'feats.json': feats,
+    'weapon-mastery.json': weaponMastery,
   };
   return (async (input: RequestInfo | URL) => {
     const name = String(input).split('/').pop()!;

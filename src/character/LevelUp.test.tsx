@@ -121,4 +121,26 @@ describe('Level Up on the character page', () => {
     expect(screen.queryByRole('button', { name: /Level Up/ })).toBeNull();
     expect(screen.getByText(/Level 20: the highest level/)).toBeTruthy();
   });
+
+  it('#70 Fighter 3 → 4: Weapon Mastery asks for a 4th weapon, the new card shows up, and the Graze card lands on the Actions tab', async () => {
+    const r = character('fighter', 3, { subclassId: 'champion', choices: { ...emptyDraft().choices, classOptions: { 'feature-fighter-fighting-style': ['feat-defense'] }, weaponMasteries: ['handaxe', 'longsword', 'maul'] } });
+    await open(r);
+    fireEvent.click(screen.getByRole('button', { name: /Level Up to 4/ }));
+    await heading('New choices');
+    fireEvent.click(screen.getByRole('checkbox', { name: /^Ability Score Improvement/ }));
+    next();
+    await heading('Weapon Mastery');
+    expect(screen.getByText(/you master 4 kinds of weapons \(was 3\)/)).toBeTruthy();
+    expect(screen.getByText('3 of 4 weapons picked')).toBeTruthy();
+    next();
+    expect((await screen.findByRole('alert')).textContent).toContain('Pick 1 more weapon.');
+    fireEvent.click(screen.getByRole('checkbox', { name: /^Greatsword/ }));
+    next();
+    await heading('Check and level up');
+    expect(screen.getByRole('button', { name: 'Graze' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Level up to 4' }));
+    await screen.findByText('Level 4 reached.');
+    expect((await getCharacter(r.id))?.choices.weaponMasteries).toEqual(['handaxe', 'longsword', 'maul', 'greatsword']);
+    expect(within(screen.getByRole('tabpanel')).getByRole('button', { name: 'Graze' })).toBeTruthy();
+  });
 });

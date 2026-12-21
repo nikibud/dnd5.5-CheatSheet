@@ -51,6 +51,12 @@ async function speciesStep() {
   next();
 }
 
+async function weaponStep(names: string[]) {
+  await heading('Weapon Mastery');
+  for (const n of names) tick(new RegExp(`^${n}`));
+  next();
+}
+
 async function classStep(cls: RegExp, level: number) {
   await heading('Class and level');
   for (let i = 1; i < level; i++) fireEvent.click(screen.getByRole('button', { name: 'Raise level' }));
@@ -173,11 +179,48 @@ describe('New character wizard', () => {
     await heading('Class choices');
     tick(/^Defense/);
     next();
+    await weaponStep(['Greatsword', 'Longsword', 'Handaxe']);
     await heading('Check and save');
     await addCharacter(buildRecord(data, { ...emptyDraft(), name: 'ASH', classId: 'monk', level: 1, speciesId: 'human', backgroundId: 'soldier' }, { id: 'x', now: new Date() }));
     fireEvent.click(screen.getByRole('button', { name: 'Save character' }));
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('There is already a character called'));
     expect(await listCharacters()).toHaveLength(1);
+  });
+
+  it('#70 Fighter level 1 masters 3 weapons; Greatsword shows Graze; one card per property; saved on the record', async () => {
+    render(<CharacterWizard newId={() => 'king'} />);
+    await nameStep('King');
+    await pinStep();
+    await speciesStep();
+    await classStep(/^Fighter/, 1);
+    await backgroundStep();
+    await heading('Class choices');
+    tick(/^Defense/);
+    next();
+    await heading('Weapon Mastery');
+    expect(screen.getByText(/Step 7\s*of 8/)).toBeTruthy();
+    expect(screen.getByText('0 of 3 weapons picked')).toBeTruthy();
+    next();
+    expect((await screen.findByRole('alert')).textContent).toContain('Pick 3 more weapons.');
+    tick(/^Greatsword/);
+    expect(screen.getByRole('heading', { level: 3, name: 'Your mastery cards (1)' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Graze' })).toBeTruthy();
+    // Glaive also has Graze: still one Graze card.
+    tick(/^Glaive/);
+    expect(screen.getAllByRole('button', { name: 'Graze' })).toHaveLength(1);
+    tick(/^Handaxe/);
+    expect(screen.getByRole('heading', { level: 3, name: 'Your mastery cards (2)' })).toBeTruthy();
+    expect((screen.getByRole('checkbox', { name: /^Longsword/ }) as HTMLInputElement).disabled).toBe(true);
+    next();
+    await heading('Check and save');
+    expect(screen.getByRole('button', { name: 'Graze' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Vex' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save character' }));
+    await heading('King is saved');
+    const saved = await getCharacter('king');
+    expect(saved?.choices.weaponMasteries).toEqual(['greatsword', 'glaive', 'handaxe']);
+    expect(saved?.features).toContain('weapon-mastery-graze');
+    expect(saved?.features.filter((id) => id === 'weapon-mastery-graze')).toHaveLength(1);
   });
 
   it('PIN step: needs 4 digits typed twice the same', async () => {

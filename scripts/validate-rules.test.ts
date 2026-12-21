@@ -8,7 +8,7 @@ import { isRulesFile, validateRulesFile } from '../src/data/validateRules.ts';
 const read = <T>(name: string) =>
   JSON.parse(readFileSync(new URL(`../public/data/${name}`, import.meta.url), 'utf8')) as T;
 const rules = read<RulesFile>('rules.json');
-const cards: Card[] = ['class-features.json', 'species.json', 'backgrounds.json', 'feats.json'].flatMap(
+const cards: Card[] = ['class-features.json', 'species.json', 'backgrounds.json', 'feats.json', 'weapon-mastery.json'].flatMap(
   (f) => read<CardFile>(f).cards,
 );
 const copy = (): RulesFile => structuredClone(rules);
