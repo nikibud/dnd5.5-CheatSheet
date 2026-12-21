@@ -104,7 +104,6 @@
   "feat-boon-of-dimensional-travel": { "type": "passive" },
   "feat-boon-of-the-night-spirit": { "type": "bonus-action" },
   "feat-boon-of-fate": { "uses": { "max": 1, "recharge": "short-rest" } },
-  "feat-protection-2014": { "type": "reaction" },
 
   "species-dragonborn-breath-weapon": { "type": "action", "uses": { "max": "proficiency-bonus", "recharge": "long-rest", "label": "Breath Weapon" } },
   "species-dragonborn-draconic-flight": { "type": "bonus-action", "level": 5, "duration": "10 minutes", "uses": { "max": 1, "recharge": "long-rest" } },

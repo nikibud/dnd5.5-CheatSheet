@@ -62,9 +62,37 @@ export interface Open5eSpell {
   };
 }
 
-/** Spell ids (without the "spell-" prefix) whose 2024 replacement has a different name. */
+/**
+ * Spell ids (without the "spell-" prefix) whose 2024 replacement has a different name. Since #60
+ * these 2014 spells are left out; saved characters move to the 2024 card through
+ * REPLACED_CARD_IDS (src/data/idMigrations.ts).
+ */
 export const REPLACED_IN_2024: Record<string, string> = {
   feeblemind: 'befuddlement',
+};
+
+/**
+ * PHB 2024 names of spells the SRD renamed (it leaves out the wizards' names), keyed by spell id.
+ * They become the cards' `aliases`, so a search for "Bigby" finds Arcane Hand.
+ */
+export const PHB_SPELL_NAMES: Record<string, string> = {
+  'spell-acid-arrow': "Melf's Acid Arrow",
+  'spell-arcane-hand': "Bigby's Hand",
+  'spell-arcane-sword': "Mordenkainen's Sword",
+  'spell-arcanists-magic-aura': "Nystul's Magic Aura",
+  'spell-black-tentacles': "Evard's Black Tentacles",
+  'spell-faithful-hound': "Mordenkainen's Faithful Hound",
+  'spell-floating-disk': "Tenser's Floating Disk",
+  'spell-freezing-sphere': "Otiluke's Freezing Sphere",
+  'spell-hideous-laughter': "Tasha's Hideous Laughter",
+  'spell-instant-summons': "Drawmij's Instant Summons",
+  'spell-irresistible-dance': "Otto's Irresistible Dance",
+  'spell-magnificent-mansion': "Mordenkainen's Magnificent Mansion",
+  'spell-private-sanctum': "Mordenkainen's Private Sanctum",
+  'spell-resilient-sphere': "Otiluke's Resilient Sphere",
+  'spell-secret-chest': "Leomund's Secret Chest",
+  'spell-telepathic-bond': "Rary's Telepathic Bond",
+  'spell-tiny-hut': "Leomund's Tiny Hut",
 };
 
 export const ATTRIBUTION = [
@@ -320,6 +348,11 @@ export interface BuildInput {
   bits2014: Bits2014Spell[];
   /** id → summary. */
   summaries: Record<string, string>;
+  /**
+   * Names of spells we wrote ourselves in data/extra/ (e.g. the PHB 2024 Branding Smite). A 2014
+   * spell of the same name has a 2024 version, so it is left out (#60).
+   */
+  extraNames?: string[];
 }
 
 export interface BuildResult {
@@ -362,16 +395,17 @@ export function buildSpellCards(input: BuildInput): BuildResult {
     errors.push(`spell counts differ: 5e-bits ${input.bits2024.length}, Open5e ${input.open5e2024.length}`);
 
   // 2014 fallback: whole cards for SRD 5.1 spells with no SRD 5.2 spell of the same name.
-  const names2024 = new Set(input.bits2024.map((s) => normName(s.name)));
+  const names2024 = new Set([...input.bits2024, ...(input.extraNames ?? []).map((name) => ({ name }))].map((s) => normName(s.name)));
   const fallback = input.bits2014
-    .filter((s) => !names2024.has(normName(s.name)))
+    .filter((s) => !names2024.has(normName(s.name)) && !REPLACED_IN_2024[s.index])
     .sort((a, b) => a.name.localeCompare(b.name));
   for (const spell of fallback) {
     const id = spellId(spell.index, '2014');
-    const card = baseCard(spell, '2014', input.summaries[id] ?? '', fullText2014(spell));
-    const replacement = REPLACED_IN_2024[spell.index];
-    if (replacement) card.replacedBy = spellId(replacement, '2024');
-    cards.push(card);
+    cards.push(baseCard(spell, '2014', input.summaries[id] ?? '', fullText2014(spell)));
+  }
+  for (const card of cards) {
+    const alias = PHB_SPELL_NAMES[card.id];
+    if (alias) card.aliases = [alias];
   }
 
   const ids = new Set(cards.map((c) => c.id));
@@ -387,4 +421,14 @@ export function buildSpellCards(input: BuildInput): BuildResult {
     count2024: input.bits2024.length,
     count2014: fallback.length,
   };
+}
+
+/** Config entries that point to no spell (checked on the full data by build-spells.ts). */
+export function staleSpellConfig(cards: readonly Card[]): string[] {
+  const ids = new Set(cards.map((c) => c.id));
+  const errors: string[] = [];
+  for (const [index, replacement] of Object.entries(REPLACED_IN_2024))
+    if (!ids.has(spellId(replacement, '2024'))) errors.push(`REPLACED_IN_2024: ${index} → unknown spell ${replacement}`);
+  for (const id of Object.keys(PHB_SPELL_NAMES)) if (!ids.has(id)) errors.push(`PHB_SPELL_NAMES: no spell ${id}`);
+  return errors;
 }

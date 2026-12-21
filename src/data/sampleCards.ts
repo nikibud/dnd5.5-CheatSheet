@@ -93,3 +93,40 @@ export const SAMPLE_CARDS: Card[] = [
     tags: ['sample'],
   },
 ];
+
+/**
+ * #60: stand-ins that show the "2022" and "Playtest" source tags on the card preview until the
+ * real Tabaxi (#64) and Psion (#69) cards exist. Short paraphrases written for the preview.
+ */
+export const SOURCE_SAMPLE_CARDS: Card[] = [
+  {
+    id: 'sample-feline-agility',
+    category: 'species-trait',
+    name: 'Feline Agility',
+    type: 'passive',
+    actionCost: 'none',
+    concentration: false,
+    classes: [],
+    level: 1,
+    summary: 'Sample Tabaxi trait: once in a while, double your Speed for a turn. It comes back after a turn where you stay put.',
+    fullText:
+      'When you move on your turn, you can double your Speed until the end of that turn. You can do this again only after a turn in which you move 0 feet.',
+    source: 'MotM 2022',
+    tags: ['sample'],
+  },
+  {
+    id: 'sample-telepathic-connection',
+    category: 'class-feature',
+    name: 'Telepathic Connection',
+    type: 'bonus-action',
+    actionCost: 'bonus-action',
+    concentration: false,
+    classes: [],
+    level: 1,
+    summary: 'Sample Psion feature: telepathy out to 30 feet. As a Bonus Action, roll a Psionic Energy Die to reach farther for an hour.',
+    fullText:
+      'You can speak telepathically to a creature within 30 feet of you.\n\nAs a Bonus Action, roll a Psionic Energy Die: for 1 hour the range grows by 10 feet times the roll. The first time after a Long Rest costs no die; later uses spend one.',
+    source: 'UA 2025',
+    tags: ['sample'],
+  },
+];

@@ -6,19 +6,22 @@ import { Screen } from '../components/Screen';
 import { Card } from '../components/Card';
 import type { Card as CardData } from '../data/cardSchema';
 import { loadCards } from '../data/loadCards';
-import { SAMPLE_CARDS } from '../data/sampleCards';
+import { SAMPLE_CARDS, SOURCE_SAMPLE_CARDS } from '../data/sampleCards';
 import { CardArt, type ArtKey } from '../components/cardArt';
 
 /** Real spells that show the interesting cases: action, bonus action, reaction casting time,
- *  a table, the longest text (Wish) and a 2014 fallback card. */
+ *  a table, the longest text (Wish) and a PHB 2024 card we summarised (no tag). */
 export const PREVIEW_SPELLS = [
   'spell-fireball',
   'spell-healing-word',
   'spell-shield',
-  'spell-branding-smite-2014',
+  'spell-branding-smite',
   'spell-teleport',
   'spell-wish',
 ];
+
+/** #60: a real 2014 fallback card, shown next to the "2022" and "Playtest" samples. */
+export const PREVIEW_2014 = 'feature-warlock-invocation-beast-speech-2014';
 
 /** One spell per school of magic, to show the eight school medallions. */
 export const SCHOOL_SPELLS = [
@@ -48,6 +51,7 @@ const FEATURE_ART: [string, CardData['type'], ArtKey][] = [
 export function CardsPreview() {
   const [spells, setSpells] = useState<CardData[] | null>(null);
   const [schools, setSchools] = useState<CardData[]>([]);
+  const [old, setOld] = useState<CardData | undefined>();
   const [error, setError] = useState<string | null>(null);
   const [backs, setBacks] = useState(false);
 
@@ -59,6 +63,9 @@ export function CardsPreview() {
         setSchools(pick(SCHOOL_SPELLS));
       })
       .catch((e: Error) => setError(e.message));
+    loadCards('classFeatures')
+      .then((all) => setOld(all.find((c) => c.id === PREVIEW_2014)))
+      .catch(() => setOld(undefined));
   }, []);
 
   return (
@@ -80,6 +87,14 @@ export function CardsPreview() {
       {SAMPLE_CARDS.map((c) => (
         <Card key={`${c.id}-${backs}`} card={c} defaultFlipped={backs} />
       ))}
+
+      <h2>Source tags</h2>
+      <div data-preview="source-tags">
+        {old && <Card key={`${old.id}-${backs}`} card={old} defaultFlipped={backs} />}
+        {SOURCE_SAMPLE_CARDS.map((c) => (
+          <Card key={`${c.id}-${backs}`} card={c} defaultFlipped={backs} />
+        ))}
+      </div>
 
       <h2>Spells</h2>
       {error && <p role="alert">{error}</p>}
