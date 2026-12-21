@@ -126,6 +126,10 @@ describe('tab state helpers', () => {
     expect(usesTextFor(wildShape, { level: 5 })).toBe('2 times per Long Rest; regain 1 on a Short Rest');
     const focus = data.cards.get('feature-monk-monks-focus')!.uses!;
     expect(usesTextFor(focus, { level: 5 })).toBe('5 times per Short or Long Rest');
+    // #65: a Wisdom-modifier pool that comes back on a Short Rest from level 6.
+    const flare = data.cards.get('feature-light-domain-warding-flare')!.uses!;
+    expect(usesTextFor(flare, { level: 5 })).toBe('Wisdom modifier times (min 1) per Long Rest');
+    expect(usesTextFor(flare, { level: 6 })).toBe('Wisdom modifier times (min 1) per Short or Long Rest');
   });
 });
 

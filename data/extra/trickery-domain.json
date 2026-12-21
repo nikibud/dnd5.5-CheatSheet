@@ -1,0 +1,99 @@
+{
+ "about": "Trickery Domain (Cleric subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "trickery-domain",
+  "classId": "cleric",
+  "name": "Trickery Domain",
+  "tagline": "Make mischief and challenge authority",
+  "description": "Clerics of the Trickery Domain serve gods of mischief, thieves and change. They hide their friends, fool their enemies and fight beside an illusory double of themselves.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-trickery-domain-spells",
+    "feature-trickery-domain-blessing-of-the-trickster",
+    "feature-trickery-domain-invoke-duplicity"
+   ],
+   "6": [
+    "feature-trickery-domain-tricksters-transposition"
+   ],
+   "17": [
+    "feature-trickery-domain-improved-duplicity"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-charm-person",
+    "spell-disguise-self",
+    "spell-invisibility",
+    "spell-pass-without-trace"
+   ],
+   "5": [
+    "spell-hypnotic-pattern",
+    "spell-nondetection"
+   ],
+   "7": [
+    "spell-confusion",
+    "spell-dimension-door"
+   ],
+   "9": [
+    "spell-dominate-person",
+    "spell-modify-memory"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-trickery-domain-spells",
+   "name": "Trickery Domain Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Charm Person, Disguise Self, Invisibility, Pass without Trace (3), Hypnotic Pattern, Nondetection (5), Confusion, Dimension Door (7), Dominate Person, Modify Memory (9).",
+   "fullText": "From the Cleric level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Cleric Level | Spells |\n| --- | --- |\n| 3 | Charm Person, Disguise Self, Invisibility, Pass without Trace |\n| 5 | Hypnotic Pattern, Nondetection |\n| 7 | Confusion, Dimension Door |\n| 9 | Dominate Person, Modify Memory |"
+  },
+  {
+   "id": "feature-trickery-domain-blessing-of-the-trickster",
+   "name": "Blessing of the Trickster",
+   "level": 3,
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "summary": "Magic action: you or a willing creature within 30 ft has Advantage on Dexterity (Stealth) checks until you finish a Long Rest or use this again.",
+   "fullText": "As a **Magic action**, choose yourself or a willing creature within **30 feet**. It has **Advantage on Dexterity (Stealth) checks** until you finish a Long Rest or use this feature again."
+  },
+  {
+   "id": "feature-trickery-domain-invoke-duplicity",
+   "name": "Invoke Duplicity",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-cleric-channel-divinity",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action, 1 Channel Divinity: make an illusory double within 30 ft for 1 minute. Cast spells from its space, gain Advantage on attacks against creatures next to both of you, and move it 30 ft as a Bonus Action.",
+   "fullText": "As a **Bonus Action**, spend **one use of Channel Divinity** to create a perfect illusion of yourself in an unoccupied space you can see within **30 feet**. It lasts **1 minute**, until you dismiss it (no action) or until you have the Incapacitated condition. It is intangible and doesn't take up space.\n\n- **Cast Spells.** You can cast spells as if you were in the illusion's space, but you use your own senses.\n- **Distract.** When both you and the illusion are within 5 feet of a creature that can see the illusion, you have **Advantage on attack rolls** against that creature.\n- **Move.** As a **Bonus Action**, you can move the illusion up to **30 feet** to a space you can see within 120 feet of you."
+  },
+  {
+   "id": "feature-trickery-domain-tricksters-transposition",
+   "name": "Trickster's Transposition",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Whenever you create your Invoke Duplicity illusion, or move it with a Bonus Action, you can teleport and swap places with it.",
+   "fullText": "Whenever you take the Bonus Action to **create** the Invoke Duplicity illusion or to **move** it, you can **teleport, swapping places** with the illusion."
+  },
+  {
+   "id": "feature-trickery-domain-improved-duplicity",
+   "name": "Improved Duplicity",
+   "level": 17,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Your allies also get Advantage on attacks against creatures within 5 ft of your illusion. When the illusion ends, you or a creature within 5 ft of it regains HP equal to your Cleric level.",
+   "fullText": "Your Invoke Duplicity illusion gets stronger:\n\n- **Shared Distraction.** When you **and your allies** attack a creature within 5 feet of the illusion, the attack rolls have **Advantage**.\n- **Healing Illusion.** When the illusion ends, you or a creature of your choice within 5 feet of it regains Hit Points equal to your **Cleric level**."
+  }
+ ]
+}

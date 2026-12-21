@@ -1,5 +1,5 @@
 {
- "about": "The 50 spells of the 2024 Player's Handbook that are not in SRD 5.2.1 (issue #63). Every text here is our own short summary of the 2024 rule, never the book's wording; summon stat blocks are condensed. Class lists follow the 2024 Player's Handbook. Merged into public/data/spells.json by scripts/build-spells.ts; data/phb-2024-spell-lists.json and scripts/phb-spell-coverage.test.ts check that every PHB 2024 spell is in the app on the right classes.",
+ "about": "The 51 spells of the 2024 Player's Handbook that are not in SRD 5.2.1 (issue #63). Every text here is our own short summary of the 2024 rule, never the book's wording; summon stat blocks are condensed. Class lists follow the 2024 Player's Handbook. Merged into public/data/spells.json by scripts/build-spells.ts; data/phb-2024-spell-lists.json and scripts/phb-spell-coverage.test.ts check that every PHB 2024 spell is in the app on the right classes.",
  "spells": [
   {
    "id": "spell-blade-ward",
@@ -1199,6 +1199,35 @@
      "M"
     ],
     "material": "a pinch of phosphorus"
+   }
+  },
+  {
+   "id": "spell-steel-wind-strike",
+   "category": "spell",
+   "name": "Steel Wind Strike",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "30 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "ranger",
+    "wizard"
+   ],
+   "level": 5,
+   "summary": "Vanish in a flash of steel: melee spell attacks against up to five creatures in range for 6d10 Force damage each, then teleport next to one of them.",
+   "fullText": "Pick up to five creatures you can see within range and make a melee spell attack against each one. Each target you hit takes 6d10 Force damage.\n\nAfterwards, you teleport to an unoccupied space you can see within 5 feet of one of the targets, whether you hit it or not.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "S",
+     "M"
+    ],
+    "material": "a Melee weapon worth 1+ SP"
    }
   },
   {

@@ -38,13 +38,13 @@ describe('PHB 2024 spell coverage (#63)', () => {
     });
   });
 
-  it('knows all 391 PHB 2024 spells (339 SRD 5.2 + 52 PHB-only)', () => {
+  it('knows all 392 PHB 2024 spells (339 SRD 5.2 + 53 PHB-only)', () => {
     const names = new Set(CASTERS.flatMap((cls) => phbList(cls).map((s) => s.replace(/^\d: /, ''))));
-    expect(names.size).toBe(391);
-    expect(spells.filter((c) => c.source === 'PHB 2024')).toHaveLength(52);
+    expect(names.size).toBe(392);
+    expect(spells.filter((c) => c.source === 'PHB 2024')).toHaveLength(53);
     // #69: plus the 18 playtest spells of the Psion (data/extra/psion.json).
     expect(spells.filter((c) => c.source === 'UA 2025')).toHaveLength(18);
-    expect(spells).toHaveLength(391 + 18);
+    expect(spells).toHaveLength(392 + 18);
   });
 
   it('lets the right classes prepare Thorn Whip, Mind Sliver, Summon Beast and Cloud of Daggers', () => {
@@ -56,7 +56,7 @@ describe('PHB 2024 spell coverage (#63)', () => {
   });
 
   it('the new spells pass the spell validator and the data/extra rules, with summaries of our own', () => {
-    expect(extra.spells).toHaveLength(50);
+    expect(extra.spells).toHaveLength(51);
     expect(validateExtraFile(extra)).toEqual([]);
     expect(validateCardFile({ schemaVersion: 1, attribution: ['our own summaries'], cards: extra.spells ?? [] })).toEqual([]);
     for (const c of extra.spells ?? []) {

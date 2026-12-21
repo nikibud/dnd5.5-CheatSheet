@@ -1,0 +1,73 @@
+{
+ "about": "College of Dance (Bard subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "college-of-dance",
+  "classId": "bard",
+  "name": "College of Dance",
+  "tagline": "Move in harmony with the cosmos",
+  "description": "Bards of the College of Dance fight and inspire through movement. Unarmored, they dodge blows, strike with their hands and feet, and sweep their allies along in the rhythm of battle.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-college-of-dance-dazzling-footwork"
+   ],
+   "6": [
+    "feature-college-of-dance-inspired-movement",
+    "feature-college-of-dance-tandem-footwork"
+   ],
+   "14": [
+    "feature-college-of-dance-leading-evasion"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-college-of-dance-dazzling-footwork",
+   "name": "Dazzling Footwork",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Without armor or a Shield: AC = 10 + Dex + Cha, Advantage on dance Performance checks, Unarmed Strikes with Dex for Bardic die + Dex damage, and a free Unarmed Strike when you spend Bardic Inspiration.",
+   "fullText": "While you aren't wearing armor or holding a Shield, you gain these benefits:\n\n- **Dance Virtuoso.** Advantage on Charisma (Performance) checks that involve dancing.\n- **Unarmored Defense.** Your base AC is **10 + Dexterity modifier + Charisma modifier**.\n- **Agile Strikes.** When you spend a use of Bardic Inspiration as part of an action, Bonus Action or Reaction, you can also make **one Unarmed Strike** as part of it.\n- **Bardic Damage.** You can use **Dexterity** for the attack rolls of your Unarmed Strikes. Their damage can be Bludgeoning equal to **a roll of your Bardic Inspiration die + your Dexterity modifier** instead of the usual damage. This roll doesn't spend a use."
+  },
+  {
+   "id": "feature-college-of-dance-inspired-movement",
+   "name": "Inspired Movement",
+   "level": 6,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "spends": [
+    {
+     "card": "feature-bard-bardic-inspiration",
+     "amount": 1
+    }
+   ],
+   "summary": "Reaction, 1 Bardic Inspiration, when an enemy you can see ends its turn within 5 ft: move up to half your Speed, then one ally within 30 ft can use its Reaction to do the same. No Opportunity Attacks.",
+   "fullText": "When an enemy you can see **ends its turn within 5 feet** of you, you can take a Reaction and spend **one use of Bardic Inspiration** to move up to **half your Speed**.\n\nThen one ally of your choice within **30 feet** can use its own Reaction to move up to half its Speed.\n\nNone of this movement provokes Opportunity Attacks."
+  },
+  {
+   "id": "feature-college-of-dance-tandem-footwork",
+   "name": "Tandem Footwork",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-bard-bardic-inspiration",
+     "amount": 1
+    }
+   ],
+   "summary": "When you roll Initiative (and aren't Incapacitated), spend 1 Bardic Inspiration and roll the die: you and each ally within 30 ft who can see or hear you add the roll to Initiative.",
+   "fullText": "When you roll Initiative, you can spend **one use of Bardic Inspiration** if you don't have the Incapacitated condition.\n\nRoll your Bardic Inspiration die. You and every ally within **30 feet** who can see or hear you add the number rolled to your **Initiative**."
+  },
+  {
+   "id": "feature-college-of-dance-leading-evasion",
+   "name": "Leading Evasion",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Dex saves for half damage: take none on a success and half on a failure. Creatures within 5 ft making the same save can share this. Not while Incapacitated.",
+   "fullText": "When an effect lets you make a **Dexterity saving throw** to take only half damage, you take **no damage** on a success and **half damage** on a failure.\n\nIf creatures within **5 feet** of you are making the same saving throw, you can share this benefit with them for that save.\n\nYou can't use this while you have the Incapacitated condition."
+  }
+ ]
+}

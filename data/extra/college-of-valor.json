@@ -1,0 +1,61 @@
+{
+ "about": "College of Valor (Bard subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "college-of-valor",
+  "classId": "bard",
+  "name": "College of Valor",
+  "tagline": "Sing the deeds of heroes, and do them yourself",
+  "description": "Bards of the College of Valor are skalds who keep the memory of great warriors alive. They train with real weapons and armor, fight on the front line, and give their inspiration a sharper edge in battle.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-college-of-valor-combat-inspiration",
+    "feature-college-of-valor-martial-training"
+   ],
+   "6": [
+    "feature-college-of-valor-extra-attack"
+   ],
+   "14": [
+    "feature-college-of-valor-battle-magic"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-college-of-valor-combat-inspiration",
+   "name": "Combat Inspiration",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "A creature holding your Bardic Inspiration die can also use it to add the roll to its AC against one hit (Reaction), or to the damage of an attack it just hit with.",
+   "fullText": "A creature that has a Bardic Inspiration die from you can use it in one of these ways, as well as the usual one:\n\n- **Defense.** When it is hit by an attack roll, it can use its **Reaction** to roll the die and add the number to its **AC** against that attack, possibly turning the hit into a miss.\n- **Offense.** Right after it hits a target with an attack roll, it can roll the die and add the number to that attack's **damage**."
+  },
+  {
+   "id": "feature-college-of-valor-martial-training",
+   "name": "Martial Training",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain proficiency with Martial weapons and training with Medium armor and Shields. You can use a Simple or Martial weapon as a spellcasting focus for Bard spells.",
+   "fullText": "You gain **proficiency with Martial weapons** and **training with Medium armor and Shields**.\n\nYou can also use a **Simple or Martial weapon** as a spellcasting focus for your Bard spells."
+  },
+  {
+   "id": "feature-college-of-valor-extra-attack",
+   "name": "Extra Attack",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you take the Attack action, you can attack twice instead of once. You can cast one of your cantrips in place of one of those attacks.",
+   "fullText": "You can attack **twice** instead of once whenever you take the **Attack action** on your turn.\n\nYou can cast one of your **cantrips** that has a casting time of an action in place of one of those attacks."
+  },
+  {
+   "id": "feature-college-of-valor-battle-magic",
+   "name": "Battle Magic",
+   "level": 14,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "summary": "After you cast a spell that takes an action, you can make one weapon attack as a Bonus Action.",
+   "fullText": "After you cast a spell that has a casting time of **an action**, you can make **one attack with a weapon** as a **Bonus Action**."
+  }
+ ]
+}

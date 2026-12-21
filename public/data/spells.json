@@ -10135,6 +10135,35 @@
    }
   },
   {
+   "id": "spell-steel-wind-strike",
+   "category": "spell",
+   "name": "Steel Wind Strike",
+   "type": "spell",
+   "actionCost": "action",
+   "castingTime": "Action",
+   "range": "30 feet",
+   "duration": "Instantaneous",
+   "concentration": false,
+   "classes": [
+    "ranger",
+    "wizard"
+   ],
+   "level": 5,
+   "summary": "Vanish in a flash of steel: melee spell attacks against up to five creatures in range for 6d10 Force damage each, then teleport next to one of them.",
+   "fullText": "Pick up to five creatures you can see within range and make a melee spell attack against each one. Each target you hit takes 6d10 Force damage.\n\nAfterwards, you teleport to an unoccupied space you can see within 5 feet of one of the targets, whether you hit it or not.",
+   "source": "PHB 2024",
+   "tags": [],
+   "spell": {
+    "school": "conjuration",
+    "ritual": false,
+    "components": [
+     "S",
+     "M"
+    ],
+    "material": "a Melee weapon worth 1+ SP"
+   }
+  },
+  {
    "id": "spell-stinking-cloud",
    "category": "spell",
    "name": "Stinking Cloud",

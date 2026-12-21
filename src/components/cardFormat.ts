@@ -85,8 +85,9 @@ export function usesText(uses: Uses): string {
  */
 export function usesTextFor(uses: Uses, stats: CharacterStats): string {
   const n = usesMax(uses, stats);
-  if (n === undefined) return usesText(uses);
   const shortRest = uses.recharge === 'short-rest' || (uses.shortRestFromLevel !== undefined && stats.level >= uses.shortRestFromLevel);
+  // #65: an ability-modifier pool (Warding Flare, Bardic Inspiration) still says when it comes back at this level.
+  if (n === undefined) return usesText(shortRest ? { ...uses, recharge: 'short-rest' } : uses);
   const per = shortRest ? 'per Short or Long Rest' : 'per Long Rest';
   const extra = !shortRest && uses.regainOnShortRest ? `; regain ${Math.min(uses.regainOnShortRest, n)} on a Short Rest` : '';
   return `${n === 1 ? 'Once' : `${n} times`} ${per}${extra}`;
