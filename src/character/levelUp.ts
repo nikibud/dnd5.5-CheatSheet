@@ -26,7 +26,7 @@ import { classLevel, findClass } from '../data/rules.ts';
 import {
   assembleFeatures,
   buildRecord,
-  casting,
+  draftCasting,
   extraSpellSources,
   masteryCount,
   needsSubclass,
@@ -92,7 +92,7 @@ export function masteryChange(data: RulesData, before: Draft, after: Draft): { f
 }
 
 /** Option groups whose picks can be changed when you gain a level (card text: "you can replace one…"). */
-export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style'];
+export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style', 'feature-battle-master-combat-superiority'];
 
 const UNLIMITED = Number.POSITIVE_INFINITY;
 /** Classes that may change all prepared spells after any Long Rest. */
@@ -138,7 +138,7 @@ export function levelUpSteps(data: RulesData, before: Draft, after: Draft, show2
   if (hasNewChoices(data, before, after, show2014) || optionGroups(data, after, show2014).some((g) => only(g.feature))) steps.push('choices');
   const m = masteryChange(data, before, after);
   if (m.to > 0 && (m.to > m.from || m.picked < m.to)) steps.push('weapons');
-  if (cls.spellcasting || extraSpellSources(data, after).length > extraSpellSources(data, before).length) steps.push('spells');
+  if (cls.spellcasting || draftCasting(data, after) || extraSpellSources(data, after).length > extraSpellSources(data, before).length) steps.push('spells');
   steps.push('review');
   return steps;
 }
@@ -194,8 +194,8 @@ export function numberChanges(data: RulesData, before: Draft, after: Draft): { l
   const rowB = classLevel(data.rules, classId, before.level);
   const rowA = classLevel(data.rules, classId, after.level);
   for (const r of cls.resources) add(r.label, rowB.resources?.[r.id], rowA.resources?.[r.id]);
-  const cb = casting(data.rules, classId, before.level, before.choices);
-  const ca = casting(data.rules, classId, after.level, after.choices);
+  const cb = draftCasting(data, before);
+  const ca = draftCasting(data, after);
   if (ca) {
     add('Cantrips', cb?.cantrips, ca.cantrips);
     add('Prepared spells', cb?.prepared, ca.prepared);

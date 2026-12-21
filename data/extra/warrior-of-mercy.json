@@ -1,0 +1,114 @@
+{
+ "about": "Warrior of Mercy (Monk subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "warrior-of-mercy",
+  "classId": "monk",
+  "name": "Warrior of Mercy",
+  "tagline": "Heal allies and harm foes with a touch",
+  "description": "Warriors of Mercy use their focus to mend wounds or to drive deadly energy into enemies. They know medicine and herbs, and the best of them can even bring back the recently dead.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-warrior-of-mercy-hand-of-harm",
+    "feature-warrior-of-mercy-hand-of-healing",
+    "feature-warrior-of-mercy-implements-of-mercy"
+   ],
+   "6": [
+    "feature-warrior-of-mercy-physicians-touch"
+   ],
+   "11": [
+    "feature-warrior-of-mercy-flurry-of-healing-and-harm"
+   ],
+   "17": [
+    "feature-warrior-of-mercy-hand-of-ultimate-mercy"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-warrior-of-mercy-hand-of-harm",
+   "name": "Hand of Harm",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "summary": "Once per turn, when your Unarmed Strike hits, spend 1 Focus Point to add Necrotic damage equal to one Martial Arts die + Wis mod.",
+   "fullText": "Once per turn, when you hit a creature with an **Unarmed Strike** and deal damage, you can spend **1 Focus Point** to deal extra **Necrotic damage** equal to one roll of your **Martial Arts die + your Wisdom modifier**."
+  },
+  {
+   "id": "feature-warrior-of-mercy-hand-of-healing",
+   "name": "Hand of Healing",
+   "level": 3,
+   "type": "action",
+   "actionCost": "action",
+   "range": "Touch",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "summary": "Magic action, 1 Focus Point: touch a creature and restore HP equal to one Martial Arts die + Wis mod. You can swap one Flurry of Blows strike for this without spending the point.",
+   "fullText": "As a **Magic action**, you can spend **1 Focus Point** to touch a creature and restore Hit Points equal to one roll of your **Martial Arts die + your Wisdom modifier**.\n\nWhen you use **Flurry of Blows**, you can replace one of its Unarmed Strikes with a use of this feature without spending a Focus Point for the healing."
+  },
+  {
+   "id": "feature-warrior-of-mercy-implements-of-mercy",
+   "name": "Implements of Mercy",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain proficiency in Insight and Medicine and with the Herbalism Kit.",
+   "fullText": "You gain proficiency in the **Insight** and **Medicine** skills and with the **Herbalism Kit**."
+  },
+  {
+   "id": "feature-warrior-of-mercy-physicians-touch",
+   "name": "Physician's Touch",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Hand of Harm can also give the target the Poisoned condition until the end of your next turn. Hand of Healing can also end Blinded, Deafened, Paralyzed, Poisoned or Stunned on the creature.",
+   "fullText": "**Hand of Harm.** When you use it on a creature, you can also give it the **Poisoned** condition until the end of your next turn.\n\n**Hand of Healing.** When you use it, you can also end one of these conditions on the creature: **Blinded, Deafened, Paralyzed, Poisoned** or **Stunned**."
+  },
+  {
+   "id": "feature-warrior-of-mercy-flurry-of-healing-and-harm",
+   "name": "Flurry of Healing and Harm",
+   "level": 11,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "summary": "With Flurry of Blows, swap each strike for a free Hand of Healing, or add a free Hand of Harm to a strike that hits (still once per turn). Uses = Wis mod (min 1) per Long Rest.",
+   "fullText": "When you use **Flurry of Blows**, you can replace each of its Unarmed Strikes with a use of **Hand of Healing** without spending Focus Points.\n\nAlso, when a Flurry of Blows strike hits and deals damage, you can use **Hand of Harm** with it without spending a Focus Point. Hand of Harm is still once per turn.\n\nYou can use these free benefits a number of times equal to your **Wisdom modifier (minimum once)**, and you regain all uses when you finish a Long Rest."
+  },
+  {
+   "id": "feature-warrior-of-mercy-hand-of-ultimate-mercy",
+   "name": "Hand of Ultimate Mercy",
+   "level": 17,
+   "type": "action",
+   "actionCost": "action",
+   "range": "Touch",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 5
+    }
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Magic action, 5 Focus Points, once per Long Rest: touch a creature that died in the last 24 hours. It comes back to life with 4d10 + Wis mod HP, cured of several conditions.",
+   "fullText": "As a **Magic action**, you can spend **5 Focus Points** to touch the corpse of a creature that died within the past **24 hours**. It returns to life with Hit Points equal to **4d10 + your Wisdom modifier**. If it had any of these conditions, they end: Blinded, Deafened, Paralyzed, Poisoned, Stunned.\n\nOnce you use this feature, you can't use it again until you finish a **Long Rest**."
+  }
+ ]
+}

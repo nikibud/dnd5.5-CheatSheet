@@ -119,7 +119,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   // One live record for the whole page (#9 counters, #12 custom cards, #11 inventory): Export gets every change.
   const { record, update } = useLiveRecord(props.record);
   const { data } = props;
-  const cast = casting(data.rules, record.classId, record.level, record.choices);
+  const cast = casting(data.rules, record.classId, record.level, record.choices, record.subclassId ?? undefined);
   const tabs = useMemo(() => cardsByTab(characterCards(record, data)), [record, data]);
   const groups = useMemo(() => spellsByLevel(tabs.spells), [tabs.spells]);
   // A Monk or Fighter has no spells: no empty Spells tab in the way.
