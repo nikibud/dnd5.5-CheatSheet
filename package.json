@@ -15,6 +15,7 @@
     "screenshots": "node scripts/screenshots.mjs",
     "data:spells": "node scripts/build-spells.ts",
     "data:rules": "node scripts/build-rules.ts",
+    "data:beasts": "node scripts/build-beasts.ts",
     "data:validate": "node scripts/validate-data.ts",
     "data:show": "node scripts/show-class.ts",
     "test:rules": "firebase emulators:exec --only firestore --project demo-dnd55 \"vitest run --config vitest.rules.config.ts\"",

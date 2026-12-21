@@ -8,6 +8,8 @@
 // Combat tips files (data/tactics/<classId>.json, #49) are checked with src/tactics/validateTactics.ts:
 // every card a tip names must exist and be one the class can have at the tip's level.
 //
+// Beast stat blocks (public/data/beasts.json, #71) are checked with src/data/validateBeasts.ts.
+//
 // Exits with code 1 and lists every problem when anything is missing or invalid.
 
 import { readdir, readFile } from 'node:fs/promises';
@@ -18,6 +20,8 @@ import { isRulesFile, validateRulesFile } from '../src/data/validateRules.ts';
 import type { Card, CardFile } from '../src/data/cardSchema.ts';
 import type { RulesFile } from '../src/data/rulesSchema.ts';
 import { validateTacticsFile } from '../src/tactics/validateTactics.ts';
+import { isBeastFile, validateBeastFile } from '../src/data/validateBeasts.ts';
+import type { BeastFile } from '../src/data/beastSchema.ts';
 import type { TacticsFile } from '../src/tactics/tacticsSchema.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -72,6 +76,20 @@ for (const file of files) {
     const t = data as TacticsFile;
     const subs = new Set(t.tips.map((x) => x.subclass).filter(Boolean));
     console.log(`✓ ${basename(file)}: ${t.tips.length} ${t.classId} tips valid (${t.tips.filter((x) => !x.subclass).length} class, ${t.tips.length - t.tips.filter((x) => !x.subclass).length} for ${[...subs].join(', ') || 'no subclass'})`);
+    continue;
+  }
+
+  if (isBeastFile(data)) {
+    const errors = validateBeastFile(data);
+    if (errors.length) {
+      failed = true;
+      console.error(`✗ ${basename(file)}: ${errors.length} problem(s)`);
+      for (const e of errors) console.error(`    ${e}`);
+      continue;
+    }
+    const beasts = (data as BeastFile).beasts;
+    const srd = beasts.filter((b) => b.source === 'SRD 5.2').length;
+    console.log(`✓ ${basename(file)}: ${beasts.length} beasts valid (${srd} SRD 5.2, ${beasts.length - srd} our own summaries)`);
     continue;
   }
 

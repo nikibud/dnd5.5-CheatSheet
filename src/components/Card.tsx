@@ -7,7 +7,7 @@
 // whole card text (a button's content is flattened into its name, which would be unusable for
 // a 3,500-character spell). Only the visible face is rendered, so the hidden side is never read
 // out or focusable.
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, RefObject } from 'preact';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import type { Card as CardData } from '../data/cardSchema.ts';
 import type { CharacterStats } from '../data/rules.ts';
@@ -33,14 +33,12 @@ export interface CardProps {
 const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, action }: CardProps) {
-  const [flipped, setFlipped] = useState(defaultFlipped);
-  const ref = useRef<HTMLElement>(null);
+/**
+ * The flip turn and "keep the card top on screen" scroll, shared with the beast card (#71).
+ * Skips the first render, so cards don't animate when a list appears.
+ */
+export function useFlipAnimation(ref: RefObject<HTMLElement | null>, flipped: boolean) {
   const firstRender = useRef(true);
-  const id = useId();
-  const bodyId = `${id}-body`;
-  const hintId = `${id}-hint`;
-
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -64,6 +62,16 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, ac
       { duration: reduce ? 150 : 320, easing: 'cubic-bezier(.2,.7,.3,1)' },
     );
   }, [flipped]);
+}
+
+export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, action }: CardProps) {
+  const [flipped, setFlipped] = useState(defaultFlipped);
+  const ref = useRef<HTMLElement>(null);
+  const id = useId();
+  const bodyId = `${id}-body`;
+  const hintId = `${id}-hint`;
+
+  useFlipAnimation(ref, flipped);
 
   // A plain string tag: typing it as keyof IntrinsicElements makes tsc explode on the union.
   const Heading = `h${headingLevel}` as 'h3';

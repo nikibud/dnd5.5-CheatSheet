@@ -5,9 +5,10 @@ import classFeatures from '../../public/data/class-features.json?raw';
 import species from '../../public/data/species.json?raw';
 import backgrounds from '../../public/data/backgrounds.json?raw';
 import feats from '../../public/data/feats.json?raw';
+import beasts from '../../public/data/beasts.json?raw';
 import { clearCardCache } from '../data/loadCards';
 import { SHOW_2014_KEY } from '../data/visibility';
-import { Library, PAGE_SIZE } from './Library';
+import { Library, PAGE_SIZE, sectionFromHash } from './Library';
 
 const files: Record<string, string> = {
   'spells.json': spells,
@@ -15,6 +16,7 @@ const files: Record<string, string> = {
   'species.json': species,
   'backgrounds.json': backgrounds,
   'feats.json': feats,
+  'beasts.json': beasts,
 };
 
 beforeEach(() => {
@@ -134,5 +136,72 @@ describe('Library screen', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })));
     render(<Library />);
     expect((await screen.findByRole('alert')).textContent).toContain('Could not load the cards');
+  });
+});
+
+describe('Library → Beasts (#71)', () => {
+  async function openBeasts() {
+    await renderLoaded();
+    fireEvent.click(screen.getByRole('button', { name: 'Beasts' }));
+    await screen.findByText(/^\d+ beasts$/);
+  }
+  const beastCount = () => screen.getByRole('status').textContent;
+
+  afterEach(() => history.replaceState(null, '', '#/'));
+
+  it('switches between rules cards and beasts', async () => {
+    await renderLoaded();
+    const cardsButton = screen.getByRole('button', { name: 'Rules cards' });
+    expect(cardsButton.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Beasts' }));
+    expect(await screen.findByText('91 beasts')).toBeTruthy();
+    expect(location.hash).toBe('#/library/beasts');
+    expect(screen.getByRole('button', { name: 'Beasts' }).getAttribute('aria-pressed')).toBe('true');
+    expect(document.querySelectorAll('article.card--beast')).toHaveLength(PAGE_SIZE);
+    fireEvent.click(screen.getByRole('button', { name: 'Rules cards' }));
+    expect(count()).toBe('690 cards');
+    expect(location.hash).toBe('#/library');
+  });
+
+  it('opens straight on Beasts from #/library/beasts', async () => {
+    expect(sectionFromHash('#/library/beasts')).toBe('beasts');
+    expect(sectionFromHash('#/library')).toBe('cards');
+    history.replaceState(null, '', '#/library/beasts');
+    render(<Library />);
+    expect(await screen.findByText('91 beasts')).toBeTruthy();
+  });
+
+  it('filters by challenge rating and search', async () => {
+    await openBeasts();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Challenge rating' }), { target: { value: '1' } });
+    expect(cardNames()).toContain('Brown Bear');
+    expect(cardNames()).not.toContain('Wolf');
+    fireEvent.input(screen.getByRole('searchbox', { name: 'Search beasts' }), { target: { value: 'bear' } });
+    expect(cardNames()).toEqual(['Brown Bear']);
+  });
+
+  it('Wild Shape at Druid level 5 with Circle of the Moon shows only allowed forms', async () => {
+    await openBeasts();
+    const moon = screen.getByRole('switch', { name: /Circle of the Moon/ }) as HTMLInputElement;
+    expect(moon.disabled).toBe(true);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Wild Shape at' }), { target: { value: '5' } });
+    const plain = beastCount();
+    expect(screen.getByRole('note').textContent).toBe('Druid 5: CR 1/2 or lower, no Fly Speed.');
+    expect(moon.disabled).toBe(false);
+    fireEvent.click(moon);
+    expect(screen.getByRole('note').textContent).toBe('Druid 5, Circle of the Moon: CR 1 or lower, no Fly Speed.');
+    expect(Number.parseInt(beastCount()!)).toBeGreaterThan(Number.parseInt(plain!));
+    fireEvent.input(screen.getByRole('searchbox', { name: 'Search beasts' }), { target: { value: 'bear' } });
+    expect(cardNames()).toEqual(['Black Bear', 'Brown Bear']);
+    fireEvent.input(screen.getByRole('searchbox', { name: 'Search beasts' }), { target: { value: 'owl' } });
+    expect(screen.getByRole('heading', { name: 'No beasts found' })).toBeTruthy();
+  });
+
+  it('beast cards have no Transform or tracking buttons', async () => {
+    await openBeasts();
+    fireEvent.input(screen.getByRole('searchbox', { name: 'Search beasts' }), { target: { value: 'wolf' } });
+    const card = screen.getByRole('button', { name: 'Wolf' }).closest('article')!;
+    expect(within(card).getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: /transform/i })).toBeNull();
   });
 });

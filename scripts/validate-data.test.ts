@@ -26,6 +26,7 @@ describe('npm run data:validate', () => {
     expect(code).toBe(0);
     expect(out).toContain('✓ spells.json: 342 cards valid (339 SRD 5.2, 1 PHB 2024, 2 SRD 5.1 (2014))');
     expect(out).toContain('✓ class-features.json: 295 cards valid (276 SRD 5.2, 14 SRD 5.1 (2014), 5 PHB 2024)');
+    expect(out).toContain('✓ beasts.json: 91 beasts valid (89 SRD 5.2, 2 our own summaries)');
     expect(out).toContain('✓ rules.json: 12 classes, 13 subclasses, 11 species, 4 backgrounds valid');
   });
 

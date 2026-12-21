@@ -227,7 +227,11 @@ export function artKey(card: Pick<Card, 'type' | 'name' | 'spell'>): ArtKey {
 
 /** Round medallion in the card's ornate style: type-colour ring, gold inner ring, art. */
 export function CardArt({ card }: { card: Pick<Card, 'type' | 'name' | 'spell'> }) {
-  const key = artKey(card);
+  return <ArtMedallion art={artKey(card)} />;
+}
+
+/** The medallion for a given art key, e.g. the paw print on beast cards (#71). */
+export function ArtMedallion({ art: key }: { art: ArtKey }) {
   return (
     <svg
       class="card-art"

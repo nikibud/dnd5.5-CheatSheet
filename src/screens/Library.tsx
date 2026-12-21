@@ -1,5 +1,7 @@
 // Library (#5): every card, no character needed. Search by name as you type and filter by
 // class, spell level and card type; replaced/hidden 2014 cards only with "Show 2014 rules".
+// A switch at the top opens the Beasts section instead (#71, src/library/BeastLibrary.tsx);
+// #/library/beasts opens it directly.
 //
 // ~700 cards: the list renders 20 at a time ("Show more") so phones never build hundreds of
 // tall cards at once; names are normalized once up front, so each keystroke is a plain string
@@ -23,12 +25,37 @@ import {
   indexCards,
   type LibraryFilters,
 } from '../library/filterCards';
+import { BeastLibrary } from '../library/BeastLibrary';
 import '../library/Library.css';
 
 /** Cards rendered per page; "Show more" adds another page. */
 export const PAGE_SIZE = 20;
 
 const SPELL_LEVELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+export type LibrarySection = 'cards' | 'beasts';
+
+/** "#/library/beasts" → beasts; anything else → cards. */
+export function sectionFromHash(hash: string): LibrarySection {
+  return /^#\/?library\/beasts\b/.test(hash) ? 'beasts' : 'cards';
+}
+
+/** Rules cards / Beasts: two toggle buttons (only one is pressed). */
+function SectionSwitch({ section, onChange }: { section: LibrarySection; onChange: (s: LibrarySection) => void }) {
+  const options: [LibrarySection, string][] = [
+    ['cards', 'Rules cards'],
+    ['beasts', 'Beasts'],
+  ];
+  return (
+    <div class="library-sections" role="group" aria-label="Library section">
+      {options.map(([id, label]) => (
+        <button key={id} type="button" class="library-section" aria-pressed={section === id} onClick={() => onChange(id)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function loadAllCards(): Promise<CardData[]> {
   return Promise.all((Object.keys(DATA_FILES) as DataSet[]).map((set) => loadCards(set))).then((sets) => sets.flat());
@@ -49,6 +76,7 @@ export function Library() {
   const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState<LibraryFilters>(() => ({ ...NO_FILTERS, show2014: getShow2014() }));
   const [shown, setShown] = useState(PAGE_SIZE);
+  const [section, setSection] = useState<LibrarySection>(() => sectionFromHash(location.hash));
 
   useEffect(() => {
     let live = true;
@@ -58,6 +86,13 @@ export function Library() {
     return () => {
       live = false;
     };
+  }, []);
+
+  // #/library ↔ #/library/beasts while the Library is open (e.g. typed or Back/Forward).
+  useEffect(() => {
+    const onHash = () => setSection(sectionFromHash(location.hash));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   const index = useMemo(() => (cards ? indexCards(cards) : []), [cards]);
@@ -72,9 +107,23 @@ export function Library() {
     setShow2014(on);
     update({ show2014: on });
   };
+  const switchSection = (s: LibrarySection) => {
+    setSection(s);
+    // Keep the URL in step (so Back and reloads return here) without a hashchange scroll-to-top.
+    history.replaceState(history.state, '', s === 'beasts' ? '#/library/beasts' : '#/library');
+  };
+
+  if (section === 'beasts')
+    return (
+      <Screen title="Library" back>
+        <SectionSwitch section={section} onChange={switchSection} />
+        <BeastLibrary />
+      </Screen>
+    );
 
   return (
     <Screen title="Library" back>
+      <SectionSwitch section={section} onChange={switchSection} />
       <form class="library-filters" role="search" aria-label="Find cards" onSubmit={(e) => e.preventDefault()}>
         <label class="library-field library-search">
           <span>Search by name</span>

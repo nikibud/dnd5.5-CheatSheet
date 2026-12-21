@@ -1,10 +1,12 @@
 // Hand-written rules that are not in the SRD (data/extra/*.json), merged into the generated
-// files by build-rules.ts (subclass + feature cards) and build-spells.ts (spell cards).
+// files by build-rules.ts (subclass + feature cards), build-spells.ts (spell cards) and
+// build-beasts.ts (beast stat blocks).
 // Every text in those files is our own short summary, never a book's wording.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Card, CardType, ActionCost, Uses } from '../../src/data/cardSchema.ts';
 import type { RulesFile, SubclassInfo } from '../../src/data/rulesSchema.ts';
+import type { Beast } from '../../src/data/beastSchema.ts';
 
 export interface ExtraFeature {
   id: string;
@@ -22,6 +24,8 @@ export interface ExtraFile {
   subclass?: SubclassInfo;
   features?: ExtraFeature[];
   spells?: Card[];
+  /** Beast stat blocks that are not in the SRD (#71), merged by build-beasts.ts. */
+  beasts?: Beast[];
 }
 
 export function loadExtraFiles(root: string): ExtraFile[] {
