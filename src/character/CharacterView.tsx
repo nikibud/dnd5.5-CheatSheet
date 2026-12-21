@@ -36,6 +36,7 @@ import {
 import { useCustomCards } from './CustomCards.tsx';
 import { useLiveRecord } from './useLiveRecord.ts';
 import { useLevelUp } from './LevelUp.tsx';
+import { useEditCharacter } from './EditCharacter.tsx';
 import { useHealth } from './useHealth.ts';
 import { featChoiceLabels } from './feats.ts';
 import { wildShapeTempHp } from '../library/filterBeasts.ts';
@@ -138,6 +139,8 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const custom = useCustomCards({ record, onChange: update, onSaved: (c) => select(tabFor(c)) });
   // #11: the Inventory tab saves the list itself, then puts it in the live record (tab count, Export).
   const levelUp = useLevelUp({ record, data, onChange: update });
+  // #76: Edit feats, mastered weapons and spells (the page is already behind the PIN).
+  const edit = useEditCharacter({ record, data, onChange: update });
   const setInventory = useCallback((inventory: CharacterRecord['inventory']) => update((r) => ({ ...r, inventory })), [update]);
 
   // A pasted link or Back/Forward to ?tab=… on the open page.
@@ -209,6 +212,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
 
   if (custom.editor) return custom.editor;
   if (levelUp.flow) return levelUp.flow;
+  if (edit.flow) return edit.flow;
   return (
     <div class="char-page">
       <CharacterHeader record={record} data={data} />
@@ -218,8 +222,10 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
           <span aria-hidden="true">🔒 </span>Lock
         </button>
         <ExportButton record={record} label="Export" />
+        {edit.button}
         {custom.addButton}
       </div>
+      {edit.notice}
       <HealthPanel controls={health} />
       <ResourcePanel tracker={tracker} showRests />
       <PartyJoinPanel record={record} onChange={update} />

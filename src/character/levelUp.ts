@@ -61,6 +61,8 @@ export function draftFromRecord(record: CharacterRecord): Draft {
       classOptions: Object.fromEntries(Object.entries(c.classOptions).map(([k, v]) => [k, [...v]])),
       speciesFeats: { ...c.speciesFeats },
       ...(c.weaponMasteries && { weaponMasteries: [...c.weaponMasteries] }),
+      // #76: feat choices (Fey-Touched's spell, Resilient's ability) were dropped here before.
+      ...(c.featChoices && { featChoices: structuredClone(c.featChoices) }),
     },
     spells: {
       cantrips: [...record.spells.cantrips],

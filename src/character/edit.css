@@ -1,0 +1,54 @@
+/* Edit (#76): the list of sections to change, and the summary of changes. */
+.edit-sections {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.edit-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.edit-section-bad {
+  border-left: 4px solid #9b1c1c;
+}
+
+.edit-section-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.edit-section-text .step-sub {
+  margin: 0 0 2px;
+}
+
+.edit-section-text p {
+  margin: 0;
+}
+
+.edit-section-problem {
+  color: #9b1c1c;
+  font-weight: 600;
+  margin-top: 4px !important;
+}
+
+.edit-section-btn {
+  flex: none;
+}
+
+.edit-changes p {
+  margin: 4px 0;
+}
+
+.edit-done {
+  margin-bottom: 12px;
+}
+
+.edit-section-nav {
+  justify-content: flex-end;
+}

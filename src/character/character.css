@@ -917,3 +917,8 @@ button.menu-button {
   margin: 6px 0 0;
   font-size: 1.05rem;
 }
+
+/* #76: Edit spans the row like "Add custom card" below it (user asked for the same width). */
+.char-tools .edit-open {
+  grid-column: 1 / -1;
+}

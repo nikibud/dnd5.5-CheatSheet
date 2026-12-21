@@ -5,6 +5,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { migrate, normalizeName, type CharacterRecord } from './schema.ts';
 import { withLevelFields, type LevelFields } from './levelUp.ts';
+import { withEditFields } from './edit.ts';
 
 export const DB_NAME = 'dnd55';
 export const DB_VERSION = 1;
@@ -236,6 +237,19 @@ export async function updateLevel(id: string, fields: LevelFields): Promise<void
   const record = await tx.store.get(id);
   if (!record) throw new Error('This character is not on this phone.');
   await tx.store.put(withLevelFields(record, fields));
+  await tx.done;
+}
+
+/**
+ * #76: save an edit (feats, mastered weapons, spells): the same fields as a Level Up, plus
+ * spent uses of removed cards dropped, read-modify-write in one transaction.
+ */
+export async function updateBuild(id: string, fields: LevelFields): Promise<void> {
+  const db = await openCharacterDb();
+  const tx = db.transaction(STORE, 'readwrite');
+  const record = await tx.store.get(id);
+  if (!record) throw new Error('This character is not on this phone.');
+  await tx.store.put(withEditFields(record, fields));
   await tx.done;
 }
 

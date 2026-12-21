@@ -434,7 +434,7 @@ export function choiceEnv(data: RulesData, draft: Pick<Draft, 'classId'>, show20
 }
 
 /** Problems with the feat choices asked on one step (plain English). */
-function featStepProblems(data: RulesData, draft: Draft, step: FeatSlot['step'], show2014: boolean, only: (slot: string) => boolean): string[] {
+export function featStepProblems(data: RulesData, draft: Draft, step: FeatSlot['step'], show2014: boolean, only: (slot: string) => boolean): string[] {
   const env = choiceEnv(data, draft, show2014);
   return featSlots(data, draft)
     .filter((s) => s.step === step && only(s.slot))
