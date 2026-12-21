@@ -9,7 +9,7 @@
 // We use B. The box is `type="text" inputmode="numeric"` (not type="number": no scroll-wheel or
 // spinner surprises, and screen readers announce it plainly), the GOV.UK Design System advice.
 // Every change goes to the page toast with Undo, so a wrong tap is one tap away from fixed.
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import {
   CONDITIONS,
   EXHAUSTION_INFO,
@@ -24,6 +24,7 @@ import {
   type Health,
 } from './hp.ts';
 import type { HealthControls } from './useHealth.ts';
+import { useHpFeedback } from '../feedback/useHpFeedback.ts';
 import './health.css';
 
 /** "12" → 12; anything else (empty, "abc", "-3") → undefined. */
@@ -120,8 +121,11 @@ function HpRing({ health }: { health: Health }) {
   const frac = Math.max(0, Math.min(1, health.hp / max));
   const state = healthState(health);
   const low = isLowHp(health);
+  // #50: shake + red flash + vibration on damage, green glow on healing, wherever it came from.
+  const ref = useRef<HTMLDivElement>(null);
+  useHpFeedback(ref, health);
   return (
-    <div class={`hp-ring hp-ring--${state}${low ? ' hp-ring--low' : ''}`}>
+    <div ref={ref} class={`hp-ring hp-ring--${state}${low ? ' hp-ring--low' : ''}`}>
       <svg class="hp-ring-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
         <circle class="hp-ring-track" cx="60" cy="60" r={RING_R} />
         <circle

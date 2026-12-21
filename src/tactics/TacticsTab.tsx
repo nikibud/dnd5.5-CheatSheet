@@ -11,6 +11,8 @@
 //
 // The sheet is a native modal <dialog> (showModal: focus stays inside, Esc closes, the page below
 // is inert), like the confirm dialog of the DM controls; focus goes back to the tapped name.
+// After a successful Use / Cast in the sheet (#50 rework), the Use effect plays, the sheet slides
+// away and the page shows the counter that changed (feedback/returnToPage.ts, via `afterUse`).
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Card } from '../components/Card.tsx';
@@ -22,6 +24,9 @@ import { findSubclass, type RulesData } from '../character/rules.ts';
 import { characterCards } from '../character/characterTabs.ts';
 import { ownedCards, tacticsFor, type ShownTip } from './engine.ts';
 import { useTactics } from './loadTactics.ts';
+import { CARD_USED_EVENT, type CardUsedDetail } from '../character/ResourceTracker.tsx';
+import { restartableWait, sheetOut } from '../feedback/returnToPage.ts';
+import { releaseHeld } from '../feedback/heldCounter.ts';
 import './tactics.css';
 
 export interface TacticsTabProps {
@@ -30,6 +35,12 @@ export interface TacticsTabProps {
   stats: CharacterStats;
   /** The Use / Cast buttons for a card, as the other tabs show them. */
   cardAction?: (card: CardData) => ComponentChildren;
+  /**
+   * After a Use / Cast in the card sheet, once the sheet has closed: show the counter that changed
+   * (and put focus on it; `from` is the card name that opened the sheet, for when there is none).
+   * Without it, focus just goes back to `from`.
+   */
+  afterUse?: (used: CardUsedDetail, from: HTMLElement | null) => void;
 }
 
 export function TacticsTab(props: TacticsTabProps) {
@@ -92,10 +103,11 @@ export function TacticsTab(props: TacticsTabProps) {
           card={open.card}
           stats={props.stats}
           action={props.cardAction?.(open.card)}
-          onClose={() => {
+          onClose={(used) => {
             const from = open.from;
             setOpen(null);
-            from?.focus();
+            if (used && props.afterUse) props.afterUse(used, from);
+            else from?.focus();
           }}
         />
       )}
@@ -132,17 +144,44 @@ function TipItem({ tip, onOpen }: { tip: ShownTip; onOpen: (card: CardData, from
   );
 }
 
-function CardSheet(props: { card: CardData; stats: CharacterStats; action?: ComponentChildren; onClose: () => void }) {
+function CardSheet(props: { card: CardData; stats: CharacterStats; action?: ComponentChildren; onClose: (used?: CardUsedDetail) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const latest = useRef(props.onClose);
   latest.current = props.onClose;
+  const closed = useRef(false);
   // Close the native dialog first so the page is no longer inert and focus can go back to the link.
-  const close = () => {
+  const close = (used?: CardUsedDetail) => {
+    if (closed.current) return;
+    closed.current = true;
     const d = ref.current;
     if (d && typeof d.close === 'function' && d.open) d.close();
-    latest.current();
+    latest.current(used);
   };
+
+  // A successful Use / Cast on the card (refused taps fire nothing): let its effect play (~2 s; a
+  // new Use during the wait starts it again), slide the sheet away, then back to the page.
+  // Close / Esc / the backdrop during the wait still work.
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    let leaving = false;
+    const wait = restartableWait<CardUsedDetail>((used, t) => {
+      if (closed.current) return;
+      leaving = true;
+      void sheetOut(d, t).then(() => close(used));
+    });
+    const onUsed = (e: CustomEvent<CardUsedDetail>) => {
+      if (!leaving) wait.restart(e.detail);
+    };
+    d.addEventListener(CARD_USED_EVENT, onUsed);
+    return () => {
+      wait.cancel();
+      // Closed by hand during the wait: no reveal comes, so the spent counter shows its real count now.
+      if (!leaving) releaseHeld();
+      d.removeEventListener(CARD_USED_EVENT, onUsed);
+    };
+  }, []);
 
   useEffect(() => {
     const d = ref.current;
@@ -170,7 +209,7 @@ function CardSheet(props: { card: CardData; stats: CharacterStats; action?: Comp
     >
       <div class="tactics-sheet-body">
         <div class="tactics-sheet-bar">
-          <button ref={closeRef} type="button" class="btn btn-secondary tactics-sheet-close" onClick={close}>
+          <button ref={closeRef} type="button" class="btn btn-secondary tactics-sheet-close" onClick={() => close()}>
             Close
           </button>
         </div>
