@@ -86,6 +86,22 @@ describe('PartyScreen', () => {
   });
 });
 
+describe('PartyView (player)', () => {
+  it("the back link goes to the player's own character page", async () => {
+    const { api } = fakeApi();
+    render(<PartyView partyId="p1" client={client('player-1', api)} />);
+    const back = await screen.findByRole('link', { name: 'Back to Boris' });
+    expect(back.getAttribute('href')).toBe('#/character/c1');
+    expect(back.textContent).toBe('‹ Boris');
+  });
+
+  it('falls back to Home when none of my characters sit at the table', async () => {
+    const { api } = fakeApi();
+    render(<PartyView partyId="p1" client={client('player-2', api)} />);
+    expect((await screen.findByRole('link', { name: 'Back to Home' })).getAttribute('href')).toBe('#/');
+  });
+});
+
 describe('PartyView (DM)', () => {
   it('shows the join code and DM code, each with Copy, and who has joined', async () => {
     const { api } = fakeApi();
