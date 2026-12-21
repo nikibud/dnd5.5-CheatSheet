@@ -115,7 +115,7 @@ export function slotRows(m: MemberDoc, data: RulesData | null): SlotRow[] {
   const rows: SlotRow[] = [];
   let cast: ReturnType<typeof casting> | undefined;
   try {
-    cast = data && m.classId in CLASS_LABELS ? casting(data.rules, m.classId as ClassId, m.level) : undefined;
+    cast = data && m.classId in CLASS_LABELS ? casting(data.rules, m.classId as ClassId, m.level, undefined, m.subclassId ?? undefined) : undefined;
   } catch {
     cast = undefined;
   }

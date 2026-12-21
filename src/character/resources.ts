@@ -74,8 +74,9 @@ const storedMax = (counters: Counters, key: string) => {
   return Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 30 ? (n as number) : undefined;
 };
 
-/** "Focus Points" → "Focus Point"; labels that are already singular stay as they are. */
+/** "Focus Points" → "Focus Point", "Superiority Dice" → "Superiority Die"; labels that are already singular stay as they are. */
 export function singular(label: string): string {
+  if (/ dice$/i.test(label)) return label.replace(/ice$/, 'ie'); // #66
   if (/ points$/i.test(label)) return label.replace(/s$/, '');
   if (/^(rages|uses|slots)$/i.test(label)) return label.replace(/s$/, '');
   if (/ slots$/i.test(label)) return label.replace(/s$/, '');
@@ -93,7 +94,7 @@ function pool(p: Omit<Pool, 'left' | 'used'>, counters: Counters): Pool {
 /** Every limited-use pool the character has: spell slots first, then card pools in card order. */
 export function derivePools(record: CharacterRecord, data: RulesData, counters: Counters = record.resources): Pool[] {
   const out: Pool[] = [];
-  const cast = casting(data.rules, record.classId, record.level, record.choices);
+  const cast = casting(data.rules, record.classId, record.level, record.choices, record.subclassId ?? undefined);
   for (const s of cast?.slots ?? []) {
     if (s.count <= 0) continue;
     if (cast?.kind === 'pact')

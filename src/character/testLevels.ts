@@ -7,9 +7,9 @@ import { data } from './testData.ts';
 /** A valid saved character of any class and level, with spells filled from the class list. */
 export function character(classId: ClassId, level: number, over: Partial<Draft> = {}): CharacterRecord {
   const d: Draft = { ...emptyDraft(), name: `Test ${classId}`, classId, level, speciesId: 'human', backgroundId: 'soldier', ...over };
-  const cast = casting(data.rules, classId, level, d.choices);
+  const cast = casting(data.rules, classId, level, d.choices, d.subclassId);
   if (cast && !over.spells) {
-    const opts = spellOptions(data.spells, classId, cast.maxSpellLevel, false);
+    const opts = spellOptions(data.spells, cast.list, cast.maxSpellLevel, false);
     d.spells = { cantrips: opts.cantrips.slice(0, cast.cantrips).map((s) => s.id), prepared: opts.spells.slice(0, cast.prepared).map((s) => s.id), extra: [] };
   }
   // #70: the first weapons of the class's mastery list, unless the test sets its own.

@@ -197,6 +197,13 @@ export function validateCard(card: unknown): string[] {
     (!Array.isArray(card.optionOf) || card.optionOf.length === 0 ||
       card.optionOf.some((o) => !isNonEmptyString(o))))
     err('"optionOf" must be a non-empty list of card ids');
+  // #66: option count by class level (Battle Master maneuvers).
+  if (card.optionCount !== undefined) {
+    const oc = card.optionCount as unknown;
+    if (typeof oc !== 'object' || oc === null || Array.isArray(oc) || Object.keys(oc).length === 0 ||
+      Object.entries(oc).some(([lvl, n]) => !/^\d+$/.test(lvl) || +lvl < 1 || +lvl > 20 || !Number.isInteger(n) || (n as number) < 1))
+      err('"optionCount" must map class levels (1–20) to positive counts');
+  }
   return errors;
 }
 

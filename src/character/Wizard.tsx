@@ -20,7 +20,7 @@ import {
   allSpellIds,
   assembleFeatures,
   buildRecord,
-  casting,
+  draftCasting,
   emptyDraft,
   extraFor,
   extraSpellSources,
@@ -395,8 +395,8 @@ export function SubclassStep({ data, draft, update }: { data: RulesData; draft: 
   return (
     <>
       <p class="muted">
-        At level {cls.subclassLevel} every {cls.name} picks a subclass.
-        {subs.length === 1 && ' The free rules include one per class; others from the books can be added as custom cards later.'}
+        At level {cls.subclassLevel} every {cls.name} picks a subclass. It brings new features at later levels
+        too.
       </p>
       <RadioList
         legend={`${cls.name} subclass`}
@@ -608,9 +608,8 @@ export function WeaponMasteryStep(props: { data: RulesData; draft: Draft; update
 
 export function SpellsStep({ data, draft, update, show2014 }: { data: RulesData; draft: Draft; update: Update; show2014: boolean }) {
   const [search, setSearch] = useState('');
-  const cls = findClass(data.rules, draft.classId!);
-  const cast = casting(data.rules, cls.id, draft.level, draft.choices);
-  const opts = cast && spellOptions(data.spells, cls.id, cast.maxSpellLevel, show2014);
+  const cast = draftCasting(data, draft);
+  const opts = cast && spellOptions(data.spells, cast.list, cast.maxSpellLevel, show2014);
   const setSpells = (key: 'cantrips' | 'prepared', ids: string[]) => update((d) => ({ ...d, spells: { ...d.spells, [key]: ids } }));
   const setExtra = (source: string, patch: Partial<{ list: ClassId; cantrips: string[]; spells: string[] }>, fixedList?: ClassId) =>
     update((d) => {
@@ -624,12 +623,13 @@ export function SpellsStep({ data, draft, update, show2014 }: { data: RulesData;
       {cast && opts && (
         <>
           <p class="muted">
-            You can cast {cls.name} spells up to level {cast.maxSpellLevel}. {cast.cantrips > 0 && 'Cantrips can be cast any time; '}
-            prepared spells use spell slots. You can change your prepared spells after a Long Rest.
+            You can cast {CLASS_LABELS[cast.list]} spells up to level {cast.maxSpellLevel}. {cast.cantrips > 0 && 'Cantrips can be cast any time; '}
+            prepared spells use spell slots.{' '}
+            {cast.kind === 'third' ? 'Each time you gain a level you can swap one of them.' : 'You can change your prepared spells after a Long Rest.'}
           </p>
           <SpellSearch value={search} onInput={setSearch} />
           {cast.cantrips > 0 && (
-            <SpellList legend={`${cls.name} cantrips`} noun="cantrips" options={opts.cantrips} values={draft.spells.cantrips} max={cast.cantrips} search={search} onChange={(ids) => setSpells('cantrips', ids)} />
+            <SpellList legend={`${CLASS_LABELS[cast.list]} cantrips`} noun="cantrips" options={opts.cantrips} values={draft.spells.cantrips} max={cast.cantrips} search={search} onChange={(ids) => setSpells('cantrips', ids)} />
           )}
           <SpellList
             legend={`Prepared spells (level 1–${cast.maxSpellLevel})`}
@@ -678,7 +678,7 @@ function ReviewStep({ data, draft }: { data: RulesData; draft: Draft }) {
     .map((id) => data.cards.get(id)!)
     .filter(Boolean)
     .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
-  const cast = casting(data.rules, cls.id, draft.level, draft.choices);
+  const cast = draftCasting(data, draft);
   const choices = featChoiceLabels(buildRecord(data, draft, { id: '', now: new Date(0) }).choices.featChoices, { cards: data.cards, weapons: data.rules.weapons });
   return (
     <>

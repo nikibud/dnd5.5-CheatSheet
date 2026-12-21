@@ -1,0 +1,101 @@
+{
+ "about": "Circle of the Stars (Druid subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "circle-of-the-stars",
+  "classId": "druid",
+  "name": "Circle of the Stars",
+  "tagline": "Read the sky and shine with its power",
+  "description": "Star Druids chart the heavens. They carry a star map, take on a glowing starry form shaped like a constellation instead of a beast, and read omens that help or hinder others.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-circle-of-the-stars-star-map",
+    "feature-circle-of-the-stars-starry-form"
+   ],
+   "6": [
+    "feature-circle-of-the-stars-cosmic-omen"
+   ],
+   "10": [
+    "feature-circle-of-the-stars-twinkling-constellations"
+   ],
+   "14": [
+    "feature-circle-of-the-stars-full-of-stars"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-guidance",
+    "spell-guiding-bolt"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-circle-of-the-stars-star-map",
+   "name": "Star Map",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "free Guiding Bolts"
+   },
+   "summary": "Guidance and Guiding Bolt are always prepared. Cast Guiding Bolt without a spell slot Wis mod times (min 1) per Long Rest. Your star chart can be your spellcasting focus.",
+   "fullText": "You have made a **star chart** (a Tiny object, e.g. a scroll or a carved disk). It can be your spellcasting focus. If you lose it, a 1-hour ritual during a rest makes a new one.\n\nWhile you hold it, you always have **Guidance** and **Guiding Bolt** prepared, and you can cast **Guiding Bolt** without spending a spell slot a number of times equal to your **Wisdom modifier** (minimum once). You regain those uses on a Long Rest."
+  },
+  {
+   "id": "feature-circle-of-the-stars-starry-form",
+   "name": "Starry Form",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "spends": [
+    {
+     "card": "feature-druid-wild-shape",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action, 1 Wild Shape use: starry form, 10 min. Archer: BA spell attack, 1d8 + Wis Radiant. Chalice: slot healing also heals another 1d8 + Wis. Dragon: d20 of 9 or less = 10 on Int/Wis checks, Concentration.",
+   "fullText": "As a **Bonus Action**, you can spend one use of **Wild Shape** to take on a starry form instead of a beast form. You keep your own statistics. You shed Bright Light in a 10-foot radius and Dim Light 10 feet beyond. The form lasts **10 minutes**, and ends early if you dismiss it (no action), have the Incapacitated condition, or use this feature again.\n\nEach time, choose a constellation:\n\n**Archer.** When you take the form, and as a Bonus Action on later turns, make a ranged spell attack at one creature within 60 feet: **1d8 + Wisdom modifier** Radiant damage on a hit.\n\n**Chalice.** When you cast a spell with a spell slot that restores Hit Points, you or another creature within 30 feet also regains **1d8 + Wisdom modifier** Hit Points.\n\n**Dragon.** When you make an Intelligence or Wisdom check, or a Constitution save to keep Concentration, a d20 roll of 9 or lower counts as a **10**."
+  },
+  {
+   "id": "feature-circle-of-the-stars-cosmic-omen",
+   "name": "Cosmic Omen",
+   "level": 6,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "uses": {
+    "max": {
+     "abilityModifier": "wis",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "summary": "After each Long Rest, roll any die: even = Weal, odd = Woe. Reaction when a creature you can see within 30 ft is about to make a D20 Test: Weal adds 1d6, Woe subtracts 1d6. Wisdom modifier (min 1) uses per Long Rest.",
+   "fullText": "When you finish a Long Rest, roll a die. Until your next Long Rest you get one of these Reactions:\n\n**Weal (even).** When a creature you can see within 30 feet is about to make a D20 Test, roll **1d6** and add it to the total.\n\n**Woe (odd).** When a creature you can see within 30 feet is about to make a D20 Test, roll **1d6** and subtract it from the total.\n\nYou can use this Reaction a number of times equal to your **Wisdom modifier** (minimum once); uses come back on a Long Rest."
+  },
+  {
+   "id": "feature-circle-of-the-stars-twinkling-constellations",
+   "name": "Twinkling Constellations",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Starry Form gets stronger: Archer and Chalice deal or heal 2d8 instead of 1d8, Dragon also gives a 20-ft Fly Speed with hover, and you can switch constellation at the start of each of your turns.",
+   "fullText": "Your starry form improves:\n\n- The **1d8** of the Archer and the Chalice becomes **2d8**.\n- While the **Dragon** is active, you have a Fly Speed of 20 feet and can hover.\n- At the start of each of your turns while in the form, you can change which constellation glimmers on your body."
+  },
+  {
+   "id": "feature-circle-of-the-stars-full-of-stars",
+   "name": "Full of Stars",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "While in Starry Form, you have Resistance to Bludgeoning, Piercing and Slashing damage.",
+   "fullText": "While you are in your **starry form**, you become partly incorporeal: you have **Resistance** to Bludgeoning, Piercing and Slashing damage."
+  }
+ ]
+}

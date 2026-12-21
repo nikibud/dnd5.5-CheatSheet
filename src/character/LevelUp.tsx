@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Card } from '../components/Card.tsx';
 import { findClass } from '../data/rules.ts';
 import { getShow2014 } from '../data/visibility.ts';
-import { asiKey, casting, findSubclass, optionGroups, type Draft, type RulesData } from './rules.ts';
+import { asiKey, draftCasting, findSubclass, optionGroups, type Draft, type RulesData } from './rules.ts';
 import { ChoicesStep, SpellsStep, SubclassStep, WeaponMasteryStep, type Update } from './Wizard.tsx';
 import {
   applyLevelUp,
@@ -325,8 +325,8 @@ function LevelUpWeapons({ data, before, draft, update }: StepProps) {
 
 function LevelUpSpells({ data, before, draft, update, show2014 }: StepProps) {
   const cls = findClass(data.rules, draft.classId!);
-  const was = casting(data.rules, cls.id, before.level, before.choices);
-  const now = casting(data.rules, cls.id, draft.level, draft.choices);
+  const was = draftCasting(data, before);
+  const now = draftCasting(data, draft);
   const limit = swapLimits(cls.id);
   const news: string[] = [];
   if (was && now) {

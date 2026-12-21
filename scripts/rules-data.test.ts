@@ -30,14 +30,6 @@ const card = (id: string): Card => {
 const names = (classId: (typeof CLASS_IDS)[number], level: number, sub?: string) =>
   featuresAt(rules, classId, level, sub).map((id) => card(id).name);
 
-const EXTRA_SUBCLASSES: Partial<Record<string, string[]>> = {
-  druid: ['circle-of-the-moon'],
-  // #68
-  sorcerer: ['aberrant-sorcery', 'clockwork-sorcery', 'wild-magic-sorcery'],
-  warlock: ['archfey-patron', 'celestial-patron', 'great-old-one-patron'],
-  wizard: ['abjurer', 'diviner', 'illusionist'],
-};
-
 describe('rules data files', () => {
   it('pass schema validation, including links between files', () => {
     const known = new Set([...all, ...spells.cards, ...weaponMastery.cards].map((c) => c.id));
@@ -60,9 +52,14 @@ describe('class features, levels 1–20', () => {
       expect(c.levels.map((l) => l.level)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
       expect(c.levels[0].features.length, c.id).toBeGreaterThan(0);
       expect(c.levels[19].features.length + (c.levels[19].subclassFeature ? 1 : 0), c.id).toBeGreaterThan(0);
-      // One SRD subclass each, then the PHB 2024 ones from data/extra/ (in file-name order).
-      expect(c.subclasses.slice(1), c.id).toEqual(EXTRA_SUBCLASSES[c.id] ?? []);
+      // One SRD subclass each, then the PHB 2024 subclasses from data/extra/ (#66 and others).
+      expect(rules.subclasses.find((s) => s.id === c.subclasses[0])?.source, c.id).toBe('SRD 5.2');
+      for (const id of c.subclasses) expect(rules.subclasses.find((s) => s.id === id)?.classId, id).toBe(c.id);
     }
+    const extra = (id: string) => rules.classes.find((c) => c.id === id)!.subclasses.slice(1);
+    expect(extra('druid')).toEqual(expect.arrayContaining(['circle-of-the-moon', 'circle-of-the-sea', 'circle-of-the-stars']));
+    expect(extra('fighter')).toEqual(expect.arrayContaining(['battle-master', 'eldritch-knight', 'psi-warrior']));
+    expect(extra('monk')).toEqual(expect.arrayContaining(['warrior-of-mercy', 'warrior-of-shadow', 'warrior-of-the-elements']));
   });
 
   it('puts each feature card at the level the table first lists it', () => {

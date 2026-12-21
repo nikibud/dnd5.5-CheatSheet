@@ -1,0 +1,109 @@
+{
+ "about": "Warrior of Shadow (Monk subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "warrior-of-shadow",
+  "classId": "monk",
+  "name": "Warrior of Shadow",
+  "tagline": "Strike from darkness and step between shadows",
+  "description": "Warriors of Shadow use their focus to call up darkness, see in it and slip from one shadow to the next. They are scouts and ambushers who decide where the fight happens.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-warrior-of-shadow-shadow-arts",
+    "feature-warrior-of-shadow-darkness",
+    "feature-warrior-of-shadow-darkvision"
+   ],
+   "6": [
+    "feature-warrior-of-shadow-shadow-step"
+   ],
+   "11": [
+    "feature-warrior-of-shadow-improved-shadow-step"
+   ],
+   "17": [
+    "feature-warrior-of-shadow-cloak-of-shadows"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-darkness",
+    "spell-minor-illusion"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-warrior-of-shadow-shadow-arts",
+   "name": "Shadow Arts",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Three shadow tricks: cast Darkness for 1 Focus Point, gain or extend Darkvision by 60 ft, and know the Minor Illusion cantrip (Wisdom).",
+   "fullText": "You learn to use your focus on shadows. Shadow Arts gives you three benefits, each on its own card:\n\n- **Darkness**: cast the *Darkness* spell for 1 Focus Point (see the Darkness card).\n- **Darkvision**: gain Darkvision 60 ft, or add 60 ft to the Darkvision you already have (see the Darkvision card).\n- **Shadowy Figments**: you know the *Minor Illusion* cantrip, with **Wisdom** as its spellcasting ability.\n\nDarkness and Minor Illusion are listed with your spells. They are always prepared."
+  },
+  {
+   "id": "feature-warrior-of-shadow-darkness",
+   "name": "Shadow Arts: Darkness",
+   "level": 3,
+   "type": "action",
+   "actionCost": "action",
+   "range": "60 feet",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "summary": "Magic action, 1 Focus Point: cast Darkness with no components. You can see inside it, and at the start of each of your turns you can move its area to a space within 60 ft of you.",
+   "fullText": "You can spend **1 Focus Point** to cast the *Darkness* spell (Concentration, up to 10 minutes) without any spell components.\n\nYou can see within the spell's area. While it lasts, at the start of each of your turns you can move the area of Darkness to a space within **60 feet** of you.\n\nOrdinary Darkvision can't see through it, so warn allies before you drop it on them."
+  },
+  {
+   "id": "feature-warrior-of-shadow-darkvision",
+   "name": "Shadow Arts: Darkvision",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You gain Darkvision 60 ft. If you already have Darkvision, its range grows by 60 ft (e.g. 60 ft → 120 ft).",
+   "fullText": "You gain **Darkvision** with a range of **60 feet**. If you already have Darkvision (from your species, for example), its range increases by **60 feet** instead."
+  },
+  {
+   "id": "feature-warrior-of-shadow-shadow-step",
+   "name": "Shadow Step",
+   "level": 6,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "summary": "Bonus Action, while in Dim Light or Darkness: teleport up to 60 ft to a space you can see that is also in Dim Light or Darkness. Your next melee attack this turn has Advantage.",
+   "fullText": "While you are entirely within **Dim Light or Darkness**, you can take a **Bonus Action** to teleport up to **60 feet** to an unoccupied space you can see that is also in Dim Light or Darkness.\n\nYou then have **Advantage** on the next melee attack you make before the end of this turn."
+  },
+  {
+   "id": "feature-warrior-of-shadow-improved-shadow-step",
+   "name": "Improved Shadow Step",
+   "level": 11,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 1
+    }
+   ],
+   "summary": "When you use Shadow Step, you can spend 1 Focus Point to ignore its light and darkness requirements. Right after teleporting, you can make one Unarmed Strike.",
+   "fullText": "You can draw on your Shadow Plane connection to improve Shadow Step. When you use it, you can spend **1 Focus Point** to ignore its requirement that the start and end spaces be in Dim Light or Darkness.\n\nAs part of that Bonus Action, you can make **one Unarmed Strike** immediately after you teleport."
+  },
+  {
+   "id": "feature-warrior-of-shadow-cloak-of-shadows",
+   "name": "Cloak of Shadows",
+   "level": 17,
+   "type": "action",
+   "actionCost": "action",
+   "spends": [
+    {
+     "card": "feature-monk-monks-focus",
+     "amount": 3
+    }
+   ],
+   "summary": "Magic action, 3 Focus Points, while in Dim Light or Darkness: for 1 minute you are Invisible, can move through creatures (Difficult Terrain), and Flurry of Blows costs no Focus Point.",
+   "fullText": "As a **Magic action** while entirely within **Dim Light or Darkness**, you can spend **3 Focus Points** to wrap yourself in shadow for **1 minute**. It ends early if you have the Incapacitated condition or end your turn in Bright Light. While it lasts:\n\n- **Invisibility.** You have the Invisible condition.\n- **Partially Incorporeal.** You can move through occupied spaces as if they were Difficult Terrain. If you end your turn in such a space, you are moved to the last unoccupied space you were in.\n- **Shadow Flurry.** You can use Flurry of Blows without spending a Focus Point."
+  }
+ ]
+}

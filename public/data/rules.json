@@ -1328,7 +1328,9 @@
    "subclassLevel": 3,
    "subclasses": [
     "circle-of-the-land",
-    "circle-of-the-moon"
+    "circle-of-the-moon",
+    "circle-of-the-sea",
+    "circle-of-the-stars"
    ],
    "resources": [
     {
@@ -1819,7 +1821,10 @@
    "startingEquipment": "Choose A, B, or C: (A) Chain Mail, Greatsword, Flail, 8 Javelins, Dungeoneer's Pack, and 4 GP; (B) Studded Leather Armor, Scimitar, Shortsword, Longbow, 20 Arrows, Quiver, Dungeoneer's Pack, and 11 GP; or (C) 155 GP",
    "subclassLevel": 3,
    "subclasses": [
-    "champion"
+    "champion",
+    "battle-master",
+    "eldritch-knight",
+    "psi-warrior"
    ],
    "resources": [
     {
@@ -2086,7 +2091,10 @@
    "startingEquipment": "Choose A or B: (A) Spear, 5 Daggers, Artisan's Tools or Musical Instrument chosen for the tool proficiency above, Explorer's Pack, and 11 GP; or (B) 50 GP",
    "subclassLevel": 3,
    "subclasses": [
-    "warrior-of-the-open-hand"
+    "warrior-of-the-open-hand",
+    "warrior-of-mercy",
+    "warrior-of-shadow",
+    "warrior-of-the-elements"
    ],
    "resources": [
     {
@@ -5234,6 +5242,32 @@
    }
   },
   {
+   "id": "battle-master",
+   "classId": "fighter",
+   "name": "Battle Master",
+   "tagline": "Master clever combat maneuvers",
+   "description": "Battle Masters study war as a craft. They learn maneuvers fuelled by Superiority Dice to trip, push, disarm and rally, and learn to size up any foe.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-battle-master-combat-superiority",
+     "feature-battle-master-student-of-war"
+    ],
+    "7": [
+     "feature-battle-master-know-your-enemy"
+    ],
+    "10": [
+     "feature-battle-master-improved-combat-superiority"
+    ],
+    "15": [
+     "feature-battle-master-relentless"
+    ],
+    "18": [
+     "feature-battle-master-ultimate-combat-superiority"
+    ]
+   }
+  },
+  {
    "id": "celestial-patron",
    "classId": "warlock",
    "name": "Celestial Patron",
@@ -5318,6 +5352,79 @@
    }
   },
   {
+   "id": "circle-of-the-sea",
+   "classId": "druid",
+   "name": "Circle of the Sea",
+   "tagline": "Call up the storms and tides",
+   "description": "Sea Druids draw on the ocean's moods. Instead of changing shape they can wrap themselves in freezing ocean spray that hurts and shoves foes, and later they swim and fly on the storm.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-circle-of-the-sea-spells",
+     "feature-circle-of-the-sea-wrath-of-the-sea"
+    ],
+    "6": [
+     "feature-circle-of-the-sea-aquatic-affinity"
+    ],
+    "10": [
+     "feature-circle-of-the-sea-stormborn"
+    ],
+    "14": [
+     "feature-circle-of-the-sea-oceanic-gift"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-fog-cloud",
+     "spell-gust-of-wind",
+     "spell-ray-of-frost",
+     "spell-shatter",
+     "spell-thunderwave"
+    ],
+    "5": [
+     "spell-lightning-bolt",
+     "spell-water-breathing"
+    ],
+    "7": [
+     "spell-control-water",
+     "spell-ice-storm"
+    ],
+    "9": [
+     "spell-conjure-elemental",
+     "spell-hold-monster"
+    ]
+   }
+  },
+  {
+   "id": "circle-of-the-stars",
+   "classId": "druid",
+   "name": "Circle of the Stars",
+   "tagline": "Read the sky and shine with its power",
+   "description": "Star Druids chart the heavens. They carry a star map, take on a glowing starry form shaped like a constellation instead of a beast, and read omens that help or hinder others.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-circle-of-the-stars-star-map",
+     "feature-circle-of-the-stars-starry-form"
+    ],
+    "6": [
+     "feature-circle-of-the-stars-cosmic-omen"
+    ],
+    "10": [
+     "feature-circle-of-the-stars-twinkling-constellations"
+    ],
+    "14": [
+     "feature-circle-of-the-stars-full-of-stars"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-guidance",
+     "spell-guiding-bolt"
+    ]
+   }
+  },
+  {
    "id": "clockwork-sorcery",
    "classId": "sorcerer",
    "name": "Clockwork Sorcery",
@@ -5381,6 +5488,86 @@
     "14": [
      "feature-diviner-greater-portent"
     ]
+   }
+  },
+  {
+   "id": "eldritch-knight",
+   "classId": "fighter",
+   "name": "Eldritch Knight",
+   "tagline": "Mix sword work with Wizard spells",
+   "description": "Eldritch Knights study arcane magic alongside weapon training. They prepare a few Wizard spells, bind weapons to themselves and later weave spells between attacks.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-eldritch-knight-spellcasting",
+     "feature-eldritch-knight-war-bond"
+    ],
+    "7": [
+     "feature-eldritch-knight-war-magic"
+    ],
+    "10": [
+     "feature-eldritch-knight-eldritch-strike"
+    ],
+    "15": [
+     "feature-eldritch-knight-arcane-charge"
+    ],
+    "18": [
+     "feature-eldritch-knight-improved-war-magic"
+    ]
+   },
+   "spellcasting": {
+    "ability": "int",
+    "list": "wizard",
+    "kind": "third",
+    "cantrips": {
+     "3": 2,
+     "10": 3
+    },
+    "prepared": {
+     "3": 3,
+     "4": 4,
+     "7": 5,
+     "8": 6,
+     "10": 7,
+     "11": 8,
+     "13": 9,
+     "14": 10,
+     "16": 11,
+     "19": 12,
+     "20": 13
+    },
+    "spellSlots": {
+     "3": [
+      2
+     ],
+     "4": [
+      3
+     ],
+     "7": [
+      4,
+      2
+     ],
+     "10": [
+      4,
+      3
+     ],
+     "13": [
+      4,
+      3,
+      2
+     ],
+     "16": [
+      4,
+      3,
+      3
+     ],
+     "19": [
+      4,
+      3,
+      3,
+      1
+     ]
+    }
    }
   },
   {
@@ -5460,6 +5647,117 @@
     "6": [
      "spell-summon-beast",
      "spell-summon-fey"
+    ]
+   }
+  },
+  {
+   "id": "psi-warrior",
+   "classId": "fighter",
+   "name": "Psi Warrior",
+   "tagline": "Fight with the power of your mind",
+   "description": "Psi Warriors focus psionic power through their weapons. Psionic Energy Dice fuel force-charged strikes, shields of force for allies and telekinetic moves.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-psi-warrior-psionic-power",
+     "feature-psi-warrior-protective-field",
+     "feature-psi-warrior-psionic-strike",
+     "feature-psi-warrior-telekinetic-movement"
+    ],
+    "7": [
+     "feature-psi-warrior-psi-powered-leap",
+     "feature-psi-warrior-telekinetic-thrust"
+    ],
+    "10": [
+     "feature-psi-warrior-guarded-mind"
+    ],
+    "15": [
+     "feature-psi-warrior-bulwark-of-force"
+    ],
+    "18": [
+     "feature-psi-warrior-telekinetic-master"
+    ]
+   }
+  },
+  {
+   "id": "warrior-of-mercy",
+   "classId": "monk",
+   "name": "Warrior of Mercy",
+   "tagline": "Heal allies and harm foes with a touch",
+   "description": "Warriors of Mercy use their focus to mend wounds or to drive deadly energy into enemies. They know medicine and herbs, and the best of them can even bring back the recently dead.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-warrior-of-mercy-hand-of-harm",
+     "feature-warrior-of-mercy-hand-of-healing",
+     "feature-warrior-of-mercy-implements-of-mercy"
+    ],
+    "6": [
+     "feature-warrior-of-mercy-physicians-touch"
+    ],
+    "11": [
+     "feature-warrior-of-mercy-flurry-of-healing-and-harm"
+    ],
+    "17": [
+     "feature-warrior-of-mercy-hand-of-ultimate-mercy"
+    ]
+   }
+  },
+  {
+   "id": "warrior-of-shadow",
+   "classId": "monk",
+   "name": "Warrior of Shadow",
+   "tagline": "Strike from darkness and step between shadows",
+   "description": "Warriors of Shadow use their focus to call up darkness, see in it and slip from one shadow to the next. They are scouts and ambushers who decide where the fight happens.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-warrior-of-shadow-shadow-arts",
+     "feature-warrior-of-shadow-darkness",
+     "feature-warrior-of-shadow-darkvision"
+    ],
+    "6": [
+     "feature-warrior-of-shadow-shadow-step"
+    ],
+    "11": [
+     "feature-warrior-of-shadow-improved-shadow-step"
+    ],
+    "17": [
+     "feature-warrior-of-shadow-cloak-of-shadows"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-darkness",
+     "spell-minor-illusion"
+    ]
+   }
+  },
+  {
+   "id": "warrior-of-the-elements",
+   "classId": "monk",
+   "name": "Warrior of the Elements",
+   "tagline": "Channel the elements through your strikes",
+   "description": "Warriors of the Elements turn their focus into fire, ice, lightning, acid and thunder. Their reach grows, their strikes shove foes around, and later they burst into elemental blasts and ride the wind.",
+   "source": "PHB 2024",
+   "features": {
+    "3": [
+     "feature-warrior-of-the-elements-manipulate-elements",
+     "feature-warrior-of-the-elements-elemental-attunement"
+    ],
+    "6": [
+     "feature-warrior-of-the-elements-elemental-burst"
+    ],
+    "11": [
+     "feature-warrior-of-the-elements-stride-of-the-elements"
+    ],
+    "17": [
+     "feature-warrior-of-the-elements-elemental-epitome"
+    ]
+   },
+   "alwaysPrepared": {
+    "3": [
+     "spell-elementalism"
     ]
    }
   },

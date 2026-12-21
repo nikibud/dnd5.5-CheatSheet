@@ -1,0 +1,101 @@
+{
+ "about": "Circle of the Sea (Druid subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "circle-of-the-sea",
+  "classId": "druid",
+  "name": "Circle of the Sea",
+  "tagline": "Call up the storms and tides",
+  "description": "Sea Druids draw on the ocean's moods. Instead of changing shape they can wrap themselves in freezing ocean spray that hurts and shoves foes, and later they swim and fly on the storm.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-circle-of-the-sea-spells",
+    "feature-circle-of-the-sea-wrath-of-the-sea"
+   ],
+   "6": [
+    "feature-circle-of-the-sea-aquatic-affinity"
+   ],
+   "10": [
+    "feature-circle-of-the-sea-stormborn"
+   ],
+   "14": [
+    "feature-circle-of-the-sea-oceanic-gift"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-fog-cloud",
+    "spell-gust-of-wind",
+    "spell-ray-of-frost",
+    "spell-shatter",
+    "spell-thunderwave"
+   ],
+   "5": [
+    "spell-lightning-bolt",
+    "spell-water-breathing"
+   ],
+   "7": [
+    "spell-control-water",
+    "spell-ice-storm"
+   ],
+   "9": [
+    "spell-conjure-elemental",
+    "spell-hold-monster"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-circle-of-the-sea-spells",
+   "name": "Circle of the Sea Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared (free): Fog Cloud, Gust of Wind, Ray of Frost, Shatter, Thunderwave (3), Lightning Bolt, Water Breathing (5), Control Water, Ice Storm (7), Conjure Elemental, Hold Monster (9).",
+   "fullText": "From the Druid level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Druid Level | Spells |\n| --- | --- |\n| 3 | Fog Cloud, Gust of Wind, Ray of Frost, Shatter, Thunderwave |\n| 5 | Lightning Bolt, Water Breathing |\n| 7 | Control Water, Ice Storm |\n| 9 | Conjure Elemental, Hold Monster |"
+  },
+  {
+   "id": "feature-circle-of-the-sea-wrath-of-the-sea",
+   "name": "Wrath of the Sea",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "Self (5-foot Emanation)",
+   "spends": [
+    {
+     "card": "feature-druid-wild-shape",
+     "amount": 1
+    }
+   ],
+   "summary": "Bonus Action, 1 Wild Shape use: a 5-ft aura of ocean spray for 10 minutes. Now and as a Bonus Action later, one creature in it makes a Con save or takes (Wis mod, min 1) d6 Cold and is pushed up to 15 ft.",
+   "fullText": "As a **Bonus Action**, you can spend one use of **Wild Shape** to surround yourself with a **5-foot Emanation** of icy ocean spray for **10 minutes**. It ends early if you dismiss it (no action), use this feature again, or have the Incapacitated condition.\n\nWhen it appears, and as a Bonus Action on your later turns while it lasts, choose another creature you can see in the Emanation. It makes a **Constitution saving throw** against your spell save DC. On a failure it takes **Cold damage** of a number of d6s equal to your Wisdom modifier (minimum 1d6), and if it is Large or smaller it is pushed up to **15 feet** away from you."
+  },
+  {
+   "id": "feature-circle-of-the-sea-aquatic-affinity",
+   "name": "Aquatic Affinity",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Wrath of the Sea's Emanation grows to 10 feet, and you gain a Swim Speed equal to your Speed.",
+   "fullText": "The Emanation of **Wrath of the Sea** becomes **10 feet**.\n\nYou also gain a **Swim Speed** equal to your Speed."
+  },
+  {
+   "id": "feature-circle-of-the-sea-stormborn",
+   "name": "Stormborn",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "While Wrath of the Sea is active, you have a Fly Speed equal to your Speed and Resistance to Cold, Lightning and Thunder damage.",
+   "fullText": "While your **Wrath of the Sea** is active:\n\n**Flight.** You have a Fly Speed equal to your Speed.\n\n**Resistance.** You have Resistance to Cold, Lightning and Thunder damage."
+  },
+  {
+   "id": "feature-circle-of-the-sea-oceanic-gift",
+   "name": "Oceanic Gift",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "You can put Wrath of the Sea around a willing creature within 60 ft instead of yourself (it uses your DC and Wisdom), or spend 2 Wild Shape uses to give it to both of you.",
+   "fullText": "When you use **Wrath of the Sea**, you can make the Emanation surround one **willing creature within 60 feet** instead of you. That creature gets all its benefits and uses your spell save DC and Wisdom modifier for it.\n\nIf you spend **two uses** of Wild Shape instead of one, the Emanation surrounds both that creature and you."
+  }
+ ]
+}

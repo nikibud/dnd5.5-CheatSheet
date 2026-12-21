@@ -1,0 +1,167 @@
+{
+ "about": "Psi Warrior (Fighter subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "psi-warrior",
+  "classId": "fighter",
+  "name": "Psi Warrior",
+  "tagline": "Fight with the power of your mind",
+  "description": "Psi Warriors focus psionic power through their weapons. Psionic Energy Dice fuel force-charged strikes, shields of force for allies and telekinetic moves.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-psi-warrior-psionic-power",
+    "feature-psi-warrior-protective-field",
+    "feature-psi-warrior-psionic-strike",
+    "feature-psi-warrior-telekinetic-movement"
+   ],
+   "7": [
+    "feature-psi-warrior-psi-powered-leap",
+    "feature-psi-warrior-telekinetic-thrust"
+   ],
+   "10": [
+    "feature-psi-warrior-guarded-mind"
+   ],
+   "15": [
+    "feature-psi-warrior-bulwark-of-force"
+   ],
+   "18": [
+    "feature-psi-warrior-telekinetic-master"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-psi-warrior-psionic-power",
+   "name": "Psionic Power",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "5": 6,
+      "9": 8,
+      "13": 10,
+      "17": 12
+     }
+    },
+    "recharge": "long-rest",
+    "regainOnShortRest": 1,
+    "label": "Psionic Energy Dice"
+   },
+   "summary": "Psionic Energy Dice fuel your psionic features: 4 at level 3 (6 at 5, 8 at 9, 10 at 13, 12 at 17), d6 (d8 at 5, d10 at 11, d12 at 17). A Short Rest gives back 1, a Long Rest all.",
+   "fullText": "You have a pool of **Psionic Energy Dice** that fuel Protective Field, Psionic Strike, Telekinetic Movement and your later Psi Warrior features. You regain **one** spent die on a Short Rest and all of them on a Long Rest.\n\n| Fighter Level | Die | Number |\n| --- | --- | --- |\n| 3 | d6 | 4 |\n| 5 | d8 | 6 |\n| 9 | d8 | 8 |\n| 11 | d10 | 8 |\n| 13 | d10 | 10 |\n| 17 | d12 | 12 |"
+  },
+  {
+   "id": "feature-psi-warrior-protective-field",
+   "name": "Protective Field",
+   "level": 3,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-psi-warrior-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "Reaction when you or a creature you can see within 30 ft takes damage: spend 1 Psionic Energy Die and reduce the damage by the roll + your Intelligence modifier (minimum 1).",
+   "fullText": "When you or another creature you can see within 30 feet takes damage, you can take a **Reaction** and spend one Psionic Energy Die. Roll it: the damage is reduced by the number rolled plus your **Intelligence modifier** (minimum reduction of 1)."
+  },
+  {
+   "id": "feature-psi-warrior-psionic-strike",
+   "name": "Psionic Strike",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "range": "30 feet",
+   "spends": [
+    {
+     "card": "feature-psi-warrior-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "Once per turn, right after you hit a target within 30 ft with a weapon attack and deal damage, spend 1 Psionic Energy Die: extra Force damage = the roll + your Intelligence modifier.",
+   "fullText": "Once on each of your turns, immediately after you hit a target within 30 feet with an attack using a weapon and deal damage to it, you can spend one Psionic Energy Die. The target takes extra **Force damage** equal to the number rolled plus your **Intelligence modifier**."
+  },
+  {
+   "id": "feature-psi-warrior-telekinetic-movement",
+   "name": "Telekinetic Movement",
+   "level": 3,
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "summary": "Magic action: move a loose Large or smaller object or one willing creature other than you within 30 ft up to 30 ft. Once per Short or Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "As a **Magic action**, choose one loose object that is Large or smaller, or one willing creature other than you, within 30 feet. You move it up to **30 feet** to an unoccupied space you can see. A Tiny object can also be moved to or from your hand.\n\nOnce you use this feature, you can't use it again until you finish a Short or Long Rest, unless you spend a Psionic Energy Die to use it again."
+  },
+  {
+   "id": "feature-psi-warrior-psi-powered-leap",
+   "name": "Psi-Powered Leap",
+   "level": 7,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "summary": "Telekinetic Adept. Bonus Action: gain a Fly Speed equal to twice your Speed until the end of the turn. Once per Short or Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "Part of **Telekinetic Adept**. As a **Bonus Action**, you gain a **Fly Speed** equal to twice your Speed until the end of the current turn.\n\nOnce you use this feature, you can't use it again until you finish a Short or Long Rest, unless you spend a Psionic Energy Die to use it again."
+  },
+  {
+   "id": "feature-psi-warrior-telekinetic-thrust",
+   "name": "Telekinetic Thrust",
+   "level": 7,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Telekinetic Adept. When Psionic Strike deals damage, the target makes a Strength save (DC 8 + Int mod + Proficiency Bonus) or you knock it Prone or push it up to 10 ft.",
+   "fullText": "Part of **Telekinetic Adept**. When you deal damage to a target with **Psionic Strike**, you can force it to make a **Strength saving throw** (DC 8 + your Intelligence modifier + your Proficiency Bonus). On a failure, you either give it the **Prone** condition or push it up to **10 feet** horizontally away from you."
+  },
+  {
+   "id": "feature-psi-warrior-guarded-mind",
+   "name": "Guarded Mind",
+   "level": 10,
+   "type": "passive",
+   "actionCost": "none",
+   "spends": [
+    {
+     "card": "feature-psi-warrior-psionic-power",
+     "amount": 1
+    }
+   ],
+   "summary": "You have Resistance to Psychic damage. If you start your turn Charmed or Frightened, you can spend a Psionic Energy Die to end every effect causing those conditions on you.",
+   "fullText": "You have **Resistance to Psychic damage**. Also, if you start your turn with the Charmed or Frightened condition, you can spend one Psionic Energy Die to end every effect on you that is causing those conditions."
+  },
+  {
+   "id": "feature-psi-warrior-bulwark-of-force",
+   "name": "Bulwark of Force",
+   "level": 15,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Bonus Action: up to your Intelligence modifier (min 1) creatures within 30 ft, you included, have Half Cover for 1 minute. Once per Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "As a **Bonus Action**, choose creatures you can see within 30 feet, up to your **Intelligence modifier** (minimum one); you can include yourself. Each has **Half Cover** for 1 minute or until you have the Incapacitated condition.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest, unless you spend a Psionic Energy Die to use it again."
+  },
+  {
+   "id": "feature-psi-warrior-telekinetic-master",
+   "name": "Telekinetic Master",
+   "level": 18,
+   "type": "action",
+   "actionCost": "action",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Cast Telekinesis with no components (Intelligence). While you concentrate on it, you can make one attack as a Bonus Action each turn. Once per Long Rest, or spend a Psionic Energy Die to use it again.",
+   "fullText": "You always have the **Telekinesis** spell prepared. You can cast it without a spell slot or components, using Intelligence as your spellcasting ability. While you concentrate on it, you can make one attack with a weapon or an Unarmed Strike as a **Bonus Action** on each of your turns.\n\nOnce you cast it this way, you can't do so again until you finish a Long Rest, unless you spend a Psionic Energy Die to cast it again."
+  }
+ ]
+}
