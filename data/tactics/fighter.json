@@ -1,0 +1,289 @@
+{
+ "schemaVersion": 1,
+ "classId": "fighter",
+ "tips": [
+  {
+   "id": "fighter-open-position",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Stand between foes and casters",
+   "text": "Move to stand between the enemies and your most fragile allies, so foes have to get past you first.",
+   "fallbackSummary": "Stand between foes and casters",
+   "fallback": "Move to stand between the enemies and your most fragile allies, so foes have to get past you first."
+  },
+  {
+   "id": "fighter-open-mastery",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Lead with your best mastery",
+   "text": "{feature-fighter-weapon-mastery} gives you three weapon tricks: open with Topple or Sap on the biggest threat, or Cleave into a tight group.",
+   "fallbackSummary": "Lead with your best weapon trick",
+   "fallback": "Open with the weapon whose special property fits the fight: knock the leader down, weaken its next attack, or hit two foes."
+  },
+  {
+   "id": "fighter-open-surge",
+   "group": "opening",
+   "minLevel": 2,
+   "summary": "Action Surge on turn one",
+   "text": "Use {feature-fighter-action-surge} early to take down a dangerous foe before it acts. It comes back after a Short Rest, so don't hoard it.",
+   "fallbackSummary": "Burst early with an extra action",
+   "fallback": "Spend a feature that gives you an extra action early, to take down a dangerous foe before it acts."
+  },
+  {
+   "id": "fighter-turn-mastery",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Let weapon masteries do the extras",
+   "text": "Take the Attack action every turn and let {feature-fighter-weapon-mastery} add the extras: Vex for Advantage, Graze for damage on a miss, Nick for an extra light-weapon hit.",
+   "fallbackSummary": "Let weapon tricks do the extras",
+   "fallback": "Attack every turn with weapons whose special properties add Advantage, damage on a miss, or an extra hit."
+  },
+  {
+   "id": "fighter-turn-focus",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Focus the foe your allies hit",
+   "text": "Hit the same enemy your allies are hitting: a foe that drops early takes all its attacks off the table.",
+   "fallbackSummary": "Focus the foe your allies hit",
+   "fallback": "Hit the same enemy your allies are hitting: a foe that drops early takes all its attacks off the table."
+  },
+  {
+   "id": "fighter-turn-extra-attack",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Foe down? Step to the next",
+   "text": "With {feature-fighter-extra-attack} you can move between your attacks, so if the first hit drops a foe, step to the next one for the second.",
+   "fallbackSummary": "Foe down? Step to the next",
+   "fallback": "You can move between attacks, so if one foe drops, walk to the next before your next attack."
+  },
+  {
+   "id": "fighter-turn-tactical-master",
+   "group": "every-turn",
+   "minLevel": 9,
+   "summary": "Swap in Sap, Push or Slow",
+   "text": "{feature-fighter-tactical-master} lets any mastery weapon Push, Sap or Slow instead: Sap the boss so its next attack has Disadvantage.",
+   "fallbackSummary": "Weaken the boss with every hit",
+   "fallback": "Use a weapon trick that gives the target's next attack Disadvantage, pushes it away, or slows it."
+  },
+  {
+   "id": "fighter-turn-studied",
+   "group": "every-turn",
+   "minLevel": 13,
+   "summary": "Missed? Attack the same foe",
+   "text": "After a miss, {feature-fighter-studied-attacks} gives you Advantage on your next attack against that creature, so keep hitting it instead of switching.",
+   "fallbackSummary": "Missed? Attack the same foe",
+   "fallback": "If a feature rewards you after a miss, keep attacking the same foe instead of switching."
+  },
+  {
+   "id": "fighter-turn-double-surge",
+   "group": "every-turn",
+   "minLevel": 17,
+   "summary": "Two Action Surges, one per turn",
+   "text": "{feature-fighter-action-surge} now has two uses between rests, but only one per turn: use one early and keep the second for the turn the fight turns.",
+   "fallbackSummary": "Spread your extra actions out",
+   "fallback": "If you have several extra-action uses, spread them over different turns of the fight."
+  },
+  {
+   "id": "fighter-trouble-second-wind",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Hurt? Second Wind and keep going",
+   "text": "Use {feature-fighter-second-wind} as a Bonus Action to heal 1d10 + your Fighter level and still take the Attack action this turn.",
+   "fallbackSummary": "Hurt? Heal with a Bonus Action",
+   "fallback": "Use a Bonus Action heal so you can still attack in the same turn."
+  },
+  {
+   "id": "fighter-trouble-dodge",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Losing? Dodge or step back",
+   "text": "If you can't win the exchange this turn, take the Dodge action or step back behind cover. A standing Fighter protects more than a downed one.",
+   "fallbackSummary": "Losing? Dodge or step back",
+   "fallback": "If you can't win the exchange this turn, take the Dodge action or step back behind cover."
+  },
+  {
+   "id": "fighter-trouble-tactical-shift",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Surrounded? Second Wind out",
+   "text": "Surrounded? With {feature-fighter-tactical-shift}, using {feature-fighter-second-wind} also lets you move half your Speed without Opportunity Attacks.",
+   "fallbackSummary": "Surrounded? Heal and slip out",
+   "fallback": "Use a feature that heals you and lets you move away without Opportunity Attacks."
+  },
+  {
+   "id": "fighter-trouble-indomitable",
+   "group": "trouble",
+   "minLevel": 9,
+   "summary": "Failed a big save? Indomitable",
+   "text": "Failed a save that matters? {feature-fighter-indomitable} rerolls it with a bonus equal to your Fighter level, so keep it for paralysis, charms and banishing.",
+   "fallbackSummary": "Failed a big save? Reroll it",
+   "fallback": "Keep save rerolls for effects that would take you out of the fight."
+  },
+  {
+   "id": "fighter-ooc-short-rest",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Short Rest gives Second Wind back",
+   "text": "Each Short Rest returns one use of {feature-fighter-second-wind} and a Long Rest returns them all, so heal with it between fights instead of spending Hit Dice.",
+   "fallbackSummary": "Heal with your rest feature",
+   "fallback": "Use healing that comes back on a Short Rest between fights, before you spend Hit Dice."
+  },
+  {
+   "id": "fighter-ooc-mastery-swap",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Swap a weapon for tomorrow",
+   "text": "After each Long Rest you can swap one weapon choice for {feature-fighter-weapon-mastery}, so pick weapons that suit the foes you expect next.",
+   "fallbackSummary": "Swap a weapon for tomorrow",
+   "fallback": "After a Long Rest, change your weapon training to suit the foes you expect next."
+  },
+  {
+   "id": "fighter-ooc-tactical-mind",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Failed a check? Tactical Mind",
+   "text": "Failed an important check, like a climb or a lock? {feature-fighter-tactical-mind} spends a {feature-fighter-second-wind} use to add 1d10, and you keep the use if you still fail.",
+   "fallbackSummary": "Failed a check? Push it higher",
+   "fallback": "Use a feature that adds a die to a failed ability check."
+  },
+  {
+   "id": "fighter-ooc-surge-rest",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Rest to get Action Surge back",
+   "text": "{feature-fighter-action-surge} returns on a Short Rest, so a quick rest before the next room makes your opening turn much stronger.",
+   "fallbackSummary": "Rest before the next fight",
+   "fallback": "A quick rest refreshes your strongest short-rest features before the next fight."
+  },
+  {
+   "id": "champion-open-initiative",
+   "group": "opening",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Act first, charge the caster",
+   "text": "{feature-champion-remarkable-athlete} gives you Advantage on Initiative, so you often act first: charge the enemy spellcaster before it can act.",
+   "fallbackSummary": "Act first, charge the caster",
+   "fallback": "If you often act first, charge the enemy spellcaster before it gets a turn."
+  },
+  {
+   "id": "champion-open-surge",
+   "group": "opening",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Action Surge: more crit chances",
+   "text": "Every attack roll is a chance at a 19 or 20 with {feature-champion-improved-critical}, so {feature-fighter-action-surge} on turn one doubles your chances to crit.",
+   "fallbackSummary": "More attacks, more critical hits",
+   "fallback": "If you crit often, spend features that give extra attacks early in the fight."
+  },
+  {
+   "id": "champion-turn-advantage",
+   "group": "every-turn",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Chase Advantage for crits",
+   "text": "{feature-champion-improved-critical} crits on 19–20, so look for Advantage: Vex, a Prone target or an ally's help almost doubles your crit chance.",
+   "fallbackSummary": "Chase Advantage on every attack",
+   "fallback": "Look for Advantage on your attacks: it makes critical hits much more likely."
+  },
+  {
+   "id": "champion-turn-crit-step",
+   "group": "every-turn",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Crit? Step to the next foe",
+   "text": "After a Critical Hit, {feature-champion-remarkable-athlete} lets you move half your Speed without Opportunity Attacks, so walk to your next target for free.",
+   "fallbackSummary": "After a crit, reposition for free",
+   "fallback": "If a feature lets you move safely after a big hit, use it to reach your next target."
+  },
+  {
+   "id": "champion-turn-heroic",
+   "group": "every-turn",
+   "subclass": "champion",
+   "minLevel": 10,
+   "summary": "Spend Heroic Inspiration freely",
+   "text": "{feature-champion-heroic-warrior} gives you Heroic Inspiration at the start of each turn you lack it, so reroll any bad die this turn: it comes right back.",
+   "fallbackSummary": "Spend your reroll every turn",
+   "fallback": "If your reroll comes back each turn, spend it on any bad roll."
+  },
+  {
+   "id": "champion-turn-superior",
+   "group": "every-turn",
+   "subclass": "champion",
+   "minLevel": 15,
+   "summary": "Crits on 18–20 now",
+   "text": "{feature-champion-superior-critical} crits on 18–20; with Advantage, about one attack in four is a Critical Hit, so roll as many attacks as you can.",
+   "fallbackSummary": "Roll many attacks for crits",
+   "fallback": "If you crit often, make as many attack rolls as you can."
+  },
+  {
+   "id": "champion-trouble-surrounded",
+   "group": "trouble",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Surrounded? A crit gets you out",
+   "text": "Surrounded? Keep attacking: each Critical Hit lets you slip half your Speed away with {feature-champion-remarkable-athlete}, without Opportunity Attacks.",
+   "fallbackSummary": "Surrounded? Hit your way out",
+   "fallback": "If a feature lets you move safely after a big hit, use it to get out of a crowd."
+  },
+  {
+   "id": "champion-trouble-grappled",
+   "group": "trouble",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Grabbed? Athletics with Advantage",
+   "text": "Grappled? {feature-champion-remarkable-athlete} gives you Advantage on Strength (Athletics) checks, so use your action to break free.",
+   "fallbackSummary": "Grabbed? Break free with Athletics",
+   "fallback": "When grappled, use your best skill to escape: Athletics or Acrobatics."
+  },
+  {
+   "id": "champion-trouble-survivor",
+   "group": "trouble",
+   "subclass": "champion",
+   "minLevel": 18,
+   "summary": "Bloodied? You heal every turn",
+   "text": "While Bloodied with at least 1 HP, {feature-champion-survivor} heals you 5 + your Constitution modifier at the start of each turn, so stay in the fight.",
+   "fallbackSummary": "Bloodied? Keep fighting",
+   "fallback": "If you heal every turn while hurt, stay in the fight instead of retreating."
+  },
+  {
+   "id": "champion-trouble-death-saves",
+   "group": "trouble",
+   "subclass": "champion",
+   "minLevel": 18,
+   "summary": "Down? Your death saves are strong",
+   "text": "If you drop, {feature-champion-survivor} gives Advantage on Death Saving Throws, and an 18–20 counts as a 20, which gets you back up with 1 HP.",
+   "fallbackSummary": "Down? Trust your death saves",
+   "fallback": "If you are good at Death Saving Throws, let allies deal with the enemy first."
+  },
+  {
+   "id": "champion-ooc-athletics",
+   "group": "out-of-combat",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Climb first, drop a rope",
+   "text": "With Advantage on Strength (Athletics) from {feature-champion-remarkable-athlete}, you are the one to climb the wall first and drop a rope for the others.",
+   "fallbackSummary": "Climb first, drop a rope",
+   "fallback": "Let the party member best at Athletics climb or swim first and secure a rope."
+  },
+  {
+   "id": "champion-ooc-weapons",
+   "group": "out-of-combat",
+   "subclass": "champion",
+   "minLevel": 3,
+   "summary": "Pick weapons that roll big dice",
+   "text": "A crit rolls the weapon's damage dice twice, so {feature-champion-improved-critical} pays off most with big dice, like a greatsword, or with Vex for Advantage.",
+   "fallbackSummary": "Pick weapons that roll big dice",
+   "fallback": "If you crit often, choose weapons with big damage dice or ones that give Advantage."
+  },
+  {
+   "id": "champion-ooc-style",
+   "group": "out-of-combat",
+   "subclass": "champion",
+   "minLevel": 7,
+   "summary": "Pick a second Fighting Style",
+   "text": "{feature-champion-additional-fighting-style} gives you another Fighting Style feat: Defense is a safe choice if your first one adds damage.",
+   "fallbackSummary": "Round out your fighting style",
+   "fallback": "If you get another fighting style, pick one that covers a weakness, like more AC."
+  }
+ ]
+}

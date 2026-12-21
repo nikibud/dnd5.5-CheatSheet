@@ -1,0 +1,353 @@
+{
+ "schemaVersion": 1,
+ "classId": "cleric",
+ "tips": [
+  {
+   "id": "life-open-bless-first",
+   "group": "opening",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Bless first, heal later",
+   "text": "Don't heal on turn one: {feature-life-domain-disciple-of-life} makes your later healing big, so open with {spell-bless} and let it pay off all fight.",
+   "fallbackSummary": "Buff first, heal later",
+   "fallback": "Open with a spell that helps the whole party hit and save, and save your healing for when it is needed."
+  },
+  {
+   "id": "life-open-keep-channel",
+   "group": "opening",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Save Channel Divinity for Preserve Life",
+   "text": "Go into the fight with a Channel Divinity use saved for {feature-life-domain-preserve-life}. It can lift several Bloodied allies at once when the fight turns.",
+   "fallbackSummary": "Save a group heal for later",
+   "fallback": "Keep one use of your group healing feature ready for when several allies are hurt."
+  },
+  {
+   "id": "life-open-beacon",
+   "group": "opening",
+   "subclass": "life-domain",
+   "minLevel": 5,
+   "summary": "Beacon of Hope, then heal big",
+   "text": "In a long, hard fight, cast {spell-beacon-of-hope} early: every heal on your allies then rolls its maximum, and your bonus healing comes on top.",
+   "fallbackSummary": "Make every heal count double",
+   "fallback": "In a long fight, open with a spell that makes all healing as big as possible."
+  },
+  {
+   "id": "life-turn-cantrip-first",
+   "group": "every-turn",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Don't heal scratches",
+   "text": "Attack with {spell-sacred-flame} until an ally is Bloodied or down. Your healing is stronger than the scratches you would be topping up.",
+   "fallbackSummary": "Don't heal scratches",
+   "fallback": "Use a damage cantrip until an ally is badly hurt; small top-ups waste your healing."
+  },
+  {
+   "id": "life-turn-low-slot-heals",
+   "group": "every-turn",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Heal with your lowest slot",
+   "text": "{feature-life-domain-disciple-of-life} adds 2 + slot level to each heal, so a level 1 {spell-healing-word} heals 2d4 + your Wisdom modifier + 3.",
+   "fallbackSummary": "Heal with your lowest slot",
+   "fallback": "Your healing bonus works with any slot, so heal with low-level slots and keep the high ones."
+  },
+  {
+   "id": "life-turn-mass-healing-word",
+   "group": "every-turn",
+   "subclass": "life-domain",
+   "minLevel": 5,
+   "summary": "Mass Healing Word for everyone",
+   "text": "{spell-mass-healing-word} heals up to six allies, and {feature-life-domain-disciple-of-life} adds 5 to each one with a level 3 slot.",
+   "fallbackSummary": "Heal everyone at once",
+   "fallback": "Use a healing spell that reaches many allies, since your healing bonus applies to each one."
+  },
+  {
+   "id": "life-turn-blessed-healer",
+   "group": "every-turn",
+   "subclass": "life-domain",
+   "minLevel": 6,
+   "summary": "Heal others, heal yourself",
+   "text": "Every slot heal you give an ally also heals you through {feature-life-domain-blessed-healer}, so healing others keeps you on your feet.",
+   "fallbackSummary": "Heal others, heal yourself",
+   "fallback": "Heal your allies with spells; your feature heals you a little each time."
+  },
+  {
+   "id": "life-trouble-preserve-life",
+   "group": "trouble",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Several Bloodied? Preserve Life",
+   "text": "Several allies Bloodied? {feature-life-domain-preserve-life} shares 5 × your Cleric level Hit Points among them, up to half of each one's maximum.",
+   "fallbackSummary": "Several hurt? Share out healing",
+   "fallback": "When several allies are badly hurt, use a feature that shares healing between them."
+  },
+  {
+   "id": "life-trouble-cure-wounds",
+   "group": "trouble",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "One ally nearly dead? Cure Wounds",
+   "text": "One ally about to drop? A touch of {spell-cure-wounds} heals 2d8 + your Wisdom modifier, plus 3 more from {feature-life-domain-disciple-of-life} with a level 1 slot.",
+   "fallbackSummary": "One ally nearly dead? Big heal",
+   "fallback": "When one ally is about to drop, use your biggest single-target heal."
+  },
+  {
+   "id": "life-trouble-mass-cure",
+   "group": "trouble",
+   "subclass": "life-domain",
+   "minLevel": 9,
+   "summary": "Party hurt? Mass Cure Wounds",
+   "text": "Whole party hurting? {spell-mass-cure-wounds} heals up to six creatures 5d8 + your modifier, and {feature-life-domain-disciple-of-life} adds 7 to each.",
+   "fallbackSummary": "Party hurt? Heal many at once",
+   "fallback": "When several allies are hurt, use a strong healing spell that reaches many creatures."
+  },
+  {
+   "id": "life-trouble-supreme",
+   "group": "trouble",
+   "subclass": "life-domain",
+   "minLevel": 17,
+   "summary": "Supreme Healing: always maximum",
+   "text": "With {feature-life-domain-supreme-healing} your healing dice always count as their highest number, so you know exactly what {spell-mass-healing-word} will give each ally before you cast it.",
+   "fallbackSummary": "Big heals, no rolling",
+   "fallback": "At this level your healing is always at its maximum, so even small heals can save an ally."
+  },
+  {
+   "id": "life-ooc-cheap-heals",
+   "group": "out-of-combat",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Top up with level 1 heals",
+   "text": "After a fight, top up with level 1 {spell-cure-wounds}: {feature-life-domain-disciple-of-life} adds 3 Hit Points to every casting, so low slots go further.",
+   "fallbackSummary": "Top up with low slots",
+   "fallback": "Heal after a fight with low-level slots, since your bonus makes them go further."
+  },
+  {
+   "id": "life-ooc-prayer",
+   "group": "out-of-combat",
+   "subclass": "life-domain",
+   "minLevel": 3,
+   "summary": "Prayer of Healing after a fight",
+   "text": "After a fight, {spell-prayer-of-healing} heals up to five allies and gives them a Short Rest's benefits, with your {feature-life-domain-disciple-of-life} bonus on top.",
+   "fallbackSummary": "Heal everyone after a fight",
+   "fallback": "Use a slow healing spell that reaches the whole party when there is time after a fight."
+  },
+  {
+   "id": "life-ooc-blessed-healer",
+   "group": "out-of-combat",
+   "subclass": "life-domain",
+   "minLevel": 6,
+   "summary": "Heal others to heal yourself",
+   "text": "Hurt yourself after a fight? Heal an ally instead: {feature-life-domain-blessed-healer} gives you Hit Points as well.",
+   "fallbackSummary": "Heal others to heal yourself",
+   "fallback": "Heal an ally with a spell; your feature heals you at the same time."
+  },
+  {
+   "id": "cleric-open-bless",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Bless the front line",
+   "text": "Cast {spell-bless} on your three hardest hitters or most exposed friends: they add 1d4 to attack rolls and saving throws all fight.",
+   "fallbackSummary": "Boost the party's rolls",
+   "fallback": "Open with a spell that adds to your allies' attack rolls and saves."
+  },
+  {
+   "id": "cleric-open-guiding-bolt",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Guiding Bolt sets up a friend",
+   "text": "Hit the main target with {spell-guiding-bolt} before your fighter or rogue acts: the next attack against it has Advantage.",
+   "fallbackSummary": "Hit hard, set up a friend",
+   "fallback": "Open with a spell attack that gives the next attack against the target Advantage."
+  },
+  {
+   "id": "cleric-open-spiritual-weapon",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Spiritual Weapon: pick it or Bless",
+   "text": "{spell-spiritual-weapon} attacks as it appears, then each turn with a Bonus Action. It needs Concentration, so choose it or Bless, not both.",
+   "fallbackSummary": "Bonus Action attacker, one per fight",
+   "fallback": "Open with a spell that attacks for you each turn, and remember it uses your Concentration."
+  },
+  {
+   "id": "cleric-open-spirit-guardians",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Spirit Guardians, then walk in",
+   "text": "Cast {spell-spirit-guardians} and step close to the enemy: they move at half Speed near you and take Radiant damage each turn.",
+   "fallbackSummary": "Hurt every enemy near you",
+   "fallback": "Open with a spell that hurts every enemy who stays close to you."
+  },
+  {
+   "id": "cleric-open-banishment",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Banish the biggest threat",
+   "text": "Send the most dangerous enemy away with {spell-banishment} and beat the rest first. Fiends, Fey and Elementals held a full minute don't come back.",
+   "fallbackSummary": "Remove the biggest threat",
+   "fallback": "Open with a spell that takes the strongest enemy out of the fight for a while."
+  },
+  {
+   "id": "cleric-turn-sacred-flame",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Sacred Flame ignores most cover",
+   "text": "Enemy behind a low wall or a friend? {spell-sacred-flame} is a Dexterity save, and Half or Three-Quarters Cover doesn't help against it.",
+   "fallbackSummary": "Use a cantrip that ignores cover",
+   "fallback": "Use a damage cantrip that cover can't block."
+  },
+  {
+   "id": "cleric-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "You can hold only one Concentration spell at a time, and casting another ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "Keep your best Concentration spell going and fill the other turns with cantrips."
+  },
+  {
+   "id": "cleric-turn-protector",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Protector? Stand in front",
+   "text": "Took Protector from {feature-cleric-divine-order}? Your heavy armor lets you stand beside the fighters and take hits while your spell keeps going.",
+   "fallbackSummary": "Armored? Stand in front",
+   "fallback": "If you wear heavy armor, stand on the front line and protect the weaker members of the party."
+  },
+  {
+   "id": "cleric-turn-divine-spark",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Divine Spark hurts or heals",
+   "text": "{feature-cleric-divine-spark} is flexible: hurt a foe with Radiant or Necrotic damage, or heal a friend, both up to 30 feet away.",
+   "fallbackSummary": "One feature, hurt or heal",
+   "fallback": "Use a feature that can either damage an enemy or heal an ally, whichever the turn needs."
+  },
+  {
+   "id": "cleric-turn-guardians-move",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Walk Spirit Guardians into foes",
+   "text": "Move so {spell-spirit-guardians} sweeps over enemies: each one makes the save when the aura reaches it, once per turn.",
+   "fallbackSummary": "Move your aura onto enemies",
+   "fallback": "Walk so your damaging aura covers as many enemies as possible."
+  },
+  {
+   "id": "cleric-turn-blessed-strikes",
+   "group": "every-turn",
+   "minLevel": 7,
+   "summary": "Use your Blessed Strikes",
+   "text": "{feature-cleric-blessed-strikes} pays off every turn: hit with a weapon for Divine Strike, or use a cantrip if you took Potent Spellcasting.",
+   "fallbackSummary": "Use your best every-turn attack",
+   "fallback": "Use your strongest every-turn attack, the one your class features make better."
+  },
+  {
+   "id": "cleric-trouble-healing-word",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Ally down? Healing Word",
+   "text": "When an ally drops to 0 HP, {spell-healing-word} gets them up from 60 feet away as a Bonus Action. You can't cast another slot spell that turn, so use a cantrip.",
+   "fallbackSummary": "Ally down? Bonus Action heal",
+   "fallback": "Get a fallen ally back up with a Bonus Action healing spell."
+  },
+  {
+   "id": "cleric-trouble-sanctuary",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Ally mobbed? Sanctuary",
+   "text": "Protect a hurt or helpless ally with {spell-sanctuary}: enemies must pass a Wisdom save to attack it. It ends if that ally attacks or casts.",
+   "fallbackSummary": "Ally mobbed? Ward them",
+   "fallback": "Ward a hurt ally so enemies struggle to attack them."
+  },
+  {
+   "id": "cleric-trouble-spare-the-dying",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "No slots? Spare the Dying",
+   "text": "Out of slots and an ally is dying? {spell-spare-the-dying} makes them Stable so they stop rolling Death Saving Throws.",
+   "fallbackSummary": "No slots? Stabilize them",
+   "fallback": "When you can't heal, use a cantrip that stops a dying ally from making death saves."
+  },
+  {
+   "id": "cleric-trouble-turn-undead",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Too many Undead? Turn them",
+   "text": "Swarmed by Undead? {feature-cleric-turn-undead} makes those that fail flee from you, unable to act, for a minute or until they take damage.",
+   "fallbackSummary": "Swarmed by Undead? Scare them off",
+   "fallback": "Use a feature that makes many Undead flee at once."
+  },
+  {
+   "id": "cleric-trouble-revivify",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Save a slot for Revivify",
+   "text": "{spell-revivify} only works within a minute of death, so keep a level 3 slot and its diamond ready for when it counts.",
+   "fallbackSummary": "Save a slot for reviving",
+   "fallback": "Keep a spell that brings back a creature that just died, and the means to cast it."
+  },
+  {
+   "id": "cleric-trouble-divine-intervention",
+   "group": "trouble",
+   "minLevel": 10,
+   "summary": "Desperate? Divine Intervention",
+   "text": "In a desperate moment, {feature-cleric-divine-intervention} casts any Cleric spell of level 5 or lower with no slot, such as Mass Cure Wounds or Flame Strike.",
+   "fallbackSummary": "Desperate? A free big spell",
+   "fallback": "In a desperate moment, use a feature that casts a big spell without a slot."
+  },
+  {
+   "id": "cleric-ooc-guidance",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Guidance before big checks",
+   "text": "Before a check that matters, like a lock, a climb or a tense talk, touch the ally with {spell-guidance} so they add 1d4.",
+   "fallbackSummary": "Help allies with checks",
+   "fallback": "Use a cantrip that helps allies with ability checks."
+  },
+  {
+   "id": "cleric-ooc-detect-magic",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Detect Magic as a Ritual",
+   "text": "Cast {spell-detect-magic} as a Ritual (10 extra minutes, no slot) on loot and suspicious rooms.",
+   "fallbackSummary": "Cast Rituals to save slots",
+   "fallback": "Cast spells as Rituals when you have the time, to save slots."
+  },
+  {
+   "id": "cleric-ooc-change-prep",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Change spells for the day ahead",
+   "text": "You can change your prepared spells after each Long Rest, so heading into a crypt means swapping in spells against Undead.",
+   "fallbackSummary": "Change spells for the day ahead",
+   "fallback": "Change your prepared spells to suit the dangers you expect."
+  },
+  {
+   "id": "cleric-ooc-channel-short-rest",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Short Rest for Channel Divinity",
+   "text": "A Short Rest gives back one use of {feature-cleric-channel-divinity}, so ask for one when you have used them all.",
+   "fallbackSummary": "Short Rest to refill your features",
+   "fallback": "Ask for a Short Rest when your class feature uses run low."
+  },
+  {
+   "id": "cleric-ooc-aid",
+   "group": "out-of-combat",
+   "minLevel": 3,
+   "summary": "Aid before you set out",
+   "text": "Cast {spell-aid} on three allies before an adventure: their maximum and current Hit Points go up by 5 for 8 hours.",
+   "fallbackSummary": "Boost Hit Points ahead of time",
+   "fallback": "Before a long day, use a spell that raises your allies' Hit Points for hours."
+  },
+  {
+   "id": "cleric-ooc-death-ward",
+   "group": "out-of-combat",
+   "minLevel": 7,
+   "summary": "Death Ward before a boss",
+   "text": "Before a big fight, touch your front-liner with {spell-death-ward}: the first time they would drop to 0, they stay at 1 instead.",
+   "fallbackSummary": "Protect a friend from dropping",
+   "fallback": "Before a dangerous fight, use a spell that stops an ally from dropping to 0 once."
+  }
+ ]
+}

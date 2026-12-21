@@ -12,6 +12,14 @@ import { monk5 } from '../character/testCharacters.ts';
 import type { CharacterRecord } from '../character/schema.ts';
 import { boris, borisWithEntangle } from './testBoris.ts';
 import { druid1 } from './testDruid1.ts';
+import type { ClassId } from '../data/cardSchema.ts';
+
+// Every class gets a tips file in the end (#52, #53), so the "no tips yet" case hides one class's file.
+const noTips = vi.hoisted(() => new Set<string>());
+vi.mock('./loadTactics.ts', async (importOriginal) => {
+  const real = await importOriginal<typeof import('./loadTactics.ts')>();
+  return { ...real, hasTactics: (classId: ClassId) => !noTips.has(classId) && real.hasTactics(classId) };
+});
 
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
 
@@ -29,6 +37,7 @@ afterEach(async () => {
   await closeCharacterDb();
   globalThis.indexedDB = new IDBFactory();
   location.hash = '';
+  noTips.clear();
 });
 
 async function openTactics(record: CharacterRecord) {
@@ -127,6 +136,7 @@ describe('Tactics tab', () => {
   });
 
   it('classes without tips yet have no Tactics tab', async () => {
+    noTips.add('monk');
     await addCharacter({ ...monk5(data), pin: await hashPin('1234') });
     sessionStorage.setItem('dnd55.unlocked', JSON.stringify(['monk5']));
     location.hash = '#/character/monk5?tab=tactics';

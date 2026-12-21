@@ -1,0 +1,336 @@
+{
+ "schemaVersion": 1,
+ "classId": "sorcerer",
+ "tips": [
+  {
+   "id": "drac-open-step-up-cone",
+   "group": "opening",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Step up for Burning Hands",
+   "text": "Your {feature-draconic-sorcery-draconic-resilience} AC and extra Hit Points let you step closer than other casters, so line up {spell-burning-hands} on several foes.",
+   "fallbackSummary": "Step up for a cone spell",
+   "fallback": "Use your toughness to get close enough to hit several enemies with a short-range area spell."
+  },
+  {
+   "id": "drac-open-dragons-breath",
+   "group": "opening",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Dragon's Breath for your striker",
+   "text": "Cast {spell-dragons-breath} with a Bonus Action on a friend who has a weak attack, or on yourself: a 15-foot cone every turn with a Magic action.",
+   "fallbackSummary": "Give someone a breath weapon",
+   "fallback": "Open by giving yourself or an ally a breath weapon they can use every turn."
+  },
+  {
+   "id": "drac-open-fireball-affinity",
+   "group": "opening",
+   "subclass": "draconic-sorcery",
+   "minLevel": 6,
+   "summary": "Fireball with your element",
+   "text": "If you chose Fire for {feature-draconic-sorcery-elemental-affinity}, {spell-fireball} adds your Charisma modifier to its damage against every target.",
+   "fallbackSummary": "Area spell in your element",
+   "fallback": "Open with an area spell of your dragon's element, since your feature boosts it."
+  },
+  {
+   "id": "drac-turn-chromatic-orb",
+   "group": "every-turn",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Chromatic Orb: dodge resistances",
+   "text": "Pick the {spell-chromatic-orb} damage type the target doesn't resist, and on doubles the orb leaps to a second target.",
+   "fallbackSummary": "Pick the type they don't resist",
+   "fallback": "Use a spell that lets you choose its damage type, and avoid the target's resistances."
+  },
+  {
+   "id": "drac-turn-shocking-grasp",
+   "group": "every-turn",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Shocking Grasp, then step away",
+   "text": "Your scales make melee range less scary: hit with {spell-shocking-grasp}, then walk away, since the target can't make Opportunity Attacks.",
+   "fallbackSummary": "Zap and step away",
+   "fallback": "Use a melee cantrip that stops Opportunity Attacks, then move away."
+  },
+  {
+   "id": "drac-turn-affinity",
+   "group": "every-turn",
+   "subclass": "draconic-sorcery",
+   "minLevel": 6,
+   "summary": "Cast your element's spells",
+   "text": "{feature-draconic-sorcery-elemental-affinity} adds your Charisma modifier to one damage roll of spells of your type, cantrips included, so cast those first.",
+   "fallbackSummary": "Cast your element's spells",
+   "fallback": "Favour spells of the damage type your features boost."
+  },
+  {
+   "id": "drac-turn-transmute",
+   "group": "every-turn",
+   "subclass": "draconic-sorcery",
+   "minLevel": 6,
+   "summary": "Transmute spells to your element",
+   "text": "Spend 1 point on {feature-sorcerer-metamagic-transmuted-spell} to change a spell to your {feature-draconic-sorcery-elemental-affinity} type and get its bonus damage.",
+   "fallbackSummary": "Change spells to your element",
+   "fallback": "Use a Metamagic option that changes a spell's damage type to the one your features boost."
+  },
+  {
+   "id": "drac-trouble-hold-line",
+   "group": "trouble",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Tough enough to hold a round",
+   "text": "With {feature-draconic-sorcery-draconic-resilience} AC and {spell-shield}'s +5, you can hold a doorway for a round while your friends regroup.",
+   "fallbackSummary": "Hold the line for a round",
+   "fallback": "Use your high AC and a defensive Reaction spell to buy your friends a round."
+  },
+  {
+   "id": "drac-trouble-bloodied-back",
+   "group": "trouble",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Bloodied? Step back anyway",
+   "text": "The extra Hit Points from {feature-draconic-sorcery-draconic-resilience} help, but you are still a caster: once Bloodied, step back and fight from range.",
+   "fallbackSummary": "Bloodied? Fight from range",
+   "fallback": "Once you are badly hurt, move back and use ranged spells."
+  },
+  {
+   "id": "drac-trouble-resistance",
+   "group": "trouble",
+   "subclass": "draconic-sorcery",
+   "minLevel": 6,
+   "summary": "Stand in your own element",
+   "text": "You resist your {feature-draconic-sorcery-elemental-affinity} type, so a dragon or caster of that element hurts you less than anyone else in the party.",
+   "fallbackSummary": "Face foes of your element",
+   "fallback": "Use your damage resistance: stand in front of enemies whose damage you resist."
+  },
+  {
+   "id": "drac-trouble-wings",
+   "group": "trouble",
+   "subclass": "draconic-sorcery",
+   "minLevel": 14,
+   "summary": "Grounded and trapped? Dragon Wings",
+   "text": "Surrounded on the ground? {feature-draconic-sorcery-dragon-wings} gives you a 60-foot Fly Speed as a Bonus Action, out of reach of most melee foes.",
+   "fallbackSummary": "Trapped? Fly out of reach",
+   "fallback": "When melee enemies surround you, take to the air."
+  },
+  {
+   "id": "drac-ooc-no-mage-armor",
+   "group": "out-of-combat",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "summary": "Skip Mage Armor",
+   "text": "Without armor, {feature-draconic-sorcery-draconic-resilience} already gives you AC 10 + Dexterity + Charisma, so prepare a different spell than Mage Armor.",
+   "fallbackSummary": "Skip spells you don't need",
+   "fallback": "If a feature already gives you good AC, prepare something other than an armor spell."
+  },
+  {
+   "id": "drac-ooc-one-element",
+   "group": "out-of-combat",
+   "subclass": "draconic-sorcery",
+   "minLevel": 3,
+   "maxLevel": 5,
+   "summary": "Pick one element and keep it",
+   "text": "Choose your dragon's element early and prepare spells of that type: at level 6 your Sorcerer gets a damage boost for it.",
+   "fallbackSummary": "Pick one element early",
+   "fallback": "Pick one damage type early and prepare spells of that type."
+  },
+  {
+   "id": "drac-ooc-wings",
+   "group": "out-of-combat",
+   "subclass": "draconic-sorcery",
+   "minLevel": 14,
+   "summary": "Dragon Wings: fly for an hour",
+   "text": "{feature-draconic-sorcery-dragon-wings} lasts an hour, so use it to scout from above, reach a ledge or cross a chasm.",
+   "fallbackSummary": "Fly to scout or cross gaps",
+   "fallback": "Use your flight to scout from above or cross gaps."
+  },
+  {
+   "id": "sorc-open-innate",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Innate Sorcery, then your best spell",
+   "text": "Use {feature-sorcerer-innate-sorcery} as a Bonus Action, then cast your best spell: +1 to its save DC, or Advantage on its attack rolls, for a minute.",
+   "fallbackSummary": "Power up, then cast",
+   "fallback": "Start a fight by using a Bonus Action that makes your spells harder to resist."
+  },
+  {
+   "id": "sorc-open-sleep",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Sleep the front of the pack",
+   "text": "Drop {spell-sleep} on enemies bunched together. Those who fail twice fall Unconscious, but any damage wakes them up.",
+   "fallbackSummary": "Put enemies out of the fight",
+   "fallback": "Open with a spell that takes several enemies out of the fight for a while."
+  },
+  {
+   "id": "sorc-open-color-spray",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Color Spray blinds the rush",
+   "text": "When enemies rush you, {spell-color-spray} Blinds those in a 15-foot cone who fail, until the end of your next turn.",
+   "fallbackSummary": "Blind the enemies rushing in",
+   "fallback": "Open with a spell that blinds several enemies at once."
+  },
+  {
+   "id": "sorc-open-web",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Web the corridor",
+   "text": "Fill a corridor or a gap between trees with {spell-web}: enemies who fail are Restrained, and attacks against them have Advantage.",
+   "fallbackSummary": "Hold them in place",
+   "fallback": "Open with a spell that holds enemies in place."
+  },
+  {
+   "id": "sorc-open-fireball",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Fireball the group",
+   "text": "{spell-fireball} fills a 20-foot-radius sphere, and even enemies who pass take half. Aim it before the enemy spreads out.",
+   "fallbackSummary": "Big area blast early",
+   "fallback": "Open with a big area damage spell while the enemies are still bunched up."
+  },
+  {
+   "id": "sorc-open-haste",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Haste your best fighter",
+   "text": "{spell-haste} gives a friend +2 AC, double Speed and an extra attack or Dash each turn. If your Concentration breaks they lose a turn, so stay safe.",
+   "fallbackSummary": "Speed up your best fighter",
+   "fallback": "Open with a spell that makes your best fighter faster and harder to hit."
+  },
+  {
+   "id": "sorc-turn-fire-bolt",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Fire Bolt at long range",
+   "text": "{spell-fire-bolt} reaches 120 feet and hits hard for a cantrip (1d10), so use it on turns you save your slots.",
+   "fallbackSummary": "Long-range cantrip, no slot",
+   "fallback": "Use a long-range damage cantrip when you don't want to spend a slot."
+  },
+  {
+   "id": "sorc-turn-sorcerous-burst",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Sorcerous Burst: pick the type",
+   "text": "Choose a {spell-sorcerous-burst} damage type the target doesn't resist. Every 8 you roll adds another d8.",
+   "fallbackSummary": "Cantrip of a type you pick",
+   "fallback": "Use a cantrip whose damage type you choose, to avoid resistances."
+  },
+  {
+   "id": "sorc-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "You can hold only one Concentration spell at a time, and casting another ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "Keep your best Concentration spell going and fill the other turns with cantrips."
+  },
+  {
+   "id": "sorc-turn-quickened",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Quicken a spell, cantrip with action",
+   "text": "{feature-sorcerer-metamagic-quickened-spell} turns a spell into a Bonus Action, but you can't cast another level 1+ spell that turn, so pair it with a cantrip.",
+   "fallbackSummary": "Bonus Action spell plus a cantrip",
+   "fallback": "Cast a spell as a Bonus Action and use your action on a cantrip."
+  },
+  {
+   "id": "sorc-turn-twinned-hold",
+   "group": "every-turn",
+   "minLevel": 3,
+   "summary": "Twin Hold Person",
+   "text": "Spend 1 point on {feature-sorcerer-metamagic-twinned-spell} to raise {spell-hold-person} by a level, so it Paralyzes a second Humanoid.",
+   "fallbackSummary": "Hit two targets for one spell",
+   "fallback": "Use Metamagic to make a single-target spell hit a second creature."
+  },
+  {
+   "id": "sorc-turn-careful",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Careful Fireball near friends",
+   "text": "Friends near the target? {feature-sorcerer-metamagic-careful-spell} lets some of them pass the save on {spell-fireball} and take no damage.",
+   "fallbackSummary": "Protect friends inside your area",
+   "fallback": "Use Metamagic that protects your allies inside your area spell."
+  },
+  {
+   "id": "sorc-trouble-shield",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "About to be hit? Shield",
+   "text": "When an attack hits you, {spell-shield} adds 5 to your AC until your next turn, often turning that hit and the next ones into misses.",
+   "fallbackSummary": "About to be hit? Raise AC",
+   "fallback": "Use a Reaction spell that raises your AC when an attack hits you."
+  },
+  {
+   "id": "sorc-trouble-thunderwave",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Crowded? Thunderwave",
+   "text": "Crowded? {spell-thunderwave} blasts a 15-foot cube next to you, and enemies that fail the save are pushed 10 feet back.",
+   "fallbackSummary": "Crowded? Push them away",
+   "fallback": "When enemies crowd you, use a spell that pushes them away."
+  },
+  {
+   "id": "sorc-trouble-make-slot",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Out of slots? Make one",
+   "text": "Out of slots? {feature-sorcerer-font-of-magic} turns Sorcery Points into a spell slot with a Bonus Action, and you can cast with it right away.",
+   "fallbackSummary": "Out of slots? Make one",
+   "fallback": "When your slots run out, use a feature that turns other resources into a slot."
+  },
+  {
+   "id": "sorc-trouble-misty-step",
+   "group": "trouble",
+   "minLevel": 3,
+   "summary": "Grabbed or cornered? Misty Step",
+   "text": "Grabbed or cornered? {spell-misty-step} teleports you 30 feet with a Bonus Action, and teleporting doesn't provoke Opportunity Attacks.",
+   "fallbackSummary": "Cornered? Teleport out",
+   "fallback": "When you're grabbed or cornered, teleport out instead of walking away."
+  },
+  {
+   "id": "sorc-trouble-counterspell",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Big enemy spell? Counterspell",
+   "text": "When an enemy casts something dangerous within 60 feet, {spell-counterspell} can stop it. If the caster fails a Constitution save, the spell fails.",
+   "fallbackSummary": "Big enemy spell? Stop it",
+   "fallback": "Keep a Reaction spell that can stop an enemy's spell."
+  },
+  {
+   "id": "sorc-ooc-mage-armor",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Mage Armor before you set out",
+   "text": "Cast {spell-mage-armor} in the morning: it lasts 8 hours and makes your AC 13 + Dexterity, as long as you wear no armor.",
+   "fallbackSummary": "Armor spell in the morning",
+   "fallback": "Cast a long-lasting armor spell before you set out."
+  },
+  {
+   "id": "sorc-ooc-charm-person",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Charm Person for a friendly talk",
+   "text": "Need a guard or merchant on your side? {spell-charm-person} makes them friendly for an hour, but they know afterwards, so pick your moment.",
+   "fallbackSummary": "Make someone friendly for a talk",
+   "fallback": "Use a spell that makes someone friendly for a conversation, knowing they may find out."
+  },
+  {
+   "id": "sorc-ooc-subtle",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Cast unseen with Subtle Spell",
+   "text": "In a crowded room, {feature-sorcerer-metamagic-subtle-spell} lets you cast with no words or gestures, so nobody can tell you are casting.",
+   "fallbackSummary": "Cast without anyone noticing",
+   "fallback": "Use Metamagic that hides your spellcasting in social scenes."
+  },
+  {
+   "id": "sorc-ooc-restoration",
+   "group": "out-of-combat",
+   "minLevel": 5,
+   "summary": "Short Rest for Sorcery Points",
+   "text": "Once per day, a Short Rest gives back up to half your Sorcerer level in points through {feature-sorcerer-sorcerous-restoration}.",
+   "fallbackSummary": "Short Rest to refill points",
+   "fallback": "Ask for a Short Rest when your class points run low."
+  }
+ ]
+}

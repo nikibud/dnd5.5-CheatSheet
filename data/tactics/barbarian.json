@@ -1,0 +1,297 @@
+{
+ "schemaVersion": 1,
+ "classId": "barbarian",
+ "tips": [
+  {
+   "id": "barbarian-open-rage",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Rage first, then charge",
+   "text": "Start with {feature-barbarian-rage} as a Bonus Action, then move and attack in the same turn. You resist weapon damage and add your Rage Damage to Strength attacks.",
+   "fallbackSummary": "Power up first, then charge",
+   "fallback": "Use your Bonus Action on a feature that makes you tougher and hit harder, then move in and attack."
+  },
+  {
+   "id": "barbarian-open-mastery",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Pick the weapon trick that fits",
+   "text": "Choose the weapon whose {feature-barbarian-weapon-mastery|mastery property} suits the fight: Cleave for a crowd, Topple for one big foe, Vex to set up your next hit.",
+   "fallbackSummary": "Pick the weapon trick that fits",
+   "fallback": "Open with the weapon whose special property fits the fight, like hitting two foes at once or knocking one down."
+  },
+  {
+   "id": "barbarian-open-pounce",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Rage and pounce in one move",
+   "text": "Entering {feature-barbarian-rage} now also moves you half your Speed thanks to {feature-barbarian-instinctive-pounce}, so you can cross the room and still attack this turn.",
+   "fallbackSummary": "Move as you power up",
+   "fallback": "Use a feature that adds movement to your opening Bonus Action, so you reach far enemies on turn one."
+  },
+  {
+   "id": "barbarian-open-act-first",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Act first, hit the caster",
+   "text": "{feature-barbarian-feral-instinct} gives you Advantage on Initiative, so you often go first: run at the enemy spellcaster or archer before it gets a turn.",
+   "fallbackSummary": "Act first, hit the caster",
+   "fallback": "If you often act first, go for the enemy spellcaster or archer before it gets a turn."
+  },
+  {
+   "id": "barbarian-open-persistent",
+   "group": "opening",
+   "minLevel": 15,
+   "summary": "Spend Rages freely, they refill",
+   "text": "Once per Long Rest, {feature-barbarian-persistent-rage} refills all your Rages when you roll Initiative, so a long day never leaves you empty for the last fight.",
+   "fallbackSummary": "Your uses refill at the start",
+   "fallback": "If a feature refills your uses when a fight starts, spend them freely in the fights before."
+  },
+  {
+   "id": "barbarian-turn-keep-rage",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Attack each turn to keep raging",
+   "text": "{feature-barbarian-rage} ends after your next turn unless you attack an enemy, force a save or spend a Bonus Action to extend it, so attack every turn.",
+   "fallbackSummary": "Keep attacking to stay powered",
+   "fallback": "If your boost only lasts while you keep fighting, make an attack every turn, even a thrown weapon."
+  },
+  {
+   "id": "barbarian-turn-strength",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Use Strength attacks while raging",
+   "text": "Rage Damage from {feature-barbarian-rage} only adds to Strength attacks: melee weapons, Unarmed Strikes and thrown handaxes or javelins. A bow gets none.",
+   "fallbackSummary": "Use the attacks your boost likes",
+   "fallback": "Check which attacks your damage boost works with, and stick to those."
+  },
+  {
+   "id": "barbarian-turn-reckless",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Go reckless when the hit matters",
+   "text": "Use {feature-barbarian-reckless-attack} when you need the hit, and let {feature-barbarian-rage} soak the extra attacks that land on you in return.",
+   "fallbackSummary": "Trade defense for sure hits",
+   "fallback": "Use a feature that gives you Advantage at the cost of your defense when the hit matters more than the risk."
+  },
+  {
+   "id": "barbarian-turn-topple",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Topple first, then hit again",
+   "text": "With {feature-barbarian-extra-attack}, a Topple weapon can knock the foe Prone with your first hit, and your second attack then has Advantage.",
+   "fallbackSummary": "Knock it down, then hit again",
+   "fallback": "With two attacks, knock the target Prone with the first one so the second has Advantage."
+  },
+  {
+   "id": "barbarian-turn-brutal",
+   "group": "every-turn",
+   "minLevel": 9,
+   "summary": "Trade Advantage for Brutal Strike",
+   "text": "When {feature-barbarian-reckless-attack} gives you Advantage, give it up on one attack for {feature-barbarian-brutal-strike}: 1d10 extra damage plus a push or a slow.",
+   "fallbackSummary": "Trade Advantage for a big hit",
+   "fallback": "When you already have Advantage, trade it on one attack for a feature that adds damage and pushes or slows the foe."
+  },
+  {
+   "id": "barbarian-turn-setup",
+   "group": "every-turn",
+   "minLevel": 13,
+   "summary": "Set up allies with Brutal Strike",
+   "text": "Pick Staggering Blow from {feature-barbarian-improved-brutal-strike-13} before an ally casts a save spell on the target, or Sundering Blow before an ally attacks it (+5).",
+   "fallbackSummary": "Set up your allies' next move",
+   "fallback": "Use a feature that weakens the target's next save or boosts your ally's next attack, right before that ally acts."
+  },
+  {
+   "id": "barbarian-trouble-rage-late",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Getting hit hard? Rage now",
+   "text": "Taking a beating from swords, claws or arrows? {feature-barbarian-rage} halves Bludgeoning, Piercing and Slashing damage, so enter it even late in the fight.",
+   "fallbackSummary": "Getting hit hard? Soak it",
+   "fallback": "Against weapon-heavy enemies, use a feature that gives you Resistance to weapon damage."
+  },
+  {
+   "id": "barbarian-trouble-grabbed",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Grabbed? Break free in a Rage",
+   "text": "Grappled or about to be shoved? In {feature-barbarian-rage} you have Advantage on Strength checks and saves, so break free with Strength (Athletics).",
+   "fallbackSummary": "Grabbed? Use your strongest stat",
+   "fallback": "When grabbed or pushed around, use a feature that gives Advantage on Strength checks and saves to break free."
+  },
+  {
+   "id": "barbarian-trouble-danger-sense",
+   "group": "trouble",
+   "minLevel": 2,
+   "summary": "Traps and blasts hurt you less",
+   "text": "{feature-barbarian-danger-sense} gives you Advantage on Dexterity saves, so you can stay close to a breathing dragon or walk first into a trapped hall.",
+   "fallbackSummary": "Take the risky spot",
+   "fallback": "If you are good at Dexterity saves, take the spot where traps and area attacks are most likely."
+  },
+  {
+   "id": "barbarian-trouble-relentless",
+   "group": "trouble",
+   "minLevel": 11,
+   "summary": "Dropped to 0? Relentless Rage",
+   "text": "Drop to 0 HP while in {feature-barbarian-rage}? {feature-barbarian-relentless-rage} lets you make a Constitution save to stay up with twice your level in HP, but the DC rises each time.",
+   "fallbackSummary": "At 0 HP? Stay standing",
+   "fallback": "Use a feature that lets you stay standing when you drop to 0 Hit Points."
+  },
+  {
+   "id": "barbarian-ooc-short-rest",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Short Rest gets a Rage back",
+   "text": "Each Short Rest returns one use of {feature-barbarian-rage} and a Long Rest returns them all, so ask for a Short Rest when you are down to your last one.",
+   "fallbackSummary": "Rest to get your uses back",
+   "fallback": "Ask for a Short Rest when your best limited feature is almost used up."
+  },
+  {
+   "id": "barbarian-ooc-mastery-swap",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Swap a weapon for tomorrow",
+   "text": "After each Long Rest you can swap one weapon choice for {feature-barbarian-weapon-mastery}, so pick the weapon that suits the foes you expect next.",
+   "fallbackSummary": "Swap a weapon for tomorrow",
+   "fallback": "After a Long Rest, change your weapon training to suit the foes you expect next."
+  },
+  {
+   "id": "barbarian-ooc-primal-knowledge",
+   "group": "out-of-combat",
+   "minLevel": 3,
+   "summary": "Rage for sneaking and scaring",
+   "text": "In {feature-barbarian-rage}, {feature-barbarian-primal-knowledge} lets Acrobatics, Intimidation, Perception, Stealth and Survival use Strength, and Rage gives Advantage on those checks.",
+   "fallbackSummary": "Use your best stat for skills",
+   "fallback": "Use a feature that lets skill checks use your best ability score when it matters."
+  },
+  {
+   "id": "barbarian-ooc-indomitable",
+   "group": "out-of-combat",
+   "minLevel": 18,
+   "summary": "Doors and gates are yours",
+   "text": "{feature-barbarian-indomitable-might} turns any low Strength check into at least your Strength score, so you are the one to force doors and lift gates.",
+   "fallbackSummary": "Doors and gates are yours",
+   "fallback": "Take on the Strength checks of the group: forcing doors, lifting gates, holding ropes."
+  },
+  {
+   "id": "berserker-open-frenzy",
+   "group": "opening",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Rage, then attack recklessly",
+   "text": "Enter {feature-barbarian-rage}, then attack with {feature-barbarian-reckless-attack}: {feature-path-of-the-berserker-frenzy} adds a handful of d6s to your first hit.",
+   "fallbackSummary": "Power up, then go all out",
+   "fallback": "Turn on your damage boost, then attack all out so your bonus damage kicks in."
+  },
+  {
+   "id": "berserker-open-target",
+   "group": "opening",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Frenzy the foe you must drop",
+   "text": "{feature-path-of-the-berserker-frenzy} only adds damage to the first creature you hit each turn, so open on the enemy you most need to take down.",
+   "fallbackSummary": "Open on the biggest threat",
+   "fallback": "Your bonus damage hits only one target a turn, so open on the enemy you most need to take down."
+  },
+  {
+   "id": "berserker-open-presence",
+   "group": "opening",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 14,
+   "summary": "Frighten the whole crowd",
+   "text": "Use {feature-path-of-the-berserker-intimidating-presence} on a crowd: each foe within 30 feet that fails a Wisdom save is Frightened, with Disadvantage on attacks while it can see you.",
+   "fallbackSummary": "Frighten the whole crowd",
+   "fallback": "Open with a feature that frightens many enemies at once, so they attack with Disadvantage."
+  },
+  {
+   "id": "berserker-turn-reckless",
+   "group": "every-turn",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Stay reckless for Frenzy",
+   "text": "{feature-path-of-the-berserker-frenzy} works on every turn you attack recklessly, so keep using {feature-barbarian-reckless-attack} unless the enemy hits too hard.",
+   "fallbackSummary": "Keep going all out",
+   "fallback": "If your bonus damage needs all-out attacks, keep attacking that way unless enemies hit too hard."
+  },
+  {
+   "id": "berserker-turn-miss",
+   "group": "every-turn",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "A miss doesn't waste Frenzy",
+   "text": "{feature-path-of-the-berserker-frenzy} lands on the first creature you hit, not the first you swing at, so a miss just moves it to your next hit.",
+   "fallbackSummary": "A miss keeps your bonus ready",
+   "fallback": "Bonus damage that goes on your first hit is not lost on a miss: it waits for your next hit that turn."
+  },
+  {
+   "id": "berserker-turn-retaliation",
+   "group": "every-turn",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 10,
+   "summary": "Hit back with Retaliation",
+   "text": "When a foe within 5 feet damages you, {feature-path-of-the-berserker-retaliation} lets you attack it back with your Reaction. Going reckless invites more of those chances.",
+   "fallbackSummary": "Hit back with your Reaction",
+   "fallback": "Keep a Reaction attack for foes that hurt you up close."
+  },
+  {
+   "id": "berserker-trouble-calm",
+   "group": "trouble",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Surrounded? Skip Reckless a turn",
+   "text": "Surrounded and dropping fast? Skip {feature-barbarian-reckless-attack} for a turn: you lose the {feature-path-of-the-berserker-frenzy} damage, but enemies lose their Advantage on you.",
+   "fallbackSummary": "Surrounded? Stop going all out",
+   "fallback": "When many enemies are hitting you, stop attacking all out for a turn so they lose their Advantage."
+  },
+  {
+   "id": "berserker-trouble-throw",
+   "group": "trouble",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Out of reach? Throw for Frenzy",
+   "text": "Can't reach anyone? Throw a handaxe or javelin with {feature-barbarian-reckless-attack}: it is a Strength attack, so {feature-path-of-the-berserker-frenzy} still adds its damage.",
+   "fallbackSummary": "Out of reach? Throw a weapon",
+   "fallback": "When you can't reach a foe, throw a weapon that uses Strength so your boosts still apply."
+  },
+  {
+   "id": "berserker-trouble-mindless",
+   "group": "trouble",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 6,
+   "summary": "Charmed or scared? Rage it off",
+   "text": "Charmed or Frightened? Entering {feature-barbarian-rage} ends both with {feature-path-of-the-berserker-mindless-rage}, and you're immune to them while it lasts.",
+   "fallbackSummary": "Charmed or scared? Shake it off",
+   "fallback": "Use a feature that ends the Charmed or Frightened condition on you."
+  },
+  {
+   "id": "berserker-trouble-presence-again",
+   "group": "trouble",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 14,
+   "summary": "Spend a Rage for another scare",
+   "text": "Already used {feature-path-of-the-berserker-intimidating-presence} today? Spend one use of {feature-barbarian-rage} to get it back, no action needed.",
+   "fallbackSummary": "Trade a use for another scare",
+   "fallback": "If a used-up feature can be restored by spending another resource, do it when the fight needs it."
+  },
+  {
+   "id": "berserker-ooc-save-rages",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Save Rages for the big fight",
+   "text": "No {feature-barbarian-rage} means no {feature-path-of-the-berserker-frenzy}, so keep your last use for the fight that matters and ask for a Short Rest before a boss.",
+   "fallbackSummary": "Save your boost for the boss",
+   "fallback": "If most of your damage needs a limited feature, keep a use for the fight that matters and rest before it."
+  },
+  {
+   "id": "berserker-ooc-throwing",
+   "group": "out-of-combat",
+   "subclass": "path-of-the-berserker",
+   "minLevel": 3,
+   "summary": "Carry handaxes and javelins",
+   "text": "Pack a few handaxes or javelins: they keep {feature-path-of-the-berserker-frenzy} and your Rage going on turns when you cannot reach a foe.",
+   "fallbackSummary": "Carry a few throwing weapons",
+   "fallback": "Carry a few throwing weapons for turns when you cannot reach a foe."
+  }
+ ]
+}

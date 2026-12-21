@@ -1,0 +1,361 @@
+{
+ "schemaVersion": 1,
+ "classId": "warlock",
+ "tips": [
+  {
+   "id": "fiend-open-weakest-first",
+   "group": "opening",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Drop the weakest foe first",
+   "text": "Start by finishing the weakest enemy with {spell-eldritch-blast}: the kill triggers {feature-fiend-patron-dark-ones-blessing} and gives you Temporary HP for the rest of the fight.",
+   "fallbackSummary": "Kill a weak foe first",
+   "fallback": "Open by finishing off a weak enemy, since your feature rewards kills with Temporary HP."
+  },
+  {
+   "id": "fiend-open-stay-close",
+   "group": "opening",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Stay near the brawl",
+   "text": "{feature-fiend-patron-dark-ones-blessing} also triggers when a friend drops an enemy within 10 feet of you, so stand just behind your front line.",
+   "fallbackSummary": "Stay near the fighting",
+   "fallback": "Stand close behind your front line, where your feature can reward your friends' kills too."
+  },
+  {
+   "id": "fiend-turn-finish",
+   "group": "every-turn",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Blast the Bloodied ones",
+   "text": "Aim at Bloodied enemies first. Each one you drop refreshes {feature-fiend-patron-dark-ones-blessing}, and a new batch of Temporary HP replaces a smaller one.",
+   "fallbackSummary": "Finish off hurt enemies",
+   "fallback": "Target enemies who are nearly down, since your feature rewards each kill."
+  },
+  {
+   "id": "fiend-turn-soften-near",
+   "group": "every-turn",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Soften the foe beside you",
+   "text": "Wear down the enemy fighting next to you: if a friend lands the killing blow within 10 feet of you, {feature-fiend-patron-dark-ones-blessing} still gives you Temporary HP.",
+   "fallbackSummary": "Soften the foe beside you",
+   "fallback": "Weaken the enemies close to you, since your feature rewards kills near you, whoever lands them."
+  },
+  {
+   "id": "fiend-turn-hurl",
+   "group": "every-turn",
+   "subclass": "fiend-patron",
+   "minLevel": 14,
+   "summary": "Hurl Through Hell the big one",
+   "text": "Hit the toughest enemy, then use {feature-fiend-patron-hurl-through-hell}: 8d10 Psychic damage and it is gone until the end of your next turn.",
+   "fallbackSummary": "Send the big one away",
+   "fallback": "Use your once-a-day feature to remove the toughest enemy for a round with heavy damage."
+  },
+  {
+   "id": "fiend-trouble-kill-for-hp",
+   "group": "trouble",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Hurting? Kill for a buffer",
+   "text": "Low on Hit Points? Finish off a nearly dead enemy: {feature-fiend-patron-dark-ones-blessing} gives Charisma modifier + Warlock level Temporary HP.",
+   "fallbackSummary": "Hurting? Kill for a buffer",
+   "fallback": "When you are low, finish off a nearly dead enemy to gain Temporary HP."
+  },
+  {
+   "id": "fiend-trouble-rebuke",
+   "group": "trouble",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Hellish Rebuke to finish them",
+   "text": "When a wounded enemy hits you, {spell-hellish-rebuke} can finish it off, and the kill triggers {feature-fiend-patron-dark-ones-blessing}.",
+   "fallbackSummary": "Hit back when you're hit",
+   "fallback": "Use a Reaction spell that hurts whoever hurt you, and finish off wounded foes with it."
+  },
+  {
+   "id": "fiend-trouble-own-luck",
+   "group": "trouble",
+   "subclass": "fiend-patron",
+   "minLevel": 6,
+   "summary": "Failed a save? Dark One's Luck",
+   "text": "Just missed a save against a nasty spell? {feature-fiend-patron-dark-ones-own-luck} adds 1d10 after you see the roll.",
+   "fallbackSummary": "Failed a save? Add a die",
+   "fallback": "When you barely fail a save or check, use a feature that adds a die after the roll."
+  },
+  {
+   "id": "fiend-trouble-hurl-refill",
+   "group": "trouble",
+   "subclass": "fiend-patron",
+   "minLevel": 14,
+   "summary": "Need Hurl again? Spend a slot",
+   "text": "Already used {feature-fiend-patron-hurl-through-hell} today? A Pact Magic slot restores it, with no action.",
+   "fallbackSummary": "Need it again? Spend a slot",
+   "fallback": "Trade a spell slot to use your big once-a-day feature again."
+  },
+  {
+   "id": "fiend-ooc-many-foes",
+   "group": "out-of-combat",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Many small foes are good news",
+   "text": "Fights against many weak enemies suit you, because every kill feeds {feature-fiend-patron-dark-ones-blessing}. Ask scouts how many there are, not only how strong.",
+   "fallbackSummary": "Many small foes suit you",
+   "fallback": "Plan for fights with many weak enemies, since your feature rewards kills."
+  },
+  {
+   "id": "fiend-ooc-blade",
+   "group": "out-of-combat",
+   "subclass": "fiend-patron",
+   "minLevel": 3,
+   "summary": "Blade pact suits the Fiend",
+   "text": "{feature-warlock-invocation-pact-of-the-blade} keeps you near the fighting, where {feature-fiend-patron-dark-ones-blessing} triggers most.",
+   "fallbackSummary": "Fight up close for the reward",
+   "fallback": "Pick features that keep you close to the fighting, where your kill reward triggers most."
+  },
+  {
+   "id": "fiend-ooc-charisma",
+   "group": "out-of-combat",
+   "subclass": "fiend-patron",
+   "minLevel": 4,
+   "summary": "Raise Charisma first",
+   "text": "Use {feature-warlock-ability-score-improvement} on Charisma: it boosts your spells, your Temporary HP and your uses of Dark One's Own Luck later.",
+   "fallbackSummary": "Raise your main ability first",
+   "fallback": "Put your first ability increase into your spellcasting ability."
+  },
+  {
+   "id": "fiend-ooc-resilience",
+   "group": "out-of-combat",
+   "subclass": "fiend-patron",
+   "minLevel": 10,
+   "summary": "Pick resistance for the next fight",
+   "text": "After each rest, pick the {feature-fiend-patron-fiendish-resilience} type you expect next: Fire for a dragon's lair, Necrotic for a crypt.",
+   "fallbackSummary": "Pick the right resistance",
+   "fallback": "Choose your resistance after each rest based on the enemies you expect."
+  },
+  {
+   "id": "warlock-open-hex",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Hex, then Eldritch Blast",
+   "text": "Curse the main target with {spell-hex} as a Bonus Action, then {spell-eldritch-blast} in the same turn. Every hit adds 1d6 Necrotic damage.",
+   "fallbackSummary": "Curse, then blast",
+   "fallback": "Open with a Bonus Action curse that adds damage to every hit, then attack with a cantrip."
+  },
+  {
+   "id": "warlock-open-blade",
+   "group": "opening",
+   "minLevel": 1,
+   "summary": "Pact weapon out before the fight",
+   "text": "Conjure your weapon with {feature-warlock-invocation-pact-of-the-blade} before the fight, so your first Bonus Action is free for something else, such as a curse.",
+   "fallbackSummary": "Weapon ready before the fight",
+   "fallback": "Have your magic weapon ready before the fight starts, so your first Bonus Action is free."
+  },
+  {
+   "id": "warlock-open-darkness",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Darkness plus Devil's Sight",
+   "text": "Cast {spell-darkness} on the enemies: {feature-warlock-invocation-devils-sight} lets you see in it, so you attack them with Advantage. Warn friends first, as they are blind in it too.",
+   "fallbackSummary": "Blind them, see them yourself",
+   "fallback": "If you can see in magical darkness, open by filling the area with it so enemies can't see you."
+  },
+  {
+   "id": "warlock-open-hold-person",
+   "group": "opening",
+   "minLevel": 3,
+   "summary": "Hold Person the brute",
+   "text": "Paralyze the strongest Humanoid with {spell-hold-person}: attacks against it have Advantage, and hits from within 5 feet are Critical Hits.",
+   "fallbackSummary": "Paralyze the strongest foe",
+   "fallback": "Open with a spell that paralyzes the most dangerous enemy."
+  },
+  {
+   "id": "warlock-open-hypnotic",
+   "group": "opening",
+   "minLevel": 5,
+   "summary": "Hypnotic Pattern on the crowd",
+   "text": "Catch as many enemies as you can in {spell-hypnotic-pattern}. Tell the party not to hit them: damage wakes them, so beat the rest first.",
+   "fallbackSummary": "Stop a whole crowd at once",
+   "fallback": "Open with a spell that stops a whole group of enemies, then fight the ones it missed."
+  },
+  {
+   "id": "warlock-open-banishment",
+   "group": "opening",
+   "minLevel": 7,
+   "summary": "Banish the biggest threat",
+   "text": "Send the most dangerous enemy away with {spell-banishment} and beat the rest first. Fiends, Fey and Elementals held a full minute don't come back.",
+   "fallbackSummary": "Remove the biggest threat",
+   "fallback": "Open with a spell that takes the strongest enemy out of the fight for a while."
+  },
+  {
+   "id": "warlock-turn-eldritch-blast",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Eldritch Blast every turn",
+   "text": "{spell-eldritch-blast} is your main attack: 120 feet of Force damage that few enemies resist, with more beams at levels 5, 11 and 17.",
+   "fallbackSummary": "Your main cantrip, every turn",
+   "fallback": "Use your best damage cantrip every turn and keep slots for big moments."
+  },
+  {
+   "id": "warlock-turn-hex-move",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "Target dropped? Move Hex",
+   "text": "When your {spell-hex} target drops, move the curse to a new enemy with a Bonus Action on a later turn. No new slot needed.",
+   "fallbackSummary": "Move your curse, no new slot",
+   "fallback": "When your cursed target drops, move the curse instead of casting it again."
+  },
+  {
+   "id": "warlock-turn-concentration",
+   "group": "every-turn",
+   "minLevel": 1,
+   "summary": "One Concentration spell at a time",
+   "text": "You can hold only one Concentration spell at a time, and casting another ends the first. Keep the one doing the most work and use cantrips around it.",
+   "fallbackSummary": "One Concentration spell at a time",
+   "fallback": "Keep your best Concentration spell going and fill the other turns with cantrips."
+  },
+  {
+   "id": "warlock-turn-agonizing",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Agonizing Blast on every beam",
+   "text": "{feature-warlock-invocation-agonizing-blast} adds your Charisma modifier to each {spell-eldritch-blast} beam, so more beams means much more damage.",
+   "fallbackSummary": "Add your modifier to each beam",
+   "fallback": "Take a boon that adds your spellcasting modifier to your main damage cantrip."
+  },
+  {
+   "id": "warlock-turn-repelling",
+   "group": "every-turn",
+   "minLevel": 2,
+   "summary": "Push foes off your friends",
+   "text": "With {feature-warlock-invocation-repelling-blast}, each {spell-eldritch-blast} hit can push a foe 10 feet: off your wizard, out of reach, or into a hazard.",
+   "fallbackSummary": "Push enemies away with hits",
+   "fallback": "Use a boon that pushes enemies away when your cantrip hits."
+  },
+  {
+   "id": "warlock-turn-thirsting",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Two pact weapon attacks",
+   "text": "{feature-warlock-invocation-thirsting-blade} lets you attack twice with your {feature-warlock-invocation-pact-of-the-blade} weapon, so close in and swing.",
+   "fallbackSummary": "Attack twice in melee",
+   "fallback": "With two weapon attacks a turn, fight in melee like a martial character."
+  },
+  {
+   "id": "warlock-turn-smite",
+   "group": "every-turn",
+   "minLevel": 5,
+   "summary": "Eldritch Smite on a crit",
+   "text": "Save {feature-warlock-invocation-eldritch-smite} for a Critical Hit or a target that must go Prone, since it costs one of your few slots.",
+   "fallbackSummary": "Spend slots on big hits only",
+   "fallback": "Spend a spell slot for extra weapon damage only on a critical or decisive hit."
+  },
+  {
+   "id": "warlock-trouble-rebuke",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Hit back with Hellish Rebuke",
+   "text": "When a creature damages you, {spell-hellish-rebuke} answers with 2d10 Fire damage as a Reaction, half even if it passes.",
+   "fallbackSummary": "Hit back when you're hit",
+   "fallback": "Use a Reaction spell that hurts whoever hurt you."
+  },
+  {
+   "id": "warlock-trouble-eldritch-mind",
+   "group": "trouble",
+   "minLevel": 1,
+   "summary": "Taking hits? Eldritch Mind holds",
+   "text": "Taking hits while holding a spell? {feature-warlock-invocation-eldritch-mind} gives you Advantage on the saves to keep Concentration.",
+   "fallbackSummary": "Hold Concentration under fire",
+   "fallback": "Use a feature that helps you keep Concentration when you take damage."
+  },
+  {
+   "id": "warlock-trouble-misty-step",
+   "group": "trouble",
+   "minLevel": 3,
+   "summary": "Grabbed or cornered? Misty Step",
+   "text": "Grabbed or cornered? {spell-misty-step} teleports you 30 feet with a Bonus Action, and teleporting doesn't provoke Opportunity Attacks.",
+   "fallbackSummary": "Cornered? Teleport out",
+   "fallback": "When you're grabbed or cornered, teleport out instead of walking away."
+  },
+  {
+   "id": "warlock-trouble-counterspell",
+   "group": "trouble",
+   "minLevel": 5,
+   "summary": "Big enemy spell? Counterspell",
+   "text": "When an enemy casts something dangerous within 60 feet, {spell-counterspell} can stop it. If the caster fails a Constitution save, the spell fails.",
+   "fallbackSummary": "Big enemy spell? Stop it",
+   "fallback": "Keep a Reaction spell that can stop an enemy's spell."
+  },
+  {
+   "id": "warlock-trouble-dimension-door",
+   "group": "trouble",
+   "minLevel": 7,
+   "summary": "Escape with Dimension Door",
+   "text": "When it goes badly, {spell-dimension-door} takes you and one willing friend up to 500 feet away.",
+   "fallbackSummary": "Teleport out with a friend",
+   "fallback": "When a fight turns against you, teleport away and take an ally with you."
+  },
+  {
+   "id": "warlock-ooc-short-rest",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Ask for Short Rests",
+   "text": "{feature-warlock-pact-magic} slots come back on a Short Rest, so spend them freely in each fight and ask the party for a breather after.",
+   "fallbackSummary": "Short Rest to refill slots",
+   "fallback": "If your slots return on a Short Rest, spend them in each fight and rest after."
+  },
+  {
+   "id": "warlock-ooc-tome",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Pick useful rituals for your book",
+   "text": "With {feature-warlock-invocation-pact-of-the-tome}, pick two level 1 Rituals such as Detect Magic and Find Familiar, and cast them as Rituals without slots.",
+   "fallbackSummary": "Pick Rituals you'll use",
+   "fallback": "Choose Ritual spells you'll use often, so they cost no slots."
+  },
+  {
+   "id": "warlock-ooc-armor",
+   "group": "out-of-combat",
+   "minLevel": 1,
+   "summary": "Armor of Shadows in the morning",
+   "text": "Cast Mage Armor with {feature-warlock-invocation-armor-of-shadows} before you set out: no slot, and it lasts 8 hours.",
+   "fallbackSummary": "Free armor spell each morning",
+   "fallback": "Cast a free armor spell on yourself before you set out."
+  },
+  {
+   "id": "warlock-ooc-magical-cunning",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Magical Cunning between fights",
+   "text": "No time for a Short Rest? {feature-warlock-magical-cunning} takes only a minute and gives back half your Pact Magic slots, once per Long Rest.",
+   "fallbackSummary": "No rest? Quick slot refill",
+   "fallback": "Use a quick ritual feature to get some slots back when there is no time to rest."
+  },
+  {
+   "id": "warlock-ooc-mask",
+   "group": "out-of-combat",
+   "minLevel": 2,
+   "summary": "Mask of Many Faces for sneaking",
+   "text": "Need to get past guards? {feature-warlock-invocation-mask-of-many-faces} casts Disguise Self with no slot, as often as you like.",
+   "fallbackSummary": "Disguise yourself for free",
+   "fallback": "Use a free disguise to slip past guards or talk your way in."
+  },
+  {
+   "id": "warlock-ooc-contact-patron",
+   "group": "out-of-combat",
+   "minLevel": 9,
+   "summary": "Stuck? Ask your patron",
+   "text": "Stuck on a mystery? {feature-warlock-contact-patron} casts Contact Other Plane once a day with no slot, and you pass its save automatically.",
+   "fallbackSummary": "Stuck? Ask a higher power",
+   "fallback": "When the party is stuck, use a feature that lets you ask questions of a powerful being."
+  },
+  {
+   "id": "warlock-ooc-arcanum",
+   "group": "out-of-combat",
+   "minLevel": 11,
+   "summary": "Choose a Mystic Arcanum for fights",
+   "text": "Pick a {feature-warlock-mystic-arcanum} spell that wins fights, such as Circle of Death or Eyebite: it costs no slot, once per Long Rest.",
+   "fallbackSummary": "Pick a fight-winning big spell",
+   "fallback": "Choose your once-a-day high-level spell for its power in a fight."
+  }
+ ]
+}
