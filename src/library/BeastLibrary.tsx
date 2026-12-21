@@ -6,6 +6,8 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { BeastCard } from '../components/BeastCard';
 import { crLabel, type Beast } from '../data/beastSchema';
 import { loadBeasts } from '../data/loadCards';
+import { listCharacters } from '../character/store';
+import type { CharacterRecord } from '../character/schema';
 import {
   NO_BEAST_FILTERS,
   crOptions,
@@ -20,10 +22,17 @@ import {
 export const BEAST_PAGE_SIZE = 20;
 const DRUID_LEVELS = Array.from({ length: 19 }, (_, i) => i + 2);
 
-const BeastItem = memo(function BeastItem({ beast }: { beast: Beast }) {
+type WildShapeView = { level: number; moon: boolean } | undefined;
+
+/** Druid characters saved on this phone, for "Use my druid". */
+export function druidsOf(records: CharacterRecord[]): CharacterRecord[] {
+  return records.filter((r) => r.classId === 'druid' && r.level >= 2);
+}
+
+const BeastItem = memo(function BeastItem({ beast, wildShape }: { beast: Beast; wildShape: WildShapeView }) {
   return (
     <li class="library-item">
-      <BeastCard beast={beast} headingLevel={2} />
+      <BeastCard beast={beast} headingLevel={2} wildShape={wildShape} />
     </li>
   );
 });
@@ -33,12 +42,17 @@ export function BeastLibrary() {
   const [error, setError] = useState<string | null>(null);
   const [filters, setFilters] = useState<BeastFilters>(NO_BEAST_FILTERS);
   const [shown, setShown] = useState(BEAST_PAGE_SIZE);
+  const [druids, setDruids] = useState<CharacterRecord[]>([]);
+  const [druidId, setDruidId] = useState('');
 
   useEffect(() => {
     let live = true;
     loadBeasts()
       .then((all) => live && setBeasts(all))
       .catch((e: Error) => live && setError(e.message));
+    listCharacters()
+      .then((all) => live && setDruids(druidsOf(all)))
+      .catch(() => undefined);
     return () => {
       live = false;
     };
@@ -48,12 +62,20 @@ export function BeastLibrary() {
   const crs = useMemo(() => (beasts ? crOptions(beasts) : []), [beasts]);
   const results = useMemo(() => filterBeasts(index, filters), [index, filters]);
 
-  const update = (patch: Partial<BeastFilters>) => {
+  const update = (patch: Partial<BeastFilters>, keepDruid = false) => {
+    if (!keepDruid) setDruidId('');
     setFilters((f) => ({ ...f, ...patch }));
     setShown(BEAST_PAGE_SIZE);
   };
   const level = filters.druidLevel;
   const moonDisabled = level === '' || level < 3;
+  const wildShape: WildShapeView = level === '' ? undefined : { level, moon: filters.moon && !moonDisabled };
+  const pickDruid = (id: string) => {
+    const d = druids.find((r) => r.id === id);
+    if (d) update({ druidLevel: d.level, moon: d.subclassId === 'circle-of-the-moon' }, true);
+    else update({ druidLevel: '', moon: false });
+    setDruidId(id);
+  };
 
   return (
     <>
@@ -71,6 +93,20 @@ export function BeastLibrary() {
             onInput={(e) => update({ query: e.currentTarget.value })}
           />
         </label>
+        {druids.length > 0 && (
+          <label class="library-field">
+            <span>Use my druid</span>
+            <select value={druidId} onChange={(e) => pickDruid(e.currentTarget.value)}>
+              <option value="">No character</option>
+              {druids.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name} (Druid {d.level}
+                  {d.subclassId === 'circle-of-the-moon' ? ', Moon' : ''})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <div class="library-selects library-selects--beasts">
           <label class="library-field">
             <span>Challenge rating</span>
@@ -155,7 +191,7 @@ export function BeastLibrary() {
           ) : (
             <ul class="library-list">
               {results.slice(0, shown).map((b) => (
-                <BeastItem key={b.id} beast={b} />
+                <BeastItem key={b.id} beast={b} wildShape={wildShape} />
               ))}
             </ul>
           )}

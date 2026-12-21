@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import beastsRaw from '../../public/data/beasts.json?raw';
 import type { BeastFile } from '../data/beastSchema';
-import { BeastCard, modifier, sensesText, speedText, wildShapeText } from './BeastCard';
+import { BeastCard, modifier, sensesText, speedText, tempHpText, wildShapeText } from './BeastCard';
 
 afterEach(cleanup);
 
@@ -56,5 +56,19 @@ describe('BeastCard', () => {
     expect(wildShapeText(get('Owl'))).toBe('Druid 8+');
     expect(wildShapeText(get('Giant Squid'))).toBe('Moon Druid 18+ only');
     expect(wildShapeText(get('Tyrannosaurus Rex'))).toBe('Too strong for Wild Shape');
+  });
+});
+
+describe('Wild Shape temp HP', () => {
+  it('shows the rule when no Druid level is picked', () => {
+    expect(tempHpText(get('Wolf'))).toBe('Druid level (Moon: 3 × Druid level)');
+  });
+  it('shows level or 3 × level for Moon on the card front', () => {
+    expect(tempHpText(get('Wolf'), { level: 5, moon: false })).toBe('+5 (Druid 5)');
+    const { container } = render(<BeastCard beast={get('Brown Bear')} wildShape={{ level: 5, moon: true }} />);
+    expect(container.querySelector('.beast-temp-hp')!.textContent).toContain('+15 (Moon Druid 5)');
+  });
+  it('says when the beast is not a form for that druid', () => {
+    expect(tempHpText(get('Brown Bear'), { level: 5, moon: false })).toBe('Not a form for Druid 5');
   });
 });

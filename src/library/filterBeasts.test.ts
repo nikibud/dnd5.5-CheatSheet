@@ -9,6 +9,7 @@ import {
   indexBeasts,
   wildShapeLimit,
   wildShapeRuleText,
+  wildShapeTempHp,
 } from './filterBeasts';
 
 const beast = (name: string, cr: number, fly?: number): Beast => ({
@@ -110,5 +111,26 @@ describe('filterBeasts', () => {
 
   it('lists each CR once, ascending', () => {
     expect(crOptions(ALL)).toEqual([0, 0.25, 0.5, 1, 2]);
+  });
+});
+
+describe('wildShapeTempHp', () => {
+  it('is the Druid level, or 3 × Druid level for Circle of the Moon from level 3', () => {
+    expect(wildShapeTempHp(5, false)).toBe(5);
+    expect(wildShapeTempHp(5, true)).toBe(15);
+    expect(wildShapeTempHp(2, true)).toBe(2);
+    expect(wildShapeTempHp(20, true)).toBe(60);
+  });
+});
+
+describe('druidsOf (Use my druid)', async () => {
+  const { druidsOf } = await import('./BeastLibrary');
+  it('lists only druids of level 2+', () => {
+    const recs = [
+      { id: 'a', name: 'Boris', classId: 'druid', level: 5, subclassId: 'circle-of-the-moon' },
+      { id: 'b', name: 'Newbie', classId: 'druid', level: 1, subclassId: null },
+      { id: 'c', name: 'King', classId: 'fighter', level: 5, subclassId: 'champion' },
+    ] as unknown as Parameters<typeof druidsOf>[0];
+    expect(druidsOf(recs).map((r) => r.name)).toEqual(['Boris']);
   });
 });

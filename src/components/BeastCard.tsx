@@ -7,7 +7,7 @@ import { useId, useRef, useState } from 'preact/hooks';
 import type { Beast, StatEntry } from '../data/beastSchema.ts';
 import { SENSE_KINDS, SPEED_MODES, crLabel } from '../data/beastSchema.ts';
 import { ABILITIES } from '../data/cardSchema.ts';
-import { canWildShape } from '../library/filterBeasts.ts';
+import { canWildShape, wildShapeTempHp } from '../library/filterBeasts.ts';
 import { ArtMedallion } from './cardArt.tsx';
 import { useFlipAnimation } from './Card.tsx';
 import './Card.css';
@@ -16,6 +16,8 @@ export interface BeastCardProps {
   beast: Beast;
   defaultFlipped?: boolean;
   headingLevel?: 2 | 3 | 4;
+  /** Druid level (and Circle of the Moon) to show the Wild Shape Temporary HP for. */
+  wildShape?: { level: number; moon: boolean };
 }
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -83,7 +85,7 @@ function Entries({ title, list }: { title: string; list?: StatEntry[] }) {
   );
 }
 
-export function BeastCard({ beast, defaultFlipped = false, headingLevel = 3 }: BeastCardProps) {
+export function BeastCard({ beast, defaultFlipped = false, headingLevel = 3, wildShape }: BeastCardProps) {
   const [flipped, setFlipped] = useState(defaultFlipped);
   const ref = useRef<HTMLElement>(null);
   const id = useId();
@@ -132,7 +134,7 @@ export function BeastCard({ beast, defaultFlipped = false, headingLevel = 3 }: B
       )}
 
       <div class="card-body" id={bodyId}>
-        {flipped ? <Back beast={beast} /> : <Front beast={beast} />}
+        {flipped ? <Back beast={beast} /> : <Front beast={beast} wildShape={wildShape} />}
       </div>
 
       <p class="card-hint" id={hintId}>
@@ -143,7 +145,16 @@ export function BeastCard({ beast, defaultFlipped = false, headingLevel = 3 }: B
   );
 }
 
-function Front({ beast }: { beast: Beast }) {
+/** "+15 temp HP (Moon Druid 5)", or the rule when no Druid level is picked. */
+export function tempHpText(b: Beast, ws?: { level: number; moon: boolean }): string {
+  if (!ws) return 'Druid level (Moon: 3 × Druid level)';
+  const moon = ws.moon && ws.level >= 3;
+  const who = `${moon ? 'Moon Druid' : 'Druid'} ${ws.level}`;
+  if (!canWildShape(b, ws.level, moon)) return `Not a form for ${who}`;
+  return `+${wildShapeTempHp(ws.level, moon)} (${who})`;
+}
+
+function Front({ beast, wildShape }: { beast: Beast; wildShape?: BeastCardProps['wildShape'] }) {
   return (
     <>
       <dl class="beast-vitals">
@@ -175,6 +186,10 @@ function Front({ beast }: { beast: Beast }) {
         <div>
           <dt>Wild Shape</dt>
           <dd>{wildShapeText(beast)}</dd>
+        </div>
+        <div class="beast-temp-hp">
+          <dt>Wild Shape temp HP</dt>
+          <dd>{tempHpText(beast, wildShape)}</dd>
         </div>
       </dl>
       <dl class="beast-abilities" aria-label="Ability scores">

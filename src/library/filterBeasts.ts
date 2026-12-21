@@ -46,6 +46,14 @@ export function canWildShape(beast: Beast, level: number, moon: boolean): boolea
   return limit.fly || !beast.speed.fly;
 }
 
+/**
+ * Temporary Hit Points gained on entering Wild Shape (2024): the Druid level; Circle of the Moon
+ * (Circle Forms, level 3+) gets three times the Druid level instead.
+ */
+export function wildShapeTempHp(level: number, moon: boolean): number {
+  return moon && level >= 3 ? 3 * level : level;
+}
+
 /** "Druid 5, Circle of the Moon: CR 1 or lower, no Fly Speed." */
 export function wildShapeRuleText(level: number, moon: boolean): string {
   const limit = wildShapeLimit(level, moon);
