@@ -62,7 +62,7 @@ async function variant(name, env, port, run) {
 
 const openSettings = async (page, base) => {
   await page.goto(`${base}#/settings`);
-  await page.getByRole('heading', { name: 'DM master PIN', level: 1 }).waitFor();
+  await page.getByRole('heading', { name: 'Settings', level: 1 }).waitFor();
 };
 
 try {

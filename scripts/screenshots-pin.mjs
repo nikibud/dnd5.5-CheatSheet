@@ -148,8 +148,8 @@ try {
   await page.goto(`${base}#/`);
 
   // DM master PIN.
-  await page.getByRole('link', { name: 'DM master PIN' }).click();
-  await page.getByRole('heading', { level: 1, name: 'DM master PIN' }).waitFor();
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Settings' }).waitFor();
   await page.getByLabel('Choose a 4-digit master PIN').fill('8080');
   await page.getByLabel('Type the new PIN again').fill('8080');
   await noSideScroll(page, 'Master PIN settings');
