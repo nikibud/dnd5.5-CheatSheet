@@ -65,6 +65,32 @@ describe('derivePools', () => {
     expect(get(asClass('bard', 5), 'feature-bard-bardic-inspiration', c).shortRest).toBe(4);
   });
 
+  it('#68 subclass pools reset on the right rest', () => {
+    const wild = asClass('sorcerer', 6, 'wild-magic-sorcery');
+    expect(get(wild, 'feature-wild-magic-sorcery-tides-of-chaos')).toMatchObject({ max: 1, shortRest: 0 });
+    expect(findPool(pools(wild), 'feature-wild-magic-sorcery-bend-luck')).toBeUndefined(); // spends Sorcery Points
+    expect(get(asClass('warlock', 6, 'great-old-one-patron'), 'feature-great-old-one-patron-clairvoyant-combatant')).toMatchObject({ max: 1, shortRest: 1 });
+    expect(get(asClass('wizard', 10, 'diviner'), 'feature-diviner-the-third-eye')).toMatchObject({ max: 1, shortRest: 1 });
+    expect(get(asClass('wizard', 10, 'diviner'), 'feature-diviner-portent')).toMatchObject({ max: 2, unitOne: 'foretelling roll', shortRest: 0 });
+    expect(get(asClass('wizard', 14, 'diviner'), 'feature-diviner-portent').max).toBe(3);
+    const hl = get(asClass('warlock', 5, 'celestial-patron'), 'feature-celestial-patron-healing-light');
+    expect(hl).toMatchObject({ max: 6, unit: 'Healing Light dice', unitOne: 'Healing Light die', shortRest: 0 });
+    expect(get(asClass('warlock', 5, 'archfey-patron'), 'feature-archfey-patron-steps-of-the-fey')).toMatchObject({ askMax: { ability: 'cha', min: 1 } });
+  });
+
+  it('#68 Arcane Ward: 2 × Wizard level + the Int modifier the player sets', () => {
+    const abj = asClass('wizard', 5, 'abjurer');
+    const ward = get(abj, 'feature-abjurer-arcane-ward');
+    expect(ward).toMatchObject({ max: 11, askMax: { ability: 'int', min: 1, base: 10 }, unitOne: 'Ward Hit Point', shortRest: 0 });
+    const c = setMax({}, ward, 14);
+    expect(c['feature-abjurer-arcane-ward']).toEqual({ spent: 0, max: 4 }); // stores the modifier
+    expect(get(abj, 'feature-abjurer-arcane-ward', c).max).toBe(14);
+    // Level Up: the level part grows, the modifier stays.
+    expect(get({ ...abj, level: 6, features: featuresUpTo(data.rules, 'wizard', 6, 'abjurer') }, 'feature-abjurer-arcane-ward', c).max).toBe(16);
+    const spent = spend(c, get(abj, 'feature-abjurer-arcane-ward', c), 5);
+    expect(spent.ok && longRest(spent.counters, pools(abj, spent.counters)).counters['feature-abjurer-arcane-ward']).toEqual({ spent: 0, max: 4 });
+  });
+
   it('labels for screen readers', () => {
     expect(poolLabel(get(monk5(data), 'feature-monk-monks-focus'))).toBe("Monk's Focus, Focus Points: 5 of 5 left");
     expect(poolLabel(get(druid5(data), 'slots:2'))).toBe('Level 2 slots: 3 of 3 left');

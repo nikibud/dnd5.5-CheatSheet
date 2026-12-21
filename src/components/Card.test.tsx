@@ -152,6 +152,11 @@ describe('usesText', () => {
       { max: { byLevel: { '6': 3, '2': 2 } }, recharge: 'long-rest', regainOnShortRest: 1 },
       '2 at 2nd level, 3 at 6th level (per Long Rest); regain 1 on a Short Rest',
     ],
+    [{ max: { byLevel: { '3': 4, '4': 5, '5': 6, '6': 7 } }, recharge: 'long-rest' }, 'level + 1 (from 3rd level) (per Long Rest)'],
+    [
+      { max: { byLevel: { '3': 6, '4': 8, '5': 10, '6': 12 } }, recharge: 'long-rest', plusAbilityModifier: 'int' },
+      '2 × level + Intelligence modifier (from 3rd level) (per Long Rest)',
+    ],
   ] as const)('%j → %s', (uses, text) => {
     expect(usesText(uses as never)).toBe(text);
   });

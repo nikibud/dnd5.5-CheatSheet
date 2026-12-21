@@ -7624,6 +7624,608 @@
    "prerequisite": "Level 15+ Warlock, Pact of the Chain Invocation"
   },
   {
+   "id": "feature-aberrant-sorcery-psionic-spells",
+   "category": "subclass-feature",
+   "name": "Psionic Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Arms of Hadar, Calm Emotions, Detect Thoughts, Dissonant Whispers, Mind Sliver (3), Hunger of Hadar, Sending (5), Evard's Black Tentacles, Summon Aberration (7), Rary's Telepathic Bond, Telekinesis (9).",
+   "fullText": "From the Sorcerer level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | Arms of Hadar, Calm Emotions, Detect Thoughts, Dissonant Whispers, Mind Sliver |\n| 5 | Hunger of Hadar, Sending |\n| 7 | Evard's Black Tentacles, Summon Aberration |\n| 9 | Rary's Telepathic Bond, Telekinesis |\n\nWhen you gain a Sorcerer level, you can swap one of these spells for another Sorcerer spell of the same level from the Divination or Enchantment school.",
+   "source": "PHB 2024",
+   "tags": [
+    "aberrant-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "aberrant-sorcery",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-aberrant-sorcery-telepathic-speech",
+   "category": "subclass-feature",
+   "name": "Telepathic Speech",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: link minds with a creature within 30 ft. You can talk telepathically for Sorcerer-level minutes while within Cha mod miles (min 1) of each other.",
+   "fullText": "As a Bonus Action, pick one creature you can see within 30 feet. You and it can speak telepathically to each other while you are within a number of miles equal to your Charisma modifier (minimum 1). You both need to know a language to be understood.\n\nThe link lasts for a number of minutes equal to your Sorcerer level. It ends early if you use this feature to link with a different creature.",
+   "source": "PHB 2024",
+   "tags": [
+    "aberrant-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "aberrant-sorcery",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-aberrant-sorcery-psionic-sorcery",
+   "category": "subclass-feature",
+   "name": "Psionic Sorcery",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 6,
+   "summary": "Cast a level 1+ Psionic Spell by spending Sorcery Points equal to its level instead of a slot. Cast that way, it needs no Verbal or Somatic components (nor Material ones without a cost).",
+   "fullText": "When you cast a level 1+ spell from your Psionic Spells feature, you can pay for it with Sorcery Points equal to the spell's level instead of a spell slot.\n\nIf you do, the spell needs no Verbal or Somatic components, and no Material components unless they have a listed cost or the spell uses them up.",
+   "source": "PHB 2024",
+   "tags": [
+    "aberrant-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "aberrant-sorcery",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-aberrant-sorcery-psychic-defenses",
+   "category": "subclass-feature",
+   "name": "Psychic Defenses",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 6,
+   "summary": "Resistance to Psychic damage, and Advantage on saving throws against being Charmed or Frightened.",
+   "fullText": "You have Resistance to Psychic damage.\n\nYou also have Advantage on saving throws to avoid or end the Charmed or Frightened condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "aberrant-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "aberrant-sorcery",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-aberrant-sorcery-revelation-in-flesh",
+   "category": "subclass-feature",
+   "name": "Revelation in Flesh",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 14,
+   "summary": "Bonus Action, spend 1+ Sorcery Points: for 10 minutes gain one benefit per point: see Invisible things within 60 ft; Fly Speed (hover); double Swim Speed + breathe water; squeeze through 1-inch gaps.",
+   "fullText": "As a Bonus Action, spend 1 or more Sorcery Points. For 10 minutes you gain one of these benefits for each point spent:\n\n**Aquatic Adaptation.** You get a Swim Speed of twice your Speed and can breathe underwater.\n\n**Glistening Flight.** You get a Fly Speed equal to your Speed and can hover.\n\n**See the Invisible.** You can see any Invisible creature within 60 feet that isn't behind Total Cover.\n\n**Wormlike Movement.** You can squeeze through a space as narrow as 1 inch, and you can spend 5 feet of movement to escape nonmagical restraints or a grapple.",
+   "source": "PHB 2024",
+   "tags": [
+    "aberrant-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "aberrant-sorcery",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-aberrant-sorcery-warping-implosion",
+   "category": "subclass-feature",
+   "name": "Warping Implosion",
+   "type": "action",
+   "actionCost": "action",
+   "range": "120 feet",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 18,
+   "summary": "Action: teleport up to 120 ft. Creatures within 30 ft of where you left make a Str save: on a fail, 3d10 Force and pulled next to that space; on a success, half. Once per Long Rest, or 5 Sorcery Points.",
+   "fullText": "As a Magic action, you teleport to an unoccupied space you can see within 120 feet. Right after you vanish, each creature within 30 feet of the space you left makes a Strength saving throw against your spell save DC.\n\nOn a failed save, a creature takes 3d10 Force damage and is pulled straight toward that space, ending as close to it as it can. On a success, it takes half the damage and isn't pulled.\n\nYou can do this once per Long Rest. You can also do it again by spending 5 Sorcery Points (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "aberrant-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "aberrant-sorcery",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-abjurer-abjuration-savant",
+   "category": "subclass-feature",
+   "name": "Abjuration Savant",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Add two Wizard Abjuration spells of level 2 or lower to your spellbook for free. Each time you gain a new level of spell slots, add one more Wizard Abjuration spell for free.",
+   "fullText": "Choose two Wizard spells from the Abjuration school, each of level 2 or lower, and add them to your spellbook for free.\n\nAfter that, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Abjuration school to your spellbook for free.",
+   "source": "PHB 2024",
+   "tags": [
+    "abjurer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "abjurer",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-abjurer-arcane-ward",
+   "category": "subclass-feature",
+   "name": "Arcane Ward",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 6,
+      "4": 8,
+      "5": 10,
+      "6": 12,
+      "7": 14,
+      "8": 16,
+      "9": 18,
+      "10": 20,
+      "11": 22,
+      "12": 24,
+      "13": 26,
+      "14": 28,
+      "15": 30,
+      "16": 32,
+      "17": 34,
+      "18": 36,
+      "19": 38,
+      "20": 40
+     }
+    },
+    "recharge": "long-rest",
+    "label": "Ward Hit Points",
+    "plusAbilityModifier": "int"
+   },
+   "classes": [
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Cast an Abjuration spell with a slot to make a ward (once per Long Rest): HP = 2 × Wizard level + Int mod, and it takes your damage first. Abjuration spells, or a Bonus Action and a slot, restore 2 HP per slot level.",
+   "fullText": "When you cast an Abjuration spell with a spell slot, you can also wrap yourself in a magical ward that lasts until you finish a Long Rest. Once you make it, you can't make another until you finish a Long Rest.\n\n**Ward Hit Points.** The ward's Hit Point maximum is twice your Wizard level plus your Intelligence modifier.\n\n**Absorbing damage.** When you take damage, the ward takes it instead (apply your Resistances and Vulnerabilities first). If the ward drops to 0 HP, you take the rest. At 0 HP the ward absorbs nothing but doesn't go away.\n\n**Recharging.** Whenever you cast an Abjuration spell with a spell slot, the ward regains HP equal to twice the slot's level. You can also take a Bonus Action to spend a spell slot: the ward regains twice that slot's level in HP.\n\n**On the tracker:** tap Use for each HP the ward absorbs and + for each HP it regains; set your Intelligence modifier once.",
+   "source": "PHB 2024",
+   "tags": [
+    "abjurer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "abjurer",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-abjurer-projected-ward",
+   "category": "subclass-feature",
+   "name": "Projected Ward",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 6,
+   "summary": "Reaction: when a creature you can see within 30 ft takes damage, your Arcane Ward takes that damage instead.",
+   "fullText": "When a creature you can see within 30 feet of you takes damage, you can take a Reaction to have your Arcane Ward absorb that damage instead. If the ward drops to 0 HP, the creature takes the rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "abjurer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "abjurer",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-abjurer-spell-breaker",
+   "category": "subclass-feature",
+   "name": "Spell Breaker",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 10,
+   "summary": "Counterspell and Dispel Magic are always prepared. Dispel Magic can be cast as a Bonus Action and adds your Proficiency Bonus to its check. If either spell fails to stop a spell, you keep the slot.",
+   "fullText": "You always have Counterspell and Dispel Magic prepared, and they don't count against the number of spells you can prepare.\n\nYou can cast Dispel Magic as a Bonus Action, and you add your Proficiency Bonus to its ability check.\n\nWhen you cast either spell with a spell slot and it fails to stop a spell, the slot isn't spent.",
+   "source": "PHB 2024",
+   "tags": [
+    "abjurer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "abjurer",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-abjurer-spell-resistance",
+   "category": "subclass-feature",
+   "name": "Spell Resistance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 14,
+   "summary": "Advantage on saving throws against spells, and Resistance to the damage of spells.",
+   "fullText": "You have Advantage on saving throws against spells, and you have Resistance to the damage of spells.",
+   "source": "PHB 2024",
+   "tags": [
+    "abjurer"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "abjurer",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-archfey-patron-archfey-spells",
+   "category": "subclass-feature",
+   "name": "Archfey Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Calm Emotions, Faerie Fire, Misty Step, Phantasmal Force, Sleep (3), Blink, Plant Growth (5), Dominate Beast, Greater Invisibility (7), Dominate Person, Seeming (9).",
+   "fullText": "From the Warlock level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Calm Emotions, Faerie Fire, Misty Step, Phantasmal Force, Sleep |\n| 5 | Blink, Plant Growth |\n| 7 | Dominate Beast, Greater Invisibility |\n| 9 | Dominate Person, Seeming |",
+   "source": "PHB 2024",
+   "tags": [
+    "archfey-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "archfey-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-archfey-patron-steps-of-the-fey",
+   "category": "subclass-feature",
+   "name": "Steps of the Fey",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "cha",
+     "min": 1
+    },
+    "recharge": "long-rest",
+    "label": "free Misty Steps"
+   },
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Cast Misty Step without a slot Cha mod times (min 1) per Long Rest. Each time, add Refreshing Step (you or a creature within 10 ft: 1d10 Temp HP) or Taunting Step (Wis save or Disadvantage vs others).",
+   "fullText": "You can cast Misty Step without a spell slot a number of times equal to your Charisma modifier (minimum once), and you regain all uses when you finish a Long Rest.\n\nWhenever you cast Misty Step, you can add one of these effects:\n\n**Refreshing Step.** Right after you teleport, you or one creature you can see within 10 feet of you gains 1d10 Temporary Hit Points.\n\n**Taunting Step.** Creatures within 5 feet of the space you left make a Wisdom saving throw against your spell save DC. On a failure, a creature has Disadvantage on attack rolls against creatures other than you until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "archfey-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "archfey-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-archfey-patron-misty-escape",
+   "category": "subclass-feature",
+   "name": "Misty Escape",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 6,
+   "summary": "You can cast Misty Step as a Reaction when you take damage. New Misty Step options: Disappearing Step (Invisible until your next turn) and Dreadful Step (Wis save or 2d10 Psychic).",
+   "fullText": "When you take damage, you can cast Misty Step as a Reaction.\n\nYour Steps of the Fey also get two more effects to choose from:\n\n**Disappearing Step.** You have the Invisible condition until the start of your next turn, or until right after you attack, deal damage or cast a spell.\n\n**Dreadful Step.** Creatures within 5 feet of the space you left or the space you arrive in (your choice) make a Wisdom saving throw against your spell save DC. On a failure, a creature takes 2d10 Psychic damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "archfey-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "archfey-patron",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-archfey-patron-beguiling-defenses",
+   "category": "subclass-feature",
+   "name": "Beguiling Defenses",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "warlock"
+   ],
+   "level": 10,
+   "summary": "You can't be Charmed. Reaction when a creature hits you: halve the damage, and the attacker makes a Wis save or takes Psychic damage equal to what you took. Once per Long Rest, or spend a Pact slot.",
+   "fullText": "You are immune to the Charmed condition.\n\nWhen a creature you can see hits you with an attack roll, you can take a Reaction to halve the damage you take. The attacker then makes a Wisdom saving throw against your spell save DC. On a failure, it takes Psychic damage equal to the damage you took.\n\nYou can use the Reaction once per Long Rest. You can also use it again by spending a Pact Magic spell slot (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "archfey-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "archfey-patron",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-archfey-patron-bewitching-magic",
+   "category": "subclass-feature",
+   "name": "Bewitching Magic",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 14,
+   "summary": "Right after you cast an Enchantment or Illusion spell with an action and a spell slot, you can cast Misty Step as part of that same action, without a slot.",
+   "fullText": "Your patron makes your spells easier to slip away from. Right after you cast an Enchantment or Illusion spell using an action and a spell slot, you can cast Misty Step as part of that same action, without spending a spell slot.",
+   "source": "PHB 2024",
+   "tags": [
+    "archfey-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "archfey-patron",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-celestial-patron-celestial-spells",
+   "category": "subclass-feature",
+   "name": "Celestial Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Aid, Cure Wounds, Guiding Bolt, Lesser Restoration, Light, Sacred Flame (3), Daylight, Revivify (5), Guardian of Faith, Wall of Fire (7), Greater Restoration, Summon Celestial (9).",
+   "fullText": "From the Warlock level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Aid, Cure Wounds, Guiding Bolt, Lesser Restoration, Light, Sacred Flame |\n| 5 | Daylight, Revivify |\n| 7 | Guardian of Faith, Wall of Fire |\n| 9 | Greater Restoration, Summon Celestial |",
+   "source": "PHB 2024",
+   "tags": [
+    "celestial-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "celestial-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-celestial-patron-healing-light",
+   "category": "subclass-feature",
+   "name": "Healing Light",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "60 feet",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 4,
+      "4": 5,
+      "5": 6,
+      "6": 7,
+      "7": 8,
+      "8": 9,
+      "9": 10,
+      "10": 11,
+      "11": 12,
+      "12": 13,
+      "13": 14,
+      "14": 15,
+      "15": 16,
+      "16": 17,
+      "17": 18,
+      "18": 19,
+      "19": 20,
+      "20": 21
+     }
+    },
+    "recharge": "long-rest",
+    "label": "Healing Light dice"
+   },
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Pool of d6s = 1 + Warlock level. Bonus Action: heal a creature within 60 ft by rolling up to Cha mod (min 1) dice from the pool. Pool refills on a Long Rest.",
+   "fullText": "You have a pool of healing dice: d6s equal to 1 + your Warlock level.\n\nAs a Bonus Action, you can heal yourself or one creature you can see within 60 feet. Spend dice from the pool (at most your Charisma modifier, minimum one), roll them, and the creature regains Hit Points equal to the total.\n\nThe pool refills when you finish a Long Rest.\n\n**On the tracker:** tap Use once for each die you spend.",
+   "source": "PHB 2024",
+   "tags": [
+    "celestial-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "celestial-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-celestial-patron-radiant-soul",
+   "category": "subclass-feature",
+   "name": "Radiant Soul",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 6,
+   "summary": "Resistance to Radiant damage. Once per turn, when a spell you cast deals Radiant or Fire damage, add your Cha mod to that damage against one of the targets.",
+   "fullText": "You have Resistance to Radiant damage.\n\nOnce per turn, when a spell you cast deals Radiant or Fire damage, you can add your Charisma modifier to that spell's damage against one of its targets.",
+   "source": "PHB 2024",
+   "tags": [
+    "celestial-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "celestial-patron",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-celestial-patron-celestial-resilience",
+   "category": "subclass-feature",
+   "name": "Celestial Resilience",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 10,
+   "summary": "When you use Magical Cunning or finish a Short or Long Rest: you gain Temp HP = Warlock level + Cha mod, and up to five creatures you pick gain half your Warlock level + Cha mod.",
+   "fullText": "Whenever you use your Magical Cunning feature or finish a Short or Long Rest, you gain Temporary Hit Points equal to your Warlock level plus your Charisma modifier.\n\nAt the same time, up to five creatures you can see each gain Temporary Hit Points equal to half your Warlock level (round down) plus your Charisma modifier.",
+   "source": "PHB 2024",
+   "tags": [
+    "celestial-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "celestial-patron",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-celestial-patron-searing-vengeance",
+   "category": "subclass-feature",
+   "name": "Searing Vengeance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "warlock"
+   ],
+   "level": 14,
+   "summary": "When you or an ally within 60 ft makes a Death Saving Throw, they instead regain half their HP max and stand up; creatures you pick within 30 ft take 2d8 + Cha mod Radiant and are Blinded this turn. Once per Long Rest.",
+   "fullText": "When you or an ally you can see within 60 feet is about to make a Death Saving Throw, you can unleash radiant energy instead. The creature regains Hit Points equal to half its Hit Point maximum and can end the Prone condition on itself.\n\nEach creature of your choice within 30 feet of it takes Radiant damage equal to 2d8 + your Charisma modifier and has the Blinded condition until the end of the current turn.\n\nOnce you use this feature, you can't again until you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "celestial-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "celestial-patron",
+     "level": 14
+    }
+   ]
+  },
+  {
    "id": "feature-circle-of-the-moon-circle-forms",
    "category": "subclass-feature",
    "name": "Circle Forms",
@@ -7753,6 +8355,741 @@
      "kind": "subclass",
      "id": "circle-of-the-moon",
      "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-clockwork-sorcery-clockwork-spells",
+   "category": "subclass-feature",
+   "name": "Clockwork Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Aid, Alarm, Lesser Restoration, Protection from Evil and Good (3), Dispel Magic, Protection from Energy (5), Freedom of Movement, Summon Construct (7), Greater Restoration, Wall of Force (9).",
+   "fullText": "From the Sorcerer level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | Aid, Alarm, Lesser Restoration, Protection from Evil and Good |\n| 5 | Dispel Magic, Protection from Energy |\n| 7 | Freedom of Movement, Summon Construct |\n| 9 | Greater Restoration, Wall of Force |\n\nWhen you gain a Sorcerer level, you can swap one of these spells for another Sorcerer spell of the same level from the Abjuration or Transmutation school.\n\n**Signs of order.** When you cast a spell, you can show a harmless sign of your magic (roll or pick):\n\n| d6 | Sign of order (cosmetic) |\n| --- | --- |\n| 1 | Ghostly gears spin behind you. |\n| 2 | Clock hands appear in your eyes. |\n| 3 | Your skin gleams like brass. |\n| 4 | Floating shapes of perfect geometry circle you. |\n| 5 | Your spellcasting focus briefly turns into a tiny clockwork machine. |\n| 6 | A soft ticking sounds, loud to you and faint to others. |",
+   "source": "PHB 2024",
+   "tags": [
+    "clockwork-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "clockwork-sorcery",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-clockwork-sorcery-restore-balance",
+   "category": "subclass-feature",
+   "name": "Restore Balance",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "range": "60 feet",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "abilityModifier": "cha",
+     "min": 1
+    },
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 3,
+   "summary": "Reaction: when a creature within 60 ft is about to roll a D20 Test with Advantage or Disadvantage, cancel it so it rolls normally. Uses = Cha mod (min 1) per Long Rest.",
+   "fullText": "When a creature you can see within 60 feet of you is about to roll a D20 Test with Advantage or Disadvantage, you can take a Reaction to cancel the Advantage or Disadvantage: the roll is made normally.\n\nYou can do this a number of times equal to your Charisma modifier (minimum once), and you regain all uses when you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "clockwork-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "clockwork-sorcery",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-clockwork-sorcery-bastion-of-law",
+   "category": "subclass-feature",
+   "name": "Bastion of Law",
+   "type": "action",
+   "actionCost": "action",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 6,
+   "summary": "Action, spend 1–5 Sorcery Points: you or a creature within 30 ft gets a ward of that many d8s. When it takes damage, it can roll some of those dice and reduce the damage by the total.",
+   "fullText": "As a Magic action, spend 1 to 5 Sorcery Points to protect yourself or a creature you can see within 30 feet. The ward is a pool of d8s, one per point spent.\n\nWhen the warded creature takes damage, it can spend any number of those dice, roll them and reduce the damage by the total.\n\nThe ward lasts until you finish a Long Rest or use this feature again.",
+   "source": "PHB 2024",
+   "tags": [
+    "clockwork-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "clockwork-sorcery",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-clockwork-sorcery-trance-of-order",
+   "category": "subclass-feature",
+   "name": "Trance of Order",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 14,
+   "summary": "Bonus Action, 1 minute: attacks against you can't have Advantage, and when you roll a D20 Test a roll of 9 or lower counts as a 10. Once per Long Rest, or 5 Sorcery Points.",
+   "fullText": "As a Bonus Action, you enter a state of clockwork calm for 1 minute. For the duration, attack rolls against you can't have Advantage, and whenever you make a D20 Test you can treat a roll of 9 or lower on the d20 as a 10.\n\nYou can do this once per Long Rest. You can also do it again by spending 5 Sorcery Points (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "clockwork-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "clockwork-sorcery",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-clockwork-sorcery-clockwork-cavalcade",
+   "category": "subclass-feature",
+   "name": "Clockwork Cavalcade",
+   "type": "action",
+   "actionCost": "action",
+   "range": "Self (30-foot Cube)",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 18,
+   "summary": "Action: in a 30-ft Cube, heal up to 100 HP split as you like among creatures, repair damaged objects, and end spells of level 6 or lower on chosen creatures and objects. Once per Long Rest, or 7 Sorcery Points.",
+   "fullText": "As a Magic action, you call spirits of order into a 30-foot Cube that starts from you. They do the following, then vanish:\n\n**Heal.** Restore up to 100 Hit Points, split as you choose among any creatures in the Cube.\n\n**Repair.** Damaged objects entirely in the Cube are mended at once.\n\n**Dispel.** Every spell of level 6 or lower ends on creatures and objects of your choice in the Cube.\n\nYou can do this once per Long Rest. You can also do it again by spending 7 Sorcery Points (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "clockwork-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "clockwork-sorcery",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-diviner-divination-savant",
+   "category": "subclass-feature",
+   "name": "Divination Savant",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Add two Wizard Divination spells of level 2 or lower to your spellbook for free. Each time you gain a new level of spell slots, add one more Wizard Divination spell for free.",
+   "fullText": "Choose two Wizard spells from the Divination school, each of level 2 or lower, and add them to your spellbook for free.\n\nAfter that, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Divination school to your spellbook for free.",
+   "source": "PHB 2024",
+   "tags": [
+    "diviner"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "diviner",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-diviner-portent",
+   "category": "subclass-feature",
+   "name": "Portent",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 2,
+      "14": 3
+     }
+    },
+    "recharge": "long-rest",
+    "label": "foretelling rolls"
+   },
+   "classes": [
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "After a Long Rest, roll two d20s and note them (three from Wizard 14). Before any D20 Test you can see, swap the roll for one of them. Once per turn; unused rolls are lost on your next Long Rest.",
+   "fullText": "When you finish a Long Rest, roll two d20s and write the numbers down. These are your foretelling rolls.\n\nYou can replace any D20 Test made by you or a creature you can see with one of these rolls. You must decide before the die is rolled, and you can do it only once per turn. Each foretelling roll can be used once.\n\nWhen you finish your next Long Rest, any unused foretelling rolls are lost and you roll new ones.\n\n**On the tracker:** tap Use when you spend a foretelling roll. Note the numbers yourself.",
+   "source": "PHB 2024",
+   "tags": [
+    "diviner"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "diviner",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-diviner-expert-divination",
+   "category": "subclass-feature",
+   "name": "Expert Divination",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 6,
+   "summary": "When you cast a Divination spell with a slot of level 2+, you get back one spent slot of a lower level (level 5 at most).",
+   "fullText": "Divination magic costs you little. When you cast a Divination spell using a spell slot of level 2 or higher, you regain one spent spell slot. It must be of a lower level than the slot you used, and no higher than level 5.\n\n**On the tracker:** tap + on that slot level to give it back.",
+   "source": "PHB 2024",
+   "tags": [
+    "diviner"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "diviner",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-diviner-the-third-eye",
+   "category": "subclass-feature",
+   "name": "The Third Eye",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "classes": [
+    "wizard"
+   ],
+   "level": 10,
+   "summary": "Bonus Action: until you start a Short or Long Rest, gain one: Darkvision 120 ft; read any language; or cast See Invisibility without a slot. Once per Short Rest.",
+   "fullText": "As a Bonus Action, choose one of these benefits. It lasts until you start a Short or Long Rest.\n\n**Darkvision.** You have Darkvision with a range of 120 feet.\n\n**Greater Comprehension.** You can read any language.\n\n**See Invisibility.** You can cast See Invisibility without spending a spell slot.\n\nYou can use this feature once per Short or Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "diviner"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "diviner",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-diviner-greater-portent",
+   "category": "subclass-feature",
+   "name": "Greater Portent",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 14,
+   "summary": "Portent gives you three d20s to roll after each Long Rest instead of two.",
+   "fullText": "Your visions sharpen. You roll three d20s for your Portent feature instead of two.",
+   "source": "PHB 2024",
+   "tags": [
+    "diviner"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "diviner",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-awakened-mind",
+   "category": "subclass-feature",
+   "name": "Awakened Mind",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Bonus Action: link minds with a creature within 30 ft. You can talk telepathically for Warlock-level minutes while within Cha mod miles (min 1) of each other.",
+   "fullText": "As a Bonus Action, pick one creature you can see within 30 feet. You and it can speak telepathically to each other while you are within a number of miles equal to your Charisma modifier (minimum 1). You both need to know a language to be understood.\n\nThe link lasts for a number of minutes equal to your Warlock level. It ends early if you use this feature to link with a different creature.",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-great-old-one-spells",
+   "category": "subclass-feature",
+   "name": "Great Old One Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Always prepared: Detect Thoughts, Dissonant Whispers, Phantasmal Force, Tasha's Hideous Laughter (3), Clairvoyance, Hunger of Hadar (5), Confusion, Summon Aberration (7), Modify Memory, Telekinesis (9).",
+   "fullText": "From the Warlock level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Detect Thoughts, Dissonant Whispers, Phantasmal Force, Tasha's Hideous Laughter |\n| 5 | Clairvoyance, Hunger of Hadar |\n| 7 | Confusion, Summon Aberration |\n| 9 | Modify Memory, Telekinesis |",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-psychic-spells",
+   "category": "subclass-feature",
+   "name": "Psychic Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 3,
+   "summary": "Your Warlock spells that deal damage can deal Psychic instead. Your Warlock Enchantment and Illusion spells need no Verbal or Somatic components.",
+   "fullText": "When you cast a Warlock spell that deals damage, you can change its damage type to Psychic.\n\nWhen you cast a Warlock spell from the Enchantment or Illusion school, you can do it without Verbal or Somatic components.",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-clairvoyant-combatant",
+   "category": "subclass-feature",
+   "name": "Clairvoyant Combatant",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "classes": [
+    "warlock"
+   ],
+   "level": 6,
+   "summary": "When you link with Awakened Mind, the creature makes a Wis save. On a fail, during the link it has Disadvantage on attacks against you and you have Advantage against it. Once per Short Rest, or a Pact slot.",
+   "fullText": "When you form a link with Awakened Mind, you can force the creature to make a Wisdom saving throw against your spell save DC. On a failure, for as long as the link lasts it has Disadvantage on attack rolls against you, and you have Advantage on attack rolls against it.\n\nYou can do this once per Short or Long Rest. You can also do it again by spending a Pact Magic spell slot (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-eldritch-hex",
+   "category": "subclass-feature",
+   "name": "Eldritch Hex",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 10,
+   "summary": "Hex is always prepared. When you cast Hex and pick an ability, the target also has Disadvantage on saving throws with that ability while Hex lasts.",
+   "fullText": "You always have the Hex spell prepared, and it doesn't count against the number of spells you can prepare.\n\nWhen you cast Hex and choose an ability, the target also has Disadvantage on saving throws made with that ability for the spell's duration.",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-thought-shield",
+   "category": "subclass-feature",
+   "name": "Thought Shield",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 10,
+   "summary": "No one can read your thoughts unless you let them. Resistance to Psychic damage, and a creature that deals Psychic damage to you takes the same amount.",
+   "fullText": "Your thoughts can't be read by telepathy or other means unless you allow it.\n\nYou have Resistance to Psychic damage, and whenever a creature deals Psychic damage to you, that creature takes the same amount of damage you take.",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-great-old-one-patron-create-thrall",
+   "category": "subclass-feature",
+   "name": "Create Thrall",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "warlock"
+   ],
+   "level": 14,
+   "summary": "When you cast Summon Aberration, it needs no Concentration and lasts 1 minute. The aberration gains Temp HP = Warlock level + Cha mod, and its first hit each turn on a Hexed creature adds your Hex damage.",
+   "fullText": "When you cast Summon Aberration, you can change it so that it doesn't need Concentration. If you do, the spell lasts 1 minute, and the aberration gains Temporary Hit Points equal to your Warlock level plus your Charisma modifier when it appears.\n\nAlso, the first time on each of its turns that the aberration hits a creature cursed by your Hex, it deals the Hex's extra damage to that creature.",
+   "source": "PHB 2024",
+   "tags": [
+    "great-old-one-patron"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "great-old-one-patron",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-illusionist-illusion-savant",
+   "category": "subclass-feature",
+   "name": "Illusion Savant",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Add two Wizard Illusion spells of level 2 or lower to your spellbook for free. Each time you gain a new level of spell slots, add one more Wizard Illusion spell for free.",
+   "fullText": "Choose two Wizard spells from the Illusion school, each of level 2 or lower, and add them to your spellbook for free.\n\nAfter that, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Illusion school to your spellbook for free.",
+   "source": "PHB 2024",
+   "tags": [
+    "illusionist"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "illusionist",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-illusionist-improved-illusions",
+   "category": "subclass-feature",
+   "name": "Improved Illusions",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 3,
+   "summary": "Illusion spells need no Verbal components, and ranges of 10+ ft grow by 60 ft. You know Minor Illusion (extra cantrip), can make both a sound and an image with it, and can cast it as a Bonus Action.",
+   "fullText": "You can cast Illusion spells without Verbal components. If an Illusion spell you cast has a range of 10 feet or more, its range increases by 60 feet.\n\nYou also know the Minor Illusion cantrip; it doesn't count against your cantrips. (If you already knew it, pick another Wizard cantrip.) A single casting of Minor Illusion can make both a sound and an image, and you can cast it as a Bonus Action.",
+   "source": "PHB 2024",
+   "tags": [
+    "illusionist"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "illusionist",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-illusionist-phantasmal-creatures",
+   "category": "subclass-feature",
+   "name": "Phantasmal Creatures",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 2,
+    "recharge": "long-rest",
+    "label": "free casts"
+   },
+   "classes": [
+    "wizard"
+   ],
+   "level": 6,
+   "summary": "Summon Beast and Summon Fey are always prepared and can be cast as Illusion spells. Once per Long Rest each, cast the Illusion version without a slot; the creature then has half its HP.",
+   "fullText": "You always have Summon Beast and Summon Fey prepared, and they don't count against the number of spells you can prepare.\n\nWhen you cast either spell, you can make it an Illusion spell: the creature looks spectral.\n\nYou can cast the Illusion version of each spell once without a spell slot, but then the creature has only half its normal Hit Points. You regain both free casts when you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "illusionist"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "illusionist",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-illusionist-illusory-self",
+   "category": "subclass-feature",
+   "name": "Illusory Self",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "classes": [
+    "wizard"
+   ],
+   "level": 10,
+   "summary": "Reaction when an attack roll hits you: an illusion of you takes the blow and the attack misses. Once per Short Rest, or spend a slot of level 2+.",
+   "fullText": "When a creature hits you with an attack roll, you can take a Reaction to put an illusory copy of yourself in the way. The attack misses you, and the illusion vanishes.\n\nYou can do this once per Short or Long Rest. You can also do it again by spending a spell slot of level 2 or higher (no action needed).",
+   "source": "PHB 2024",
+   "tags": [
+    "illusionist"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "illusionist",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-illusionist-illusory-reality",
+   "category": "subclass-feature",
+   "name": "Illusory Reality",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [
+    "wizard"
+   ],
+   "level": 14,
+   "summary": "After you cast an Illusion spell with a slot, Bonus Action on a later turn while it lasts: make one nonmagical object in the illusion real for 1 minute. It can't deal damage or cause conditions.",
+   "fullText": "When you cast an Illusion spell with a spell slot, you can make part of it real. While the spell lasts, take a Bonus Action on your turn to choose one inanimate, nonmagical object that is part of the illusion. That object becomes real for 1 minute.\n\nThe real object can't deal damage or give anyone a condition.",
+   "source": "PHB 2024",
+   "tags": [
+    "illusionist"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "illusionist",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-wild-magic-sorcery-wild-magic-surge",
+   "category": "subclass-feature",
+   "name": "Wild Magic Surge",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 3,
+   "summary": "Once per turn, after you cast a Sorcerer spell with a slot, you can roll a d20. On a 20, roll on the d100 Wild Magic Surge table (on the back of this card).",
+   "fullText": "Once per turn, right after you cast a Sorcerer spell using a spell slot, you can roll a d20. On a 20, roll on the Wild Magic Surge table below.\n\nIf a surge effect is a spell, Metamagic can't change it, and if it would need Concentration it simply lasts its full duration without it.\n\n**Wild Magic Surge table**\n\nRoll d100 and look up the result. Some rows send you to a smaller roll below.\n\n| d100 | Surge |\n| --- | --- |\n| 01–04 | For 1 minute, roll on this table again at the start of each of your turns (ignore this row on those rolls). |\n| 05–08 | A friendly creature shows up in a random free space within 60 ft for 1 minute, run by the DM (d4 below). |\n| 09–12 | For 1 minute, you regain 5 HP at the start of each of your turns. |\n| 13–16 | Creatures have Disadvantage on their first save against the next spell you cast in the next minute that calls for one. |\n| 17–20 | A harmless oddity happens to you (d8 below). |\n| 21–24 | For 1 minute, any spell that takes an action to cast takes a Bonus Action instead. |\n| 25–28 | You slip into the Astral Plane until the end of your next turn, then come back where you were (or the nearest free space). |\n| 29–32 | The next spell you cast in the next minute that deals damage uses the highest number on every damage die. |\n| 33–36 | You have Resistance to all damage for 1 minute. |\n| 37–40 | You become a potted plant until the start of your next turn: Incapacitated and Vulnerable to all damage. At 0 HP the pot breaks and you return. |\n| 41–44 | For 1 minute, you can teleport up to 20 ft as a Bonus Action on each of your turns. |\n| 45–48 | You and up to three creatures you pick within 30 ft are Invisible for 1 minute; it ends for anyone who attacks, deals damage or casts a spell. |\n| 49–52 | For 1 minute you have +2 AC and Magic Missile can't hurt you. |\n| 53–56 | You get one extra action on this turn. |\n| 57–60 | You cast a random spell (d10 below) with no slot and no Concentration needed; it lasts its full time. |\n| 61–64 | For 1 minute, flammable nonmagical things you touch that nobody else holds catch fire and take 1d4 Fire damage. |\n| 65–68 | If you die in the next hour, you come right back in a new body, as if by Reincarnate. |\n| 69–72 | You are Frightened of a thing the DM picks until the end of your next turn. |\n| 73–76 | You teleport up to 60 ft to a free space you can see. |\n| 77–80 | A random creature within 60 ft is Poisoned for 1d4 hours. |\n| 81–84 | For 1 minute you shine Bright Light 30 ft out; a creature that ends its turn within 5 ft of you is Blinded until the end of its next turn. |\n| 85–88 | Up to three creatures you pick within 30 ft take 1d10 Necrotic each; you regain HP equal to the total. |\n| 89–92 | Up to three creatures you pick within 30 ft take 4d10 Lightning each. |\n| 93–96 | You and every creature within 30 ft have Vulnerability to Piercing damage for 1 minute. |\n| 97–00 | A burst of good fortune (d6 below). |\n\n**05–08 · friendly creature (d4)**\n\n| d4 | Creature |\n| --- | --- |\n| 1 | Modron (duodrone) |\n| 2 | Flumph |\n| 3 | Modron (monodrone) |\n| 4 | Unicorn |\n\n**17–20 · oddity (d8)**\n\n| d8 | Oddity |\n| --- | --- |\n| 1 | Soft music plays around you for 1 minute; only creatures within 5 ft hear it. |\n| 2 | You grow one size larger for 1 minute. |\n| 3 | A beard of feathers sprouts on you for 1 minute, or until you sneeze it off. |\n| 4 | For 1 minute you can only shout when you talk. |\n| 5 | Ghostly butterflies flutter within 10 ft of you for 1 minute. |\n| 6 | A third eye opens on your forehead for 1 minute: Advantage on Wisdom (Perception) checks. |\n| 7 | Pink bubbles float out of your mouth when you speak, for 1 minute. |\n| 8 | Your skin turns blue for 24 hours, or until Remove Curse ends it. |\n\n**57–60 · random spell (d10)**\n\n| d10 | Spell |\n| --- | --- |\n| 1 | Confusion |\n| 2 | Fireball |\n| 3 | Fog Cloud |\n| 4 | Fly, on a random creature within 60 ft |\n| 5 | Grease |\n| 6 | Levitate, on yourself |\n| 7 | Magic Missile, as a level 5 spell |\n| 8 | Mirror Image |\n| 9 | Polymorph, on yourself (fail the save and you are a Goat) |\n| 10 | See Invisibility |\n\n**97–00 · good fortune (d6)**\n\n| d6 | Fortune |\n| --- | --- |\n| 1 | You regain 2d10 HP. |\n| 2 | An ally you pick within 300 ft regains 2d10 HP. |\n| 3 | You get back your lowest-level spent spell slot. |\n| 4 | An ally you pick within 300 ft gets back their lowest-level spent spell slot. |\n| 5 | You get back all spent Sorcery Points. |\n| 6 | All eight oddities from the 17–20 row happen at once. |",
+   "source": "PHB 2024",
+   "tags": [
+    "wild-magic-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "wild-magic-sorcery",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-wild-magic-sorcery-tides-of-chaos",
+   "category": "subclass-feature",
+   "name": "Tides of Chaos",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 3,
+   "summary": "Give yourself Advantage on one D20 Test before you roll. Back on a Long Rest, or right after you cast a Sorcerer spell with a slot: that spell then surges automatically (roll d100).",
+   "fullText": "Before you roll a D20 Test, you can give yourself Advantage on it.\n\nAfter that, you can't use this feature again until you finish a Long Rest. But if you cast a Sorcerer spell with a spell slot before then, you roll on the Wild Magic Surge table automatically (no d20 needed) and you get Tides of Chaos back.\n\n**On the tracker:** tap Use when you take Advantage, and tap + when the surge gives it back.",
+   "source": "PHB 2024",
+   "tags": [
+    "wild-magic-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "wild-magic-sorcery",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-wild-magic-sorcery-bend-luck",
+   "category": "subclass-feature",
+   "name": "Bend Luck",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-sorcerer-font-of-magic",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 6,
+   "summary": "Reaction, 1 Sorcery Point: right after a creature you can see rolls a D20 Test, roll 1d4 and add it to or take it from the roll.",
+   "fullText": "Right after another creature you can see rolls the d20 for a D20 Test, you can take a Reaction and spend 1 Sorcery Point. Roll 1d4 and add the number to the roll or subtract it (your choice). This can change whether it succeeds.",
+   "source": "PHB 2024",
+   "tags": [
+    "wild-magic-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "wild-magic-sorcery",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-wild-magic-sorcery-controlled-chaos",
+   "category": "subclass-feature",
+   "name": "Controlled Chaos",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 14,
+   "summary": "Whenever you roll on the Wild Magic Surge table, roll twice and pick which result happens.",
+   "fullText": "Each time you roll on the Wild Magic Surge table, roll twice and choose either result. Any extra roll a result asks for is still made.",
+   "source": "PHB 2024",
+   "tags": [
+    "wild-magic-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "wild-magic-sorcery",
+     "level": 14
+    }
+   ]
+  },
+  {
+   "id": "feature-wild-magic-sorcery-tamed-surge",
+   "category": "subclass-feature",
+   "name": "Tamed Surge",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "sorcerer"
+   ],
+   "level": 18,
+   "summary": "Once per Long Rest, right after you cast a Sorcerer spell with a slot, pick any surge result instead of rolling (not 97–00). Extra dice in it are still rolled.",
+   "fullText": "Right after you cast a Sorcerer spell using a spell slot, you can create a surge of your choice instead of rolling: pick any row of the Wild Magic Surge table except the last one (97–00). If the row asks for another roll, you still make it.\n\nOnce you use this feature, you can't again until you finish a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "wild-magic-sorcery"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "wild-magic-sorcery",
+     "level": 18
     }
    ]
   }

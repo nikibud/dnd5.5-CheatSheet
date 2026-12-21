@@ -62,7 +62,11 @@ function validateFeatChoices(choices: unknown, err: (m: string) => void) {
 
 function validateUses(uses: unknown, err: (m: string) => void) {
   if (!isObj(uses)) return err('"uses" must be an object');
-  const { max, recharge, regainOnShortRest, shortRestFromLevel, label } = uses;
+  const { max, recharge, regainOnShortRest, shortRestFromLevel, label, plusAbilityModifier } = uses;
+  if (plusAbilityModifier !== undefined && !oneOf(ABILITIES, plusAbilityModifier))
+    err(`"uses.plusAbilityModifier" must be one of ${ABILITIES.join(', ')}`);
+  if (plusAbilityModifier !== undefined && isObj(max) && 'abilityModifier' in max)
+    err('"uses.plusAbilityModifier" can\'t be combined with an {abilityModifier} maximum');
   if (!oneOf(RECHARGES, recharge)) err(`"uses.recharge" must be one of ${RECHARGES.join(', ')}`);
   if (regainOnShortRest !== undefined && !(isInt(regainOnShortRest) && regainOnShortRest > 0))
     err('"uses.regainOnShortRest" must be a positive integer');

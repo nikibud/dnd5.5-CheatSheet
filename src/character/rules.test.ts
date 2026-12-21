@@ -205,6 +205,57 @@ describe('Circle of the Moon always-prepared spells', () => {
   });
 });
 
+describe('#68 Sorcerer, Warlock and Wizard subclasses', () => {
+  const build = (classId: Draft['classId'], subclassId: string, level: number) =>
+    buildRecord(data, draft({ classId, level, subclassId, speciesId: 'human', backgroundId: 'sage' }), { id: subclassId, now: new Date('2026-12-21T10:00:00Z') });
+
+  it('each class offers its SRD subclass and the three PHB 2024 ones', () => {
+    const subs = (id: string) => rules.classes.find((c) => c.id === id)!.subclasses;
+    expect(subs('sorcerer')).toEqual(['draconic-sorcery', 'aberrant-sorcery', 'clockwork-sorcery', 'wild-magic-sorcery']);
+    expect(subs('warlock')).toEqual(['fiend-patron', 'archfey-patron', 'celestial-patron', 'great-old-one-patron']);
+    expect(subs('wizard')).toEqual(['evoker', 'abjurer', 'diviner', 'illusionist']);
+  });
+
+  it('Great Old One 10: patron spells up to level 9 plus Hex, from Great Old One Spells', () => {
+    const r = build('warlock', 'great-old-one-patron', 10);
+    expect(r.features).toEqual(expect.arrayContaining(['feature-great-old-one-patron-eldritch-hex', 'feature-great-old-one-patron-thought-shield']));
+    expect(r.spells.extra).toHaveLength(1);
+    expect(r.spells.extra[0].source).toBe('feature-great-old-one-patron-great-old-one-spells');
+    expect(r.spells.extra[0].spells).toEqual(expect.arrayContaining(['spell-hideous-laughter', 'spell-telekinesis', 'spell-hex']));
+  });
+
+  it('Aberrant 3: Mind Sliver is a cantrip of the group; level 5 spells wait for level 5', () => {
+    const r = build('sorcerer', 'aberrant-sorcery', 3);
+    expect(r.spells.extra[0]).toMatchObject({ source: 'feature-aberrant-sorcery-psionic-spells', cantrips: ['spell-mind-sliver'] });
+    expect(r.spells.extra[0].spells).not.toContain('spell-sending');
+  });
+
+  it('Abjurer: Counterspell and Dispel Magic from Spell Breaker at 10, nothing before', () => {
+    expect(build('wizard', 'abjurer', 9).spells.extra).toEqual([]);
+    expect(build('wizard', 'abjurer', 10).spells.extra).toEqual([
+      { source: 'feature-abjurer-spell-breaker', list: 'wizard', cantrips: [], spells: ['spell-counterspell', 'spell-dispel-magic'] },
+    ]);
+  });
+
+  it('Illusionist 6: Minor Illusion, Summon Beast and Summon Fey', () => {
+    expect(build('wizard', 'illusionist', 6).spells.extra[0]).toMatchObject({
+      cantrips: ['spell-minor-illusion'],
+      spells: ['spell-summon-beast', 'spell-summon-fey'],
+    });
+  });
+
+  it('Wild Magic: features at 3, 6, 14 and 18; the surge card holds the whole 2024 table', () => {
+    const r = build('sorcerer', 'wild-magic-sorcery', 18);
+    for (const f of ['wild-magic-surge', 'tides-of-chaos', 'bend-luck', 'controlled-chaos', 'tamed-surge']) expect(r.features).toContain(`feature-wild-magic-sorcery-${f}`);
+    const text = data.cards.get('feature-wild-magic-sorcery-wild-magic-surge')!.fullText;
+    const rows = text.split('\n').filter((l) => /^\| \d\d–\d\d \|/.test(l));
+    expect(rows).toHaveLength(25);
+    expect(rows[0]).toMatch(/^\| 01–04 /);
+    expect(rows.at(-1)).toMatch(/^\| 97–00 /);
+    for (const sub of ['(d4)', '(d8)', '(d10)', '(d6)']) expect(text).toContain(sub);
+  });
+});
+
 describe('#70 Weapon Mastery', () => {
   const counts = (classId: Parameters<typeof masteryCount>[1]) =>
     Array.from({ length: 20 }, (_, i) => masteryCount(rules, classId, i + 1));

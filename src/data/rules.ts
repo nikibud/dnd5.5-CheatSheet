@@ -21,6 +21,14 @@ export interface CharacterStats {
  * (below the first level of a class table, or a missing ability modifier).
  */
 export function usesMax(uses: Uses, stats: CharacterStats): number | undefined {
+  const base = baseMax(uses, stats);
+  if (base === undefined || !uses.plusAbilityModifier) return base;
+  // #68: e.g. Arcane Ward = 2 × Wizard level + Intelligence modifier.
+  const mod = stats.abilityModifiers?.[uses.plusAbilityModifier];
+  return mod === undefined ? undefined : base + mod;
+}
+
+function baseMax(uses: Uses, stats: CharacterStats): number | undefined {
   const { max } = uses;
   if (typeof max === 'number') return max;
   if (max === 'proficiency-bonus') return stats.proficiencyBonus ?? proficiencyBonus(stats.level);

@@ -1,0 +1,110 @@
+{
+ "about": "Aberrant Sorcery (Sorcerer subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "aberrant-sorcery",
+  "classId": "sorcerer",
+  "name": "Aberrant Sorcery",
+  "tagline": "Wield alien psionic power",
+  "description": "Your magic comes from a strange, far-off influence: an aberration, the Far Realm or a mind flayer's touch. It shows up as telepathy and psionic spells, and later lets your body twist into alien shapes.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-aberrant-sorcery-psionic-spells",
+    "feature-aberrant-sorcery-telepathic-speech"
+   ],
+   "6": [
+    "feature-aberrant-sorcery-psionic-sorcery",
+    "feature-aberrant-sorcery-psychic-defenses"
+   ],
+   "14": [
+    "feature-aberrant-sorcery-revelation-in-flesh"
+   ],
+   "18": [
+    "feature-aberrant-sorcery-warping-implosion"
+   ]
+  },
+  "alwaysPrepared": {
+   "3": [
+    "spell-arms-of-hadar",
+    "spell-calm-emotions",
+    "spell-detect-thoughts",
+    "spell-dissonant-whispers",
+    "spell-mind-sliver"
+   ],
+   "5": [
+    "spell-hunger-of-hadar",
+    "spell-sending"
+   ],
+   "7": [
+    "spell-black-tentacles",
+    "spell-summon-aberration"
+   ],
+   "9": [
+    "spell-telepathic-bond",
+    "spell-telekinesis"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-aberrant-sorcery-psionic-spells",
+   "name": "Psionic Spells",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Always prepared: Arms of Hadar, Calm Emotions, Detect Thoughts, Dissonant Whispers, Mind Sliver (3), Hunger of Hadar, Sending (5), Evard's Black Tentacles, Summon Aberration (7), Rary's Telepathic Bond, Telekinesis (9).",
+   "fullText": "From the Sorcerer level shown, you always have these spells prepared. They don't count against the number of spells you can prepare.\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | Arms of Hadar, Calm Emotions, Detect Thoughts, Dissonant Whispers, Mind Sliver |\n| 5 | Hunger of Hadar, Sending |\n| 7 | Evard's Black Tentacles, Summon Aberration |\n| 9 | Rary's Telepathic Bond, Telekinesis |\n\nWhen you gain a Sorcerer level, you can swap one of these spells for another Sorcerer spell of the same level from the Divination or Enchantment school."
+  },
+  {
+   "id": "feature-aberrant-sorcery-telepathic-speech",
+   "name": "Telepathic Speech",
+   "level": 3,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "summary": "Bonus Action: link minds with a creature within 30 ft. You can talk telepathically for Sorcerer-level minutes while within Cha mod miles (min 1) of each other.",
+   "fullText": "As a Bonus Action, pick one creature you can see within 30 feet. You and it can speak telepathically to each other while you are within a number of miles equal to your Charisma modifier (minimum 1). You both need to know a language to be understood.\n\nThe link lasts for a number of minutes equal to your Sorcerer level. It ends early if you use this feature to link with a different creature."
+  },
+  {
+   "id": "feature-aberrant-sorcery-psionic-sorcery",
+   "name": "Psionic Sorcery",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Cast a level 1+ Psionic Spell by spending Sorcery Points equal to its level instead of a slot. Cast that way, it needs no Verbal or Somatic components (nor Material ones without a cost).",
+   "fullText": "When you cast a level 1+ spell from your Psionic Spells feature, you can pay for it with Sorcery Points equal to the spell's level instead of a spell slot.\n\nIf you do, the spell needs no Verbal or Somatic components, and no Material components unless they have a listed cost or the spell uses them up."
+  },
+  {
+   "id": "feature-aberrant-sorcery-psychic-defenses",
+   "name": "Psychic Defenses",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Resistance to Psychic damage, and Advantage on saving throws against being Charmed or Frightened.",
+   "fullText": "You have Resistance to Psychic damage.\n\nYou also have Advantage on saving throws to avoid or end the Charmed or Frightened condition."
+  },
+  {
+   "id": "feature-aberrant-sorcery-revelation-in-flesh",
+   "name": "Revelation in Flesh",
+   "level": 14,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "summary": "Bonus Action, spend 1+ Sorcery Points: for 10 minutes gain one benefit per point: see Invisible things within 60 ft; Fly Speed (hover); double Swim Speed + breathe water; squeeze through 1-inch gaps.",
+   "fullText": "As a Bonus Action, spend 1 or more Sorcery Points. For 10 minutes you gain one of these benefits for each point spent:\n\n**Aquatic Adaptation.** You get a Swim Speed of twice your Speed and can breathe underwater.\n\n**Glistening Flight.** You get a Fly Speed equal to your Speed and can hover.\n\n**See the Invisible.** You can see any Invisible creature within 60 feet that isn't behind Total Cover.\n\n**Wormlike Movement.** You can squeeze through a space as narrow as 1 inch, and you can spend 5 feet of movement to escape nonmagical restraints or a grapple."
+  },
+  {
+   "id": "feature-aberrant-sorcery-warping-implosion",
+   "name": "Warping Implosion",
+   "level": 18,
+   "type": "action",
+   "actionCost": "action",
+   "range": "120 feet",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Action: teleport up to 120 ft. Creatures within 30 ft of where you left make a Str save: on a fail, 3d10 Force and pulled next to that space; on a success, half. Once per Long Rest, or 5 Sorcery Points.",
+   "fullText": "As a Magic action, you teleport to an unoccupied space you can see within 120 feet. Right after you vanish, each creature within 30 feet of the space you left makes a Strength saving throw against your spell save DC.\n\nOn a failed save, a creature takes 3d10 Force damage and is pulled straight toward that space, ending as close to it as it can. On a success, it takes half the damage and isn't pulled.\n\nYou can do this once per Long Rest. You can also do it again by spending 5 Sorcery Points (no action needed)."
+  }
+ ]
+}

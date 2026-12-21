@@ -30,6 +30,14 @@ const card = (id: string): Card => {
 const names = (classId: (typeof CLASS_IDS)[number], level: number, sub?: string) =>
   featuresAt(rules, classId, level, sub).map((id) => card(id).name);
 
+const EXTRA_SUBCLASSES: Partial<Record<string, string[]>> = {
+  druid: ['circle-of-the-moon'],
+  // #68
+  sorcerer: ['aberrant-sorcery', 'clockwork-sorcery', 'wild-magic-sorcery'],
+  warlock: ['archfey-patron', 'celestial-patron', 'great-old-one-patron'],
+  wizard: ['abjurer', 'diviner', 'illusionist'],
+};
+
 describe('rules data files', () => {
   it('pass schema validation, including links between files', () => {
     const known = new Set([...all, ...spells.cards, ...weaponMastery.cards].map((c) => c.id));
@@ -52,8 +60,8 @@ describe('class features, levels 1–20', () => {
       expect(c.levels.map((l) => l.level)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
       expect(c.levels[0].features.length, c.id).toBeGreaterThan(0);
       expect(c.levels[19].features.length + (c.levels[19].subclassFeature ? 1 : 0), c.id).toBeGreaterThan(0);
-      // One SRD subclass each; the Druid also has Circle of the Moon (data/extra/).
-      expect(c.subclasses).toEqual(c.id === 'druid' ? ['circle-of-the-land', 'circle-of-the-moon'] : [expect.any(String)]);
+      // One SRD subclass each, then the PHB 2024 ones from data/extra/ (in file-name order).
+      expect(c.subclasses.slice(1), c.id).toEqual(EXTRA_SUBCLASSES[c.id] ?? []);
     }
   });
 

@@ -395,8 +395,8 @@ export function SubclassStep({ data, draft, update }: { data: RulesData; draft: 
   return (
     <>
       <p class="muted">
-        At level {cls.subclassLevel} every {cls.name} picks a subclass. The free rules include one per class; others from the books can
-        be added as custom cards later.
+        At level {cls.subclassLevel} every {cls.name} picks a subclass.
+        {subs.length === 1 && ' The free rules include one per class; others from the books can be added as custom cards later.'}
       </p>
       <RadioList
         legend={`${cls.name} subclass`}

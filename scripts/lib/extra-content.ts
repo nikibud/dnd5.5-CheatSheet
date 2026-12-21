@@ -4,7 +4,7 @@
 // Every text in those files is our own short summary, never a book's wording.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Card, CardType, ActionCost, Source, Uses } from '../../src/data/cardSchema.ts';
+import type { Card, CardType, ActionCost, Source, Spend, Uses } from '../../src/data/cardSchema.ts';
 import type { RulesFile, SpeciesInfo, SubclassInfo } from '../../src/data/rulesSchema.ts';
 import type { Beast } from '../../src/data/beastSchema.ts';
 
@@ -16,6 +16,8 @@ export interface ExtraFeature {
   actionCost: ActionCost;
   range?: string;
   uses?: Uses;
+  /** #68: a use spends another card's pool (Bend Luck → 1 Sorcery Point). */
+  spends?: Spend[];
   summary: string;
   fullText: string;
 }
@@ -79,6 +81,7 @@ export function extraFeatureCards(file: ExtraFile): Card[] {
     ...(f.range ? { range: f.range } : {}),
     concentration: false,
     ...(f.uses ? { uses: f.uses } : {}),
+    ...(f.spends ? { spends: f.spends } : {}),
     classes: [sub.classId],
     level: f.level,
     summary: f.summary,

@@ -1,0 +1,87 @@
+{
+ "about": "Diviner (Wizard subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "diviner",
+  "classId": "wizard",
+  "name": "Diviner",
+  "tagline": "Learn the secrets of the multiverse",
+  "description": "You study divination: seeing the future, the far away and the hidden. Your visions let you fix dice results before they are rolled, and divination spells barely tire you.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-diviner-divination-savant",
+    "feature-diviner-portent"
+   ],
+   "6": [
+    "feature-diviner-expert-divination"
+   ],
+   "10": [
+    "feature-diviner-the-third-eye"
+   ],
+   "14": [
+    "feature-diviner-greater-portent"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-diviner-divination-savant",
+   "name": "Divination Savant",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Add two Wizard Divination spells of level 2 or lower to your spellbook for free. Each time you gain a new level of spell slots, add one more Wizard Divination spell for free.",
+   "fullText": "Choose two Wizard spells from the Divination school, each of level 2 or lower, and add them to your spellbook for free.\n\nAfter that, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Divination school to your spellbook for free."
+  },
+  {
+   "id": "feature-diviner-portent",
+   "name": "Portent",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": {
+     "byLevel": {
+      "3": 2,
+      "14": 3
+     }
+    },
+    "recharge": "long-rest",
+    "label": "foretelling rolls"
+   },
+   "summary": "After a Long Rest, roll two d20s and note them (three from Wizard 14). Before any D20 Test you can see, swap the roll for one of them. Once per turn; unused rolls are lost on your next Long Rest.",
+   "fullText": "When you finish a Long Rest, roll two d20s and write the numbers down. These are your foretelling rolls.\n\nYou can replace any D20 Test made by you or a creature you can see with one of these rolls. You must decide before the die is rolled, and you can do it only once per turn. Each foretelling roll can be used once.\n\nWhen you finish your next Long Rest, any unused foretelling rolls are lost and you roll new ones.\n\n**On the tracker:** tap Use when you spend a foretelling roll. Note the numbers yourself."
+  },
+  {
+   "id": "feature-diviner-expert-divination",
+   "name": "Expert Divination",
+   "level": 6,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "When you cast a Divination spell with a slot of level 2+, you get back one spent slot of a lower level (level 5 at most).",
+   "fullText": "Divination magic costs you little. When you cast a Divination spell using a spell slot of level 2 or higher, you regain one spent spell slot. It must be of a lower level than the slot you used, and no higher than level 5.\n\n**On the tracker:** tap + on that slot level to give it back."
+  },
+  {
+   "id": "feature-diviner-the-third-eye",
+   "name": "The Third Eye",
+   "level": 10,
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "summary": "Bonus Action: until you start a Short or Long Rest, gain one: Darkvision 120 ft; read any language; or cast See Invisibility without a slot. Once per Short Rest.",
+   "fullText": "As a Bonus Action, choose one of these benefits. It lasts until you start a Short or Long Rest.\n\n**Darkvision.** You have Darkvision with a range of 120 feet.\n\n**Greater Comprehension.** You can read any language.\n\n**See Invisibility.** You can cast See Invisibility without spending a spell slot.\n\nYou can use this feature once per Short or Long Rest."
+  },
+  {
+   "id": "feature-diviner-greater-portent",
+   "name": "Greater Portent",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Portent gives you three d20s to roll after each Long Rest instead of two.",
+   "fullText": "Your visions sharpen. You roll three d20s for your Portent feature instead of two."
+  }
+ ]
+}

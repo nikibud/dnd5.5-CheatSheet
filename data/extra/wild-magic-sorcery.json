@@ -1,0 +1,87 @@
+{
+ "about": "Wild Magic Sorcery (Sorcerer subclass). Not in the SRD, so every text here is our own short summary of the 2024 Player's Handbook rules, not the book's wording. Merged into public/data by scripts/build-rules.ts.",
+ "subclass": {
+  "id": "wild-magic-sorcery",
+  "classId": "sorcerer",
+  "name": "Wild Magic Sorcery",
+  "tagline": "Unleash chaotic magic",
+  "description": "Your power is raw chaos. Your spells can set off random surges, and you learn to lean on luck: yours and other people's. The Wild Magic Surge table is on the back of the Wild Magic Surge card.",
+  "source": "PHB 2024",
+  "features": {
+   "3": [
+    "feature-wild-magic-sorcery-wild-magic-surge",
+    "feature-wild-magic-sorcery-tides-of-chaos"
+   ],
+   "6": [
+    "feature-wild-magic-sorcery-bend-luck"
+   ],
+   "14": [
+    "feature-wild-magic-sorcery-controlled-chaos"
+   ],
+   "18": [
+    "feature-wild-magic-sorcery-tamed-surge"
+   ]
+  }
+ },
+ "features": [
+  {
+   "id": "feature-wild-magic-sorcery-wild-magic-surge",
+   "name": "Wild Magic Surge",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Once per turn, after you cast a Sorcerer spell with a slot, you can roll a d20. On a 20, roll on the d100 Wild Magic Surge table (on the back of this card).",
+   "fullText": "Once per turn, right after you cast a Sorcerer spell using a spell slot, you can roll a d20. On a 20, roll on the Wild Magic Surge table below.\n\nIf a surge effect is a spell, Metamagic can't change it, and if it would need Concentration it simply lasts its full duration without it.\n\n**Wild Magic Surge table**\n\nRoll d100 and look up the result. Some rows send you to a smaller roll below.\n\n| d100 | Surge |\n| --- | --- |\n| 01–04 | For 1 minute, roll on this table again at the start of each of your turns (ignore this row on those rolls). |\n| 05–08 | A friendly creature shows up in a random free space within 60 ft for 1 minute, run by the DM (d4 below). |\n| 09–12 | For 1 minute, you regain 5 HP at the start of each of your turns. |\n| 13–16 | Creatures have Disadvantage on their first save against the next spell you cast in the next minute that calls for one. |\n| 17–20 | A harmless oddity happens to you (d8 below). |\n| 21–24 | For 1 minute, any spell that takes an action to cast takes a Bonus Action instead. |\n| 25–28 | You slip into the Astral Plane until the end of your next turn, then come back where you were (or the nearest free space). |\n| 29–32 | The next spell you cast in the next minute that deals damage uses the highest number on every damage die. |\n| 33–36 | You have Resistance to all damage for 1 minute. |\n| 37–40 | You become a potted plant until the start of your next turn: Incapacitated and Vulnerable to all damage. At 0 HP the pot breaks and you return. |\n| 41–44 | For 1 minute, you can teleport up to 20 ft as a Bonus Action on each of your turns. |\n| 45–48 | You and up to three creatures you pick within 30 ft are Invisible for 1 minute; it ends for anyone who attacks, deals damage or casts a spell. |\n| 49–52 | For 1 minute you have +2 AC and Magic Missile can't hurt you. |\n| 53–56 | You get one extra action on this turn. |\n| 57–60 | You cast a random spell (d10 below) with no slot and no Concentration needed; it lasts its full time. |\n| 61–64 | For 1 minute, flammable nonmagical things you touch that nobody else holds catch fire and take 1d4 Fire damage. |\n| 65–68 | If you die in the next hour, you come right back in a new body, as if by Reincarnate. |\n| 69–72 | You are Frightened of a thing the DM picks until the end of your next turn. |\n| 73–76 | You teleport up to 60 ft to a free space you can see. |\n| 77–80 | A random creature within 60 ft is Poisoned for 1d4 hours. |\n| 81–84 | For 1 minute you shine Bright Light 30 ft out; a creature that ends its turn within 5 ft of you is Blinded until the end of its next turn. |\n| 85–88 | Up to three creatures you pick within 30 ft take 1d10 Necrotic each; you regain HP equal to the total. |\n| 89–92 | Up to three creatures you pick within 30 ft take 4d10 Lightning each. |\n| 93–96 | You and every creature within 30 ft have Vulnerability to Piercing damage for 1 minute. |\n| 97–00 | A burst of good fortune (d6 below). |\n\n**05–08 · friendly creature (d4)**\n\n| d4 | Creature |\n| --- | --- |\n| 1 | Modron (duodrone) |\n| 2 | Flumph |\n| 3 | Modron (monodrone) |\n| 4 | Unicorn |\n\n**17–20 · oddity (d8)**\n\n| d8 | Oddity |\n| --- | --- |\n| 1 | Soft music plays around you for 1 minute; only creatures within 5 ft hear it. |\n| 2 | You grow one size larger for 1 minute. |\n| 3 | A beard of feathers sprouts on you for 1 minute, or until you sneeze it off. |\n| 4 | For 1 minute you can only shout when you talk. |\n| 5 | Ghostly butterflies flutter within 10 ft of you for 1 minute. |\n| 6 | A third eye opens on your forehead for 1 minute: Advantage on Wisdom (Perception) checks. |\n| 7 | Pink bubbles float out of your mouth when you speak, for 1 minute. |\n| 8 | Your skin turns blue for 24 hours, or until Remove Curse ends it. |\n\n**57–60 · random spell (d10)**\n\n| d10 | Spell |\n| --- | --- |\n| 1 | Confusion |\n| 2 | Fireball |\n| 3 | Fog Cloud |\n| 4 | Fly, on a random creature within 60 ft |\n| 5 | Grease |\n| 6 | Levitate, on yourself |\n| 7 | Magic Missile, as a level 5 spell |\n| 8 | Mirror Image |\n| 9 | Polymorph, on yourself (fail the save and you are a Goat) |\n| 10 | See Invisibility |\n\n**97–00 · good fortune (d6)**\n\n| d6 | Fortune |\n| --- | --- |\n| 1 | You regain 2d10 HP. |\n| 2 | An ally you pick within 300 ft regains 2d10 HP. |\n| 3 | You get back your lowest-level spent spell slot. |\n| 4 | An ally you pick within 300 ft gets back their lowest-level spent spell slot. |\n| 5 | You get back all spent Sorcery Points. |\n| 6 | All eight oddities from the 17–20 row happen at once. |"
+  },
+  {
+   "id": "feature-wild-magic-sorcery-tides-of-chaos",
+   "name": "Tides of Chaos",
+   "level": 3,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Give yourself Advantage on one D20 Test before you roll. Back on a Long Rest, or right after you cast a Sorcerer spell with a slot: that spell then surges automatically (roll d100).",
+   "fullText": "Before you roll a D20 Test, you can give yourself Advantage on it.\n\nAfter that, you can't use this feature again until you finish a Long Rest. But if you cast a Sorcerer spell with a spell slot before then, you roll on the Wild Magic Surge table automatically (no d20 needed) and you get Tides of Chaos back.\n\n**On the tracker:** tap Use when you take Advantage, and tap + when the surge gives it back."
+  },
+  {
+   "id": "feature-wild-magic-sorcery-bend-luck",
+   "name": "Bend Luck",
+   "level": 6,
+   "type": "reaction",
+   "actionCost": "reaction",
+   "spends": [
+    {
+     "card": "feature-sorcerer-font-of-magic",
+     "amount": 1
+    }
+   ],
+   "summary": "Reaction, 1 Sorcery Point: right after a creature you can see rolls a D20 Test, roll 1d4 and add it to or take it from the roll.",
+   "fullText": "Right after another creature you can see rolls the d20 for a D20 Test, you can take a Reaction and spend 1 Sorcery Point. Roll 1d4 and add the number to the roll or subtract it (your choice). This can change whether it succeeds."
+  },
+  {
+   "id": "feature-wild-magic-sorcery-controlled-chaos",
+   "name": "Controlled Chaos",
+   "level": 14,
+   "type": "passive",
+   "actionCost": "none",
+   "summary": "Whenever you roll on the Wild Magic Surge table, roll twice and pick which result happens.",
+   "fullText": "Each time you roll on the Wild Magic Surge table, roll twice and choose either result. Any extra roll a result asks for is still made."
+  },
+  {
+   "id": "feature-wild-magic-sorcery-tamed-surge",
+   "name": "Tamed Surge",
+   "level": 18,
+   "type": "passive",
+   "actionCost": "none",
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "summary": "Once per Long Rest, right after you cast a Sorcerer spell with a slot, pick any surge result instead of rolling (not 97–00). Extra dice in it are still rolled.",
+   "fullText": "Right after you cast a Sorcerer spell using a spell slot, you can create a surge of your choice instead of rolling: pick any row of the Wild Magic Surge table except the last one (97–00). If the row asks for another roll, you still make it.\n\nOnce you use this feature, you can't again until you finish a Long Rest."
+  }
+ ]
+}

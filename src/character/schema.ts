@@ -131,7 +131,8 @@ export interface CharacterRecord {
   pin: PinHash | null;
   /**
    * #9: spent uses, keyed by card id (or "slots:<level>", "pact-slots"). `max` only on pools
-   * sized by an ability modifier (the record has no ability scores; the player sets it).
+   * sized by an ability modifier (the record has no ability scores; the player sets it). For a
+   * pool with uses.plusAbilityModifier (#68, Arcane Ward) `max` is just that modifier.
    */
   resources: Record<string, { spent: number; max?: number }>;
   levelHistory: LevelHistoryEntry[];

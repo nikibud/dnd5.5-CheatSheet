@@ -98,14 +98,14 @@ function PoolRow({ pool, tracker }: { pool: Pool; tracker: Tracker }) {
       {ask && (
         <span class="res-ask">
           <span class="muted">
-            How many: your {abilityName(ask.ability)} modifier (min {ask.min})
+            How many: {ask.base !== undefined ? `${ask.base} + ` : ''}your {abilityName(ask.ability)} modifier (min {ask.min})
           </span>
           <span class="res-ask-step">
             <button
               type="button"
               class="res-btn res-small"
               aria-label={`${pool.title}: one fewer use`}
-              disabled={pool.max <= ask.min}
+              disabled={pool.max <= (ask.base ?? 0) + ask.min}
               onClick={() => tracker.setMax(pool.key, pool.max - 1)}
             >
               −
