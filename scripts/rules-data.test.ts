@@ -193,12 +193,22 @@ describe('subclasses, species, backgrounds, feats', () => {
     expect(card('species-dragonborn-draconic-flight').level).toBe(5);
   });
 
-  it('has the 4 SRD 5.2.1 backgrounds with their origin feats', () => {
-    expect(rules.backgrounds.map((b) => `${b.name}: ${b.feat.card}`)).toEqual([
+  it('has the 4 SRD 5.2.1 and 12 PHB 2024 backgrounds with their origin feats, sorted by name (#62)', () => {
+    expect(rules.backgrounds.filter((b) => b.source === 'SRD 5.2').map((b) => `${b.name}: ${b.feat.card}`)).toEqual([
       'Acolyte: feat-magic-initiate', 'Criminal: feat-alert', 'Sage: feat-magic-initiate', 'Soldier: feat-savage-attacker',
     ]);
+    expect(rules.backgrounds.map((b) => b.name)).toEqual([
+      'Acolyte', 'Artisan', 'Charlatan', 'Criminal', 'Entertainer', 'Farmer', 'Guard', 'Guide',
+      'Hermit', 'Merchant', 'Noble', 'Sage', 'Sailor', 'Scribe', 'Soldier', 'Wayfarer',
+    ]);
+    const farmer = rules.backgrounds.find((b) => b.id === 'farmer')!;
+    expect(farmer).toMatchObject({ source: 'PHB 2024', card: 'background-farmer', abilityScores: ['str', 'con', 'wis'], feat: { card: 'feat-tough' } });
+    expect(card('background-farmer').source).toBe('PHB 2024');
+    expect(card('feat-tough').grantedBy).toEqual([{ kind: 'background', id: 'farmer' }]);
+    expect(rules.backgrounds.find((b) => b.id === 'guide')?.feat).toEqual({ card: 'feat-magic-initiate', note: 'Druid' });
+    for (const b of rules.backgrounds) expect(card(b.card).category).toBe('background');
     expect(rules.backgrounds[0]).toMatchObject({ abilityScores: ['int', 'wis', 'cha'], skills: ['Insight', 'Religion'], feat: { note: 'Cleric' } });
-    expect(card('feat-magic-initiate').grantedBy).toEqual([{ kind: 'background', id: 'acolyte' }, { kind: 'background', id: 'sage' }]);
+    expect(card('feat-magic-initiate').grantedBy).toEqual([{ kind: 'background', id: 'acolyte' }, { kind: 'background', id: 'sage' }, { kind: 'background', id: 'guide' }]);
   });
 
   it('links option cards to the feature that offers them', () => {
