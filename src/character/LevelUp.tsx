@@ -14,6 +14,7 @@ import {
   draftFromRecord,
   lastLevelUp,
   levelFields,
+  withLevelFields,
   levelUpChoiceFilter,
   levelUpDraft,
   levelUpProblems,
@@ -27,6 +28,7 @@ import {
 } from './levelUp.ts';
 import type { CharacterRecord } from './schema.ts';
 import { updateLevel } from './store.ts';
+import { featChoiceLabels } from './feats.ts';
 import type { RecordChange } from './useLiveRecord.ts';
 import './levelUp.css';
 
@@ -59,7 +61,7 @@ export function useLevelUp(opts: { record: CharacterRecord; data: RulesData; onC
     const fields = levelFields(next);
     await updateLevel(record.id, fields);
     // Only the leveled fields: counters, inventory or custom cards changed meanwhile stay.
-    onChange((r) => ({ ...r, ...fields }));
+    onChange((r) => withLevelFields(r, fields));
   };
 
   const finish = async (next: CharacterRecord) => {
@@ -362,6 +364,7 @@ function LevelUpReview({ data, record, before, draft }: { data: RulesData; recor
   const changes = numberChanges(data, before, draft);
   const sub = findSubclass(data.rules, preview.subclassId ?? undefined);
   const stats = { level: draft.level };
+  const choices = featChoiceLabels(preview.choices.featChoices, { cards: data.cards, weapons: data.rules.weapons });
   return (
     <>
       <p>
@@ -393,7 +396,7 @@ function LevelUpReview({ data, record, before, draft }: { data: RulesData; recor
       {gained.length ? (
         <div class="card-list">
           {gained.map((c) => (
-            <Card key={c.id} card={c} stats={stats} headingLevel={4} />
+            <Card key={c.id} card={c} stats={stats} headingLevel={4} choice={choices.get(c.id)} />
           ))}
         </div>
       ) : (

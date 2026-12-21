@@ -12,6 +12,20 @@ import { classLevel, featuresUpTo, findClass, usesMax } from '../data/rules.ts';
 import { isVisible } from '../data/visibility.ts';
 import { CHARACTER_SCHEMA_VERSION, cleanName, normalizeName } from './schema.ts';
 import type { CharacterChoices, CharacterRecord, CharacterSpells, ExtraSpells } from './schema.ts';
+import {
+  ARMOR_FEATS,
+  BACKGROUND_SLOT,
+  REPEATABLE_FEATS,
+  armorFromText,
+  featChoiceProblems,
+  featKey,
+  featSpellGroups,
+  prerequisiteProblem,
+  type ArmorKind,
+  type ChoiceEnv,
+  type FeatSlot,
+  type PrereqContext,
+} from './feats.ts';
 
 export interface RulesData {
   rules: RulesFile;
@@ -161,8 +175,11 @@ function optionCount(feature: string, rowResources: Record<string, number | stri
   return 1; // Fighting Style, Additional Fighting Style, Epic Boon
 }
 
-/** "Level 5+ Warlock, Pact of the Blade Invocation" → why it can't be picked yet, or undefined. */
-export function unmetPrerequisite(option: Card, level: number, chosen: Card[]): string | undefined {
+/**
+ * "Level 5+ Warlock, Pact of the Blade Invocation" → why it can't be picked yet, or undefined.
+ * #61: with `ctx`, feat prerequisites (class features, armor training) are checked too.
+ */
+export function unmetPrerequisite(option: Card, level: number, chosen: Card[], ctx?: PrereqContext): string | undefined {
   if (!option.prerequisite) return undefined;
   for (const part of option.prerequisite.split(/,\s*/)) {
     const lvl = /^Level (\d+)\+/.exec(part);
@@ -170,7 +187,7 @@ export function unmetPrerequisite(option: Card, level: number, chosen: Card[]): 
     const inv = /^(.+) Invocation$/.exec(part);
     if (inv && !chosen.some((c) => c.name.toLowerCase() === inv[1].toLowerCase())) return `Needs ${inv[1]}`;
   }
-  return undefined;
+  return ctx ? prerequisiteProblem(option, ctx) : undefined;
 }
 
 /** Card-based choices the class (and subclass) features up to this level ask for. */
@@ -201,19 +218,25 @@ export const asiKey = (feature: string, level: number) => `${feature}@${level}`;
  * 2024 rules: at each Ability Score Improvement level (4/8/12/16, Fighter also 6 and 14, Rogue 10)
  * you take "the Ability Score Improvement feat or another feat of your choice for which you
  * qualify": the General feats (Ability Score Improvement, Grappler: "Level 4+") plus the
- * Origin feats (no prerequisite). One group per level, so the repeatable ASI feat can be
+ * Origin feats (no prerequisite), and #61 the Fighting Style feats for a class with that
+ * feature; the picker hides the ones whose prerequisite isn't met. One group per level, so the repeatable ASI feat can be
  * picked again. Ability scores themselves aren't tracked: the feat card is added.
  */
 export function asiGroups(data: RulesData, classId: ClassId, level: number, show2014: boolean): OptionGroup[] {
   const out: OptionGroup[] = [];
   const cls = findClass(data.rules, classId);
+  // #61: "another feat for which you qualify" includes Fighting Style feats once the class has the feature.
+  const fightingStyle = featuresUpTo(data.rules, classId, level).some((id) => id.endsWith('-fighting-style'));
   for (const row of cls.levels.slice(0, level)) {
     const feature = row.features.find((f) => f.endsWith('-ability-score-improvement'));
     if (!feature) continue;
     const feats = [...data.cards.values()].filter(
-      (c) => c.category === 'feat' && isVisible(c, show2014) && (c.optionOf?.includes(feature) || c.tags.includes('general') || c.tags.includes('origin')),
+      (c) =>
+        c.category === 'feat' &&
+        isVisible(c, show2014) &&
+        (c.optionOf?.includes(feature) || c.tags.includes('general') || c.tags.includes('origin') || (fightingStyle && c.tags.includes('fighting-style'))),
     );
-    const first = (c: Card) => (c.id === ASI_FEAT ? 0 : c.tags.includes('origin') ? 2 : 1);
+    const first = (c: Card) => (c.id === ASI_FEAT ? 0 : c.tags.includes('origin') ? 2 : c.tags.includes('fighting-style') ? 3 : 1);
     feats.sort((a, b) => first(a) - first(b) || a.name.localeCompare(b.name));
     out.push({ feature: asiKey(feature, row.level), name: `Ability Score Improvement (level ${row.level})`, count: 1, options: feats });
   }
@@ -281,9 +304,100 @@ export function pickedWeapons(rules: RulesFile, draft: Pick<Draft, 'classId' | '
 export function masteryCardIds(data: RulesData, draft: Pick<Draft, 'classId' | 'level' | 'choices'>): string[] {
   if (!draft.classId) return [];
   const ids = new Set(pickedWeapons(data.rules, draft).map((w) => masteryCardId(w.mastery)));
+  // #61 Weapon Master: one more kind of weapon, picked as the feat's choice.
+  for (const w of weaponMasterWeapons(data, draft)) ids.add(masteryCardId(w.mastery));
   if (featuresUpTo(data.rules, draft.classId, draft.level).includes(TACTICAL_MASTER) && masteryCount(data.rules, draft.classId, draft.level) > 0)
     for (const p of TACTICAL_MASTER_PROPERTIES) ids.add(masteryCardId(p));
   return [...ids].filter((id) => data.cards.has(id));
+}
+
+/** #61: weapons picked with the Weapon Master feat (taken at an ASI level). */
+export function weaponMasterWeapons(data: RulesData, draft: Pick<Draft, 'choices'>): WeaponInfo[] {
+  const out: WeaponInfo[] = [];
+  for (const [slot, picks] of Object.entries(draft.choices.classOptions))
+    if (picks.includes(WEAPON_MASTER))
+      for (const id of draft.choices.featChoices?.[featKey(WEAPON_MASTER, slot)]?.weapon ?? []) {
+        const w = data.rules.weapons?.find((x) => x.id === id);
+        if (w) out.push(w);
+      }
+  return out;
+}
+const WEAPON_MASTER = 'feat-weapon-master';
+
+// ---------- Feats (#61) ----------
+
+/**
+ * Every feat the character has and where it came from: the background's feat, a species
+ * trait's Origin feat (Human Versatile), and feats picked in class choice groups (Fighting
+ * Style, Epic Boon, Ability Score Improvement levels).
+ */
+export function featSlots(data: RulesData, draft: Draft): FeatSlot[] {
+  const out: FeatSlot[] = [];
+  const add = (id: string, slot: string, step: FeatSlot['step']) => {
+    const feat = data.cards.get(id);
+    if (feat?.category === 'feat') out.push({ key: featKey(id, slot), slot, feat, step });
+  };
+  const bg = findBackground(data.rules, draft.backgroundId);
+  if (bg) add(bg.feat.card, BACKGROUND_SLOT, 'background');
+  const species = findSpecies(data.rules, draft.speciesId);
+  for (const [trait, feat] of Object.entries(draft.choices.speciesFeats)) if (species?.traits.includes(trait)) add(feat, trait, 'species');
+  const live = new Set(optionGroups(data, draft, true).map((g) => g.feature));
+  for (const [group, picked] of Object.entries(draft.choices.classOptions)) if (live.has(group)) for (const id of picked) add(id, group, 'choices');
+  return out;
+}
+
+/** What the character has that feat prerequisites ask for. Feats in `exceptSlot` don't count (a feat can't qualify itself). */
+export function prereqContext(data: RulesData, draft: Draft, exceptSlot?: string): PrereqContext {
+  const armor = new Set<ArmorKind>();
+  let spellcasting = false;
+  let fightingStyle = false;
+  if (draft.classId) {
+    const cls = findClass(data.rules, draft.classId);
+    for (const a of armorFromText(cls.armorTraining)) armor.add(a);
+    const features = featuresUpTo(data.rules, draft.classId, draft.level, subclassFor(data, draft));
+    spellcasting = !!cls.spellcasting || features.some((id) => id.endsWith('-spellcasting') || id.endsWith('-pact-magic'));
+    fightingStyle = features.some((id) => id.endsWith('-fighting-style'));
+    // Divine Order: Protector and Primal Order: Warden give armor training.
+    if (features.includes('feature-cleric-divine-order') && draft.choices.classOrders['feature-cleric-divine-order'] === 'Protector') armor.add('heavy');
+    if (features.includes('feature-druid-primal-order') && draft.choices.classOrders['feature-druid-primal-order'] === 'Warden') armor.add('medium');
+  }
+  for (const s of featSlots(data, draft)) if (s.slot !== exceptSlot) for (const a of ARMOR_FEATS[s.feat.id] ?? []) armor.add(a);
+  return { level: draft.level, spellcasting, fightingStyle, armor };
+}
+
+/**
+ * Why this feat can't be taken in this slot, or undefined: a prerequisite the character
+ * doesn't meet, or a feat it already has elsewhere (only some feats are repeatable).
+ */
+export function featUnmet(data: RulesData, draft: Draft, feat: Card, slot: string, picked: Card[] = []): string | undefined {
+  const why = unmetPrerequisite(feat, draft.level, picked, prereqContext(data, draft, slot));
+  if (why) return why;
+  if (feat.category === 'feat' && !REPEATABLE_FEATS.has(feat.id) && featSlots(data, draft).some((s) => s.feat.id === feat.id && s.slot !== slot))
+    return 'You already have this feat';
+  return undefined;
+}
+
+/** #61: the spell groups the draft's feats give (Fey-Touched: Misty Step + the picked spell). */
+export function featSpells(data: RulesData, draft: Draft): ExtraSpells[] {
+  return draft.classId ? featSpellGroups(featSlots(data, draft), draft.choices.featChoices, draft.classId, data.cards) : [];
+}
+
+/** What the feat choice lists depend on. */
+export function choiceEnv(data: RulesData, draft: Pick<Draft, 'classId'>, show2014: boolean): ChoiceEnv {
+  return {
+    spells: data.spells,
+    weapons: data.rules.weapons ?? [],
+    savingThrows: draft.classId ? findClass(data.rules, draft.classId).savingThrows : [],
+    show2014,
+  };
+}
+
+/** Problems with the feat choices asked on one step (plain English). */
+function featStepProblems(data: RulesData, draft: Draft, step: FeatSlot['step'], show2014: boolean, only: (slot: string) => boolean): string[] {
+  const env = choiceEnv(data, draft, show2014);
+  return featSlots(data, draft)
+    .filter((s) => s.step === step && only(s.slot))
+    .flatMap((s) => featChoiceProblems(s.feat, draft.choices.featChoices?.[s.key], env));
 }
 
 // ---------- Origin feats and extra spells ----------
@@ -421,6 +535,7 @@ export function stepProblems(
       for (const c of s.choices) if (!c.options.includes(draft.choices.species[c.card])) p.push(`Pick your ${c.name}.`);
       for (const c of speciesFeatChoices(data, s.id))
         if (!c.options.some((o) => o.id === draft.choices.speciesFeats[c.trait])) p.push('Pick an Origin feat for Versatile.');
+      p.push(...featStepProblems(data, draft, 'species', show2014, () => true));
       break;
     }
     case 'class':
@@ -442,6 +557,7 @@ export function stepProblems(
         okAbilities &&
         (boosts.mode === 'one-one-one' ? sorted.join() === '1,1,1' : sorted.join() === '1,2');
       if (!ok) p.push(boosts?.mode === 'one-one-one' ? 'Give +1 to all three abilities.' : 'Pick one ability for +2 and a different one for +1.');
+      p.push(...featStepProblems(data, draft, 'background', show2014, () => true));
       break;
     }
     case 'choices': {
@@ -451,10 +567,11 @@ export function stepProblems(
         const picked = (draft.choices.classOptions[g.feature] ?? []).map((id) => data.cards.get(id)).filter((c) => !!c);
         if (picked.length !== g.count) p.push(`${g.name}: pick ${g.count} (${picked.length} picked).`);
         for (const c of picked) {
-          const why = unmetPrerequisite(c, draft.level, picked);
+          const why = c.category === 'feat' ? featUnmet(data, draft, c, g.feature, picked) : unmetPrerequisite(c, draft.level, picked);
           if (why) p.push(`${c.name}: ${why}.`);
         }
       }
+      p.push(...featStepProblems(data, draft, 'choices', show2014, only));
       break;
     }
     case 'weapons': {
@@ -536,6 +653,10 @@ export function buildRecord(
   const extraSources = new Map(extraSpellSources(data, draft).map((s) => [s.source, s]));
   const features = assembleFeatures(data, draft);
   const weaponMasteries = pickedWeapons(data.rules, draft).map((w) => w.id);
+  const slots = featSlots(data, draft);
+  const featChoices = Object.fromEntries(
+    slots.filter((s) => s.feat.choices && draft.choices.featChoices?.[s.key]).map((s) => [s.key, structuredClone(draft.choices.featChoices![s.key])]),
+  );
   const at = opts.now.toISOString();
   return {
     schemaVersion: CHARACTER_SCHEMA_VERSION,
@@ -557,6 +678,7 @@ export function buildRecord(
       classOptions: Object.fromEntries(Object.entries(draft.choices.classOptions).filter(([k]) => live.has(k))),
       speciesFeats: Object.fromEntries(Object.entries(draft.choices.speciesFeats).filter(([k]) => species.traits.includes(k))),
       ...(weaponMasteries.length > 0 && { weaponMasteries }),
+      ...(Object.keys(featChoices).length > 0 && { featChoices }),
     },
     spells: {
       cantrips: cls.spellcasting ? [...draft.spells.cantrips] : [],
@@ -566,6 +688,7 @@ export function buildRecord(
           .filter((e) => extraSources.has(e.source))
           .map((e) => ({ ...e, list: extraSources.get(e.source)!.list ?? e.list })),
         ...alwaysPreparedSpells(data, draft),
+        ...featSpellGroups(slots, draft.choices.featChoices, cls.id, data.cards),
       ],
     },
     features,

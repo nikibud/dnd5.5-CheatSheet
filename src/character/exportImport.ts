@@ -192,8 +192,22 @@ function checkChoices(c: Checker, v: unknown): CharacterChoices | undefined {
     weaponMasteries = c.strings(v.weaponMasteries, 'choices.weaponMasteries');
     if (!weaponMasteries) return undefined;
   }
+  // #61: optional; feat key → choice id → picked values.
+  let featChoices: CharacterChoices['featChoices'];
+  if (v.featChoices !== undefined) {
+    featChoices = c.map(v.featChoices, 'choices.featChoices', (x, p) => c.map(x, p, (y, q) => c.strings(y, q)));
+    if (!featChoices) return undefined;
+  }
   if (!species || !classOrders || !classOptions || !speciesFeats) return undefined;
-  return { species, ...(abilityBoosts ? { abilityBoosts } : {}), classOrders, classOptions, speciesFeats, ...(weaponMasteries ? { weaponMasteries } : {}) };
+  return {
+    species,
+    ...(abilityBoosts ? { abilityBoosts } : {}),
+    classOrders,
+    classOptions,
+    speciesFeats,
+    ...(weaponMasteries ? { weaponMasteries } : {}),
+    ...(featChoices ? { featChoices } : {}),
+  };
 }
 
 function checkSpells(c: Checker, v: unknown): CharacterSpells | undefined {
@@ -240,6 +254,8 @@ function checkHealth(c: Checker, v: unknown): Health | undefined {
   if (!isObj(ds) || !inRange(ds.successes, 0, 3) || !inRange(ds.failures, 0, 3)) return c.bad('health.deathSaves', 'needs successes and failures 0–3');
   if (!Array.isArray(v.conditions) || !v.conditions.every((x) => isStr(x, 40))) return c.bad('health.conditions', 'must be a list of names');
   if (!inRange(v.exhaustion, 0, MAX_EXHAUSTION)) return c.bad('health.exhaustion', `must be 0–${MAX_EXHAUSTION}`);
+  // #61: optional feat bonus already counted in maxHp.
+  if (v.featHp !== undefined && !inRange(v.featHp, 0, max)) return c.bad('health.featHp', `must be 0–${max}`);
   const list = v.conditions as string[];
   return {
     maxHp: v.maxHp as number | null,
@@ -248,6 +264,7 @@ function checkHealth(c: Checker, v: unknown): Health | undefined {
     deathSaves: { successes: ds.successes, failures: ds.failures },
     conditions: CONDITION_IDS.filter((id) => list.includes(id)),
     exhaustion: v.exhaustion,
+    ...(isInt(v.featHp) && v.featHp > 0 ? { featHp: v.featHp } : {}),
   };
 }
 

@@ -47,7 +47,10 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
       "feature-warlock-eldritch-invocations": ["feature-warlock-invocation-pact-of-the-blade"]
     },
     "speciesFeats": { "species-human-versatile": "feat-skilled" },   // Origin feat from a species trait
-    "weaponMasteries": ["greatsword", "handaxe", "longsword"]        // #70, optional: weapon ids (rules.json weapons)
+    "weaponMasteries": ["greatsword", "handaxe", "longsword"],       // #70, optional: weapon ids (rules.json weapons)
+    "featChoices": {                                                 // #61, optional: "<feat id>@<slot>" → choice id → picks
+      "feat-fey-touched@feature-wizard-ability-score-improvement@4": { "ability": ["int"], "spell": ["spell-bless"] }
+    }
   },
 
   "spells": {
@@ -74,7 +77,8 @@ Database upgrades: `openCharacterDb()` has one `if (oldVersion < N)` block per v
     "tempHp": 5,           // 0–999
     "deathSaves": { "successes": 1, "failures": 0 },  // 0–3 each
     "conditions": ["poisoned", "prone"],              // 2024 conditions except Exhaustion, rules order
-    "exhaustion": 2        // 0–6
+    "exhaustion": 2,       // 0–6
+    "featHp": 8            // #61, optional: Tough / Boon of Fortitude HP already counted in maxHp
   },
   "party": {               // #33, optional: only while the character is in a party (one at a time)
     "partyId": "Xk3…",     // parties/{partyId}; this character's card is parties/{partyId}/members/{id}
@@ -133,6 +137,7 @@ One character per file, named `<Name>.dnd55.json`:
   - 2014 spells that a 2024 spell replaced (`replacedBy`, e.g. Feeblemind) are hidden unless "Show 2014 options" is on; other 2014 spells (Branding Smite) show with their tag.
   - Magic Initiate: 2 cantrips + 1 level 1 spell from its list (from the background's note, or the player's pick when it comes from Human Versatile).
 - **Weapon Mastery** (#70, its own step, only for Barbarian, Fighter, Paladin, Ranger, Rogue): exactly as many weapons as the class has (Fighter 3/4/5/6 at 1/4/10/16, Barbarian 2/3/4 at 1/4/10 from the class table; Paladin, Ranger, Rogue 2). Barbarians pick melee weapons only; Rogues Simple weapons and Martial weapons with Finesse or Light. The record's `features` get one `weapon-mastery-<property>` card per property the weapons give (two weapons with the same property → one card), plus Push, Sap and Slow for a Fighter with Tactical Master (level 9). `choices.weaponMasteries` is optional (no `schemaVersion` bump): absent for other classes and for characters saved before #70. Level Up asks again when the count goes up (or when a character has fewer picks than it should) and allows one swap; Undo puts the old picks back (they are part of `choices`). Export/import carries the field.
+- **Feats** (#61): feats come from the background, a species trait (Human Versatile), the Fighting Style and Epic Boon groups and the Ability Score Improvement levels (`featSlots` in rules.ts). The picker (`FeatPicker.tsx`) hides feats whose prerequisite isn't met (or that the character already has, unless repeatable: Ability Score Improvement, Magic Initiate, Skilled, Elemental Adept), with a button to show them greyed. A feat with `choices` asks them right under the list; they are saved in `choices.featChoices` keyed `"<feat id>@<slot>"` (slot = the choice group key, the species trait id or `background`), optional with no `schemaVersion` bump. Feats with `grantsSpells` or a spell choice add an extra spell group (`spells.extra`, source = that key), rebuilt by every `buildRecord` like the subclass's always-prepared spells. Weapon Master's weapon adds its mastery card.
 - **Options**: Fighting Style 1, Eldritch Invocations = the table's *Invocations* column (level and "X Invocation" prerequisites checked), Metamagic 2 / 4 / 6 at levels 2 / 10 / 17, Epic Boon 1.
 
 Not covered yet (follow-ups): the Wizard's spellbook (6 + 2 per level; only the prepared list is stored), always-prepared subclass and species spells (they stay in their feature card), Expertise / skill picks, feats at Ability Score Improvement levels, ability scores themselves.
@@ -169,6 +174,7 @@ Code: [`src/character/hp.ts`](../src/character/hp.ts) (shape, 2024 rules, pure: 
 - `conditions` holds the 2024 condition ids except Exhaustion: `blinded`, `charmed`, `deafened`, `frightened`, `grappled`, `incapacitated`, `invisible`, `paralyzed`, `petrified`, `poisoned`, `prone`, `restrained`, `stunned`, `unconscious`. Exhaustion has levels, so it is the number `exhaustion` (0–6).
 - Rules (2024, SRD 5.2.1): damage takes `tempHp` first, then `hp`, never below 0. Damage at 0 HP adds a death save failure (`damage(h, n, { critical: true })`: two). Massive damage (what is left after 0 HP ≥ `maxHp`) sets 3 failures. Healing is capped at `maxHp`; healing at 0 HP resets the death saves. Temporary HP don't stack: the higher amount is kept. Three successes = Stable, three failures or Exhaustion 6 = dead (`healthState()`).
 - **Long Rest** (the existing button in "Uses & rests", `useTracker` → `onLongRest`): `hp` = `maxHp`, `tempHp` 0, death saves cleared, `exhaustion` −1. Conditions are kept (they end by their own rules). One Undo puts back both the use counters and HP.
+- **Feat HP** (#61): Tough (+2 × character level) and Boon of Fortitude (+40) are added to the max HP the player types (the form asks for it without them and shows the sum); `featHp` remembers how much of `maxHp` came from feats. A Level Up or its undo (`withLevelFields` in levelUp.ts, used by `store.updateLevel`) moves `maxHp` by the change in the bonus, so a Tough character gains 2 more per level. Absent = 0.
 - Export/import: `health` is checked when present (`maxHp` null or 1–999, `hp` 0–`maxHp`, `tempHp` 0–999, death saves 0–3, `exhaustion` 0–6, `conditions` a list); condition ids this app doesn't know are dropped (a newer app may have more). Round trip tested in `exportImport.test.ts`.
 
 ## Party link (#33)

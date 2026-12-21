@@ -1,0 +1,1240 @@
+{
+ "about": "PHB 2024 feats that are not in SRD 5.2.1 (#61): 6 Origin feats, 41 General feats, 4 Fighting Style feats and 5 Epic Boons. Every text is our own short summary of the rule, not the book's wording. `choices` and `grantsSpells` (src/data/cardSchema.ts) drive the feat picker. Merged into public/data/feats.json by scripts/build-rules.ts.",
+ "feats": [
+  {
+   "id": "feat-crafter",
+   "category": "feat",
+   "name": "Crafter",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Proficiency with three Artisan's Tools, 20% off nonmagical gear you buy, and you can make a simple item for a short while after a Long Rest.",
+   "fullText": "**Tool Proficiency.** You gain proficiency with three different Artisan's Tools of your choice.\n\n**Discount.** Nonmagical items you buy cost you 20% less.\n\n**Fast Crafting.** When you finish a Long Rest, you can make one simple piece of gear tied to one of those tools (for example a ladder or a torch). It lasts until your next Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "origin"
+   ]
+  },
+  {
+   "id": "feat-healer",
+   "category": "feat",
+   "name": "Healer",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Use a Healer's Kit as an action to let a creature spend a Hit Die and heal; you reroll 1s on healing dice.",
+   "fullText": "**Battle Medic.** With a Healer's Kit, you can take the Utilize action and spend one use of the kit on a creature within 5 feet. That creature can spend one of its Hit Dice; you roll it, and it regains that many Hit Points plus your Proficiency Bonus.\n\n**Healing Rerolls.** When you roll a die to restore Hit Points (spell or this feat) and it shows a 1, roll it again and use the new roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "origin"
+   ]
+  },
+  {
+   "id": "feat-lucky",
+   "category": "feat",
+   "name": "Lucky",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "You have Luck Points equal to your Proficiency Bonus. Spend one to give yourself Advantage on a d20 Test, or Disadvantage to an attack against you.",
+   "fullText": "**Luck Points.** You have a number of Luck Points equal to your Proficiency Bonus. You get them all back after a Long Rest.\n\n**Advantage.** When you roll a d20 for a D20 Test, you can spend 1 Luck Point to give that roll Advantage.\n\n**Disadvantage.** When a creature rolls a d20 to attack you, you can spend 1 Luck Point to give that roll Disadvantage.",
+   "source": "PHB 2024",
+   "tags": [
+    "origin"
+   ],
+   "uses": {
+    "max": "proficiency-bonus",
+    "recharge": "long-rest",
+    "label": "Luck Points"
+   }
+  },
+  {
+   "id": "feat-musician",
+   "category": "feat",
+   "name": "Musician",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Proficiency with three musical instruments. After a rest, play a song to give Heroic Inspiration to allies (up to your Proficiency Bonus).",
+   "fullText": "**Instrument Training.** You gain proficiency with three Musical Instruments of your choice.\n\n**Encouraging Song.** When you finish a Short or Long Rest, you can play a song on an instrument you are proficient with and give Heroic Inspiration to allies who hear it. The number of allies is up to your Proficiency Bonus.",
+   "source": "PHB 2024",
+   "tags": [
+    "origin"
+   ]
+  },
+  {
+   "id": "feat-tavern-brawler",
+   "category": "feat",
+   "name": "Tavern Brawler",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Unarmed Strikes deal 1d4 + Strength, you reroll 1s on their damage, you can shove a target you hit, and you're proficient with improvised weapons.",
+   "fullText": "**Enhanced Unarmed Strike.** When you hit with an Unarmed Strike and deal damage, it is 1d4 + your Strength modifier Bludgeoning damage instead of the normal amount.\n\n**Damage Rerolls.** When you roll a damage die for an Unarmed Strike and get a 1, you can roll it again and use the new roll.\n\n**Improvised Weaponry.** You are proficient with improvised weapons.\n\n**Push.** Once per turn, when you hit a creature with an Unarmed Strike as part of the Attack action, you can also push it 5 feet away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "origin"
+   ]
+  },
+  {
+   "id": "feat-tough",
+   "category": "feat",
+   "name": "Tough",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Your Hit Point maximum goes up by 2 for every character level, and by 2 more each time you gain a level. The app adds this to your max HP.",
+   "fullText": "Your Hit Point maximum increases by twice your character level when you take this feat. Each time you gain a character level after that, your Hit Point maximum increases by another 2.\n\nThis app adds the bonus for you: type your max HP without Tough and it adds +2 per level, also after a Level Up.",
+   "source": "PHB 2024",
+   "tags": [
+    "origin"
+   ]
+  },
+  {
+   "id": "feat-actor",
+   "category": "feat",
+   "name": "Actor",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Charisma. Advantage on Deception and Performance checks to pass as someone else, and you can copy a voice you have heard.",
+   "fullText": "**Ability Score Increase.** +1 to Charisma (maximum 20).\n\n**Impersonation.** While disguised as a real or made-up person, you have Advantage on Charisma (Deception or Performance) checks to convince others you are that person.\n\n**Mimicry.** You can copy the sounds of other creatures, including speech you've heard for at least a minute. Someone who listens closely can see through it with a Wisdom (Insight) check against DC 8 + your Charisma modifier + your Proficiency Bonus.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Charisma 13+"
+  },
+  {
+   "id": "feat-athlete",
+   "category": "feat",
+   "name": "Athlete",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. You gain a Climb Speed equal to your Speed, stand up from Prone with only 5 feet of movement, and jump with only a 5-foot run-up.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Climb Speed.** You gain a Climb Speed equal to your Speed.\n\n**Hop Up.** Standing up from Prone costs you only 5 feet of movement.\n\n**Jumping.** You can make a running Long or High Jump after moving only 5 feet.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength or Dexterity 13+"
+  },
+  {
+   "id": "feat-charger",
+   "category": "feat",
+   "name": "Charger",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. Dash adds 10 ft of Speed, and after moving 10 ft straight at a target you can deal +1d8 damage or push it 10 ft once per turn.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Improved Dash.** When you take the Dash action, your Speed increases by 10 feet for that action.\n\n**Charge Attack.** If you move at least 10 feet in a straight line toward a target right before hitting it with a melee weapon or an Unarmed Strike as part of the Attack action, choose one: deal an extra 1d8 damage, or push the target up to 10 feet away if it is no more than one size larger than you. You can do this only once per turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength or Dexterity 13+"
+  },
+  {
+   "id": "feat-chef",
+   "category": "feat",
+   "name": "Chef",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Constitution or Wisdom. Cook's Utensils proficiency; your meals heal extra after a Short Rest, and you can bake treats that give Temporary HP.",
+   "fullText": "**Ability Score Increase.** +1 to Constitution or Wisdom (maximum 20).\n\n**Cook's Utensils.** You gain proficiency with Cook's Utensils if you don't have it.\n\n**Replenishing Meal.** During a Short Rest you can cook a meal for up to 4 + your Proficiency Bonus creatures. Each one that spends Hit Dice during that rest regains an extra 1d8 Hit Points.\n\n**Bolstering Treats.** With an hour of work, or when you finish a Long Rest, you can make treats equal to your Proficiency Bonus. They last 8 hours; a creature can eat one as a Bonus Action to gain Temporary Hit Points equal to your Proficiency Bonus.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-crossbow-expert",
+   "category": "feat",
+   "name": "Crossbow Expert",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Dexterity. Ignore the Loading property of crossbows, no Disadvantage for shooting in melee, and add your modifier to a Light crossbow's extra attack.",
+   "fullText": "**Ability Score Increase.** +1 to Dexterity (maximum 20).\n\n**Ignore Loading.** You ignore the Loading property of the Hand Crossbow, Heavy Crossbow and Light Crossbow (all called crossbows here). With one in hand you can load it as you attack.\n\n**Firing in Melee.** Being within 5 feet of an enemy doesn't give your crossbow attack rolls Disadvantage.\n\n**Dual Wielding.** When you make the extra attack of the Light property, you can add your ability modifier to its damage if that attack uses a Light crossbow and the modifier isn't already added.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Dexterity 13+"
+  },
+  {
+   "id": "feat-crusher",
+   "category": "feat",
+   "name": "Crusher",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Constitution. Once per turn a Bludgeoning hit can push the target 5 ft; your Bludgeoning critical hits give everyone Advantage against it.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Constitution (maximum 20).\n\n**Push.** Once per turn, when you hit a creature with an attack that deals Bludgeoning damage, you can move it 5 feet to an empty space, as long as it is no more than one size larger than you.\n\n**Enhanced Critical.** When you score a Critical Hit that deals Bludgeoning damage, attack rolls against that creature have Advantage until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-defensive-duelist",
+   "category": "feat",
+   "name": "Defensive Duelist",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Dexterity. Reaction while holding a Finesse weapon: when a melee attack hits you, add your Proficiency Bonus to your AC until your next turn, which may turn it into a miss.",
+   "fullText": "**Ability Score Increase.** +1 to Dexterity (maximum 20).\n\n**Parry.** If you are holding a Finesse weapon and a creature hits you with a melee attack, you can take a Reaction to add your Proficiency Bonus to your Armor Class. The bonus applies to that attack (it can make it miss) and lasts until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Dexterity 13+"
+  },
+  {
+   "id": "feat-dual-wielder",
+   "category": "feat",
+   "name": "Dual Wielder",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. After attacking with a Light weapon you can make a Bonus Action attack with a different one-handed melee weapon, and you draw or stow two weapons at once.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Enhanced Dual Wielding.** When you take the Attack action and attack with a weapon that has the Light property, you can make one extra attack as a Bonus Action later that turn with a different melee weapon that doesn't have the Two-Handed property. You don't add your ability modifier to that extra attack's damage unless the modifier is negative.\n\n**Quick Draw.** You can draw or stow two weapons without the Two-Handed property when you would normally draw or stow only one.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength or Dexterity 13+"
+  },
+  {
+   "id": "feat-durable",
+   "category": "feat",
+   "name": "Durable",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Constitution. Advantage on Death Saving Throws, and as a Bonus Action you can spend a Hit Die to heal.",
+   "fullText": "**Ability Score Increase.** +1 to Constitution (maximum 20).\n\n**Defy Death.** You have Advantage on Death Saving Throws.\n\n**Speedy Recovery.** As a Bonus Action, you can spend one of your Hit Dice, roll it, and regain that many Hit Points.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-elemental-adept",
+   "category": "feat",
+   "name": "Elemental Adept",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. Your spells ignore Resistance to the chosen damage type, and 1s on their damage dice count as 2s.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Energy Mastery.** Choose Acid, Cold, Fire, Lightning or Thunder. Spells you cast ignore Resistance to that damage type. When you roll damage for a spell you cast that deals that type, you can treat any 1 on a damage die as a 2.\n\n**Repeatable.** You can take this feat more than once, choosing a different damage type each time.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Spellcasting or Pact Magic Feature",
+   "choices": [
+    {
+     "id": "damage-type",
+     "label": "Damage type",
+     "kind": "damage-type",
+     "options": [
+      "Acid",
+      "Cold",
+      "Fire",
+      "Lightning",
+      "Thunder"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feat-fey-touched",
+   "category": "feat",
+   "name": "Fey-Touched",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. You always have Misty Step and one level 1 Divination or Enchantment spell prepared, and can cast each once per Long Rest without a slot.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Fey Magic.** Choose one level 1 spell from the Divination or Enchantment school. You always have it and Misty Step prepared. You can cast each of them once without a spell slot, and you regain that use when you finish a Long Rest. You can also cast them with any spell slots you have. The ability you increased with this feat is your spellcasting ability for them.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "ability",
+     "label": "Ability to increase (your spellcasting ability for these spells)",
+     "kind": "ability",
+     "options": [
+      "int",
+      "wis",
+      "cha"
+     ]
+    },
+    {
+     "id": "spell",
+     "label": "Level 1 Divination or Enchantment spell",
+     "kind": "spell",
+     "spell": {
+      "level": 1,
+      "schools": [
+       "divination",
+       "enchantment"
+      ]
+     }
+    }
+   ],
+   "grantsSpells": [
+    "spell-misty-step"
+   ]
+  },
+  {
+   "id": "feat-great-weapon-master",
+   "category": "feat",
+   "name": "Great Weapon Master",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength. Hits with a Heavy weapon in the Attack action deal extra damage equal to your Proficiency Bonus; a critical hit or a kill lets you attack again as a Bonus Action.",
+   "fullText": "**Ability Score Increase.** +1 to Strength (maximum 20).\n\n**Heavy Weapon Mastery.** When you hit a creature with a weapon that has the Heavy property as part of the Attack action, you can add your Proficiency Bonus to the damage.\n\n**Hew.** Right after you score a Critical Hit with a melee weapon or bring a creature to 0 Hit Points with one, you can make one attack with the same weapon as a Bonus Action.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength 13+"
+  },
+  {
+   "id": "feat-heavily-armored",
+   "category": "feat",
+   "name": "Heavily Armored",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Constitution. You gain training with Heavy armor.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Constitution (maximum 20).\n\n**Armor Training.** You gain training with Heavy armor.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Medium Armor Training"
+  },
+  {
+   "id": "feat-heavy-armor-master",
+   "category": "feat",
+   "name": "Heavy Armor Master",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Constitution. While you wear Heavy armor, Bludgeoning, Piercing and Slashing damage you take is reduced by your Proficiency Bonus.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Constitution (maximum 20).\n\n**Damage Reduction.** While you are wearing Heavy armor, when an attack hits you and deals Bludgeoning, Piercing or Slashing damage, that damage is reduced by your Proficiency Bonus.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Heavy Armor Training"
+  },
+  {
+   "id": "feat-inspiring-leader",
+   "category": "feat",
+   "name": "Inspiring Leader",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Wisdom or Charisma. After a rest, give a short speech: up to six allies gain Temporary HP equal to your level + your Wisdom or Charisma modifier.",
+   "fullText": "**Ability Score Increase.** +1 to Wisdom or Charisma (maximum 20).\n\n**Bolstering Performance.** When you finish a Short or Long Rest, you can give an inspiring talk. Up to six allies (you can include yourself) within 30 feet who can see or hear you gain Temporary Hit Points equal to your character level plus the modifier of the ability you increased with this feat.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Wisdom or Charisma 13+"
+  },
+  {
+   "id": "feat-keen-mind",
+   "category": "feat",
+   "name": "Keen Mind",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence. Proficiency (or Expertise) in a knowledge skill, and you can take the Study action as a Bonus Action.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence (maximum 20).\n\n**Lore Knowledge.** Choose Arcana, History, Investigation, Nature or Religion. You gain proficiency in it; if you already have it, you gain Expertise in it instead.\n\n**Quick Study.** You can take the Study action as a Bonus Action.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Intelligence 13+",
+   "choices": [
+    {
+     "id": "skill",
+     "label": "Knowledge skill",
+     "kind": "skill",
+     "options": [
+      "Arcana",
+      "History",
+      "Investigation",
+      "Nature",
+      "Religion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feat-lightly-armored",
+   "category": "feat",
+   "name": "Lightly Armored",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. You gain training with Light armor and Shields.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Armor Training.** You gain training with Light armor and Shields.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-mage-slayer",
+   "category": "feat",
+   "name": "Mage Slayer",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. Your damage gives Disadvantage on the target's Concentration save, and once per rest you can turn a failed mental save into a success.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Concentration Breaker.** When you damage a creature that is Concentrating, it has Disadvantage on the saving throw it makes to keep Concentration.\n\n**Guarded Mind.** If you fail an Intelligence, Wisdom or Charisma saving throw, you can make it a success instead. Once you do this, you can't again until you finish a Short or Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "short-rest"
+   },
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-martial-weapon-training",
+   "category": "feat",
+   "name": "Martial Weapon Training",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. You gain proficiency with Martial weapons.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Weapon Proficiency.** You gain proficiency with Martial weapons.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-medium-armor-master",
+   "category": "feat",
+   "name": "Medium Armor Master",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. In Medium armor you can add up to +3 Dexterity to your AC (instead of +2) if your Dexterity is 16 or higher.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Dexterous Wearer.** While wearing Medium armor, you can add 3 instead of 2 to your Armor Class from Dexterity, as long as your Dexterity is 16 or higher.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Medium Armor Training"
+  },
+  {
+   "id": "feat-moderately-armored",
+   "category": "feat",
+   "name": "Moderately Armored",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. You gain training with Medium armor.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Armor Training.** You gain training with Medium armor.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Light Armor Training"
+  },
+  {
+   "id": "feat-mounted-combatant",
+   "category": "feat",
+   "name": "Mounted Combatant",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength, Dexterity or Wisdom. While mounted: Advantage on attacks against smaller unmounted foes, your mount takes half or no damage from Dex saves, and you can redirect attacks to yourself.",
+   "fullText": "**Ability Score Increase.** +1 to Strength, Dexterity or Wisdom (maximum 20).\n\n**Mounted Strike.** While mounted, you have Advantage on attack rolls against any unmounted creature within 5 feet of your mount that is at least one size smaller than the mount.\n\n**Leap Aside.** If your mount is subjected to an effect that allows a Dexterity save for half damage, it takes no damage on a success and half on a failure, as long as you are riding it and neither of you is Incapacitated.\n\n**Veer.** While mounted, you can force an attack that hits your mount to hit you instead, if you aren't Incapacitated.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-observant",
+   "category": "feat",
+   "name": "Observant",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence or Wisdom. Proficiency (or Expertise) in Insight, Investigation or Perception, and you can take the Search action as a Bonus Action.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence or Wisdom (maximum 20).\n\n**Keen Observer.** Choose Insight, Investigation or Perception. You gain proficiency in it; if you already have it, you gain Expertise in it instead.\n\n**Quick Search.** You can take the Search action as a Bonus Action.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Intelligence or Wisdom 13+",
+   "choices": [
+    {
+     "id": "skill",
+     "label": "Skill",
+     "kind": "skill",
+     "options": [
+      "Insight",
+      "Investigation",
+      "Perception"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feat-piercer",
+   "category": "feat",
+   "name": "Piercer",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. Once per turn reroll one Piercing damage die; Piercing critical hits roll one extra damage die.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Puncture.** Once per turn, when you hit a creature with an attack that deals Piercing damage, you can reroll one of the attack's damage dice and must use the new roll.\n\n**Enhanced Critical.** When you score a Critical Hit that deals Piercing damage, you can roll one more damage die than normal for the extra critical damage.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-poisoner",
+   "category": "feat",
+   "name": "Poisoner",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Dexterity or Intelligence. Your poison damage ignores Resistance, and you can brew doses that add 2d8 Poison damage and the Poisoned condition.",
+   "fullText": "**Ability Score Increase.** +1 to Dexterity or Intelligence (maximum 20).\n\n**Potent Poison.** Damage you deal ignores Resistance to Poison damage.\n\n**Brew Poison.** You gain proficiency with the Poisoner's Kit. With an hour of work and 50 GP of materials, you make doses equal to your Proficiency Bonus. As a Bonus Action you can coat a weapon or piece of ammunition with a dose; it lasts 1 minute or until you hit. A creature hit must make a Constitution save (DC 8 + the modifier of the ability you increased + your Proficiency Bonus) or take 2d8 Poison damage and have the Poisoned condition until the end of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-polearm-master",
+   "category": "feat",
+   "name": "Polearm Master",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. After attacking with a Quarterstaff, Spear or Heavy Reach weapon, hit with the other end as a Bonus Action (1d4), and make a Reaction attack when a creature enters your reach.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Pole Strike.** Right after you take the Attack action and attack with a Quarterstaff, a Spear, or a weapon that has both the Heavy and Reach properties, you can make a Bonus Action attack with the other end. It deals 1d4 Bludgeoning damage.\n\n**Reactive Strike.** While holding one of those weapons, you can take a Reaction to make one melee attack against a creature that enters your reach.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength or Dexterity 13+"
+  },
+  {
+   "id": "feat-resilient",
+   "category": "feat",
+   "name": "Resilient",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 to an ability whose saving throw you aren't proficient in, and you gain proficiency in that saving throw.",
+   "fullText": "**Ability Score Increase.** Choose an ability in which you lack saving throw proficiency. Increase it by 1 (maximum 20).\n\n**Saving Throw Proficiency.** You gain saving throw proficiency with the chosen ability.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "ability",
+     "label": "Ability (+1 and saving throw proficiency)",
+     "kind": "ability",
+     "notProficientSave": true
+    }
+   ]
+  },
+  {
+   "id": "feat-ritual-caster",
+   "category": "feat",
+   "name": "Ritual Caster",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. You always have some level 1 Ritual spells prepared (as many as your Proficiency Bonus), and once per Long Rest you can cast one quickly.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Ritual Spells.** Choose level 1 spells with the Ritual tag, as many as your Proficiency Bonus. You always have them prepared and can cast them with any spell slots you have. The ability you increased is your spellcasting ability for them. Each time your Proficiency Bonus goes up, you add another level 1 Ritual spell.\n\n**Quick Ritual.** Once per Long Rest, you can cast one of those spells with its normal casting time instead of the extra 10 minutes a ritual takes, without a spell slot.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "prerequisite": "Level 4+, Intelligence, Wisdom or Charisma 13+"
+  },
+  {
+   "id": "feat-sentinel",
+   "category": "feat",
+   "name": "Sentinel",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. Reaction attack when a creature near you attacks someone else or Disengages; your Opportunity Attack hits drop the target's Speed to 0.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Guardian.** Right after a creature within 5 feet of you takes the Disengage action or hits a target other than you with an attack, you can make an Opportunity Attack against it.\n\n**Halt.** When you hit a creature with an Opportunity Attack, its Speed becomes 0 for the rest of the current turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Strength or Dexterity 13+"
+  },
+  {
+   "id": "feat-shadow-touched",
+   "category": "feat",
+   "name": "Shadow-Touched",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. You always have Invisibility and one level 1 Illusion or Necromancy spell prepared, and can cast each once per Long Rest without a slot.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Shadow Magic.** Choose one level 1 spell from the Illusion or Necromancy school. You always have it and Invisibility prepared. You can cast each of them once without a spell slot, and you regain that use when you finish a Long Rest. You can also cast them with any spell slots you have. The ability you increased with this feat is your spellcasting ability for them.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "ability",
+     "label": "Ability to increase (your spellcasting ability for these spells)",
+     "kind": "ability",
+     "options": [
+      "int",
+      "wis",
+      "cha"
+     ]
+    },
+    {
+     "id": "spell",
+     "label": "Level 1 Illusion or Necromancy spell",
+     "kind": "spell",
+     "spell": {
+      "level": 1,
+      "schools": [
+       "illusion",
+       "necromancy"
+      ]
+     }
+    }
+   ],
+   "grantsSpells": [
+    "spell-invisibility"
+   ]
+  },
+  {
+   "id": "feat-sharpshooter",
+   "category": "feat",
+   "name": "Sharpshooter",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Dexterity. Your ranged weapon attacks ignore Half and Three-Quarters Cover, don't suffer Disadvantage at long range or in melee.",
+   "fullText": "**Ability Score Increase.** +1 to Dexterity (maximum 20).\n\n**Bypass Cover.** Your ranged weapon attacks ignore Half Cover and Three-Quarters Cover.\n\n**Firing in Melee.** Being within 5 feet of an enemy doesn't give your ranged weapon attacks Disadvantage.\n\n**Long Shots.** Attacking at long range doesn't give your ranged weapon attacks Disadvantage.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Dexterity 13+"
+  },
+  {
+   "id": "feat-shield-master",
+   "category": "feat",
+   "name": "Shield Master",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength. After a melee hit, bash with your Shield to push or knock the target Prone; with a Reaction you take no damage on a successful Dexterity save.",
+   "fullText": "**Ability Score Increase.** +1 to Strength (maximum 20).\n\n**Shield Bash.** When you attack a creature within 5 feet of you as part of the Attack action and hit it with a melee weapon, you can bash it with your Shield. It must make a Strength save (DC 8 + your Strength modifier + your Proficiency Bonus) or be pushed 5 feet away or knocked Prone (your choice). Once per turn.\n\n**Interpose Shield.** If an effect lets you make a Dexterity save for half damage, you can take a Reaction to take no damage on a success, while you hold the Shield.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Shield Training"
+  },
+  {
+   "id": "feat-skill-expert",
+   "category": "feat",
+   "name": "Skill Expert",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 to any ability. Proficiency in one skill, and Expertise in one skill you are proficient in.",
+   "fullText": "**Ability Score Increase.** Increase one ability score of your choice by 1 (maximum 20).\n\n**Skill Proficiency.** You gain proficiency in one skill of your choice.\n\n**Expertise.** Choose one skill you are proficient in but don't have Expertise in. You gain Expertise in it.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "skill",
+     "label": "New skill proficiency",
+     "kind": "skill"
+    },
+    {
+     "id": "expertise",
+     "label": "Skill for Expertise (one you are proficient in)",
+     "kind": "skill"
+    }
+   ]
+  },
+  {
+   "id": "feat-skulker",
+   "category": "feat",
+   "name": "Skulker",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Dexterity. Blindsight 10 ft, Advantage on Stealth checks to Hide in combat, and a missed attack doesn't give away where you are hiding.",
+   "fullText": "**Ability Score Increase.** +1 to Dexterity (maximum 20).\n\n**Blindsight.** You have Blindsight with a range of 10 feet.\n\n**Fog of War.** You have Advantage on Dexterity (Stealth) checks made as part of the Hide action during combat.\n\n**Sniper.** If you make an attack roll while hidden and it misses, making it doesn't reveal where you are.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Dexterity 13+"
+  },
+  {
+   "id": "feat-slasher",
+   "category": "feat",
+   "name": "Slasher",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. Once per turn a Slashing hit reduces the target's Speed by 10 ft; Slashing critical hits give the target Disadvantage on attacks.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Hamstring.** Once per turn, when you hit a creature with an attack that deals Slashing damage, you can reduce its Speed by 10 feet until the start of your next turn.\n\n**Enhanced Critical.** When you score a Critical Hit that deals Slashing damage, the target has Disadvantage on attack rolls until the start of your next turn.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+"
+  },
+  {
+   "id": "feat-speedy",
+   "category": "feat",
+   "name": "Speedy",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Dexterity or Constitution. +10 ft Speed, Dash ignores Difficult Terrain, and Opportunity Attacks against you have Disadvantage.",
+   "fullText": "**Ability Score Increase.** +1 to Dexterity or Constitution (maximum 20).\n\n**Speed Increase.** Your Speed increases by 10 feet.\n\n**Dash over Difficult Terrain.** When you take the Dash action on your turn, Difficult Terrain doesn't cost you extra movement for the rest of that turn.\n\n**Agile Movement.** Opportunity Attacks against you have Disadvantage.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Dexterity or Constitution 13+"
+  },
+  {
+   "id": "feat-spell-sniper",
+   "category": "feat",
+   "name": "Spell Sniper",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. Spell attacks ignore Half and Three-Quarters Cover, have no Disadvantage in melee, and spells with a 10+ ft attack range reach 60 ft farther.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Bypass Cover.** Your attack rolls for spells ignore Half Cover and Three-Quarters Cover.\n\n**Casting in Melee.** Being within 5 feet of an enemy doesn't give your spell attack rolls Disadvantage.\n\n**Increased Range.** When you cast a spell with a range of at least 10 feet that needs an attack roll, its range increases by 60 feet.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Spellcasting or Pact Magic Feature"
+  },
+  {
+   "id": "feat-telekinetic",
+   "category": "feat",
+   "name": "Telekinetic",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. You know Mage Hand and can cast it invisibly with 30 ft more range; as a Bonus Action you can shove a creature 5 ft with your mind.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Minor Telekinesis.** You learn the Mage Hand spell. You can cast it without Verbal or Somatic components, you can make the hand invisible, and its range is 30 feet longer. The ability you increased is your spellcasting ability for it.\n\n**Telekinetic Shove.** As a Bonus Action, you can try to push a creature you can see within 30 feet. It makes a Strength save (DC 8 + the increased ability's modifier + your Proficiency Bonus) or is moved 5 feet toward or away from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "ability",
+     "label": "Ability to increase (your spellcasting ability for Mage Hand)",
+     "kind": "ability",
+     "options": [
+      "int",
+      "wis",
+      "cha"
+     ]
+    }
+   ],
+   "grantsSpells": [
+    "spell-mage-hand"
+   ]
+  },
+  {
+   "id": "feat-telepathic",
+   "category": "feat",
+   "name": "Telepathic",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. Speak mind-to-mind with a creature within 60 ft, and cast Detect Thoughts once per Long Rest without a slot.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Telepathic Utterance.** You can speak telepathically to any creature you can see within 60 feet, in a language you know. It understands you only if it knows that language. This doesn't let it answer.\n\n**Detect Thoughts.** You always have the Detect Thoughts spell prepared. You can cast it once without a spell slot or components and regain that use after a Long Rest; you can also cast it with your spell slots. The ability you increased is your spellcasting ability for it.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "ability",
+     "label": "Ability to increase (your spellcasting ability for Detect Thoughts)",
+     "kind": "ability",
+     "options": [
+      "int",
+      "wis",
+      "cha"
+     ]
+    }
+   ],
+   "grantsSpells": [
+    "spell-detect-thoughts"
+   ]
+  },
+  {
+   "id": "feat-war-caster",
+   "category": "feat",
+   "name": "War Caster",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Intelligence, Wisdom or Charisma. Advantage on Concentration saves, you can cast a spell instead of an Opportunity Attack, and you can do Somatic components with your hands full.",
+   "fullText": "**Ability Score Increase.** +1 to Intelligence, Wisdom or Charisma (maximum 20).\n\n**Concentration.** You have Advantage on Constitution saving throws to keep Concentration.\n\n**Reactive Spell.** When a creature provokes an Opportunity Attack from you by leaving your reach, you can take a Reaction to cast a spell at it instead. The spell must take an action to cast and target only that creature.\n\n**Somatic Components.** You can perform the Somatic components of spells even while holding weapons or a Shield in one or both hands.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+, Spellcasting or Pact Magic Feature"
+  },
+  {
+   "id": "feat-weapon-master",
+   "category": "feat",
+   "name": "Weapon Master",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 4,
+   "summary": "+1 Strength or Dexterity. You can use the mastery property of one more kind of Simple or Martial weapon; you can change it after a Long Rest.",
+   "fullText": "**Ability Score Increase.** +1 to Strength or Dexterity (maximum 20).\n\n**Mastery Property.** Pick one kind of Simple or Martial weapon you are proficient with. You can use its mastery property. When you finish a Long Rest, you can swap it for another eligible kind of weapon.",
+   "source": "PHB 2024",
+   "tags": [
+    "general"
+   ],
+   "prerequisite": "Level 4+",
+   "choices": [
+    {
+     "id": "weapon",
+     "label": "Weapon whose mastery you gain",
+     "kind": "weapon"
+    }
+   ]
+  },
+  {
+   "id": "feat-blind-fighting",
+   "category": "feat",
+   "name": "Blind Fighting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Fighting Style: you have Blindsight with a range of 10 feet.",
+   "fullText": "You have Blindsight with a range of 10 feet: within it you can see anything that isn't behind Total Cover, even while Blinded or in Darkness, and you can see Invisible creatures unless they hide from you.",
+   "source": "PHB 2024",
+   "tags": [
+    "fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature",
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ]
+  },
+  {
+   "id": "feat-interception",
+   "category": "feat",
+   "name": "Interception",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Fighting Style. Reaction (weapon or Shield in hand): when someone within 5 ft of you is hit, reduce the damage by 1d10 + your Proficiency Bonus.",
+   "fullText": "When a creature you can see hits another creature within 5 feet of you with an attack, you can take a Reaction to reduce the damage the target takes by 1d10 plus your Proficiency Bonus (to a minimum of 0). You must be holding a Shield or a Simple or Martial weapon to do this.",
+   "source": "PHB 2024",
+   "tags": [
+    "fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature",
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ]
+  },
+  {
+   "id": "feat-thrown-weapon-fighting",
+   "category": "feat",
+   "name": "Thrown Weapon Fighting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Fighting Style: +2 damage when you hit with a ranged attack using a weapon with the Thrown property.",
+   "fullText": "When you hit with a ranged attack roll using a weapon that has the Thrown property, you gain a +2 bonus to the damage roll.",
+   "source": "PHB 2024",
+   "tags": [
+    "fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature",
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ]
+  },
+  {
+   "id": "feat-unarmed-fighting",
+   "category": "feat",
+   "name": "Unarmed Fighting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 1,
+   "summary": "Fighting Style: your Unarmed Strikes deal 1d6 + Strength (1d8 with both hands free), and a creature you grapple takes 1d4 at the start of your turn.",
+   "fullText": "When you hit with an Unarmed Strike and deal damage, it is 1d6 + your Strength modifier Bludgeoning damage instead of the normal amount. If you are holding no weapon or Shield when you roll, the die is a d8 instead.\n\nAt the start of each of your turns, you can deal 1d4 Bludgeoning damage to one creature you have Grappled.",
+   "source": "PHB 2024",
+   "tags": [
+    "fighting-style"
+   ],
+   "prerequisite": "Fighting Style Feature",
+   "optionOf": [
+    "feature-fighter-fighting-style",
+    "feature-paladin-fighting-style",
+    "feature-ranger-fighting-style",
+    "feature-champion-additional-fighting-style"
+   ]
+  },
+  {
+   "id": "feat-boon-of-energy-resistance",
+   "category": "feat",
+   "name": "Boon of Energy Resistance",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability (maximum 30). Resistance to two damage types you choose (change after a Long Rest); Reaction to send that damage at another creature.",
+   "fullText": "**Ability Score Increase.** +1 to one ability score of your choice (maximum 30).\n\n**Energy Resistances.** You have Resistance to two of these damage types: Acid, Cold, Fire, Lightning, Necrotic, Poison, Psychic, Radiant or Thunder. When you finish a Long Rest, you can change them.\n\n**Energy Redirection.** When you take damage of one of those types, you can take a Reaction to make a creature you can see within 60 feet (not you) make a Dexterity save (DC 8 + your Constitution modifier + your Proficiency Bonus). On a failure it takes 2d12 damage of that type plus your Constitution modifier.",
+   "source": "PHB 2024",
+   "tags": [
+    "epic-boon"
+   ],
+   "prerequisite": "Level 19+",
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "choices": [
+    {
+     "id": "damage-type",
+     "label": "Two damage types to resist",
+     "kind": "damage-type",
+     "count": 2,
+     "options": [
+      "Acid",
+      "Cold",
+      "Fire",
+      "Lightning",
+      "Necrotic",
+      "Poison",
+      "Psychic",
+      "Radiant",
+      "Thunder"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feat-boon-of-fortitude",
+   "category": "feat",
+   "name": "Boon of Fortitude",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability (maximum 30). Your Hit Point maximum goes up by 40 (the app adds it), and once per turn healing gives you extra HP equal to your Constitution modifier.",
+   "fullText": "**Ability Score Increase.** +1 to one ability score of your choice (maximum 30).\n\n**Fortified Health.** Your Hit Point maximum increases by 40. In addition, whenever you regain Hit Points, you can regain additional Hit Points equal to your Constitution modifier. Once you've done that, you can't do it again until the start of your next turn.\n\nThis app adds the 40 to the max HP you type.",
+   "source": "PHB 2024",
+   "tags": [
+    "epic-boon"
+   ],
+   "prerequisite": "Level 19+",
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ]
+  },
+  {
+   "id": "feat-boon-of-recovery",
+   "category": "feat",
+   "name": "Boon of Recovery",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability (maximum 30). Once per Long Rest, when you would drop to 0 HP, drop to 1 and heal half your max HP; you also have ten d10s to heal yourself with a Bonus Action.",
+   "fullText": "**Ability Score Increase.** +1 to one ability score of your choice (maximum 30).\n\n**Last Stand.** When you would be reduced to 0 Hit Points, you can instead drop to 1 Hit Point and regain Hit Points equal to half your Hit Point maximum. Once you use this, you can't again until you finish a Long Rest.\n\n**Recover Vitality.** You have a pool of ten d10s. As a Bonus Action, you can spend dice from the pool, roll them and regain that many Hit Points. You regain all spent dice after a Long Rest.",
+   "source": "PHB 2024",
+   "tags": [
+    "epic-boon"
+   ],
+   "uses": {
+    "max": 10,
+    "recharge": "long-rest",
+    "label": "d10s"
+   },
+   "prerequisite": "Level 19+",
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ]
+  },
+  {
+   "id": "feat-boon-of-skill",
+   "category": "feat",
+   "name": "Boon of Skill",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability (maximum 30). You are proficient in every skill, and you gain Expertise in one skill.",
+   "fullText": "**Ability Score Increase.** +1 to one ability score of your choice (maximum 30).\n\n**All-Around Adept.** You gain proficiency in all skills.\n\n**Expertise.** Choose one skill in which you lack Expertise. You gain Expertise in it.",
+   "source": "PHB 2024",
+   "tags": [
+    "epic-boon"
+   ],
+   "prerequisite": "Level 19+",
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ],
+   "choices": [
+    {
+     "id": "expertise",
+     "label": "Skill for Expertise",
+     "kind": "skill"
+    }
+   ]
+  },
+  {
+   "id": "feat-boon-of-speed",
+   "category": "feat",
+   "name": "Boon of Speed",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "concentration": false,
+   "classes": [],
+   "level": 19,
+   "summary": "+1 to any ability (maximum 30). +30 ft Speed, and as a Bonus Action you can Disengage, which also ends the Grappled condition on you.",
+   "fullText": "**Ability Score Increase.** +1 to one ability score of your choice (maximum 30).\n\n**Escape Artist.** As a Bonus Action, you can take the Disengage action, which also ends the Grappled condition on you.\n\n**Quickness.** Your Speed increases by 30 feet.",
+   "source": "PHB 2024",
+   "tags": [
+    "epic-boon"
+   ],
+   "prerequisite": "Level 19+",
+   "optionOf": [
+    "feature-barbarian-epic-boon",
+    "feature-bard-epic-boon",
+    "feature-cleric-epic-boon",
+    "feature-druid-epic-boon",
+    "feature-fighter-epic-boon",
+    "feature-monk-epic-boon",
+    "feature-paladin-epic-boon",
+    "feature-ranger-epic-boon",
+    "feature-rogue-epic-boon",
+    "feature-sorcerer-epic-boon",
+    "feature-warlock-epic-boon",
+    "feature-wizard-epic-boon"
+   ]
+  }
+ ]
+}

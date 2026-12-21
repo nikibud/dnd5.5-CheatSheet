@@ -221,6 +221,20 @@
   line-height: 1.5;
 }
 
+.card-choice {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 1rem;
+}
+
+.card-choice-label {
+  font-weight: bold;
+  color: var(--type);
+}
+
 .card-facts {
   margin: 14px 0 4px;
   padding-top: 10px;

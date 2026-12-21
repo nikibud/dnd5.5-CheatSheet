@@ -56,6 +56,11 @@ export interface Health {
   conditions: ConditionId[];
   /** Exhaustion level 0–6 (0 = not exhausted). */
   exhaustion: number;
+  /**
+   * #61: Hit Points from feats (Tough, Boon of Fortitude) already counted in `maxHp`, so a
+   * Level Up can add the difference (see withFeatHp). Absent: none counted (records before #61).
+   */
+  featHp?: number;
 }
 
 export const MAX_HP_LIMIT = 999;
@@ -130,6 +135,7 @@ export function normalizeHealth(v: unknown): Health {
     deathSaves: { successes: int(ds.successes, 0, 3, 0), failures: int(ds.failures, 0, 3, 0) },
     conditions: CONDITION_IDS.filter((id) => list.includes(id)),
     exhaustion: int(v.exhaustion, 0, MAX_EXHAUSTION, 0),
+    ...(maxHp !== null && typeof v.featHp === 'number' && v.featHp > 0 && { featHp: int(v.featHp, 0, maxHp, 0) }),
   };
 }
 
@@ -158,6 +164,53 @@ export function setMaxHp(h: Health, max: number): Health {
   if (h.maxHp === null) return { ...h, maxHp: m, hp: m };
   const hp = h.hp >= h.maxHp ? m : Math.min(h.hp, m);
   return { ...h, maxHp: m, hp };
+}
+
+// ---------- Hit Points from feats (#61) ----------
+
+/** Feats that raise the Hit Point maximum: Tough (+2 per character level), Boon of Fortitude (+40). */
+export const FEAT_HP: Readonly<Record<string, (level: number) => number>> = {
+  'feat-tough': (level) => 2 * level,
+  'feat-boon-of-fortitude': () => 40,
+};
+
+/** HP maximum bonus from the character's feats at its level. */
+export function featHpBonus(r: { features: readonly string[]; level: number }): number {
+  return r.features.reduce((n, id) => n + (FEAT_HP[id]?.(r.level) ?? 0), 0);
+}
+
+const FEAT_HP_NAMES: Readonly<Record<string, string>> = { 'feat-tough': 'Tough', 'feat-boon-of-fortitude': 'Boon of Fortitude' };
+
+/** Feat names and bonuses, for the max HP form: [{ name: "Tough", hp: 10 }]. */
+export function featHpParts(r: { features: readonly string[]; level: number }): { name: string; hp: number }[] {
+  return r.features.filter((id) => FEAT_HP[id]).map((id) => ({ name: FEAT_HP_NAMES[id] ?? id, hp: FEAT_HP[id](r.level) }));
+}
+
+/**
+ * Bring the feat bonus counted in `maxHp` up to date (after a Level Up, its undo, or a feat
+ * change): the maximum moves by the difference, and HP the same way as setMaxHp. Nothing to
+ * do while max HP isn't set: the bonus is added when the player types it (setBaseMaxHp).
+ */
+export function withFeatHp(h: Health, bonus: number): Health {
+  const had = h.featHp ?? 0;
+  if (h.maxHp === null || bonus === had) return h;
+  return countFeatHp(setMaxHp(h, h.maxHp + bonus - had), bonus);
+}
+
+/** `h` with featHp set to `bonus` (left out when 0). */
+function countFeatHp(h: Health, bonus: number): Health {
+  const out = { ...h };
+  delete out.featHp;
+  if (bonus > 0 && out.maxHp !== null) out.featHp = Math.min(bonus, out.maxHp);
+  return out;
+}
+
+/** Max HP as the player typed it, without the feat bonus. */
+export const baseMaxHp = (h: Health): number | null => (h.maxHp === null ? null : h.maxHp - (h.featHp ?? 0));
+
+/** The player types max HP without feats; the feat bonus is added on top. */
+export function setBaseMaxHp(h: Health, base: number, bonus: number): Health {
+  return countFeatHp(setMaxHp(h, base + bonus), bonus);
 }
 
 export interface DamageResult {

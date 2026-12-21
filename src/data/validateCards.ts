@@ -7,6 +7,7 @@ import {
   CARD_TYPES,
   CATEGORIES,
   CLASS_IDS,
+  FEAT_CHOICE_KINDS,
   RECHARGES,
   SCHEMA_VERSION,
   SOURCES,
@@ -28,6 +29,36 @@ const oneOf = (list: readonly string[], v: unknown): boolean =>
 
 const REQUIRED_STRINGS = ['id', 'name', 'summary', 'fullText'] as const;
 const OPTIONAL_STRINGS = ['castingTime', 'range', 'duration', 'replacedBy', 'prerequisite'] as const;
+
+/** #61: a feat's `choices` list (see FeatChoice). */
+function validateFeatChoices(choices: unknown, err: (m: string) => void) {
+  if (!Array.isArray(choices) || choices.length === 0) return err('"choices" must be a non-empty list');
+  const ids = new Set<string>();
+  for (const c of choices) {
+    if (!isObj(c) || !isNonEmptyString(c.id) || !isNonEmptyString(c.label) || !oneOf(FEAT_CHOICE_KINDS, c.kind)) {
+      err(`"choices" entries need id, label and kind (one of ${FEAT_CHOICE_KINDS.join(', ')})`);
+      continue;
+    }
+    if (ids.has(c.id)) err(`"choices" id "${c.id}" is used twice`);
+    ids.add(c.id);
+    if (c.count !== undefined && !(isInt(c.count) && c.count >= 1)) err(`"choices" ${c.id}: "count" must be a positive integer`);
+    if (c.options !== undefined && (!Array.isArray(c.options) || c.options.length === 0 || c.options.some((o) => !isNonEmptyString(o))))
+      err(`"choices" ${c.id}: "options" must be a non-empty list of strings`);
+    if (c.kind === 'ability' && Array.isArray(c.options) && c.options.some((o) => !oneOf(ABILITIES, o)))
+      err(`"choices" ${c.id}: ability options must be ${ABILITIES.join(', ')}`);
+    if (Array.isArray(c.options) && isInt(c.count) && c.count > c.options.length)
+      err(`"choices" ${c.id}: "count" is more than the options`);
+    if (c.notProficientSave !== undefined && (c.kind !== 'ability' || typeof c.notProficientSave !== 'boolean'))
+      err(`"choices" ${c.id}: "notProficientSave" is true/false and only for ability choices`);
+    if (c.kind === 'spell') {
+      const sp = c.spell;
+      if (!isObj(sp) || !isInt(sp.level) || sp.level < 0 || sp.level > 9) err(`"choices" ${c.id}: spell choices need "spell.level" 0–9`);
+      else if (sp.schools !== undefined && (!Array.isArray(sp.schools) || sp.schools.some((x) => !oneOf(SPELL_SCHOOLS, x))))
+        err(`"choices" ${c.id}: "spell.schools" must list spell schools`);
+      if (c.options !== undefined) err(`"choices" ${c.id}: spell choices take "spell", not "options"`);
+    } else if (c.spell !== undefined) err(`"choices" ${c.id}: only spell choices take "spell"`);
+  }
+}
 
 function validateUses(uses: unknown, err: (m: string) => void) {
   if (!isObj(uses)) return err('"uses" must be an object');
@@ -149,6 +180,15 @@ export function validateCard(card: unknown): string[] {
         if (!isObj(s) || !isNonEmptyString(s.card) || !isInt(s.amount) || s.amount < 1)
           err('"spends" entries need a card id and a positive integer amount');
   }
+  if (card.choices !== undefined) {
+    if (card.category !== 'feat') err('only feats may have "choices"');
+    validateFeatChoices(card.choices, err);
+  }
+  if (card.grantsSpells !== undefined) {
+    if (card.category !== 'feat') err('only feats may have "grantsSpells"');
+    if (!Array.isArray(card.grantsSpells) || card.grantsSpells.length === 0 || card.grantsSpells.some((g) => !isNonEmptyString(g)))
+      err('"grantsSpells" must be a non-empty list of spell card ids');
+  }
   if (card.optionOf !== undefined &&
     (!Array.isArray(card.optionOf) || card.optionOf.length === 0 ||
       card.optionOf.some((o) => !isNonEmptyString(o))))
@@ -187,6 +227,10 @@ export function validateCardFile(data: unknown, knownIds: ReadonlySet<string> = 
       for (const s of card.spends)
         if (isObj(s) && isNonEmptyString(s.card) && !known(s.card))
           errors.push(`${String(card.id)}: "spends" points to unknown id "${s.card}"`);
+    if (Array.isArray(card.grantsSpells))
+      for (const g of card.grantsSpells)
+        if (isNonEmptyString(g) && !known(g))
+          errors.push(`${String(card.id)}: "grantsSpells" points to unknown id "${g}"`);
     if (Array.isArray(card.optionOf))
       for (const o of card.optionOf)
         if (isNonEmptyString(o) && !known(o))

@@ -37,6 +37,7 @@ import { useCustomCards } from './CustomCards.tsx';
 import { useLiveRecord } from './useLiveRecord.ts';
 import { useLevelUp } from './LevelUp.tsx';
 import { useHealth } from './useHealth.ts';
+import { featChoiceLabels } from './feats.ts';
 import { wildShapeTempHp } from '../library/filterBeasts.ts';
 import { HealthPanel } from './HealthPanel.tsx';
 import type { Tracker } from './useTracker.ts';
@@ -125,6 +126,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const [active, setActive] = useState<TabId>(() => initialTab(record.id, location.hash, shown));
   const panelsRef = useRef<HTMLDivElement>(null);
   const stats = { level: record.level };
+  const featChoices = useMemo(() => featChoiceLabels(record.choices.featChoices, { cards: data.cards, weapons: data.rules.weapons }), [record, data]);
   // #30: HP block; its messages use the tracker's toast, and the tracker's Long Rest restores HP.
   const notify = useRef<Tracker['notify']>(undefined);
   const health = useHealth(record, update, notify);
@@ -174,7 +176,7 @@ export function CharacterPage(props: { record: CharacterRecord; data: RulesData;
   const cardList = (cards: CardData[], headingLevel: 3 | 4 = 3) => (
     <div class="card-list">
       {cards.map((c) => (
-        custom.wrap(c, <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} action={<CardUseButtons card={c} tracker={tracker} />} />)
+        custom.wrap(c, <Card key={c.id} card={c} stats={stats} headingLevel={headingLevel} choice={featChoices.get(c.id)} action={<CardUseButtons card={c} tracker={tracker} />} />)
       ))}
     </div>
   );

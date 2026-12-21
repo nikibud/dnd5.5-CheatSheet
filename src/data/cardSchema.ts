@@ -181,6 +181,38 @@ export interface Card {
   optionOf?: string[];
   /** Prerequisite text for options and feats, e.g. "Level 5+ Warlock". */
   prerequisite?: string;
+  /** #61, feats: what the feat asks the player to choose. */
+  choices?: FeatChoice[];
+  /** #61, feats: spell card ids the feat always gives (Fey-Touched → Misty Step). */
+  grantsSpells?: string[];
+}
+
+/** #61: what a choice of a feat picks from. */
+export const FEAT_CHOICE_KINDS = ['ability', 'skill', 'damage-type', 'spell', 'weapon'] as const;
+export type FeatChoiceKind = (typeof FEAT_CHOICE_KINDS)[number];
+
+/**
+ * #61: a choice a feat asks for when it is taken (Resilient's ability, Elemental Adept's damage
+ * type, Fey-Touched's spell). The picks are stored on the character (choices.featChoices) and
+ * shown on the card.
+ */
+export interface FeatChoice {
+  /** Key of the picks in choices.featChoices, unique within the card, e.g. "ability". */
+  id: string;
+  /** Question shown above the options, e.g. "Ability to increase". */
+  label: string;
+  kind: FeatChoiceKind;
+  /** How many to pick (default 1); picks are always different. */
+  count?: number;
+  /**
+   * Allowed values: ability ids ("str"…), skill names ("Arcana"), damage types ("Fire"). Absent:
+   * every ability / skill / damage type / weapon. Not used for "spell".
+   */
+  options?: string[];
+  /** "ability" only: leave out abilities whose saving throw the class is already proficient in (Resilient). */
+  notProficientSave?: boolean;
+  /** "spell" only: which spells may be picked (any class list). */
+  spell?: { level: number; schools?: SpellSchool[] };
 }
 
 /** One JSON data file (e.g. public/data/spells.json). */
