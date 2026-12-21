@@ -1,6 +1,6 @@
 # Fill missing content: full 2024 Player's Handbook + party extras
 
-> Status: issues-created
+> Status: in-progress
 > Repo: nikibud/dnd5.5-CheatSheet
 > Last updated: 2026-12-21
 
@@ -307,3 +307,7 @@ Existing app (Vite + React + TS, GitHub Pages). No new services.
 - [2026-12-21] 💡 The four subclass issues (#65–#68) and four tips issues (#72–#75) all touch shared files (rules data, class-features, data/extra index). Run them one at a time or rebase often to avoid merge conflicts.
 - [2026-12-21] 💡 #61 (feats) and #63 (spells) both touch Fey-Touched/Shadow-Touched spell choices; whichever lands second should check the spell ids exist.
 - [2026-12-21] 💡 #60 is small and unblocks almost everything: do it first, and let it carry this spec file to main.
+- [2026-12-21] 💡 (#71) Add a "CR up to" option to the beast filter, and default the Wild Shape level/Moon toggle to the active druid.
+- [2026-12-21] 💡 (#71) Later: mark a druid's known forms (adds tracking, kept out of #71).
+- [2026-12-21] 💡 (#70) #76 should reuse WeaponPicker with masteryWeapons/masteryCount from rules.ts. Add the Level Up weapons step to the level-up screenshot script.
+- [2026-12-21] 💡 (#60) #61, #63, #64 should use the card `aliases` field for other PHB name changes. Swap the 2022/Playtest preview samples for real Tabaxi/Psion cards once #64/#69 land. A smaller tag would keep "Playtest" on one line with the Bonus Action pill.
