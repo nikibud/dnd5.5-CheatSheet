@@ -18,11 +18,13 @@
 //   4/10/16, Barbarian 4/10) or the character has fewer picks than it should (made before #70).
 //   The new picks are added and one earlier weapon may be swapped.
 // - Not tracked: the Wizard's spellbook (prepared spells come from the whole Wizard list, as in
-//   creation), ability scores and Hit Points.
+//   creation), ability scores and Hit Points (typed by the player; #61: the Tough and Boon of
+//   Fortitude bonus is added to them, see withLevelFields).
 
 import type { ClassId } from '../data/cardSchema.ts';
 import { classLevel, findClass } from '../data/rules.ts';
 import {
+  assembleFeatures,
   buildRecord,
   casting,
   extraSpellSources,
@@ -37,6 +39,7 @@ import {
   type StepId,
 } from './rules.ts';
 import type { CharacterRecord, LevelHistoryEntry, LevelSnapshot } from './schema.ts';
+import { featHpBonus, readHealth, withFeatHp } from './hp.ts';
 
 export const MAX_LEVEL = 20;
 export const canLevelUp = (record: CharacterRecord) => record.level < MAX_LEVEL;
@@ -180,6 +183,10 @@ export function numberChanges(data: RulesData, before: Draft, after: Draft): { l
   const add = (label: string, from: string | number | undefined, to: string | number | undefined) => {
     if (String(from ?? '–') !== String(to ?? '–')) out.push({ label, from: String(from ?? '–'), to: String(to ?? '–') });
   };
+  // #61: Tough (+2 per level) and Boon of Fortitude (+40), added to the max HP the player typed.
+  const hpB = featHpBonus({ features: assembleFeatures(data, before), level: before.level });
+  const hpA = featHpBonus({ features: assembleFeatures(data, after), level: after.level });
+  if (hpA !== hpB) out.push({ label: 'Max HP from feats', from: `+${hpB}`, to: `+${hpA}` });
   add('Proficiency Bonus', `+${classLevel(data.rules, classId, before.level).proficiencyBonus}`, `+${classLevel(data.rules, classId, after.level).proficiencyBonus}`);
   const cls = findClass(data.rules, classId);
   const rowB = classLevel(data.rules, classId, before.level);
@@ -221,6 +228,18 @@ export const levelFields = (r: CharacterRecord): LevelFields => ({
   levelHistory: r.levelHistory,
   updatedAt: r.updatedAt,
 });
+
+/**
+ * Write Level Up (or undo) fields onto a record: what store.updateLevel saves and the page
+ * shows. #61: the HP maximum follows the feats (Tough +2 per level, Boon of Fortitude +40),
+ * once the player has set it.
+ */
+export function withLevelFields(record: CharacterRecord, fields: LevelFields): CharacterRecord {
+  const next = { ...record, ...fields };
+  if (!record.health) return next;
+  const health = withFeatHp(readHealth(record), featHpBonus(fields));
+  return health === record.health ? next : { ...next, health };
+}
 
 /**
  * Apply a finished Level Up to the record. Features are rebuilt from the rules (the snapshot

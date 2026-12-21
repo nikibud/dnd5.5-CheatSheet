@@ -42,6 +42,13 @@ export interface CharacterChoices {
    * schemaVersion bump: absent for classes without Weapon Mastery and for records saved before #70.
    */
   weaponMasteries?: string[];
+  /**
+   * #61: what each feat with `choices` asks for, keyed by where the feat was taken
+   * ("<feat id>@<slot>", see featKey in feats.ts) → choice id → picked values, e.g.
+   * { "feat-resilient@feature-fighter-ability-score-improvement@4": { "ability": ["wis"] } }.
+   * Optional, no schemaVersion bump: absent when no feat asks for anything.
+   */
+  featChoices?: Record<string, Record<string, string[]>>;
 }
 
 export interface CharacterSpells {

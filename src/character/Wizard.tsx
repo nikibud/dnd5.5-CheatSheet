@@ -13,6 +13,8 @@ import { getShow2014, isVisible, setShow2014 } from '../data/visibility.ts';
 import { RadioList, CheckList } from './ChoiceList.tsx';
 import { SpellList, SpellSearch } from './SpellPicker.tsx';
 import { WeaponPicker } from './WeaponPicker.tsx';
+import { FeatChoices, FeatPicker } from './FeatPicker.tsx';
+import { BACKGROUND_SLOT, featChoiceLabels } from './feats.ts';
 import {
   MAGIC_INITIATE_LISTS,
   allSpellIds,
@@ -22,6 +24,7 @@ import {
   emptyDraft,
   extraFor,
   extraSpellSources,
+  featSpells,
   findBackground,
   findSpecies,
   masteryCardIds,
@@ -205,7 +208,7 @@ export function CharacterWizard({ newId = () => crypto.randomUUID() }: WizardPro
       {step === 'species' && <SpeciesStep data={rules} draft={draft} update={update} show2014={show2014} onShow2014={toggle2014} />}
       {step === 'class' && <ClassStep data={rules} draft={draft} update={update} />}
       {step === 'subclass' && <SubclassStep data={rules} draft={draft} update={update} />}
-      {step === 'background' && <BackgroundStep data={rules} draft={draft} update={update} />}
+      {step === 'background' && <BackgroundStep data={rules} draft={draft} update={update} show2014={show2014} />}
       {step === 'choices' && <ChoicesStep data={rules} draft={draft} update={update} show2014={show2014} />}
       {step === 'weapons' && <WeaponMasteryStep data={rules} draft={draft} update={update} />}
       {step === 'spells' && <SpellsStep data={rules} draft={draft} update={update} show2014={show2014} />}
@@ -315,12 +318,19 @@ function SpeciesStep(props: { data: RulesData; draft: Draft; update: Update; sho
         />
       ))}
       {speciesFeatChoices(data, species?.id).map((c) => (
-        <RadioList
+        <FeatPicker
           key={c.trait}
+          data={data}
+          draft={draft}
+          update={update}
+          show2014={props.show2014}
+          single
+          max={1}
+          slot={c.trait}
           legend={`${data.cards.get(c.trait)?.name ?? 'Versatile'}: choose an Origin feat`}
-          value={draft.choices.speciesFeats[c.trait]}
-          onChange={(v) => update((d) => ({ ...d, choices: { ...d.choices, speciesFeats: { ...d.choices.speciesFeats, [c.trait]: v } } }))}
-          items={c.options.map((o) => ({ value: o.id, label: o.name, tag: sourceTag(o), hint: o.summary }))}
+          values={draft.choices.speciesFeats[c.trait] ? [draft.choices.speciesFeats[c.trait]] : []}
+          onChange={([v]) => update((d) => ({ ...d, choices: { ...d.choices, speciesFeats: { ...d.choices.speciesFeats, [c.trait]: v } } }))}
+          options={c.options}
         />
       ))}
     </>
@@ -399,7 +409,7 @@ export function SubclassStep({ data, draft, update }: { data: RulesData; draft: 
   );
 }
 
-function BackgroundStep({ data, draft, update }: { data: RulesData; draft: Draft; update: Update }) {
+function BackgroundStep({ data, draft, update, show2014 }: { data: RulesData; draft: Draft; update: Update; show2014: boolean }) {
   const bg = findBackground(data.rules, draft.backgroundId);
   const boosts = draft.choices.abilityBoosts ?? { mode: 'two-one' as const, bonuses: {} };
   const setBoosts = (b: typeof boosts) => update((d) => ({ ...d, choices: { ...d.choices, abilityBoosts: b } }));
@@ -490,6 +500,7 @@ function BackgroundStep({ data, draft, update }: { data: RulesData; draft: Draft
                 {bg.feat.note ? ` (${bg.feat.note})` : ''}
               </h3>
               <Card card={feat} headingLevel={4} />
+              <FeatChoices data={data} draft={draft} update={update} show2014={show2014} feat={feat} slot={BACKGROUND_SLOT} />
             </>
           )}
         </>
@@ -523,6 +534,12 @@ export function ChoicesStep(props: {
       {groups.map((g) => {
         const values = draft.choices.classOptions[g.feature] ?? [];
         const picked = values.map((id) => data.cards.get(id)).filter((c) => !!c);
+        const setValues = (ids: string[]) => update((d) => ({ ...d, choices: { ...d.choices, classOptions: { ...d.choices.classOptions, [g.feature]: ids } } }));
+        // #61: Fighting Style, Epic Boon and Ability Score Improvement groups hold feats.
+        if (g.options.every((c) => c.category === 'feat'))
+          return (
+            <FeatPicker key={g.feature} data={data} draft={draft} update={update} show2014={show2014} legend={g.name} slot={g.feature} options={g.options} values={values} max={g.count} onChange={setValues} />
+          );
         return (
           <CheckList
             key={g.feature}
@@ -657,11 +674,12 @@ export function SpellsStep({ data, draft, update, show2014 }: { data: RulesData;
 function ReviewStep({ data, draft }: { data: RulesData; draft: Draft }) {
   const cls = findClass(data.rules, draft.classId!);
   const features = assembleFeatures(data, draft).map((id) => data.cards.get(id)!);
-  const spells = allSpellIds(draft)
+  const spells = [...new Set([...allSpellIds(draft), ...featSpells(data, draft).flatMap((e) => [...e.cantrips, ...e.spells])])]
     .map((id) => data.cards.get(id)!)
     .filter(Boolean)
     .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
   const cast = casting(data.rules, cls.id, draft.level, draft.choices);
+  const choices = featChoiceLabels(buildRecord(data, draft, { id: '', now: new Date(0) }).choices.featChoices, { cards: data.cards, weapons: data.rules.weapons });
   return (
     <>
       <CharacterSummary data={data} draft={draft} />
@@ -670,7 +688,7 @@ function ReviewStep({ data, draft }: { data: RulesData; draft: Draft }) {
       <p class="muted">Tap a card to read the full rules.</p>
       <div class="card-list">
         {features.map((c) => (
-          <Card key={c.id} card={c} headingLevel={4} />
+          <Card key={c.id} card={c} headingLevel={4} choice={choices.get(c.id)} />
         ))}
       </div>
       {spells.length > 0 && (

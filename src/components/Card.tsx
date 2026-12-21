@@ -28,6 +28,8 @@ export interface CardProps {
   stats?: CharacterStats;
   /** #9: Use / Cast buttons shown under the front face (character page only). */
   action?: ComponentChildren;
+  /** #61: what the player picked for this feat, e.g. "Wisdom" or "Fire" (shown on both faces). */
+  choice?: string;
 }
 
 const reducedMotion = () =>
@@ -64,7 +66,7 @@ export function useFlipAnimation(ref: RefObject<HTMLElement | null>, flipped: bo
   }, [flipped]);
 }
 
-export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, action }: CardProps) {
+export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, action, choice }: CardProps) {
   const [flipped, setFlipped] = useState(defaultFlipped);
   const ref = useRef<HTMLElement>(null);
   const id = useId();
@@ -121,6 +123,11 @@ export function Card({ card, defaultFlipped = false, headingLevel = 3, stats, ac
 
       <div class="card-body" id={bodyId}>
         {flipped ? <Back card={card} /> : <Front card={card} stats={stats} />}
+        {choice && (
+          <p class="card-choice">
+            <span class="card-choice-label">Your choice:</span> {choice}
+          </p>
+        )}
       </div>
 
       {!flipped && action}

@@ -901,3 +901,19 @@ button.menu-button {
   font-weight: bold;
   color: var(--oxblood);
 }
+
+/* #61 Feat picker: the "Show N more feats" button and a picked feat's questions. */
+.feat-picker .feat-more {
+  margin: -4px 0 12px;
+}
+
+.feat-choices {
+  margin: 0 0 16px;
+  padding: 4px 12px 2px;
+  border-left: 4px solid var(--gold);
+}
+
+.hp-feat-total {
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+}

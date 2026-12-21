@@ -4,7 +4,7 @@
 // itself refuse a second character with the same name, even if two tabs save at once.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { migrate, normalizeName, type CharacterRecord } from './schema.ts';
-import type { LevelFields } from './levelUp.ts';
+import { withLevelFields, type LevelFields } from './levelUp.ts';
 
 export const DB_NAME = 'dnd55';
 export const DB_VERSION = 1;
@@ -235,7 +235,7 @@ export async function updateLevel(id: string, fields: LevelFields): Promise<void
   const tx = db.transaction(STORE, 'readwrite');
   const record = await tx.store.get(id);
   if (!record) throw new Error('This character is not on this phone.');
-  await tx.store.put({ ...record, ...fields });
+  await tx.store.put(withLevelFields(record, fields));
   await tx.done;
 }
 

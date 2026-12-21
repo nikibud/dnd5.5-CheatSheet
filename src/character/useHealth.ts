@@ -11,6 +11,9 @@ import type { ConditionId, DeathSaves, Health } from './hp.ts';
 
 export interface HealthControls {
   health: Health;
+  /** #61: HP maximum bonus from feats (Tough, Boon of Fortitude), added to what the player types. */
+  featHp: { name: string; hp: number }[];
+  /** Set the max HP as typed by the player, without the feat bonus (featHp is added). */
   setMaxHp: (max: number) => void;
   damage: (amount: number) => void;
   heal: (amount: number) => void;
@@ -59,11 +62,14 @@ export function useHealth(record: CharacterRecord, update: (change: RecordChange
     notify('done', message, () => commit(before));
   };
 
+  const featHp = H.featHpParts(record);
+  const bonus = featHp.reduce((n, p) => n + p.hp, 0);
   return {
     health,
+    featHp,
     setMaxHp(max) {
-      const next = H.setMaxHp(current.current, max);
-      change(next, `Max HP set to ${next.maxHp}. ${hpNow(next)}.`);
+      const next = H.setBaseMaxHp(current.current, max, bonus);
+      change(next, `Max HP set to ${next.maxHp}${bonus ? ` (${max} + ${bonus} from ${featHp.map((p) => p.name).join(' and ')})` : ''}. ${hpNow(next)}.`);
     },
     damage(amount) {
       const res = H.damage(current.current, amount);

@@ -15,6 +15,7 @@ import {
   EXHAUSTION_INFO,
   MAX_EXHAUSTION,
   MAX_HP_LIMIT,
+  baseMaxHp,
   conditionInfo,
   exhaustionEffects,
   healthState,
@@ -62,7 +63,10 @@ function NumberBox(props: { id: string; label?: string; value: string; onInput: 
 
 /** "Set max HP" form: shown until the player types it, and from "Change max HP". */
 function MaxHpForm({ health, controls, onDone }: { health: Health; controls: HealthControls; onDone?: () => void }) {
-  const [text, setText] = useState(health.maxHp ? String(health.maxHp) : '');
+  const base = baseMaxHp(health);
+  const [text, setText] = useState(base ? String(base) : '');
+  const bonus = controls.featHp.reduce((n, p) => n + p.hp, 0);
+  const typed = parseAmount(text, MAX_HP_LIMIT);
   const [error, setError] = useState<string | null>(null);
   const save = () => {
     const n = parseAmount(text, MAX_HP_LIMIT);
@@ -81,6 +85,12 @@ function MaxHpForm({ health, controls, onDone }: { health: Health; controls: Hea
       </label>
       <p id="hp-max-help" class="muted hp-help">
         Your Hit Point maximum, from your paper sheet. The app doesn’t know your Constitution score, so type it here and change it after a Level Up.
+        {bonus > 0 && (
+          <>
+            {' '}Type it without {controls.featHp.map((p) => p.name).join(' and ')}: the app adds {controls.featHp.map((p) => `+${p.hp} from ${p.name}`).join(' and ')}
+            {controls.featHp.some((p) => p.name === 'Tough') && ' (+2 per level, also after each Level Up)'}.
+          </>
+        )}
       </p>
       <div class="hp-row">
         <NumberBox id="hp-max-input" value={text} onInput={setText} onEnter={save} describedBy={error ? 'hp-max-help hp-max-error' : 'hp-max-help'} />
@@ -93,6 +103,11 @@ function MaxHpForm({ health, controls, onDone }: { health: Health; controls: Hea
           </button>
         )}
       </div>
+      {bonus > 0 && typed !== undefined && (
+        <p class="hp-feat-total" aria-live="polite">
+          {typed} + {bonus} = <strong>{Math.min(MAX_HP_LIMIT, typed + bonus)} max HP</strong>
+        </p>
+      )}
       {error && (
         <p id="hp-max-error" class="res-error" role="alert">
           {error}

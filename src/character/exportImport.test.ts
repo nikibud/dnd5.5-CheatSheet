@@ -64,6 +64,21 @@ describe('round trip', () => {
     expect(parseExport(exportJson({ ...r, pin: null })).pin).toBeNull();
   });
 
+  it('keeps feat choices and the feat HP bonus (#61)', () => {
+    const base = fullRecord();
+    const r: CharacterRecord = {
+      ...base,
+      choices: { ...base.choices, featChoices: { 'feat-resilient@x@4': { ability: ['wis'] } } },
+      health: { maxHp: 40, hp: 40, tempHp: 0, deathSaves: { successes: 0, failures: 0 }, conditions: [], exhaustion: 0, featHp: 8 },
+    };
+    const back = parseExport(exportJson(r));
+    expect(back.choices.featChoices).toEqual({ 'feat-resilient@x@4': { ability: ['wis'] } });
+    expect(back.health?.featHp).toBe(8);
+    const f = fileOf(r);
+    (f.character.health as Record<string, unknown>).featHp = 99;
+    expect(() => parseExport(textOf(f))).toThrow(ImportError);
+  });
+
   it('accepts a UTF-8 BOM and recomputes nameKey', () => {
     const f = fileOf(fullRecord());
     f.character.nameKey = 'something else';
