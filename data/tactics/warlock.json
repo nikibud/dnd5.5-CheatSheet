@@ -133,6 +133,576 @@
    "fallback": "Choose your resistance after each rest based on the enemies you expect."
   },
   {
+   "id": "fey-open-faerie-fire",
+   "group": "opening",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Faerie Fire the group",
+   "text": "Light up the enemy pack with {spell-faerie-fire}: every attack against a glowing creature has Advantage, and Invisible ones are revealed.",
+   "fallbackSummary": "Make the enemy easy to hit",
+   "fallback": "Open with a spell that gives the whole party Advantage against a group of enemies."
+  },
+  {
+   "id": "fey-open-taunting-step",
+   "group": "opening",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Taunting Step out of the melee",
+   "text": "Teleport away with {feature-archfey-patron-steps-of-the-fey} and pick Taunting Step: foes next to where you were attack your friends with Disadvantage.",
+   "fallbackSummary": "Teleport away and taunt them",
+   "fallback": "Teleport out of the melee in a way that makes the enemies you left behind miss your friends more."
+  },
+  {
+   "id": "fey-open-plant-growth",
+   "group": "opening",
+   "subclass": "archfey-patron",
+   "minLevel": 5,
+   "summary": "Plant Growth chokes the road",
+   "text": "{spell-plant-growth} turns a 100-foot circle into thick brush where each foot costs 4, with no Concentration: blast foes as they wade in.",
+   "fallbackSummary": "Slow them to a crawl",
+   "fallback": "Fill a wide area with terrain that slows enemies badly, then attack them as they struggle through."
+  },
+  {
+   "id": "fey-open-greater-invisibility",
+   "group": "opening",
+   "subclass": "archfey-patron",
+   "minLevel": 7,
+   "summary": "Turn invisible, then blast",
+   "text": "Cast {spell-greater-invisibility} on yourself: you stay hidden while you attack, so your Eldritch Blasts have Advantage.",
+   "fallbackSummary": "Go invisible and keep attacking",
+   "fallback": "Make yourself invisible in a way that lasts while you attack, so your attacks have Advantage."
+  },
+  {
+   "id": "fey-open-bewitching",
+   "group": "opening",
+   "subclass": "archfey-patron",
+   "minLevel": 14,
+   "summary": "Enchant, then vanish for free",
+   "text": "{feature-archfey-patron-bewitching-magic}: cast {spell-hold-person} with your action and a slot, then Misty Step away in the same action.",
+   "fallbackSummary": "Cast, then teleport for free",
+   "fallback": "After an Enchantment or Illusion spell, use the free teleport that comes with it to get to safety."
+  },
+  {
+   "id": "cel-open-guiding-bolt",
+   "group": "opening",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Guiding Bolt at your pact level",
+   "text": "Your Pact Magic slots are always your highest level, so {spell-guiding-bolt} hits hard, and the next attack on the target has Advantage.",
+   "fallbackSummary": "Hit hard, set up a friend",
+   "fallback": "Open with a spell attack that hits hard and gives the next attack on that target Advantage."
+  },
+  {
+   "id": "cel-open-stand-back",
+   "group": "opening",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Stand where you see everyone",
+   "text": "{feature-celestial-patron-healing-light} reaches 60 feet, so start the fight behind the front line, where you can see every friend.",
+   "fallbackSummary": "Stand where you can reach everyone",
+   "fallback": "Place yourself behind the front line, within range of every friend you might need to heal."
+  },
+  {
+   "id": "cel-open-wall-of-fire",
+   "group": "opening",
+   "subclass": "celestial-patron",
+   "minLevel": 7,
+   "summary": "Wall of Fire across the rush",
+   "text": "Drop {spell-wall-of-fire} across the enemies' path: the hot side burns anyone who ends a turn near it, and {feature-celestial-patron-radiant-soul} adds to it.",
+   "fallbackSummary": "Burn them with a wall",
+   "fallback": "Put a damaging wall between the enemies and your party."
+  },
+  {
+   "id": "cel-open-guardian",
+   "group": "opening",
+   "subclass": "celestial-patron",
+   "minLevel": 7,
+   "summary": "Guardian of Faith at the door",
+   "text": "Place {spell-guardian-of-faith} in a doorway: enemies that come near take 20 Radiant damage, with no Concentration needed.",
+   "fallbackSummary": "Guard the chokepoint",
+   "fallback": "Place a damaging guardian at a chokepoint, so you can concentrate on something else."
+  },
+  {
+   "id": "goo-open-laughter",
+   "group": "opening",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Hideous Laughter on the brute",
+   "text": "{spell-hideous-laughter} drops the strongest enemy Prone and Incapacitated. Ask friends to save their hits: damage gives it a new save.",
+   "fallbackSummary": "Take the brute out",
+   "fallback": "Open with a spell that knocks the strongest enemy out of the fight for a while."
+  },
+  {
+   "id": "goo-open-whispers",
+   "group": "opening",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Whispers into Opportunity Attacks",
+   "text": "Cast {spell-dissonant-whispers} on an enemy next to your fighter: if it fails, it uses its Reaction to run, right into Opportunity Attacks.",
+   "fallbackSummary": "Make them run past your fighter",
+   "fallback": "Use a spell that makes an enemy flee from melee, so your friends get free attacks."
+  },
+  {
+   "id": "goo-open-hunger",
+   "group": "opening",
+   "subclass": "great-old-one-patron",
+   "minLevel": 5,
+   "summary": "Hunger of Hadar on the doorway",
+   "text": "Drop {spell-hunger-of-hadar} on a doorway: enemies inside are blind, slowed and hurt each turn, while you blast those who come out.",
+   "fallbackSummary": "Fill the doorway with darkness",
+   "fallback": "Cover a chokepoint with a damaging zone, then attack the enemies who come out."
+  },
+  {
+   "id": "goo-open-clairvoyant",
+   "group": "opening",
+   "subclass": "great-old-one-patron",
+   "minLevel": 6,
+   "summary": "Link the boss's mind",
+   "text": "Link with the boss using {feature-great-old-one-patron-awakened-mind}: with {feature-great-old-one-patron-clairvoyant-combatant}, if it fails the save it has Disadvantage against you and you have Advantage against it.",
+   "fallbackSummary": "Get into the boss's head",
+   "fallback": "Open with a feature that makes the boss worse at hitting you and easier for you to hit."
+  },
+  {
+   "id": "goo-open-confusion",
+   "group": "opening",
+   "subclass": "great-old-one-patron",
+   "minLevel": 7,
+   "summary": "Confusion on the pack",
+   "text": "{spell-confusion} makes enemies in a 10-foot sphere act at random and lose their Reactions. Aim it at a pack, not the lone boss.",
+   "fallbackSummary": "Scramble the pack",
+   "fallback": "Use an area spell that makes a group act at random."
+  },
+  {
+   "id": "goo-open-eldritch-hex",
+   "group": "opening",
+   "subclass": "great-old-one-patron",
+   "minLevel": 10,
+   "summary": "Hex Wisdom, then Hold Person",
+   "text": "Pick Wisdom with {spell-hex}: {feature-great-old-one-patron-eldritch-hex} gives the target Disadvantage on Wisdom saves, so your next control spell sticks.",
+   "fallbackSummary": "Curse a save, then exploit it",
+   "fallback": "Curse an enemy so it is worse at one kind of save, then cast a spell that needs that save."
+  },
+  {
+   "id": "fey-turn-refreshing-step",
+   "group": "every-turn",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Blast, then step for Temp HP",
+   "text": "Cast {spell-eldritch-blast}, then use {feature-archfey-patron-steps-of-the-fey} with Refreshing Step: you or a friend within 10 feet gains 1d10 Temporary HP.",
+   "fallbackSummary": "Attack, then teleport and heal",
+   "fallback": "After your attack, use a Bonus Action teleport that also gives you or a friend some Temporary Hit Points."
+  },
+  {
+   "id": "fey-turn-free-steps",
+   "group": "every-turn",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Free Misty Steps: use them",
+   "text": "{feature-archfey-patron-steps-of-the-fey} gives you free Misty Steps each day, as many as your Charisma modifier. Use them to keep 30 feet from melee foes.",
+   "fallbackSummary": "Teleport often, stay out of reach",
+   "fallback": "Use your free teleports to stay out of reach of melee enemies every fight."
+  },
+  {
+   "id": "fey-turn-phantasmal",
+   "group": "every-turn",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Phantasmal Force on the brute",
+   "text": "{spell-phantasmal-force} makes a brute believe in a hazard only it sees, such as a fire or a pit: 2d8 Psychic damage each turn it stays in.",
+   "fallbackSummary": "Trap a foe in an illusion",
+   "fallback": "Use an illusion only the target can see to trap or hurt a single strong enemy."
+  },
+  {
+   "id": "fey-turn-blink",
+   "group": "every-turn",
+   "subclass": "archfey-patron",
+   "minLevel": 5,
+   "summary": "Blink keeps you hard to pin",
+   "text": "{spell-blink} needs no Concentration: half your turns you vanish to the Ethereal Plane, where most attacks can't reach you.",
+   "fallbackSummary": "Vanish between turns",
+   "fallback": "Use a defensive spell that makes you disappear between your turns, without Concentration."
+  },
+  {
+   "id": "cel-turn-blast-and-heal",
+   "group": "every-turn",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Blast, then Healing Light",
+   "text": "Cast {spell-eldritch-blast} with your action, then heal a friend with {feature-celestial-patron-healing-light} as a Bonus Action: no slot spent.",
+   "fallbackSummary": "Attack, then a Bonus Action heal",
+   "fallback": "Attack with your action, then use a Bonus Action heal that costs no spell slot."
+  },
+  {
+   "id": "cel-turn-sacred-flame",
+   "group": "every-turn",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Sacred Flame past cover",
+   "text": "Enemy hiding behind a wall or a friend? {spell-sacred-flame} ignores Half and Three-Quarters Cover, so use it instead of Eldritch Blast.",
+   "fallbackSummary": "Enemy in cover? Use a save",
+   "fallback": "When an enemy is behind cover, use a cantrip that forces a save instead of an attack roll."
+  },
+  {
+   "id": "cel-turn-radiant-soul",
+   "group": "every-turn",
+   "subclass": "celestial-patron",
+   "minLevel": 6,
+   "summary": "Radiant and Fire spells hit harder",
+   "text": "{feature-celestial-patron-radiant-soul} adds your Charisma modifier to one target of your Radiant or Fire spells, {spell-sacred-flame} included.",
+   "fallbackSummary": "Use the damage type you boost",
+   "fallback": "Prefer the spells whose damage type your features boost."
+  },
+  {
+   "id": "cel-turn-summon",
+   "group": "every-turn",
+   "subclass": "celestial-patron",
+   "minLevel": 9,
+   "summary": "Summon Celestial to guard",
+   "text": "{spell-summon-celestial} brings a radiant fighter that can also heal once, while you keep blasting from behind it.",
+   "fallbackSummary": "Summon a guardian that heals",
+   "fallback": "Summon a creature that fights for you and can heal a friend."
+  },
+  {
+   "id": "goo-turn-psychic",
+   "group": "every-turn",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Resisted? Switch to Psychic",
+   "text": "Enemy resists your damage? {feature-great-old-one-patron-psychic-spells} lets your Warlock spells deal Psychic instead, but keep Force against constructs.",
+   "fallbackSummary": "Resisted? Change damage type",
+   "fallback": "When an enemy resists your damage, switch to a type it doesn't resist."
+  },
+  {
+   "id": "goo-turn-phantasmal",
+   "group": "every-turn",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Phantasmal Force on the brute",
+   "text": "{spell-phantasmal-force} makes a brute believe in a hazard only it sees, such as a fire or a pit: 2d8 Psychic damage each turn it stays in.",
+   "fallbackSummary": "Trap a foe in an illusion",
+   "fallback": "Use an illusion only the target can see to trap or hurt a single strong enemy."
+  },
+  {
+   "id": "goo-turn-advantage-blast",
+   "group": "every-turn",
+   "subclass": "great-old-one-patron",
+   "minLevel": 6,
+   "summary": "Linked foe? Blast with Advantage",
+   "text": "While {feature-great-old-one-patron-clairvoyant-combatant} holds, you have Advantage on attacks against the linked enemy, so aim every {spell-eldritch-blast} beam at it.",
+   "fallbackSummary": "Focus the foe you outmatch",
+   "fallback": "Aim your attacks at the enemy you have Advantage against."
+  },
+  {
+   "id": "goo-turn-thrall",
+   "group": "every-turn",
+   "subclass": "great-old-one-patron",
+   "minLevel": 14,
+   "summary": "Thrall plus a second spell",
+   "text": "{feature-great-old-one-patron-create-thrall}: {spell-summon-aberration} needs no Concentration, so keep {spell-hex} going too.",
+   "fallbackSummary": "Summon, then concentrate on more",
+   "fallback": "When a summon doesn't need Concentration, keep another Concentration spell running too."
+  },
+  {
+   "id": "fey-trouble-grappled",
+   "group": "trouble",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Grabbed? Free Misty Step",
+   "text": "Grabbed or surrounded? {feature-archfey-patron-steps-of-the-fey} teleports you 30 feet with a Bonus Action and no slot, and teleporting provokes no Opportunity Attacks.",
+   "fallbackSummary": "Grabbed? Teleport out",
+   "fallback": "Use a Bonus Action teleport to escape a grab or a crowd: teleporting provokes no Opportunity Attacks."
+  },
+  {
+   "id": "fey-trouble-refresh-friend",
+   "group": "trouble",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Friend hurting? Refreshing Step",
+   "text": "Teleport next to a friend with {feature-archfey-patron-steps-of-the-fey} and pick Refreshing Step: they gain 1d10 Temporary Hit Points.",
+   "fallbackSummary": "Teleport to a friend and protect",
+   "fallback": "Teleport next to a hurt friend in a way that gives them Temporary Hit Points."
+  },
+  {
+   "id": "fey-trouble-calm",
+   "group": "trouble",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Friend Charmed? Calm Emotions",
+   "text": "A friend Charmed or Frightened? {spell-calm-emotions} suppresses those conditions on Humanoids in the area while you concentrate.",
+   "fallbackSummary": "Free a charmed friend",
+   "fallback": "Use a spell that ends or suppresses Charmed and Frightened on your friends."
+  },
+  {
+   "id": "fey-trouble-misty-escape",
+   "group": "trouble",
+   "subclass": "archfey-patron",
+   "minLevel": 6,
+   "summary": "Hit hard? Misty Escape",
+   "text": "When you take damage, {feature-archfey-patron-misty-escape} lets you Misty Step as a Reaction: pick Disappearing Step to stay Invisible until your next turn.",
+   "fallbackSummary": "Hurt? Teleport and vanish",
+   "fallback": "When you take damage, use a Reaction teleport that also makes you Invisible for a moment."
+  },
+  {
+   "id": "fey-trouble-dreadful",
+   "group": "trouble",
+   "subclass": "archfey-patron",
+   "minLevel": 6,
+   "summary": "Dreadful Step to punish them",
+   "text": "Surrounded? Use {feature-archfey-patron-misty-escape}'s Dreadful Step: foes near where you leave and where you land make a Wisdom save or take 2d10 Psychic damage.",
+   "fallbackSummary": "Teleport away and hurt them",
+   "fallback": "Teleport out of a crowd in a way that hurts the enemies around you."
+  },
+  {
+   "id": "fey-trouble-beguiling",
+   "group": "trouble",
+   "subclass": "archfey-patron",
+   "minLevel": 10,
+   "summary": "Big hit? Beguiling Defenses",
+   "text": "When a creature hits you, {feature-archfey-patron-beguiling-defenses} halves the damage, and on a failed save the attacker takes what you took.",
+   "fallbackSummary": "Halve the hit, send it back",
+   "fallback": "Use a Reaction that halves a big hit and can deal the damage back to the attacker."
+  },
+  {
+   "id": "cel-trouble-down-friend",
+   "group": "trouble",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Friend at 0? Healing Light",
+   "text": "A friend drops? {feature-celestial-patron-healing-light} brings them back from 60 feet away with a Bonus Action, so they get their turn back.",
+   "fallbackSummary": "Friend down? Heal from range",
+   "fallback": "Use a Bonus Action heal from range to get a fallen friend back up."
+  },
+  {
+   "id": "cel-trouble-lesser-resto",
+   "group": "trouble",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Paralyzed or Poisoned? Restore",
+   "text": "A friend Paralyzed, Poisoned or Blinded? {spell-lesser-restoration} ends it with a touch and a Bonus Action.",
+   "fallbackSummary": "Cure a crippling condition",
+   "fallback": "Use a spell that ends Paralyzed, Poisoned or Blinded on a friend."
+  },
+  {
+   "id": "cel-trouble-revivify",
+   "group": "trouble",
+   "subclass": "celestial-patron",
+   "minLevel": 5,
+   "summary": "Friend died? Revivify fast",
+   "text": "{spell-revivify} brings back a friend who died less than a minute ago, if you carry a 300 GP diamond. Don't wait for the fight to end.",
+   "fallbackSummary": "Friend died? Act within a minute",
+   "fallback": "Use a revival spell within a minute of a friend's death; keep its costly component ready."
+  },
+  {
+   "id": "cel-trouble-daylight",
+   "group": "trouble",
+   "subclass": "celestial-patron",
+   "minLevel": 5,
+   "summary": "Magical darkness? Daylight",
+   "text": "Enemies hiding in magical Darkness? {spell-daylight} ends darkness spells of level 3 or lower where they overlap.",
+   "fallbackSummary": "Lift magical darkness",
+   "fallback": "Use a light spell strong enough to end magical darkness."
+  },
+  {
+   "id": "cel-trouble-searing",
+   "group": "trouble",
+   "subclass": "celestial-patron",
+   "minLevel": 14,
+   "summary": "Friend dying? Searing Vengeance",
+   "text": "When a friend within 60 feet makes a Death Saving Throw, {feature-celestial-patron-searing-vengeance} stands them up at half Hit Points and blinds nearby foes.",
+   "fallbackSummary": "Bring a dying friend back strong",
+   "fallback": "Use your once-a-day feature that brings a dying friend back with lots of Hit Points."
+  },
+  {
+   "id": "goo-trouble-whispers-escape",
+   "group": "trouble",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Pinned in melee? Whispers",
+   "text": "An enemy pinning you in melee? {spell-dissonant-whispers} makes it spend its Reaction running away, so it can't hit you as you leave.",
+   "fallbackSummary": "Make the brute run away",
+   "fallback": "Make the enemy next to you use its Reaction to run away, so it can't stop you from leaving."
+  },
+  {
+   "id": "goo-trouble-silenced",
+   "group": "trouble",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Silenced or gagged? Enchant anyway",
+   "text": "{feature-great-old-one-patron-psychic-spells}: your Enchantment and Illusion spells need no words or gestures, so cast {spell-hideous-laughter} even when gagged.",
+   "fallbackSummary": "Can't speak? Use a silent spell",
+   "fallback": "When you can't speak or move your hands, use a spell you can cast without them."
+  },
+  {
+   "id": "goo-trouble-thought-shield",
+   "group": "trouble",
+   "subclass": "great-old-one-patron",
+   "minLevel": 10,
+   "summary": "Mind attacks hurt them too",
+   "text": "{feature-great-old-one-patron-thought-shield} halves Psychic damage, and whatever Psychic damage you take, the attacker takes as well.",
+   "fallbackSummary": "Stand against mind attacks",
+   "fallback": "Against a foe that deals Psychic damage, let the party member who resists it face it."
+  },
+  {
+   "id": "goo-trouble-telekinesis",
+   "group": "trouble",
+   "subclass": "great-old-one-patron",
+   "minLevel": 9,
+   "summary": "Boss on a friend? Telekinesis",
+   "text": "{spell-telekinesis} can lift the boss off your friend and hold it in the air, out of reach, if it fails a Strength save.",
+   "fallbackSummary": "Lift the boss away",
+   "fallback": "Use a spell that moves a large enemy away from your friends and holds it there."
+  },
+  {
+   "id": "fey-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Don't prepare your free spells",
+   "text": "Your {feature-archfey-patron-archfey-spells} are always prepared and don't count, so spend your picks on other spells.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "fey-ooc-charisma",
+   "group": "out-of-combat",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Charisma means more free steps",
+   "text": "{feature-archfey-patron-steps-of-the-fey} gives as many free Misty Steps as your Charisma modifier, so raising Charisma also adds teleports.",
+   "fallbackSummary": "Raise your casting ability",
+   "fallback": "Your free uses depend on your casting ability, so raise it first."
+  },
+  {
+   "id": "fey-ooc-sleep-sentries",
+   "group": "out-of-combat",
+   "subclass": "archfey-patron",
+   "minLevel": 3,
+   "summary": "Sleep the sentries",
+   "text": "Need to get past guards? {spell-sleep} can put a pair of sentries to sleep, so the party slips past without a fight.",
+   "fallbackSummary": "Knock out the guards",
+   "fallback": "Use a spell that knocks out guards to sneak past instead of fighting."
+  },
+  {
+   "id": "fey-ooc-seeming",
+   "group": "out-of-combat",
+   "subclass": "archfey-patron",
+   "minLevel": 9,
+   "summary": "Seeming disguises the party",
+   "text": "{spell-seeming} changes how the whole party looks for 8 hours: walk into the enemy's fort dressed as its guards.",
+   "fallbackSummary": "Disguise the whole party",
+   "fallback": "Use a spell that changes how the whole party looks to walk in unnoticed."
+  },
+  {
+   "id": "fey-ooc-charm-immune",
+   "group": "out-of-combat",
+   "subclass": "archfey-patron",
+   "minLevel": 10,
+   "summary": "Lead talks with charmers",
+   "text": "{feature-archfey-patron-beguiling-defenses} means you can't be Charmed, so you speak for the party with fey, vampires and other charmers.",
+   "fallbackSummary": "Let the unbreakable mind talk",
+   "fallback": "Against creatures that charm, let the party member who can't be charmed do the talking."
+  },
+  {
+   "id": "cel-ooc-aid",
+   "group": "out-of-combat",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Aid at your pact level",
+   "text": "Cast {spell-aid} with a Pact Magic slot before you set out: at higher slots each friend gains 5 more Hit Points per level, for 8 hours.",
+   "fallbackSummary": "Boost Hit Points for the day",
+   "fallback": "Cast a long-lasting Hit Point boost on your friends before you set out."
+  },
+  {
+   "id": "cel-ooc-spend-dice",
+   "group": "out-of-combat",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Spend leftover light before bed",
+   "text": "{feature-celestial-patron-healing-light} dice come back only on a Long Rest, so spend leftovers on hurt friends before you sleep.",
+   "fallbackSummary": "Use healing before it resets",
+   "fallback": "Spend healing that resets on a Long Rest before you take one."
+  },
+  {
+   "id": "cel-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "celestial-patron",
+   "minLevel": 3,
+   "summary": "Don't prepare your free spells",
+   "text": "Your {feature-celestial-patron-celestial-spells} are always prepared and don't count, so spend your picks on control spells.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "cel-ooc-resilience",
+   "group": "out-of-combat",
+   "subclass": "celestial-patron",
+   "minLevel": 10,
+   "summary": "Rest right before the boss",
+   "text": "{feature-celestial-patron-celestial-resilience} gives you and five friends Temporary HP after a rest, so rest just before the big door.",
+   "fallbackSummary": "Rest right before the big fight",
+   "fallback": "Take your rest just before a hard fight, so rest-based protection is still up."
+  },
+  {
+   "id": "cel-ooc-greater-resto",
+   "group": "out-of-combat",
+   "subclass": "celestial-patron",
+   "minLevel": 9,
+   "summary": "Greater Restoration after the curse",
+   "text": "Curse, Exhaustion or a lost Hit Point maximum? {spell-greater-restoration} removes it before the next fight.",
+   "fallbackSummary": "Remove lasting harm",
+   "fallback": "Use a powerful healing spell to remove a curse or Exhaustion before the next fight."
+  },
+  {
+   "id": "goo-ooc-awakened",
+   "group": "out-of-combat",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Talk silently in a parley",
+   "text": "During tense talks, use {feature-great-old-one-patron-awakened-mind} to speak with a friend mind to mind, so you can plan without the other side hearing.",
+   "fallbackSummary": "Plan silently during talks",
+   "fallback": "Set up a silent link with a friend so you can plan during a conversation."
+  },
+  {
+   "id": "goo-ooc-detect-thoughts",
+   "group": "out-of-combat",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Detect Thoughts in the interview",
+   "text": "Questioning someone? {spell-detect-thoughts} reads their surface thoughts, and you can probe deeper if they fail a Wisdom save.",
+   "fallbackSummary": "Read their thoughts",
+   "fallback": "Use a mind-reading spell when you question someone who might be lying."
+  },
+  {
+   "id": "goo-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "great-old-one-patron",
+   "minLevel": 3,
+   "summary": "Don't prepare your free spells",
+   "text": "Your {feature-great-old-one-patron-great-old-one-spells} are always prepared and don't count, so spend your picks on other spells.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "goo-ooc-clairvoyance",
+   "group": "out-of-combat",
+   "subclass": "great-old-one-patron",
+   "minLevel": 5,
+   "summary": "Clairvoyance before the door",
+   "text": "Cast {spell-clairvoyance} on the room ahead: see or hear what waits inside for 10 minutes, then plan the fight.",
+   "fallbackSummary": "Scout the next room",
+   "fallback": "Use a scrying spell to see the next room before you go in."
+  },
+  {
+   "id": "goo-ooc-modify-memory",
+   "group": "out-of-combat",
+   "subclass": "great-old-one-patron",
+   "minLevel": 9,
+   "summary": "Modify Memory on the witness",
+   "text": "A guard saw too much? {spell-modify-memory} can rewrite the last few minutes in its mind if it fails a Wisdom save.",
+   "fallbackSummary": "Make the witness forget",
+   "fallback": "Use a spell that changes a witness's memory of what happened."
+  },
+  {
    "id": "warlock-open-hex",
    "group": "opening",
    "minLevel": 1,

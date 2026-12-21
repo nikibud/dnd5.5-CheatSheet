@@ -133,6 +133,506 @@
    "fallback": "Your free maximum-damage spell comes once a day, so save it for the biggest fight."
   },
   {
+   "id": "abj-open-step-closer",
+   "group": "opening",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Ward up? Stand a step closer",
+   "text": "{feature-abjurer-arcane-ward} takes damage before you do, so you can step in close enough for {spell-thunderwave} when it matters.",
+   "fallbackSummary": "Protected? Risk a short-range spell",
+   "fallback": "With a damage ward up, you can step close enough for a short-range area spell."
+  },
+  {
+   "id": "abj-open-protection",
+   "group": "opening",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Ward the tank, refill yours",
+   "text": "Cast {spell-protection-from-evil-and-good} on your front-liner against undead or fiends: it's an Abjuration, so {feature-abjurer-arcane-ward} also regains Hit Points.",
+   "fallbackSummary": "Protect the tank, refill your ward",
+   "fallback": "Use an Abjuration spell that protects your front-liner, which also refills your own ward."
+  },
+  {
+   "id": "abj-open-bonus-dispel",
+   "group": "opening",
+   "subclass": "abjurer",
+   "minLevel": 10,
+   "summary": "Bonus Action Dispel, cantrip after",
+   "text": "{feature-abjurer-spell-breaker} casts {spell-dispel-magic} as a Bonus Action: strip the enemy's buff, then use your action for a cantrip.",
+   "fallbackSummary": "Strip their magic fast",
+   "fallback": "Remove an enemy's protective spell quickly, then attack with what's left of your turn."
+  },
+  {
+   "id": "div-open-low-save",
+   "group": "opening",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Low Portent on the boss's save",
+   "text": "Cast your best save spell, such as {spell-hold-person}, on the boss and replace its save with your low {feature-diviner-portent} roll before it rolls.",
+   "fallbackSummary": "Make the boss fail its save",
+   "fallback": "Use a feature that sets an enemy's roll in advance to make the boss fail the save against your best spell."
+  },
+  {
+   "id": "div-open-initiative",
+   "group": "opening",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "High Portent on Initiative",
+   "text": "Initiative is an ability check, so a high {feature-diviner-portent} roll lets you act first and cast your best spell before enemies move.",
+   "fallbackSummary": "Act first with a sure roll",
+   "fallback": "Use a pre-rolled high result on Initiative so you cast before the enemies act."
+  },
+  {
+   "id": "div-open-mind-spike",
+   "group": "opening",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Mind Spike the sneaky one",
+   "text": "{spell-mind-spike} deals Psychic damage, and on a failed save you always know where that enemy is, even if it turns Invisible.",
+   "fallbackSummary": "Track the sneaky enemy",
+   "fallback": "Hit a stealthy enemy with a spell that lets you track it wherever it goes."
+  },
+  {
+   "id": "div-open-greater",
+   "group": "opening",
+   "subclass": "diviner",
+   "minLevel": 14,
+   "summary": "Three rolls? Spend one early",
+   "text": "{feature-diviner-greater-portent} gives you three rolls a day, so spend a low one in the first round: the fight is shortest when the boss fails early.",
+   "fallbackSummary": "Spend a foretold roll early",
+   "fallback": "Use one of your pre-rolled results in the first round instead of hoarding it."
+  },
+  {
+   "id": "ill-open-cover",
+   "group": "opening",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Bonus Action cover, then a spell",
+   "text": "With {feature-illusionist-improved-illusions}, cast {spell-minor-illusion} as a Bonus Action: a crate to duck behind, and your action is still free for a real spell.",
+   "fallbackSummary": "Make cover, then cast",
+   "fallback": "Create an illusion to hide behind, then cast your real spell."
+  },
+  {
+   "id": "ill-open-long-range",
+   "group": "opening",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Cast illusions from far away",
+   "text": "{feature-illusionist-improved-illusions} adds 60 feet to your Illusion spells, so cast {spell-phantasmal-force} from well behind the front line.",
+   "fallbackSummary": "Cast from far away",
+   "fallback": "Use your longest-range control spells from well out of the enemies' reach."
+  },
+  {
+   "id": "ill-open-hypnotic",
+   "group": "opening",
+   "subclass": "illusionist",
+   "minLevel": 5,
+   "summary": "Hypnotic Pattern from 180 feet",
+   "text": "{feature-illusionist-improved-illusions} pushes {spell-hypnotic-pattern} out to 180 feet: catch the enemy pack before it ever sees you.",
+   "fallbackSummary": "Catch the pack from far away",
+   "fallback": "Hit a group with your area control spell from as far away as you can."
+  },
+  {
+   "id": "ill-open-summon",
+   "group": "opening",
+   "subclass": "illusionist",
+   "minLevel": 6,
+   "summary": "Free illusory summon first",
+   "text": "{feature-illusionist-phantasmal-creatures} casts {spell-summon-fey} as an Illusion with no slot once a day: it has half Hit Points but fights just as well.",
+   "fallbackSummary": "Summon an ally for free",
+   "fallback": "Use your free daily summon at the start of a fight."
+  },
+  {
+   "id": "abj-turn-shield-refill",
+   "group": "every-turn",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Shield also feeds your ward",
+   "text": "{spell-shield} is an Abjuration: besides +5 AC, {feature-abjurer-arcane-ward} regains 2 Hit Points for each level of the slot.",
+   "fallbackSummary": "Defend and refill at once",
+   "fallback": "Use defensive spells of your ward's school: they protect you and refill the ward."
+  },
+  {
+   "id": "abj-turn-concentration",
+   "group": "every-turn",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Your ward guards Concentration",
+   "text": "Damage that {feature-abjurer-arcane-ward} soaks completely never reaches you, so it can't break your Concentration. Keep it topped up while holding a big spell.",
+   "fallbackSummary": "Keep a buffer for Concentration",
+   "fallback": "Keep a damage buffer up while holding a key spell: damage it soaks can't break Concentration."
+  },
+  {
+   "id": "abj-turn-projected",
+   "group": "every-turn",
+   "subclass": "abjurer",
+   "minLevel": 6,
+   "summary": "Projected Ward for the front line",
+   "text": "Friend within 30 feet about to take a big hit? {feature-abjurer-projected-ward} has your ward take the damage instead, for your Reaction.",
+   "fallbackSummary": "Take the hit for a friend",
+   "fallback": "Use a Reaction that moves a friend's damage onto your ward."
+  },
+  {
+   "id": "abj-turn-counter-free",
+   "group": "every-turn",
+   "subclass": "abjurer",
+   "minLevel": 10,
+   "summary": "Counterspell freely",
+   "text": "With {feature-abjurer-spell-breaker}, a {spell-counterspell} that fails keeps its slot, so try it on every spell worth stopping.",
+   "fallbackSummary": "Counter without fear of waste",
+   "fallback": "When a failed counter costs you nothing, try it on any spell worth stopping."
+  },
+  {
+   "id": "abj-turn-spell-resistance",
+   "group": "every-turn",
+   "subclass": "abjurer",
+   "minLevel": 14,
+   "summary": "Stand inside their spells",
+   "text": "{feature-abjurer-spell-resistance} gives Advantage on saves against spells and Resistance to their damage, so step up to face enemy casters.",
+   "fallbackSummary": "Tough against spells? Face casters",
+   "fallback": "When you resist magic well, be the one who closes in on the enemy caster."
+  },
+  {
+   "id": "div-turn-friend-attack",
+   "group": "every-turn",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "High Portent on a big hit",
+   "text": "{feature-diviner-portent} must be used before the roll, so give your high number to a friend's attack on a Paralyzed foe or a Paladin's smite.",
+   "fallbackSummary": "Make a big attack land",
+   "fallback": "Use a pre-rolled high result on a friend's most important attack, before they roll."
+  },
+  {
+   "id": "div-turn-spend",
+   "group": "every-turn",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Don't hoard your Portent",
+   "text": "You can use {feature-diviner-portent} only once per turn, and the rolls vanish on a Long Rest, so spend them throughout the day.",
+   "fallbackSummary": "Use your foretold rolls",
+   "fallback": "Pre-rolled results are lost when you rest, so use them during the day."
+  },
+  {
+   "id": "div-turn-break-concentration",
+   "group": "every-turn",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Break the caster's Concentration",
+   "text": "Enemy caster hit while holding a spell? Replace its Concentration save with your low {feature-diviner-portent} roll and the spell ends.",
+   "fallbackSummary": "End the enemy's spell",
+   "fallback": "When an enemy caster must save to keep Concentration, give it a pre-rolled low result."
+  },
+  {
+   "id": "div-turn-refund",
+   "group": "every-turn",
+   "subclass": "diviner",
+   "minLevel": 6,
+   "summary": "Mind Spike refunds a slot",
+   "text": "Cast {spell-mind-spike} with a level 2+ slot: it's a Divination, so {feature-diviner-expert-divination} gives you back a lower slot.",
+   "fallbackSummary": "Cast spells that refund slots",
+   "fallback": "Prefer spells that give you a slot back, so you last longer."
+  },
+  {
+   "id": "ill-turn-rebuild",
+   "group": "every-turn",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Rebuild cover every turn",
+   "text": "Enemy figured out your crate? Cast {spell-minor-illusion} again with a Bonus Action through {feature-illusionist-improved-illusions} and put up a new one.",
+   "fallbackSummary": "Make new cover each turn",
+   "fallback": "When an illusion is discovered, make a new one with your Bonus Action."
+  },
+  {
+   "id": "ill-turn-phantasmal",
+   "group": "every-turn",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Phantasmal Force on the brute",
+   "text": "{spell-phantasmal-force} makes a brute believe in a hazard only it sees, such as a fire or a pit: 2d8 Psychic damage each turn it stays in.",
+   "fallbackSummary": "Trap a foe in an illusion",
+   "fallback": "Use an illusion only the target can see to trap or hurt a single strong enemy."
+  },
+  {
+   "id": "ill-turn-summon-free",
+   "group": "every-turn",
+   "subclass": "illusionist",
+   "minLevel": 6,
+   "summary": "Use the free summons, keep slots",
+   "text": "{feature-illusionist-phantasmal-creatures} gives one free Illusion cast each of {spell-summon-beast} and {spell-summon-fey} per day: use them and keep slots for control.",
+   "fallbackSummary": "Free summons first",
+   "fallback": "Use your free daily summons first, and keep your spell slots for control spells."
+  },
+  {
+   "id": "ill-turn-reality",
+   "group": "every-turn",
+   "subclass": "illusionist",
+   "minLevel": 14,
+   "summary": "Make part of it real",
+   "text": "With {feature-illusionist-illusory-reality}, turn part of an illusion real for a minute: a wall to block a corridor, or a bridge for your friends.",
+   "fallbackSummary": "Make your illusion real",
+   "fallback": "Use a feature that makes part of your illusion real, such as a wall or a bridge."
+  },
+  {
+   "id": "abj-trouble-ward-low",
+   "group": "trouble",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Ward low? Pour a slot in",
+   "text": "As a Bonus Action, spend a spare slot: {feature-abjurer-arcane-ward} regains 2 Hit Points per slot level, without casting a spell.",
+   "fallbackSummary": "Refill your ward with a slot",
+   "fallback": "Spend a spare slot to refill your damage ward with a Bonus Action."
+  },
+  {
+   "id": "abj-trouble-ward-broken",
+   "group": "trouble",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Ward broken? Shield rebuilds it",
+   "text": "{feature-abjurer-arcane-ward} stays even at 0 Hit Points: when you're hit, {spell-shield} adds 5 to AC and starts refilling it.",
+   "fallbackSummary": "Ward gone? Defend and refill",
+   "fallback": "Even when your ward is empty, a defensive spell of its school blocks hits and refills it."
+  },
+  {
+   "id": "abj-trouble-projected-friend",
+   "group": "trouble",
+   "subclass": "abjurer",
+   "minLevel": 6,
+   "summary": "Friend about to drop? Project",
+   "text": "A friend within 30 feet would drop from the next hit? {feature-abjurer-projected-ward} moves that damage to your ward.",
+   "fallbackSummary": "Save a friend with your ward",
+   "fallback": "Use your Reaction to let your ward take the hit that would drop a friend."
+  },
+  {
+   "id": "abj-trouble-counterspell",
+   "group": "trouble",
+   "subclass": "abjurer",
+   "minLevel": 10,
+   "summary": "Enemy caster? Counterspell first",
+   "text": "{spell-counterspell} is always prepared through {feature-abjurer-spell-breaker}, and it's an Abjuration, so stopping a spell also refills your ward.",
+   "fallbackSummary": "Stop the enemy spell",
+   "fallback": "Keep your Reaction to stop a dangerous enemy spell."
+  },
+  {
+   "id": "div-trouble-deadly-save",
+   "group": "trouble",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "High roll for a deadly save",
+   "text": "Friend about to save against Banishment or a dragon's breath? Swap in your high {feature-diviner-portent} roll before they roll.",
+   "fallbackSummary": "Rescue a friend's deadly save",
+   "fallback": "Before a friend rolls a save against something deadly, give them a pre-rolled high result."
+  },
+  {
+   "id": "div-trouble-attack-on-friend",
+   "group": "trouble",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Low roll on the killing blow",
+   "text": "A friend at low Hit Points is about to be attacked? Replace the enemy's attack roll with your low {feature-diviner-portent} roll.",
+   "fallbackSummary": "Make the deadly attack miss",
+   "fallback": "When an attack could drop a friend, use a pre-rolled low result on it."
+  },
+  {
+   "id": "div-trouble-concentration",
+   "group": "trouble",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "High roll to keep Concentration",
+   "text": "Hit while holding a key spell? Use your high {feature-diviner-portent} roll on the Constitution save so the spell stays up.",
+   "fallbackSummary": "Protect your Concentration save",
+   "fallback": "When you take damage while holding a key spell, swap in a good pre-rolled result."
+  },
+  {
+   "id": "div-trouble-invisible",
+   "group": "trouble",
+   "subclass": "diviner",
+   "minLevel": 10,
+   "summary": "Invisible foe? The Third Eye",
+   "text": "Enemy turned Invisible? {feature-diviner-the-third-eye} lets you cast See Invisibility with no slot, as a Bonus Action.",
+   "fallbackSummary": "See the invisible enemy",
+   "fallback": "Use a feature that lets you see Invisible creatures, without spending a slot."
+  },
+  {
+   "id": "ill-trouble-silenced",
+   "group": "trouble",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Silenced? Illusions still work",
+   "text": "{feature-illusionist-improved-illusions}: your Illusion spells need no words, so you can still cast {spell-minor-illusion} or Phantasmal Force inside Silence or gagged.",
+   "fallbackSummary": "Can't speak? Use a silent spell",
+   "fallback": "When you can't speak, use spells that need no words."
+  },
+  {
+   "id": "ill-trouble-hide",
+   "group": "trouble",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Bloodied? Hide behind an image",
+   "text": "Bloodied and in sight? Put a 5-foot {spell-minor-illusion} wall between you and the archers, then move behind it and away.",
+   "fallbackSummary": "Block their view and slip away",
+   "fallback": "Use an illusion to block the enemies' view of you, then move away."
+  },
+  {
+   "id": "ill-trouble-mirror-image",
+   "group": "trouble",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Mirror Image when they focus you",
+   "text": "When enemies keep attacking you, {spell-mirror-image} adds three copies that take hits, with no Concentration needed.",
+   "fallbackSummary": "Decoys when you're focused",
+   "fallback": "When enemies focus you, use a spell that makes decoys take the hits."
+  },
+  {
+   "id": "ill-trouble-summon-blocker",
+   "group": "trouble",
+   "subclass": "illusionist",
+   "minLevel": 6,
+   "summary": "Summon a blocker in the doorway",
+   "text": "Enemies coming through a doorway? Cast a free {spell-summon-beast} from {feature-illusionist-phantasmal-creatures} to block it while you step back.",
+   "fallbackSummary": "Summon something to block them",
+   "fallback": "Summon a creature to block the way while you get to safety."
+  },
+  {
+   "id": "ill-trouble-illusory-self",
+   "group": "trouble",
+   "subclass": "illusionist",
+   "minLevel": 10,
+   "summary": "Hit hard? Illusory Self",
+   "text": "When an attack hits you, {feature-illusionist-illusory-self} makes it miss: an illusion of you takes the blow. It comes back on a Short Rest.",
+   "fallbackSummary": "Turn a hit into a miss",
+   "fallback": "Use a Reaction that makes an attack that hit you miss instead."
+  },
+  {
+   "id": "abj-ooc-mage-armor",
+   "group": "out-of-combat",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Mage Armor in the morning",
+   "text": "Cast {spell-mage-armor} with a slot after a Long Rest: it's an Abjuration, so {feature-abjurer-arcane-ward} appears and stays until your next Long Rest.",
+   "fallbackSummary": "Raise your ward before setting out",
+   "fallback": "Cast an Abjuration spell with a slot before you set out, so your ward is up before the first fight."
+  },
+  {
+   "id": "abj-ooc-savant",
+   "group": "out-of-combat",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Free Abjurations you'll cast",
+   "text": "Pick {feature-abjurer-abjuration-savant} spells you'll cast with slots, like Shield and Protection from Evil and Good: every cast feeds your ward.",
+   "fallbackSummary": "Pick protective spells you'll use",
+   "fallback": "Pick free spells you'll actually cast in fights, so your ward keeps refilling."
+  },
+  {
+   "id": "abj-ooc-top-up",
+   "group": "out-of-combat",
+   "subclass": "abjurer",
+   "minLevel": 3,
+   "summary": "Top up the ward between fights",
+   "text": "{feature-abjurer-arcane-ward} lasts until your Long Rest but doesn't refill on its own: after a fight, spend a spare slot to restore it.",
+   "fallbackSummary": "Refill the ward after a fight",
+   "fallback": "After a fight, use a spare slot to refill your damage ward before the next one."
+  },
+  {
+   "id": "abj-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "abjurer",
+   "minLevel": 10,
+   "summary": "Counterspell and Dispel are free",
+   "text": "{feature-abjurer-spell-breaker} keeps Counterspell and Dispel Magic always prepared, so use those picks on other spells.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "div-ooc-plan",
+   "group": "out-of-combat",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Plan your two rolls at dawn",
+   "text": "Look at your {feature-diviner-portent} numbers after a Long Rest: a low one is for an enemy's save, a high one for a friend's key roll.",
+   "fallbackSummary": "Plan your foretold rolls",
+   "fallback": "After resting, decide how you'll use each pre-rolled result."
+  },
+  {
+   "id": "div-ooc-spend-before-rest",
+   "group": "out-of-combat",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Spend leftover rolls before bed",
+   "text": "Unused {feature-diviner-portent} rolls are lost on a Long Rest, so use leftovers on checks, like a friend's lockpicking, before you sleep.",
+   "fallbackSummary": "Use them before they vanish",
+   "fallback": "Use leftover pre-rolled results on checks before you rest."
+  },
+  {
+   "id": "div-ooc-savant",
+   "group": "out-of-combat",
+   "subclass": "diviner",
+   "minLevel": 3,
+   "summary": "Free Divinations: pick rituals",
+   "text": "Use {feature-diviner-divination-savant} on rituals like Detect Magic and Identify, and on See Invisibility for later.",
+   "fallbackSummary": "Pick useful divination spells",
+   "fallback": "Pick free spells that find things out, especially ones you can cast as rituals."
+  },
+  {
+   "id": "div-ooc-refund",
+   "group": "out-of-combat",
+   "subclass": "diviner",
+   "minLevel": 6,
+   "summary": "Scouting refunds slots",
+   "text": "Cast {spell-locate-object} or {spell-detect-thoughts} with a level 2+ slot: {feature-diviner-expert-divination} returns a lower slot.",
+   "fallbackSummary": "Scout with spells that refund",
+   "fallback": "Use spells that give you a slot back for scouting and investigation."
+  },
+  {
+   "id": "div-ooc-third-eye",
+   "group": "out-of-combat",
+   "subclass": "diviner",
+   "minLevel": 10,
+   "summary": "The Third Eye for the dark",
+   "text": "In a lightless dungeon or a library of strange scripts, {feature-diviner-the-third-eye} gives you 120-foot Darkvision or lets you read any language.",
+   "fallbackSummary": "See far, read anything",
+   "fallback": "Use a feature that lets you see far in the dark or read any language."
+  },
+  {
+   "id": "ill-ooc-savant",
+   "group": "out-of-combat",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Free Illusions you'll use",
+   "text": "Pick {feature-illusionist-illusion-savant} spells you'll cast often, such as Silent Image and Mirror Image, and buy the rest.",
+   "fallbackSummary": "Pick illusions you'll use often",
+   "fallback": "Pick free spells you'll actually cast, in fights and outside them."
+  },
+  {
+   "id": "ill-ooc-sound-and-image",
+   "group": "out-of-combat",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Sound and image together",
+   "text": "{feature-illusionist-improved-illusions} lets one {spell-minor-illusion} make a sound and an image together: a barking dog down the hall draws the guards away.",
+   "fallbackSummary": "Lure the guards away",
+   "fallback": "Use an illusion that looks and sounds real to draw guards away."
+  },
+  {
+   "id": "ill-ooc-disguise",
+   "group": "out-of-combat",
+   "subclass": "illusionist",
+   "minLevel": 3,
+   "summary": "Disguise Self with no words",
+   "text": "Your Illusion spells need no words through {feature-illusionist-improved-illusions}, so {spell-disguise-self} draws no attention in a crowd.",
+   "fallbackSummary": "Disguise yourself quietly",
+   "fallback": "Use a disguise spell where nobody can hear you cast it."
+  },
+  {
+   "id": "ill-ooc-reality-bridge",
+   "group": "out-of-combat",
+   "subclass": "illusionist",
+   "minLevel": 14,
+   "summary": "Bridge the chasm for real",
+   "text": "Cast an illusion of a bridge, then make it real for a minute with {feature-illusionist-illusory-reality}: the party walks across.",
+   "fallbackSummary": "Build a real bridge",
+   "fallback": "Create an illusion of a bridge, then make it real so the party can cross."
+  },
+  {
    "id": "wizard-open-sleep",
    "group": "opening",
    "minLevel": 1,

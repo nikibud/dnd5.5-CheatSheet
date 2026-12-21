@@ -144,6 +144,596 @@
    "fallback": "Use your flight to scout from above or cross gaps."
   },
   {
+   "id": "wild-open-tides-initiative",
+   "group": "opening",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Tides of Chaos on Initiative",
+   "text": "Spend {feature-wild-magic-sorcery-tides-of-chaos} on your Initiative roll to act first. Your first slot spell then surges for sure and gives Tides back for later.",
+   "fallbackSummary": "Spend your luck on Initiative",
+   "fallback": "Use a once-a-day Advantage feature on Initiative so you act first, then open with your best spell."
+  },
+  {
+   "id": "wild-open-step-clear",
+   "group": "opening",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Step clear before a slot spell",
+   "text": "Some surge rows hit everyone within 30 feet of you, so move away from friends before your first slot spell. {feature-wild-magic-sorcery-wild-magic-surge} never rolls for cantrips.",
+   "fallbackSummary": "Give friends room before you cast",
+   "fallback": "Before a spell that can go wrong around you, move so your friends are out of its reach."
+  },
+  {
+   "id": "wild-open-bend-their-save",
+   "group": "opening",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 6,
+   "summary": "Bend Luck on their save",
+   "text": "The boss barely passed the save against your {spell-hold-person}? Use {feature-wild-magic-sorcery-bend-luck} to take 1d4 off its roll and turn it into a failure.",
+   "fallbackSummary": "Push their save into a failure",
+   "fallback": "When an enemy barely passes the save against your best spell, use a Reaction that lowers its roll."
+  },
+  {
+   "id": "wild-open-tamed-pick",
+   "group": "opening",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 18,
+   "summary": "Tamed Surge: pick a big row",
+   "text": "Right after your first slot spell, use {feature-wild-magic-sorcery-tamed-surge} to pick 89–92 (4d10 Lightning on three foes) or 33–36 (Resistance to all damage).",
+   "fallbackSummary": "Pick your own surge result",
+   "fallback": "Use your once-a-day feature that picks a surge result: big damage on three foes, or Resistance to all damage."
+  },
+  {
+   "id": "aber-open-link-scout",
+   "group": "opening",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Link with your scout first",
+   "text": "Before the ambush, use {feature-aberrant-sorcery-telepathic-speech} on the party scout, so you can plan without a sound.",
+   "fallbackSummary": "Plan the ambush in silence",
+   "fallback": "Before a fight, open a silent channel to your scout so you can plan without being heard."
+  },
+  {
+   "id": "aber-open-calm-crowd",
+   "group": "opening",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Calm the crowd first",
+   "text": "Angry mob? {spell-calm-emotions} can make hostile Humanoids indifferent, which may stop the fight before it starts.",
+   "fallbackSummary": "Cool things down before a fight",
+   "fallback": "Use a calming spell on hostile people, which may stop the fight before it starts."
+  },
+  {
+   "id": "aber-open-hunger",
+   "group": "opening",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 5,
+   "summary": "Hunger of Hadar on the doorway",
+   "text": "Drop {spell-hunger-of-hadar} on a doorway: enemies inside are blind, slowed and hurt each turn, while you shoot those who come out.",
+   "fallbackSummary": "Fill the doorway with darkness",
+   "fallback": "Cover a chokepoint with a damaging zone, then attack the enemies who come out."
+  },
+  {
+   "id": "aber-open-silent",
+   "group": "opening",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 6,
+   "summary": "Start the fight unseen",
+   "text": "Cast a psionic spell with {feature-aberrant-sorcery-psionic-sorcery}: no words, no gestures, so in a tense parley nobody can tell who struck first.",
+   "fallbackSummary": "Cast with no words or gestures",
+   "fallback": "Use a feature that hides your casting, so nobody can tell who cast the first spell."
+  },
+  {
+   "id": "aber-open-tentacles",
+   "group": "opening",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 7,
+   "summary": "Black Tentacles on the pack",
+   "text": "{spell-black-tentacles} Restrains enemies in a 20-foot square, and your friends get Advantage against them.",
+   "fallbackSummary": "Hold the pack in place",
+   "fallback": "Use an area spell that Restrains a group, so your friends hit them with Advantage."
+  },
+  {
+   "id": "clock-open-protection",
+   "group": "opening",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Protect the fighter from fiends",
+   "text": "Against undead, fiends or fey, cast {spell-protection-from-evil-and-good} on your front-liner: they attack it with Disadvantage and can't charm or frighten it.",
+   "fallbackSummary": "Shield the front line from monsters",
+   "fallback": "Against undead, fiends or fey, protect your front-liner with a spell that makes them miss more."
+  },
+  {
+   "id": "clock-open-aid",
+   "group": "opening",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Aid before the door opens",
+   "text": "Cast {spell-aid} just before the fight if nobody has: three friends get 5 more Hit Points, current and maximum, for 8 hours.",
+   "fallbackSummary": "Boost Hit Points before the fight",
+   "fallback": "Raise your friends' Hit Points with a long-lasting spell before the fight starts."
+  },
+  {
+   "id": "clock-open-energy",
+   "group": "opening",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 5,
+   "summary": "Dragon ahead? Protection from Energy",
+   "text": "Facing a dragon or a fire caster? {spell-protection-from-energy} gives your front-liner Resistance to that damage type.",
+   "fallbackSummary": "Resist their element",
+   "fallback": "Give the friend most at risk Resistance to the damage type the enemy uses."
+  },
+  {
+   "id": "clock-open-wall",
+   "group": "opening",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 9,
+   "summary": "Wall of Force splits the fight",
+   "text": "Use {spell-wall-of-force} to cut the enemy in half, or seal the boss in a dome, and beat the rest first.",
+   "fallbackSummary": "Split the enemy with a wall",
+   "fallback": "Use a wall nothing can cross to split the enemy, then beat one half at a time."
+  },
+  {
+   "id": "wild-turn-tides-cycle",
+   "group": "every-turn",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Spend Tides, then win it back",
+   "text": "Use {feature-wild-magic-sorcery-tides-of-chaos} early, then cast any Sorcerer spell with a slot: it surges on its own and Tides comes back for the same fight.",
+   "fallbackSummary": "Use your luck early and often",
+   "fallback": "Spend your Advantage feature early, then use whatever recharges it, so you get it twice in one fight."
+  },
+  {
+   "id": "wild-turn-not-with-innate",
+   "group": "every-turn",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Don't stack Tides on Innate Sorcery",
+   "text": "{feature-sorcerer-innate-sorcery} already gives Advantage on spell attacks, so save {feature-wild-magic-sorcery-tides-of-chaos} for a saving throw or an ability check.",
+   "fallbackSummary": "Don't waste Advantage twice",
+   "fallback": "When a feature already gives you Advantage on a roll, keep your other Advantage feature for a different roll."
+  },
+  {
+   "id": "wild-turn-cantrip-safe",
+   "group": "every-turn",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Cantrips never surge",
+   "text": "{feature-wild-magic-sorcery-wild-magic-surge} only follows slot spells, so a {spell-fire-bolt} turn is the safe choice when friends crowd around you.",
+   "fallbackSummary": "Need it safe? Use a cantrip",
+   "fallback": "When chaos would hurt your friends, cast a cantrip: only spells cast with a slot can surge."
+  },
+  {
+   "id": "wild-turn-optional-roll",
+   "group": "every-turn",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "The surge roll is your choice",
+   "text": "After a slot spell, the d20 for {feature-wild-magic-sorcery-wild-magic-surge} is optional. Roll it when enemies are bunched and friends are far, skip it when they're close.",
+   "fallbackSummary": "Invite chaos only when it helps",
+   "fallback": "Chaos is optional most of the time: invite it when enemies are close together and your friends are far."
+  },
+  {
+   "id": "wild-turn-bend-ally",
+   "group": "every-turn",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 6,
+   "summary": "Bend Luck on a friend's miss",
+   "text": "Your fighter missed by 1 or 2? {feature-wild-magic-sorcery-bend-luck} adds 1d4 to the attack roll after it's rolled, for 1 Sorcery Point and your Reaction.",
+   "fallbackSummary": "Help a friend who just missed",
+   "fallback": "When a friend misses by a little, use a Reaction that adds to their roll after they've rolled."
+  },
+  {
+   "id": "wild-turn-controlled",
+   "group": "every-turn",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 14,
+   "summary": "Controlled Chaos: roll every time",
+   "text": "{feature-wild-magic-sorcery-controlled-chaos} rolls the surge table twice and you keep the better row, so roll the d20 after every slot spell.",
+   "fallbackSummary": "Better odds? Invite every surge",
+   "fallback": "Once you can pick between two surge results, take every chance to surge."
+  },
+  {
+   "id": "aber-turn-sliver",
+   "group": "every-turn",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Mind Sliver before a save spell",
+   "text": "{spell-mind-sliver} takes 1d4 off the target's next save, so a friend's spell, or your own next turn, lands more often.",
+   "fallbackSummary": "Weaken their next save",
+   "fallback": "Use a cantrip that lowers a save, then follow up with a spell that needs that enemy to fail."
+  },
+  {
+   "id": "aber-turn-whispers",
+   "group": "every-turn",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Whispers the foe by your fighter",
+   "text": "Cast {spell-dissonant-whispers} on an enemy next to your fighter: if it fails, it uses its Reaction to run, right into Opportunity Attacks.",
+   "fallbackSummary": "Make them run past your fighter",
+   "fallback": "Use a spell that makes an enemy flee from melee, so your friends get free attacks."
+  },
+  {
+   "id": "aber-turn-points-not-slots",
+   "group": "every-turn",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 6,
+   "summary": "Pay points, keep your slots",
+   "text": "{feature-aberrant-sorcery-psionic-sorcery} casts your psionic spells with Sorcery Points equal to their level, so pay points for them and keep slots for the rest.",
+   "fallbackSummary": "Spend points, save slots",
+   "fallback": "When a feature lets you pay for some spells with points, use it and keep your slots for other spells."
+  },
+  {
+   "id": "aber-turn-summon",
+   "group": "every-turn",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 7,
+   "summary": "Let your aberration tank",
+   "text": "Cast {spell-summon-aberration} in front of the party: it soaks hits and attacks every turn while you keep casting cantrips.",
+   "fallbackSummary": "Summon something to take hits",
+   "fallback": "Summon a creature to stand in front of the party, then fight from behind it."
+  },
+  {
+   "id": "clock-turn-cancel-advantage",
+   "group": "every-turn",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Cancel the boss's Advantage",
+   "text": "Keep your Reaction for {feature-clockwork-sorcery-restore-balance}: when the boss attacks your friend with Advantage, cancel it so the roll is a plain d20.",
+   "fallbackSummary": "Take away their Advantage",
+   "fallback": "Keep your Reaction to take away Advantage from a dangerous enemy's attack."
+  },
+  {
+   "id": "clock-turn-cancel-disadvantage",
+   "group": "every-turn",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Friend has Disadvantage? Cancel it",
+   "text": "Your rogue is attacking while Poisoned or Prone? {feature-clockwork-sorcery-restore-balance} cancels the Disadvantage, from up to 60 feet away.",
+   "fallbackSummary": "Remove a friend's Disadvantage",
+   "fallback": "When a friend must roll with Disadvantage, use a Reaction that lets them roll normally."
+  },
+  {
+   "id": "clock-turn-summon",
+   "group": "every-turn",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 7,
+   "summary": "Summon Construct to guard you",
+   "text": "{spell-summon-construct} puts a sturdy spirit in front of you that slams foes each turn, while you keep casting from behind it.",
+   "fallbackSummary": "Summon a guard",
+   "fallback": "Summon a tough creature to stand in front of you and hit enemies."
+  },
+  {
+   "id": "clock-turn-trance",
+   "group": "every-turn",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 14,
+   "summary": "Trance of Order for steady rolls",
+   "text": "In {feature-clockwork-sorcery-trance-of-order}, your 9 or lower counts as a 10, so Concentration saves and spell attacks rarely fail badly.",
+   "fallbackSummary": "Make your rolls reliable",
+   "fallback": "Use a feature that raises your low rolls before a fight that needs steady Concentration."
+  },
+  {
+   "id": "wild-trouble-tides-save",
+   "group": "trouble",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Big save coming? Use Tides",
+   "text": "About to save against a dragon's breath or a Hold Person? Take Advantage with {feature-wild-magic-sorcery-tides-of-chaos}, and your next slot spell brings it back.",
+   "fallbackSummary": "Luck on a deadly save",
+   "fallback": "Before a save that could take you out of the fight, spend your once-a-day Advantage on it."
+  },
+  {
+   "id": "wild-trouble-concentration",
+   "group": "trouble",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Tides to keep Concentration",
+   "text": "Hit while holding a key Concentration spell? Use {feature-wild-magic-sorcery-tides-of-chaos} on the Constitution save so the spell stays up.",
+   "fallbackSummary": "Protect your Concentration save",
+   "fallback": "When you take damage while holding a key spell, use Advantage on the Constitution save."
+  },
+  {
+   "id": "wild-trouble-hurt-no-surge",
+   "group": "trouble",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Hurt? Don't roll for surges",
+   "text": "When Bloodied, skip the {feature-wild-magic-sorcery-wild-magic-surge} d20 and don't recharge Tides: the potted plant row makes you Vulnerable to all damage.",
+   "fallbackSummary": "Hurt? Play it safe",
+   "fallback": "When you're low on Hit Points, avoid anything random that could leave you helpless."
+  },
+  {
+   "id": "wild-trouble-bend-death-save",
+   "group": "trouble",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 6,
+   "summary": "Friend dying? Bend their death save",
+   "text": "A friend you can see rolls a Death Saving Throw? {feature-wild-magic-sorcery-bend-luck} adds 1d4, which can turn a 7, 8 or 9 into a success.",
+   "fallbackSummary": "Help a dying friend roll better",
+   "fallback": "When a friend makes a Death Saving Throw, use a Reaction that adds to their roll."
+  },
+  {
+   "id": "wild-trouble-shield-or-bend",
+   "group": "trouble",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 6,
+   "summary": "Keep your Reaction for Shield",
+   "text": "{feature-wild-magic-sorcery-bend-luck} and {spell-shield} both need your Reaction. When enemies are on you, keep it for Shield: one blocked hit often saves more.",
+   "fallbackSummary": "Enemies close? Keep your Reaction",
+   "fallback": "When enemies can reach you, keep your Reaction for a defensive spell instead of helping others."
+  },
+  {
+   "id": "wild-trouble-tamed-save",
+   "group": "trouble",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 18,
+   "summary": "Losing? Tamed Surge the escape",
+   "text": "Fight going badly? After a slot spell, {feature-wild-magic-sorcery-tamed-surge} can pick 45–48: you and three friends turn Invisible for a minute.",
+   "fallbackSummary": "Pick a surge that saves you",
+   "fallback": "When the fight turns, pick a surge result that hides or protects your group."
+  },
+  {
+   "id": "aber-trouble-arms",
+   "group": "trouble",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Surrounded? Arms of Hadar",
+   "text": "Enemies all around you? {spell-arms-of-hadar} hits everyone within 10 feet, and those who fail can't take Reactions, so you can walk away.",
+   "fallbackSummary": "Surrounded? Blast and walk away",
+   "fallback": "Use an area spell around you that also stops Opportunity Attacks, then walk away."
+  },
+  {
+   "id": "aber-trouble-whispers-escape",
+   "group": "trouble",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Pinned in melee? Whispers",
+   "text": "An enemy pinning you in melee? {spell-dissonant-whispers} makes it spend its Reaction running away, so it can't hit you as you leave.",
+   "fallbackSummary": "Make the brute run away",
+   "fallback": "Make the enemy next to you use its Reaction to run away, so it can't stop you from leaving."
+  },
+  {
+   "id": "aber-trouble-calm-friend",
+   "group": "trouble",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Friend Charmed? Calm Emotions",
+   "text": "A friend Charmed or Frightened? {spell-calm-emotions} suppresses those conditions on Humanoids in the area for as long as you concentrate.",
+   "fallbackSummary": "Free a charmed friend",
+   "fallback": "Use a spell that ends or suppresses Charmed and Frightened on your friends."
+  },
+  {
+   "id": "aber-trouble-defenses",
+   "group": "trouble",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 6,
+   "summary": "Mind attacks? You can take them",
+   "text": "{feature-aberrant-sorcery-psychic-defenses} gives Resistance to Psychic damage and Advantage against Charm and Fear, so you can face a mind-bending foe.",
+   "fallbackSummary": "Let the tough-minded face it",
+   "fallback": "Against an enemy that attacks minds, let the party member with the best mental defenses face it."
+  },
+  {
+   "id": "aber-trouble-revelation",
+   "group": "trouble",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 14,
+   "summary": "Trapped? Revelation in Flesh",
+   "text": "Spend Sorcery Points on {feature-aberrant-sorcery-revelation-in-flesh} for a Fly Speed, or to slip through a 1-inch gap, out of a bad spot.",
+   "fallbackSummary": "Fly or slip away",
+   "fallback": "Use a feature that gives you a way out: flight, or squeezing through a tiny gap."
+  },
+  {
+   "id": "aber-trouble-implosion",
+   "group": "trouble",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 18,
+   "summary": "Mobbed? Warping Implosion",
+   "text": "{feature-aberrant-sorcery-warping-implosion} teleports you 120 feet away and drags the enemies that surrounded you together for 3d10 Force damage.",
+   "fallbackSummary": "Teleport out and hurt them",
+   "fallback": "Use a teleport that also hurts the enemies around the spot you left."
+  },
+  {
+   "id": "clock-trouble-lesser-resto",
+   "group": "trouble",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Paralyzed or Poisoned? Restore",
+   "text": "A friend Paralyzed, Poisoned or Blinded? {spell-lesser-restoration} ends it with a touch and a Bonus Action.",
+   "fallbackSummary": "Cure a crippling condition",
+   "fallback": "Use a spell that ends Paralyzed, Poisoned or Blinded on a friend."
+  },
+  {
+   "id": "clock-trouble-cancel-save",
+   "group": "trouble",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Saving at Disadvantage? Cancel it",
+   "text": "A friend must save against a spell with Disadvantage? {feature-clockwork-sorcery-restore-balance} makes it a normal roll, which can mean the difference.",
+   "fallbackSummary": "Even out a bad save",
+   "fallback": "When a friend saves with Disadvantage against something deadly, use a Reaction that lets them roll normally."
+  },
+  {
+   "id": "clock-trouble-bastion",
+   "group": "trouble",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 6,
+   "summary": "Friend about to drop? Ward them",
+   "text": "Spend Sorcery Points on {feature-clockwork-sorcery-bastion-of-law}: your friend gets a ward of d8s that soaks damage before their Hit Points.",
+   "fallbackSummary": "Ward a friend before they fall",
+   "fallback": "Use a feature that puts a damage-soaking ward on a friend who is about to go down."
+  },
+  {
+   "id": "clock-trouble-dispel",
+   "group": "trouble",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 5,
+   "summary": "Friend under a spell? Dispel it",
+   "text": "A friend caught in an enemy spell? {spell-dispel-magic} ends it, automatically for spells of level 3 or lower.",
+   "fallbackSummary": "End the enemy's spell",
+   "fallback": "Use a spell that ends an enemy spell on a friend."
+  },
+  {
+   "id": "clock-trouble-freedom",
+   "group": "trouble",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 7,
+   "summary": "Grappled or held? Freedom",
+   "text": "{spell-freedom-of-movement} lets a friend slip grapples and ignore magical slowing and Restraint for an hour.",
+   "fallbackSummary": "Free a held friend",
+   "fallback": "Use a spell that frees a friend from grapples and magical restraint."
+  },
+  {
+   "id": "clock-trouble-cavalcade",
+   "group": "trouble",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 18,
+   "summary": "Party falling? Clockwork Cavalcade",
+   "text": "{feature-clockwork-sorcery-clockwork-cavalcade} heals up to 100 Hit Points split among friends in a 30-foot cube and ends spells on them.",
+   "fallbackSummary": "Heal the whole party at once",
+   "fallback": "Use your big area heal when several friends are down or badly hurt."
+  },
+  {
+   "id": "wild-ooc-tides-check",
+   "group": "out-of-combat",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Tides on the check that matters",
+   "text": "Outside a fight, spend {feature-wild-magic-sorcery-tides-of-chaos} on the one roll that matters most, like talking your way past the guard.",
+   "fallbackSummary": "Luck on the roll that matters",
+   "fallback": "Spend your once-a-day Advantage on the single check the scene depends on."
+  },
+  {
+   "id": "wild-ooc-recharge-safe",
+   "group": "out-of-combat",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Recharge Tides somewhere safe",
+   "text": "Used Tides outside a fight? Cast a cheap slot spell such as {spell-mage-armor} before the next one: the surge happens where it's safe and Tides is back.",
+   "fallbackSummary": "Reset your luck before the fight",
+   "fallback": "If you used up your Advantage feature, recharge it while things are calm, not mid-fight."
+  },
+  {
+   "id": "wild-ooc-warn-party",
+   "group": "out-of-combat",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Warn the party about surges",
+   "text": "Tell the party what a surge can do: a few rows hit everyone within 30 feet, so they should give you room when you cast with a slot.",
+   "fallbackSummary": "Warn the party about your magic",
+   "fallback": "Tell your friends how your magic can go wrong, so they keep some distance when you cast."
+  },
+  {
+   "id": "wild-ooc-read-table",
+   "group": "out-of-combat",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 3,
+   "summary": "Learn the good and bad rows",
+   "text": "Read the table on the back of the {feature-wild-magic-sorcery-wild-magic-surge} card once. Knowing which rows help lets you use a surge right away.",
+   "fallbackSummary": "Know your random table",
+   "fallback": "Read your random effects table once, so you know how to use each result fast."
+  },
+  {
+   "id": "wild-ooc-points-for-bend",
+   "group": "out-of-combat",
+   "subclass": "wild-magic-sorcery",
+   "minLevel": 6,
+   "summary": "Keep points for Bend Luck",
+   "text": "Don't turn every Sorcery Point into slots: keep 2 or 3 for {feature-wild-magic-sorcery-bend-luck}, which can save a friend's roll.",
+   "fallbackSummary": "Save points for your Reaction",
+   "fallback": "Keep a few points for a Reaction that can save a friend, instead of spending all of them on slots."
+  },
+  {
+   "id": "aber-ooc-detect-thoughts",
+   "group": "out-of-combat",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Detect Thoughts in the interview",
+   "text": "Questioning someone? {spell-detect-thoughts} reads their surface thoughts, and you can probe deeper if they fail a Wisdom save.",
+   "fallbackSummary": "Read their thoughts",
+   "fallback": "Use a mind-reading spell when you question someone who might be lying."
+  },
+  {
+   "id": "aber-ooc-telepathy",
+   "group": "out-of-combat",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Split up but keep talking",
+   "text": "{feature-aberrant-sorcery-telepathic-speech} keeps you talking with one friend for minutes, even a mile apart: handy when the party splits.",
+   "fallbackSummary": "Keep in touch when you split",
+   "fallback": "Before the party splits, set up a way to talk at a distance."
+  },
+  {
+   "id": "aber-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 3,
+   "summary": "Don't prepare your free spells",
+   "text": "Your {feature-aberrant-sorcery-psionic-spells} are always prepared and don't count, so spend your picks on other spells.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "aber-ooc-sending",
+   "group": "out-of-combat",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 5,
+   "summary": "Sending to report or ask",
+   "text": "{spell-sending} reaches a creature you know anywhere with 25 words, and it can answer at once: call for help or warn an ally.",
+   "fallbackSummary": "Send word across any distance",
+   "fallback": "Use a long-distance message spell to warn an ally or call for help."
+  },
+  {
+   "id": "aber-ooc-subtle-read",
+   "group": "out-of-combat",
+   "subclass": "aberrant-sorcery",
+   "minLevel": 6,
+   "summary": "Read minds without being seen",
+   "text": "Cast {spell-detect-thoughts} with {feature-aberrant-sorcery-psionic-sorcery}: no words or gestures, so the person you're reading has no idea.",
+   "fallbackSummary": "Read minds without being seen",
+   "fallback": "Cast your mind-reading spell in a way nobody can notice."
+  },
+  {
+   "id": "clock-ooc-alarm",
+   "group": "out-of-combat",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Last slot on Alarm at camp",
+   "text": "Before a Long Rest, spend a level 1 slot on {spell-alarm}: you hear when someone enters, and the rest gives the slot back.",
+   "fallbackSummary": "Guard the camp with a spell",
+   "fallback": "Spend a spare slot on a warning spell before you rest: the rest gives it back."
+  },
+  {
+   "id": "clock-ooc-free-spells",
+   "group": "out-of-combat",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 3,
+   "summary": "Don't prepare your free spells",
+   "text": "Your {feature-clockwork-sorcery-clockwork-spells} are always prepared and don't count, so spend your picks on damage and control.",
+   "fallbackSummary": "Don't pick spells you already have",
+   "fallback": "Spells your subclass always prepares are free: pick different ones."
+  },
+  {
+   "id": "clock-ooc-ward-early",
+   "group": "out-of-combat",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 6,
+   "summary": "Ward the tank before going in",
+   "text": "{feature-clockwork-sorcery-bastion-of-law} lasts until you rest or use it again, so ward your front-liner before the fight with your spare points.",
+   "fallbackSummary": "Ward your tank in advance",
+   "fallback": "Put a long-lasting damage ward on your front-liner before the fight."
+  },
+  {
+   "id": "clock-ooc-greater-resto",
+   "group": "out-of-combat",
+   "subclass": "clockwork-sorcery",
+   "minLevel": 9,
+   "summary": "Greater Restoration after the curse",
+   "text": "Curse, Exhaustion or a lost Hit Point maximum? {spell-greater-restoration} removes it, so nobody has to carry it to the next fight.",
+   "fallbackSummary": "Remove lasting harm",
+   "fallback": "Use a powerful healing spell to remove a curse or Exhaustion before the next fight."
+  },
+  {
    "id": "sorc-open-innate",
    "group": "opening",
    "minLevel": 1,
