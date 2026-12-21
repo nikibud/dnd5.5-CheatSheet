@@ -142,7 +142,8 @@
     "feature-rogue-ability-score-improvement",
     "feature-sorcerer-ability-score-improvement",
     "feature-warlock-ability-score-improvement",
-    "feature-wizard-ability-score-improvement"
+    "feature-wizard-ability-score-improvement",
+    "feature-psion-ability-score-improvement"
    ],
    "prerequisite": "Level 4+"
   },
@@ -298,7 +299,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+"
   },
@@ -329,7 +331,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+"
   },
@@ -360,7 +363,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+",
    "uses": {
@@ -395,7 +399,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+"
   },
@@ -426,7 +431,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+, Spellcasting Feature"
   },
@@ -457,7 +463,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+"
   },
@@ -488,7 +495,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "prerequisite": "Level 19+"
   },
@@ -1609,7 +1617,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "choices": [
     {
@@ -1659,7 +1668,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ]
   },
   {
@@ -1695,7 +1705,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ]
   },
   {
@@ -1726,7 +1737,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ],
    "choices": [
     {
@@ -1764,7 +1776,8 @@
     "feature-rogue-epic-boon",
     "feature-sorcerer-epic-boon",
     "feature-warlock-epic-boon",
-    "feature-wizard-epic-boon"
+    "feature-wizard-epic-boon",
+    "feature-psion-epic-boon"
    ]
   },
   {

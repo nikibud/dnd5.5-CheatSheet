@@ -13,7 +13,8 @@
 //   on a Long Rest, allowed here too), one prepared spell (Bard, Sorcerer, Warlock; Paladin and
 //   Ranger after a Long Rest); Cleric, Druid and Wizard may change every prepared spell after
 //   any Long Rest, so they are not limited. One Eldritch Invocation, one Metamagic option, or the
-//   Fighter's Fighting Style can be replaced.
+//   Fighter's Fighting Style can be replaced (#69: and one Psionic Discipline; the Psion swaps one
+//   cantrip and one prepared spell per level, the default limits).
 // - #70 Weapon Mastery: the step appears when the number of mastered weapons goes up (Fighter
 //   4/10/16, Barbarian 4/10) or the character has fewer picks than it should (made before #70).
 //   The new picks are added and one earlier weapon may be swapped.
@@ -92,7 +93,7 @@ export function masteryChange(data: RulesData, before: Draft, after: Draft): { f
 }
 
 /** Option groups whose picks can be changed when you gain a level (card text: "you can replace one…"). */
-export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style', 'feature-battle-master-combat-superiority'];
+export const REPLACEABLE_ON_LEVEL_UP = ['feature-warlock-eldritch-invocations', 'feature-sorcerer-metamagic', 'feature-fighter-fighting-style', 'feature-battle-master-combat-superiority', 'feature-psion-psionic-discipline'];
 
 const UNLIMITED = Number.POSITIVE_INFINITY;
 /** Classes that may change all prepared spells after any Long Rest. */

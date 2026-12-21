@@ -13,4 +13,5 @@ export const CLASS_LABELS: Record<ClassId, string> = {
   sorcerer: 'Sorcerer',
   warlock: 'Warlock',
   wizard: 'Wizard',
+  psion: 'Psion',
 };

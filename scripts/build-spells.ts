@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSpellCards, staleSpellConfig } from './lib/spells.ts';
 import type { Bits2014Spell, Bits2024Spell, Open5eSpell } from './lib/spells.ts';
-import { addExtraSpells, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
+import { addExtraSpellLists, addExtraSpells, loadExtraFiles, validateExtraFile } from './lib/extra-content.ts';
 import { validateCardFile } from '../src/data/validateCards.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,8 +64,11 @@ const result = buildSpellCards({ bits2024, open5e2024, bits2014, summaries, extr
 // Non-SRD spells we summarised ourselves (data/extra/, e.g. Fount of Moonlight, the PHB 2024
 // Branding Smite that replaces the 2014 card).
 addExtraSpells(result.file.cards, extra);
+// #69: the Psion (playtest) spell list adds "psion" to the classes of the spells on it.
+const listErrors = addExtraSpellLists(result.file.cards, extra);
 const problems = [
   ...result.errors,
+  ...listErrors,
   ...staleSpellConfig(result.file.cards),
   ...extra.flatMap((f) => validateExtraFile(f)),
   ...validateCardFile(result.file),

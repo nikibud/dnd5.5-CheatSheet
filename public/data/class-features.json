@@ -10554,6 +10554,928 @@
    ]
   },
   {
+   "id": "feature-psion-psionic-power",
+   "category": "class-feature",
+   "name": "Psionic Power",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "uses": {
+    "max": {
+     "byLevel": {
+      "1": 4,
+      "5": 6,
+      "9": 8,
+      "13": 10,
+      "17": 12
+     }
+    },
+    "recharge": "long-rest",
+    "regainOnShortRest": 1,
+    "label": "Psionic Energy Dice"
+   },
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "Your Psionic Energy Dice pay for psionic features and disciplines: 4 × d6 at level 1 (6 × d8 at 5, 8 × d8 at 9, 8 × d10 at 11, 10 × d10 at 13, 12 × d12 at 17). A Short Rest gives back 1, a Long Rest all.",
+   "fullText": "You have a pool of **Psionic Energy Dice** that fuels Telekinetic Propel, Telepathic Connection, your Psionic Disciplines and your subclass features. The number and size of the dice go up with your Psion level (table below).\n\nYou regain **one** spent die when you finish a Short Rest and all of them when you finish a Long Rest. A feature that needs a die can't be used when none are left.\n\nWhen a psionic feature asks for a saving throw, use your **spell save DC** (8 + Intelligence modifier + Proficiency Bonus).\n\n| Psion Level | Dice | Die |\n| --- | --- | --- |\n| 1 | 4 | d6 |\n| 5 | 6 | d8 |\n| 9 | 8 | d8 |\n| 11 | 8 | d10 |\n| 13 | 10 | d10 |\n| 17 | 12 | d12 |",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-telekinetic-propel",
+   "category": "class-feature",
+   "name": "Telekinetic Propel",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "Bonus Action: a Large or smaller creature you can see within 30 ft makes a Strength save or is pushed or pulled 5 ft. Roll a Psionic Energy Die to move it 5 × the roll instead; the die is spent only if the save fails.",
+   "fullText": "_Part of Psionic Power._\n\nAs a **Bonus Action**, pick one Large or smaller creature other than you that you can see within **30 feet**. It makes a **Strength saving throw** against your spell save DC. On a failure, you move it **5 feet** straight toward or away from you.\n\n**Stronger push.** As part of the same Bonus Action you can roll one Psionic Energy Die: the creature moves up to 5 feet × the number rolled instead. The die is spent only if the creature fails its save.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-telepathic-connection",
+   "category": "class-feature",
+   "name": "Telepathic Connection",
+   "type": "bonus-action",
+   "actionCost": "bonus-action",
+   "range": "30 feet",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "You can speak telepathically to a creature within 30 ft. Bonus Action: roll a Psionic Energy Die to add 10 × the roll feet of range for 1 hour. The first time after each Long Rest the die isn't spent.",
+   "fullText": "_Part of Psionic Power._\n\nYou have **telepathy** out to **30 feet**: you can speak mind to mind with a creature you can see that understands a language.\n\n**Reach further.** As a **Bonus Action**, roll one Psionic Energy Die. For the next hour your telepathy range grows by **10 feet × the number rolled**. The first time you do this after each Long Rest the die isn't spent; after that, each use spends it.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-spellcasting",
+   "category": "class-feature",
+   "name": "Spellcasting",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "You cast Psion spells with Intelligence: 2 cantrips (3 at 4, 4 at 10) and 4 prepared spells, growing with your level. Your spells need no Verbal or Material components, except costly or consumed materials.",
+   "fullText": "You cast spells from the **Psion spell list** using **Intelligence** (spell save DC = 8 + Intelligence modifier + Proficiency Bonus; spell attack = Intelligence modifier + Proficiency Bonus).\n\n**Cantrips.** You know two Psion cantrips, three at Psion level 4 and four at level 10. When you gain a Psion level, you can replace one with another Psion cantrip.\n\n**Prepared spells.** You prepare four level 1 spells at level 1; the number grows with the Prepared Spells column. When you gain a Psion level, you can replace one prepared spell with another Psion spell of a level you have slots for.\n\n**Spell slots.** Same as other full casters (two level 1 slots at Psion level 1, up to level 9 slots at 17). All come back on a Long Rest.\n\n**Psionic Spellcasting.** Your Psion spells need **no Verbal or Material components**, even when listed, except a Material component with a cost or one the spell consumes. Somatic components still apply.\n\n**Rituals.** You can cast a prepared Psion spell that has the Ritual tag as a ritual.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-subtle-telekinesis",
+   "category": "class-feature",
+   "name": "Subtle Telekinesis",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 1,
+   "summary": "You always know Mage Hand (it doesn't count as one of your cantrips). You can cast it without Somatic components and make the hand invisible.",
+   "fullText": "You know the **Mage Hand** cantrip; it doesn't count against your cantrips known. When you cast it, you can skip its Somatic component, and you can make the spectral hand **Invisible**.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-psionic-discipline",
+   "category": "class-feature",
+   "name": "Psionic Discipline",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "optionCount": {
+    "2": 2,
+    "5": 3,
+    "10": 4,
+    "13": 5,
+    "17": 6
+   },
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Pick 2 Psionic Disciplines (3 at 5, 4 at 10, 5 at 13, 6 at 17). Use at most one discipline once per turn. Each Psion level you can swap one.",
+   "fullText": "You learn two **Psionic Disciplines** of your choice (pick them in Class choices). You learn one more at Psion levels 5, 10, 13 and 17.\n\nYou can use only one discipline per turn, and only once that turn, unless a discipline says otherwise. Each time you gain a Psion level, you can replace one discipline you know with another.\n\n| Psion Level | Disciplines |\n| --- | --- |\n| 2 | 2 |\n| 5 | 3 |\n| 10 | 4 |\n| 13 | 5 |\n| 17 | 6 |",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-subclass",
+   "category": "class-feature",
+   "name": "Psion Subclass",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Choose your Psion subclass (in this app: Psykinetic). It gives you extra features at levels 3, 6, 10 and 14.",
+   "fullText": "You gain a Psion subclass of your choice. The October 2025 playtest describes several; this app has the **Psykinetic**. You gain each of your subclass's features at Psion levels 3, 6, 10 and 14.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-ability-score-improvement",
+   "category": "class-feature",
+   "name": "Ability Score Improvement",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 4,
+   "summary": "Take the Ability Score Improvement feat (+2 to one score or +1 to two) or another feat you qualify for. You get this again at levels 8, 12 and 16.",
+   "fullText": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Psion levels 8, 12 and 16.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 4
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-psionic-restoration",
+   "category": "class-feature",
+   "name": "Psionic Restoration",
+   "type": "passive",
+   "actionCost": "longer",
+   "concentration": false,
+   "uses": {
+    "max": 1,
+    "recharge": "long-rest"
+   },
+   "classes": [
+    "psion"
+   ],
+   "level": 5,
+   "summary": "Once per Long Rest, meditate for 1 minute to get back all your spent Psionic Energy Dice.",
+   "fullText": "You can spend **1 minute** in meditation to regain **all** of your spent Psionic Energy Dice.\n\nOnce you use this feature, you can't do so again until you finish a Long Rest.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 5
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-psionic-surge",
+   "category": "class-feature",
+   "name": "Psionic Surge",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 7,
+   "summary": "After you roll Psionic Energy Dice, you can spend one Hit Point Die to turn every 1, 2 or 3 on those dice into a 4.",
+   "fullText": "Right after you roll one or more Psionic Energy Dice for a Psion feature, you can spend one of your **Hit Point Dice**. Each of those dice that shows **1, 2 or 3** counts as a **4** instead.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-psionic-reserves",
+   "category": "class-feature",
+   "name": "Psionic Reserves",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 18,
+   "summary": "When you roll Initiative with fewer than 4 Psionic Energy Dice left, you regain dice until you have 4.",
+   "fullText": "When you roll **Initiative** and have fewer than **four** Psionic Energy Dice left, you regain spent dice until you have four. This never raises your maximum.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-epic-boon",
+   "category": "class-feature",
+   "name": "Epic Boon",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 19,
+   "summary": "Take an Epic Boon feat (or another feat you qualify for). Boon of Energy Resistance is suggested.",
+   "fullText": "You gain an Epic Boon feat or another feat of your choice for which you qualify. The playtest suggests Boon of Energy Resistance.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 19
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-enkindled-life-force",
+   "category": "class-feature",
+   "name": "Enkindled Life Force",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 20,
+   "summary": "Once per turn, when you roll Psionic Energy Dice for a Psion feature, spend 1 or 2 Hit Point Dice to roll that many extra Psionic Energy Dice, which aren't spent.",
+   "fullText": "Once per turn, when you roll one or more Psionic Energy Dice for a Psion feature or discipline, you can spend **one or two Hit Point Dice**. For each one, roll one extra Psionic Energy Die and add it to the roll. The extra dice don't come out of your pool.",
+   "source": "UA 2025",
+   "tags": [],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 20
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-biofeedback",
+   "category": "class-feature",
+   "name": "Biofeedback",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you cast a Necromancy or Transmutation Psion spell with a slot, spend up to Int-modifier Psionic Energy Dice: gain Temporary HP = their total + your Int modifier.",
+   "fullText": "_Cost: 1 to Intelligence-modifier Psionic Energy Dice_\n\nWhen you cast a **Necromancy** or **Transmutation** Psion spell using a spell slot, you can spend Psionic Energy Dice, up to your Intelligence modifier (minimum 1), and roll them. You gain **Temporary Hit Points** equal to the total plus your Intelligence modifier (minimum 1).",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-bolstering-precognition",
+   "category": "class-feature",
+   "name": "Bolstering Precognition",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you cast an Abjuration or Divination Psion spell with a slot, spend 1 die: a creature within 60 ft (you included) adds it to its next D20 Test before the end of your next turn.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast an **Abjuration** or **Divination** Psion spell using a spell slot, you can spend one Psionic Energy Die and pick a creature you can see within **60 feet** (you can pick yourself). The next time it makes a **D20 Test** before the end of your next turn, it rolls the die and adds the number.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-destructive-thoughts",
+   "category": "class-feature",
+   "name": "Destructive Thoughts",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When a Conjuration or Evocation Psion spell of yours forces a save, spend up to Int-modifier dice: one target takes Psychic damage = their total + your Int modifier, save or not.",
+   "fullText": "_Cost: 1 to Intelligence-modifier Psionic Energy Dice_\n\nWhen you cast a **Conjuration** or **Evocation** Psion spell using a spell slot that makes a creature you can see make a saving throw, you can spend Psionic Energy Dice, up to your Intelligence modifier (minimum 1), and roll them. That creature takes **Psychic damage** equal to the total plus your Intelligence modifier (minimum 1), whatever the result of its save.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-devilish-tongue",
+   "category": "class-feature",
+   "name": "Devilish Tongue",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you make a Charisma check to Influence someone, roll a die and add it. It's spent only if the bonus turns a failure into a success.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an ability check as part of the **Influence** action, you can roll one Psionic Energy Die and add the number to the check. The die is spent only if adding it turns a failure into a success.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-expanded-awareness",
+   "category": "class-feature",
+   "name": "Expanded Awareness",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you make a check to Search, roll a die and add it. It's spent only if the bonus turns a failure into a success.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an ability check as part of the **Search** action, you can roll one Psionic Energy Die and add the number to the check. The die is spent only if adding it turns a failure into a success.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-id-insinuation",
+   "category": "class-feature",
+   "name": "Id Insinuation",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When an Enchantment or Illusion Psion spell of yours forces a save, spend 1 die: one target you can see subtracts half the roll (rounded up) from its save.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast an **Enchantment** or **Illusion** Psion spell using a spell slot that makes a creature you can see make a saving throw, you can spend one Psionic Energy Die and roll it. That creature subtracts **half the number rolled (round up)** from its save.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-inerrant-aim",
+   "category": "class-feature",
+   "name": "Inerrant Aim",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you miss with an attack roll, roll a die and add it to the roll. It's spent only if that turns the miss into a hit.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an attack roll and miss, you can roll one Psionic Energy Die and add the number to the attack roll, possibly turning the miss into a hit. The die is spent only if the attack then hits.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-observant-mind",
+   "category": "class-feature",
+   "name": "Observant Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "When you make a check to Study, roll a die and add it. It's spent only if the bonus turns a failure into a success.",
+   "fullText": "_Cost: 1 Psionic Energy Die, only if it helps_\n\nWhen you make an ability check as part of the **Study** action, you can roll one Psionic Energy Die and add the number to the check. The die is spent only if adding it turns a failure into a success.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-psionic-backlash",
+   "category": "class-feature",
+   "name": "Psionic Backlash",
+   "type": "reaction",
+   "actionCost": "reaction",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "Reaction when a creature you can see hits you: spend 1 die and cut the damage by 2 × roll + Int modifier (min 2). The attacker can be made to save (Wisdom) or take that much Psychic damage.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nRight after a creature you can see hits you with an attack, you can take a **Reaction** to spend one Psionic Energy Die and roll it. The damage you take is reduced by **twice the number rolled plus your Intelligence modifier** (minimum 2).\n\nYou can also make the attacker make a **Wisdom saving throw** against your spell save DC. On a failure, it takes **Psychic damage** equal to the amount you prevented.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-psionic-guards",
+   "category": "class-feature",
+   "name": "Psionic Guards",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "At the start of your turn, spend 1 die: until your next turn you can't be Charmed or Frightened (those end on you) and you have Advantage on Intelligence saves. You can still use another discipline this turn.",
+   "fullText": "_Cost: 1 Psionic Energy Die, at the start of your turn_\n\nAt the start of your turn, you can spend one Psionic Energy Die. Until the start of your next turn you are **immune to the Charmed and Frightened** conditions and have **Advantage on Intelligence saving throws**. If you are Charmed or Frightened when you do this, the condition ends.\n\nUsing this discipline doesn't stop you from using a different discipline this turn.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psion-discipline-sharpened-mind",
+   "category": "class-feature",
+   "name": "Sharpened Mind",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 2,
+   "summary": "At the start of your turn, spend 1 die and note the roll: for 1 minute your attacks, Psion spells and features ignore Psychic Resistance, and once per turn one Psychic damage die can use the noted number.",
+   "fullText": "_Cost: 1 Psionic Energy Die, at the start of your turn_\n\nAt the start of your turn, you can spend one Psionic Energy Die, roll it and **write down the number**. For **1 minute**, or until you have the Incapacitated condition:\n\n**Bypass.** Your weapon attacks, Psion spells and Psion features ignore **Resistance to Psychic damage**.\n\n**Focused damage.** Once per turn, when you deal Psychic damage, you can swap the number on one of the damage dice for the number you wrote down.\n\nUsing this discipline doesn't stop you from using a different discipline this turn.",
+   "source": "UA 2025",
+   "tags": [
+    "option",
+    "discipline"
+   ],
+   "grantedBy": [
+    {
+     "kind": "class",
+     "id": "psion",
+     "level": 2
+    }
+   ],
+   "optionOf": [
+    "feature-psion-psionic-discipline"
+   ],
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-psykinetic-spells",
+   "category": "subclass-feature",
+   "name": "Psykinetic Spells",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Always prepared, not counted against your prepared spells: Cloud of Daggers, Levitate, Shield, Thunderwave (3); Slow, Telekinetic Crush (5); Resilient Sphere, Stone Shape (7); Telekinesis, Wall of Force (9).",
+   "fullText": "When you reach a Psion level in the table, you always have those spells prepared. They don't count against your prepared spells and are Psion spells for you.\n\n| Psion Level | Spells |\n| --- | --- |\n| 3 | Cloud of Daggers, Levitate, Shield, Thunderwave |\n| 5 | Slow, Telekinetic Crush |\n| 7 | Resilient Sphere, Stone Shape |\n| 9 | Telekinesis, Wall of Force |",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-stronger-telekinesis",
+   "category": "subclass-feature",
+   "name": "Stronger Telekinesis",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Your Mage Hand reaches 30 ft farther and can carry up to 20 pounds.",
+   "fullText": "When you cast **Mage Hand**, its range increases by **30 feet**, and the hand can lift and carry up to **20 pounds**.",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-telekinetic-techniques",
+   "category": "subclass-feature",
+   "name": "Telekinetic Techniques",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "classes": [
+    "psion"
+   ],
+   "level": 3,
+   "summary": "Telekinetic Propel can roll a free d4 for its distance instead of a Psionic Energy Die. On a failed save, add Boost (+10 ft Speed), Disorient (no Opportunity Attacks) or Telekinetic Bolt (Force damage = the die).",
+   "fullText": "**Free die.** When you use **Telekinetic Propel**, you can roll a **d4** instead of a Psionic Energy Die to set the distance (5 feet × the roll); the d4 costs nothing.\n\n**Techniques.** When a creature fails its save against your Telekinetic Propel, you can add one effect:\n\n- **Boost.** Its Speed rises by 10 feet until the start of your next turn.\n- **Disorient.** It can't make Opportunity Attacks until the start of its next turn.\n- **Telekinetic Bolt.** It takes **Force damage** equal to the number on the die you rolled for Propel.",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-destructive-trance",
+   "category": "subclass-feature",
+   "name": "Destructive Trance",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "At the start of your turn, spend 1 Psionic Energy Die: for 10 minutes you fly 20 ft (hover), and when you cast a Psion spell with a slot you roll a die and add it to one damage roll, without spending it.",
+   "fullText": "_Cost: 1 Psionic Energy Die, at the start of your turn_\n\nAt the start of your turn, you can spend one Psionic Energy Die to enter a trance for **10 minutes**. While in it:\n\n- You have a **Fly Speed of 20 feet** and can hover.\n- When you cast a Psion spell using a spell slot, roll one Psionic Energy Die (it isn't spent) and add the number to **one damage roll** of that spell.",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-rebounding-field",
+   "category": "subclass-feature",
+   "name": "Rebounding Field",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "psion"
+   ],
+   "level": 6,
+   "summary": "When Shield turns a hit into a miss, spend 1 die: the attacker makes a Dexterity save or takes Force damage = roll + Int modifier (half on a success), and you gain that much Temporary HP.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast **Shield** and it makes the triggering attack miss, you can spend one Psionic Energy Die and roll it. The attacker makes a **Dexterity saving throw** against your spell save DC, taking **Force damage** equal to the roll plus your Intelligence modifier on a failure, or half as much on a success. You gain **Temporary Hit Points** equal to the damage dealt.",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 6
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-enhanced-telekinetic-crush",
+   "category": "subclass-feature",
+   "name": "Enhanced Telekinetic Crush",
+   "type": "passive",
+   "actionCost": "none",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 1
+    }
+   ],
+   "classes": [
+    "psion"
+   ],
+   "level": 10,
+   "summary": "When you cast Telekinetic Crush, spend 1 die: add it to the damage, and every creature in the area has its Speed halved until your next turn, even on a successful save.",
+   "fullText": "_Cost: 1 Psionic Energy Die_\n\nWhen you cast **Telekinetic Crush**, you can spend one Psionic Energy Die and roll it. Add the number to one damage roll of the spell, and each creature in the area has its **Speed halved** until the start of your next turn, whether or not it succeeded on its save.",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "feature-psykinetic-heightened-telekinesis",
+   "category": "subclass-feature",
+   "name": "Heightened Telekinesis",
+   "type": "action",
+   "actionCost": "action",
+   "concentration": false,
+   "spends": [
+    {
+     "card": "feature-psion-psionic-power",
+     "amount": 4
+    }
+   ],
+   "classes": [
+    "psion"
+   ],
+   "level": 14,
+   "summary": "Cast Telekinesis by spending 4 Psionic Energy Dice instead of a slot. You can drop its Concentration (it then lasts 1 minute) and it can move Gargantuan creatures and objects.",
+   "fullText": "_Cost: 4 Psionic Energy Dice_\n\nYou can cast **Telekinesis** without a spell slot by spending **four** Psionic Energy Dice. When you do, you can change the spell so that:\n\n- it doesn't need **Concentration**, and its duration becomes **1 minute**;\n- it can affect **Gargantuan** creatures and objects.",
+   "source": "UA 2025",
+   "tags": [
+    "psykinetic"
+   ],
+   "grantedBy": [
+    {
+     "kind": "subclass",
+     "id": "psykinetic",
+     "level": 14
+    }
+   ]
+  },
+  {
    "id": "feature-warrior-of-mercy-hand-of-harm",
    "category": "subclass-feature",
    "name": "Hand of Harm",

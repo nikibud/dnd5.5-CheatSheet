@@ -60,6 +60,15 @@ export interface ClassInfo {
   subclassLevel: number;
   subclasses: string[];
   resources: ResourceColumn[];
+  /**
+   * #69: class level → spell card ids the class always has prepared from that level (they don't
+   * count against cantrips or prepared spells), e.g. the Psion's Mage Hand from Subtle
+   * Telekinesis. Added as an extra spell group whose source is `alwaysPreparedFrom` (see
+   * classSpells in src/character/rules.ts).
+   */
+  alwaysPrepared?: Record<string, string[]>;
+  /** #69: the class feature card that grants `alwaysPrepared`. */
+  alwaysPreparedFrom?: string;
   /** Exactly 20 rows, levels 1–20 in order. */
   levels: ClassLevel[];
 }
