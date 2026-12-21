@@ -12,8 +12,8 @@
 // page (HP ring, then "Uses & rests" under it). The counter that changed (the slot row of the
 // level spent, or the feature's "Uses & rests" row) glows twice, so the player sees what was
 // spent. From the sheet, focus goes to that counter (a screen reader reads "Level 3 … 1 of 2
-// left"); with no counter (a cantrip) the sheet just closes and focus goes back to the card name.
-// On the page focus stays on the Use button. A cantrip on the page changes no stats: no scroll.
+// left"); with no counter (a cantrip) the page still scrolls up to the stats and focus goes back to the
+// card name. On the page focus stays on the Use button. A cantrip glows no counter but still scrolls.
 //
 // Reduce motion or Animations off (feedback/prefs.ts): no stars, no 2 s wait, no slide, no fade-in
 // and no smooth scroll (an instant jump); with reduce motion the card's short colour fade (420 ms)
@@ -243,7 +243,7 @@ export interface RevealOptions {
 /**
  * After a Use (and its wait): shows the tab of the counter `d` changed, scrolls up to the player
  * stats on the character page `root`, and highlights the counter (from the sheet: focuses it).
- * Resolves with the counter, or null when there is none (a cantrip) or it can't be found.
+ * Resolves with the counter, or null when there is none (a cantrip: it still scrolls up) or it can't be found.
  */
 export async function revealCounter(
   root: ParentNode,
@@ -256,7 +256,12 @@ export async function revealCounter(
     if (o.focus) o.fallbackFocus?.focus();
     return null;
   };
-  if (!ref) return giveBack();
+  if (!ref) {
+    // A cantrip spends nothing, but the page still goes back up to the stats (user's ask on PR 56).
+    const stats = d.kind === "cantrip" ? root.querySelector(STATS_SELECTOR) : null;
+    if (stats) await scrollToStats(stats, t);
+    return giveBack();
+  }
   if (ref.tab && o.showTab) {
     const panel =
       (root.querySelector(ref.selector) as HTMLElement | null)?.closest(

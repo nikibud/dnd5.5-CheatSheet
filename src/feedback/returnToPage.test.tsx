@@ -339,7 +339,7 @@ describe("back to the page after a Use", () => {
     expect(slotRow(3).querySelector(".fx-counter-glow")).toBeNull();
   });
 
-  it("a cantrip in the sheet: the sheet closes and focus goes back to the card name", async () => {
+  it("a cantrip in the sheet: the sheet closes, the page scrolls up to the stats and focus goes back to the card name", async () => {
     setFeedbackPref("animations", false);
     await open(druid5(data), "tactics");
     const panel = document.getElementById("char-panel-tactics")!;
@@ -353,6 +353,7 @@ describe("back to the page after a Use", () => {
     );
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(document.activeElement).toBe(link));
+    expect(scrollTo).toHaveBeenCalledWith({ top: STATS_TOP, behavior: "auto" });
     expect(
       screen
         .getByRole("tab", { name: /Tactics/ })
@@ -452,7 +453,7 @@ describe("back to the page after a Use", () => {
     expect(document.querySelector(".fx-stars")).toBeNull();
   });
 
-  it("Spells tab: no scroll when the stats are already on screen, or for a cantrip", async () => {
+  it("Spells tab: no scroll when the stats are already on screen; a cantrip Cast scrolls up too", async () => {
     rects.set(".hp-panel", 40);
     setFeedbackPref("animations", false);
     await open(druid5(data), "spells");
@@ -465,7 +466,8 @@ describe("back to the page after a Use", () => {
       .getByRole("heading", { name: "Produce Flame" })
       .closest("article")!;
     fireEvent.click(within(flame).getByRole("button", { name: /^Cast Produce Flame/ }));
-    await sleepMs(50);
-    expect(scrollTo).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(scrollTo).toHaveBeenCalledWith({ top: STATS_TOP, behavior: "auto" }),
+    );
   });
 });

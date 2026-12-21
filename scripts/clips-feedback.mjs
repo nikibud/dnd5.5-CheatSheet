@@ -292,7 +292,9 @@ try {
   {
     const c = card(page, 'Druidcraft');
     await centre(page, c);
-    await clip(page, { file: 'cantrip-cast', title: 'Cantrip Cast: Druidcraft (no slot spent: no scroll)', area: 'screen', width: 340, ms: 2040, trigger: () => c.getByRole('button', { name: /^Cast Druidcraft/ }).click() });
+    await clip(page, { file: 'cantrip-cast', title: 'Cantrip Cast: Druidcraft: stars for 2 s, then up to HP', area: 'screen', width: 340, ms: 2040, live: 1400, trigger: () => c.getByRole('button', { name: /^Cast Druidcraft/ }).click() });
+    const hpTop = await page.locator('.hp-panel').evaluate((el) => el.getBoundingClientRect().top);
+    check(Math.abs(hpTop - 8) <= 4, `Druidcraft: after the effect the page is at the player stats (HP panel top ${Math.round(hpTop)})`);
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
